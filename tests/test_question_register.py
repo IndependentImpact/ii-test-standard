@@ -13,10 +13,9 @@ from rdflib import Graph, RDF, Namespace
 REPO_ROOT = Path(__file__).resolve().parent.parent
 SH = Namespace("http://www.w3.org/ns/shacl#")
 REGISTER = REPO_ROOT / "questionRegister" / "question-register.jsonld"
-BUNDLES = [
-    REPO_ROOT / "dataRequirements" / "shape2form" / "project-design-ui-shapes.ttl",
-    REPO_ROOT / "dataRequirements" / "shape2form" / "monitoring-report-ui-shapes.ttl",
-]
+BUNDLES = sorted(
+    (REPO_ROOT / "dataRequirements" / "shape2form").glob("*-ui-shapes.ttl")
+)
 
 
 class QuestionRegisterTest(unittest.TestCase):

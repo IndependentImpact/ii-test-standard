@@ -20,8 +20,8 @@ ccts-kd: a owl:Ontology ;
 
 ccts-cs:KnowledgeDomains a skos:ConceptScheme ;
     skos:prefLabel "CCTS Knowledge Domains"@en ;
-    skos:definition "Controlled vocabulary of knowledge domains required for the validation and verification of tree planting activities under the Community Contribution Test Standard."@en ;
-    skos:hasTopConcept ccts-kd:tree-planting-practice , ccts-kd:field-verification .
+    skos:definition "Controlled vocabulary of knowledge domains required for the validation and verification of community contribution activities under the Community Contribution Test Standard."@en ;
+    skos:hasTopConcept ccts-kd:tree-planting-practice , ccts-kd:field-verification , ccts-kd:local-area-knowledge .
 
 # ---------------------------------------------------------------------------
 # Knowledge-domain concepts
@@ -36,5 +36,11 @@ ccts-kd:tree-planting-practice a skos:Concept ;
 ccts-kd:field-verification a skos:Concept ;
     skos:prefLabel "Field Verification"@en ;
     skos:definition "Knowledge of field counting methods, geotagged photographic evidence, and the assessment of monitoring reports against reported evidence."@en ;
+    skos:inScheme ccts-cs:KnowledgeDomains ;
+    skos:topConceptOf ccts-cs:KnowledgeDomains .
+
+ccts-kd:local-area-knowledge a skos:Concept ;
+    skos:prefLabel "Local Area Knowledge"@en ;
+    skos:definition "Familiarity with the local area: its public spaces, waste accumulation patterns, and the recycling and landfill facilities serving it. Required for the validation and verification of community clean-up activities."@en ;
     skos:inScheme ccts-cs:KnowledgeDomains ;
     skos:topConceptOf ccts-cs:KnowledgeDomains .

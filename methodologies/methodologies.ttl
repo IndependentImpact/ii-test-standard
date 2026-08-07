@@ -26,8 +26,8 @@ ccts-m: a owl:Ontology ;
 
 ccts-cs:Methodologies a skos:ConceptScheme ;
     skos:prefLabel "CCTS Approved Methodologies"@en ;
-    skos:definition "Concept scheme listing the methodologies approved under the Community Contribution Test Standard."@en ;
-    skos:hasTopConcept ccts-m:ccts-m001 .
+    skos:definition "Concept scheme listing the methodologies approved under the Community Contribution Test Standard. Each methodology declares the indicator it serves via meth:forIndicator and the activity type via ccts:forActivityType; the cascading methodology picker filters on the chosen indicator, and the contribution design data requirement enforces consistency."@en ;
+    skos:hasTopConcept ccts-m:ccts-m001 , ccts-m:ccts-m002 .
 
 # ---------------------------------------------------------------------------
 # Methodologies
@@ -41,6 +41,20 @@ ccts-m:ccts-m001 a meth:Methodology, skos:Concept ;
     skos:definition "Direct count of surviving trees at least twelve months after planting, evidenced by geotagged photographs, reported per planting site."@en ;
     ccts:approvalStatus ccts-cs:approved ;
     meth:forIndicator ccts-ind:trees-surviving-12m ;
+    ccts:forActivityType ccts-cs:tree-planting ;
     ccts:requiresKnowledgeDomain ccts-kd:tree-planting-practice , ccts-kd:field-verification ;
+    skos:inScheme ccts-cs:Methodologies ;
+    skos:topConceptOf ccts-cs:Methodologies .
+
+ccts-m:ccts-m002 a meth:Methodology, skos:Concept ;
+    skos:prefLabel "CCTS-M002 — Community clean-up with staged evidence"@en ;
+    meth:methodCode "CCTS-M002" ;
+    meth:hasVersion "CCTS-2026-08-07" ;
+    dcterms:description "Three evidence stages: (1) identification — the area containing waste is identified by a geotagged photograph and its extent recorded in square metres; (2) collection — the waste is collected, the bags counted, and the collected bags photographed; (3) disposal — the waste is delivered for recycling or to a registered landfill, evidenced by the facility's receipt. The area cleaned is reported against the area-cleaned indicator and cannot exceed the identified waste area."@en ;
+    skos:definition "Community clean-up evidenced in three stages: geotagged identification of the waste area, counted and photographed collection, and receipted disposal by recycling or landfill."@en ;
+    ccts:approvalStatus ccts-cs:approved ;
+    meth:forIndicator ccts-ind:area-cleaned-sqm ;
+    ccts:forActivityType ccts-cs:community-clean-up ;
+    ccts:requiresKnowledgeDomain ccts-kd:local-area-knowledge , ccts-kd:field-verification ;
     skos:inScheme ccts-cs:Methodologies ;
     skos:topConceptOf ccts-cs:Methodologies .

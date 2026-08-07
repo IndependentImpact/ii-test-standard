@@ -30,8 +30,11 @@ CCTS_QR = Namespace("https://independentimpact.org/standards/ccts/questionRegist
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 BUNDLES = [
-    ("project-design", "dataRequirements/shape2form/project-design-ui-shapes.ttl"),
-    ("monitoring-report", "dataRequirements/shape2form/monitoring-report-ui-shapes.ttl"),
+    ("contribution-design", "dataRequirements/shape2form/contribution-design-ui-shapes.ttl"),
+    ("tree-planting-detail", "dataRequirements/shape2form/tree-planting-detail-ui-shapes.ttl"),
+    ("clean-up-detail", "dataRequirements/shape2form/clean-up-detail-ui-shapes.ttl"),
+    ("tree-planting-monitoring", "dataRequirements/shape2form/tree-planting-monitoring-ui-shapes.ttl"),
+    ("clean-up-monitoring", "dataRequirements/shape2form/clean-up-monitoring-ui-shapes.ttl"),
 ]
 OUTPUT = REPO_ROOT / "questionRegister" / "question-register.jsonld"
 

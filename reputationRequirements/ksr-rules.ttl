@@ -72,6 +72,11 @@ ccts-rr:bounds-field-verification a ccts:KsrDomainBounds ;
     ccts:ksrMinimum 0 ;
     ccts:ksrMaximum 100 .
 
+ccts-rr:bounds-local-area-knowledge a ccts:KsrDomainBounds ;
+    ccts:inKnowledgeDomain ccts-kd:local-area-knowledge ;
+    ccts:ksrMinimum 0 ;
+    ccts:ksrMaximum 100 .
+
 # ---------------------------------------------------------------------------
 # Rules
 #
@@ -97,18 +102,55 @@ ccts-rr:rule-submit-monitoring-report a ccts:KsrRule ;
     ccts:ksrGainedOnAcceptance 2 ;
     ccts:ksrLostOnRejection 1 .
 
+ccts-rr:rule-submit-clean-up-design a ccts:KsrRule ;
+    rdfs:label "Submit clean-up design"@en ;
+    ccts:forAction "submit-clean-up-design" ;
+    ccts:inKnowledgeDomain ccts-kd:local-area-knowledge ;
+    ccts:ksrRequired 0 ;
+    ccts:ksrGainedOnAcceptance 2 ;
+    ccts:ksrLostOnRejection 1 .
+
+ccts-rr:rule-submit-clean-up-report a ccts:KsrRule ;
+    rdfs:label "Submit clean-up monitoring report"@en ;
+    ccts:forAction "submit-clean-up-report" ;
+    ccts:inKnowledgeDomain ccts-kd:local-area-knowledge ;
+    ccts:ksrRequired 0 ;
+    ccts:ksrGainedOnAcceptance 2 ;
+    ccts:ksrLostOnRejection 1 .
+
+# Review seat rules exist per knowledge domain. WHICH rule governs a given
+# seat depends on the methodology the reviewed project applies (its
+# ccts:requiresKnowledgeDomain values) — the data-dependent eligibility
+# conditional stated in vvr/review-requirements.ttl.
+
 ccts-rr:rule-validation-review a ccts:KsrRule ;
-    rdfs:label "Take a validation review seat"@en ;
+    rdfs:label "Take a validation review seat (tree planting practice)"@en ;
     ccts:forAction "validation-review" ;
     ccts:inKnowledgeDomain ccts-kd:tree-planting-practice ;
     ccts:ksrRequired 10 ;
     ccts:ksrGainedOnAcceptance 3 ;
     ccts:ksrLostOnRejection 2 .
 
+ccts-rr:rule-validation-review-local-area a ccts:KsrRule ;
+    rdfs:label "Take a validation review seat (local area knowledge)"@en ;
+    ccts:forAction "validation-review" ;
+    ccts:inKnowledgeDomain ccts-kd:local-area-knowledge ;
+    ccts:ksrRequired 10 ;
+    ccts:ksrGainedOnAcceptance 3 ;
+    ccts:ksrLostOnRejection 2 .
+
 ccts-rr:rule-verification-review a ccts:KsrRule ;
-    rdfs:label "Take a verification review seat"@en ;
+    rdfs:label "Take a verification review seat (field verification)"@en ;
     ccts:forAction "verification-review" ;
     ccts:inKnowledgeDomain ccts-kd:field-verification ;
+    ccts:ksrRequired 10 ;
+    ccts:ksrGainedOnAcceptance 3 ;
+    ccts:ksrLostOnRejection 2 .
+
+ccts-rr:rule-verification-review-local-area a ccts:KsrRule ;
+    rdfs:label "Take a verification review seat (local area knowledge)"@en ;
+    ccts:forAction "verification-review" ;
+    ccts:inKnowledgeDomain ccts-kd:local-area-knowledge ;
     ccts:ksrRequired 10 ;
     ccts:ksrGainedOnAcceptance 3 ;
     ccts:ksrLostOnRejection 2 .

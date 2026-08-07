@@ -7,8 +7,8 @@
 @prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
 
 ccts-m:ApplicabilityShapes a owl:Ontology ;
-    dcterms:title "Community Contribution Test Standard — CCTS-M001 Applicability Shapes"@en ;
-    dcterms:description "SHACL applicability conditions of methodology CCTS-M001, in the GHG_methodologies semantic-expansion form: one semantic condition (prior land cover must be non-forest, via the CCTS land cover concept scheme) and one quantitative condition (site area bounds). A project design conforming to these shapes is prima facie eligible to apply CCTS-M001; validation reviewers confirm the assessment."@en ;
+    dcterms:title "Community Contribution Test Standard — Methodology Applicability Shapes"@en ;
+    dcterms:description "SHACL applicability conditions of methodologies CCTS-M001 and CCTS-M002, in the GHG_methodologies semantic-expansion form: per methodology, one semantic condition (against a concept scheme) and one quantitative condition (numeric bounds). A project design conforming to its methodology's shapes is prima facie eligible; validation reviewers confirm the assessment. The shapes target the per-methodology site classes, so each fires only for its own activity type."@en ;
     dcterms:issued "2026-08-07"^^xsd:date ;
     owl:imports <https://independentimpact.org/standards/ccts/> ;
     owl:imports <https://independentimpact.org/standards/ccts/concepts/> .
@@ -38,4 +38,32 @@ ccts-m:M001QuantitativeApplicabilityShape a sh:NodeShape ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
         sh:message "CCTS-M001: the planting site area must be greater than 0 and at most 100 hectares."@en
+    ] .
+
+# ---------------------------------------------------------------------------
+# CCTS-M002 — community clean-up
+# ---------------------------------------------------------------------------
+
+# Semantic applicability: the disposal route must come from the CCTS disposal
+# route scheme — the receipted routes the methodology recognises.
+ccts-m:M002SemanticApplicabilityShape a sh:NodeShape ;
+    sh:targetClass ccts:CommunityCleanUpActivity ;
+    sh:property [
+        sh:path ccts:disposalRoute ;
+        sh:in ( ccts-cs:recycled ccts-cs:landfilled ) ;
+        sh:maxCount 1 ;
+        sh:message "CCTS-M002: the disposal route must be recycling or landfill (each evidenced by the facility's receipt)."@en
+    ] .
+
+# Quantitative applicability: an identified waste area must be stated and
+# positive.
+ccts-m:M002QuantitativeApplicabilityShape a sh:NodeShape ;
+    sh:targetClass ccts:CleanUpSite ;
+    sh:property [
+        sh:path ccts:wasteAreaSqm ;
+        sh:datatype xsd:decimal ;
+        sh:minExclusive 0 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "CCTS-M002: the identified waste area must be stated in square metres and be greater than 0."@en
     ] .

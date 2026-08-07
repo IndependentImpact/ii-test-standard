@@ -24,8 +24,8 @@ ccts-ind: a owl:Ontology ;
 
 ccts-cs:Indicators a skos:ConceptScheme ;
     skos:prefLabel "CCTS Indicators"@en ;
-    skos:definition "Controlled vocabulary of approved indicator definitions under the Community Contribution Test Standard."@en ;
-    skos:hasTopConcept ccts-ind:trees-surviving-12m .
+    skos:definition "Controlled vocabulary of approved indicator definitions under the Community Contribution Test Standard. Each indicator declares the activity type it serves via ccts:forActivityType; the cascading indicator picker filters on it."@en ;
+    skos:hasTopConcept ccts-ind:trees-surviving-12m , ccts-ind:area-cleaned-sqm .
 
 # ---------------------------------------------------------------------------
 # Indicator definitions
@@ -38,6 +38,19 @@ ccts-ind:trees-surviving-12m a ind:IndicatorDefinition, skos:Concept ;
     ind:hasIndicatorStage ind:ImpactIndicator ;
     ind:hasUnit unit:NUM ;
     ccts:approvalStatus ccts-cs:approved ;
-    dcterms:description "The single approved indicator of the Community Contribution Test Standard. Reported per tree planting activity in the monitoring report as ccts:treesSurviving, with ccts:survivalRate as the derived companion value."@en ;
+    ccts:forActivityType ccts-cs:tree-planting ;
+    dcterms:description "The tree planting indicator of the Community Contribution Test Standard. Reported per tree planting activity in the monitoring report as ccts:treesSurviving, with ccts:survivalRate as the derived companion value."@en ;
+    skos:inScheme ccts-cs:Indicators ;
+    skos:topConceptOf ccts-cs:Indicators .
+
+ccts-ind:area-cleaned-sqm a ind:IndicatorDefinition, skos:Concept ;
+    skos:prefLabel "Area cleaned (square metres)"@en ;
+    skos:altLabel "area cleaned"@en ;
+    skos:definition "The area from which waste was collected and disposed of by recycling or landfill, in square metres, evidenced by staged photographs and disposal receipts."@en ;
+    ind:hasIndicatorStage ind:ImpactIndicator ;
+    ind:hasUnit unit:M2 ;
+    ccts:approvalStatus ccts-cs:approved ;
+    ccts:forActivityType ccts-cs:community-clean-up ;
+    dcterms:description "The community clean-up indicator of the Community Contribution Test Standard. Reported per clean-up activity in the monitoring report as ccts:areaCleanedSqm, with ccts:bagsCollected as supporting evidence."@en ;
     skos:inScheme ccts-cs:Indicators ;
     skos:topConceptOf ccts-cs:Indicators .

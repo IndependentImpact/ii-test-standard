@@ -2,18 +2,22 @@ workflow_id: https://independentimpact.org/standards/ccts/workflows/monitoring-v
 title: CCTS Monitoring and Verification Workflow
 artifact_type: monitoring-report
 owner_role: project-developer
-canonical_bundle:
-  ui_shape_bundle: dataRequirements/shape2form/monitoring-report-ui-shapes.ttl
-  generated_output_status: downstream-generated
-  canonical_shape_sources:
-    - ontology/ccts-ontology.ttl
-    - methodologies/variable-registry.ttl
-    - dataRequirements/monitoring-report-shapes.ttl
-    - dataRequirements/artifact-identity-contract-shapes.ttl
+canonical_shape_sources:
+  - ontology/ccts-ontology.ttl
+  - methodologies/variable-registry.ttl
+  - dataRequirements/monitoring-report-shapes.ttl
+  - dataRequirements/artifact-identity-contract-shapes.ttl
 steps:
   - id: monitoringReport
     label: Monitoring Report
-    form: MonitoringReportUiShape
+    selected_by: https://independentimpact.org/standards/ccts/activityType
+    forms:
+      - form: TreePlantingMonitoringUiShape
+        bundle: dataRequirements/shape2form/tree-planting-monitoring-ui-shapes.ttl
+        when: https://independentimpact.org/standards/ccts/concepts/tree-planting
+      - form: CleanUpMonitoringUiShape
+        bundle: dataRequirements/shape2form/clean-up-monitoring-ui-shapes.ttl
+        when: https://independentimpact.org/standards/ccts/concepts/community-clean-up
 outputs:
   - monitoring-report
 artifact_identity_fields:

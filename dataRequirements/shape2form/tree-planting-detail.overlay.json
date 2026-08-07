@@ -1,0 +1,29 @@
+{
+  "https://independentimpact.org/standards/ccts/shape2form/TreePlantingDetailUiShape|https://independentimpact.org/standards/ccts/treeSpecies": {
+    "label": "Tree species",
+    "order": 1
+  },
+  "https://independentimpact.org/standards/ccts/shape2form/TreePlantingDetailUiShape|https://independentimpact.org/standards/ccts/treesPlanted": {
+    "label": "Number of trees to plant",
+    "order": 2
+  },
+  "https://independentimpact.org/standards/ccts/shape2form/TreePlantingDetailUiShape|https://independentimpact.org/standards/ccts/plantingDate": {
+    "label": "Planting date",
+    "order": 3
+  },
+  "https://independentimpact.org/standards/ccts/shape2form/TreePlantingDetailUiShape|https://independentimpact.org/standards/ccts/site": {
+    "label": "Planting site details",
+    "order": 4,
+    "widget": "https://shape2form.dev/vocab/ui#subform"
+  },
+  "https://independentimpact.org/standards/ccts/shape2form/PlantingSiteUiShape|https://independentimpact.org/standards/ccts/siteAreaHectares": {
+    "label": "Site area (hectares)",
+    "order": 1
+  },
+  "https://independentimpact.org/standards/ccts/shape2form/PlantingSiteUiShape|https://independentimpact.org/standards/ccts/priorLandCover": {
+    "label": "Prior land cover",
+    "help": "CCTS-M001 applies only to non-forest prior land cover (grassland, cropland, or degraded land).",
+    "order": 2,
+    "widget": "https://shape2form.dev/vocab/ui#radio"
+  }
+}

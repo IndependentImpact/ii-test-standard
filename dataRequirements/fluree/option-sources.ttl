@@ -1,0 +1,51 @@
+# The CCTS serve-options registry: the connection side of the shape2form
+# spec-§17 boundary. `shape2form serve-options` reads this file and serves
+# the registers the contribution design form's cascading pickers use — the
+# browser only ever knows each source's @id (the field's sh:path) and sends
+# search requests; the queries live here, behind the boundary.
+#
+# The paths REUSE the form fields' sh:path IRIs on a standalone shape:
+# serve-options keys its registry by path, so this file and the compiled
+# Form IR agree on the source @ids without this shape ever being compiled
+# into the forms.
+#
+# Connection details are deliberately absent (NIAS ADR-0001 rule: a
+# standard's artifacts never name a ledger or endpoint). $FLUREE_LEDGER is
+# substituted by serve-options; the endpoint comes from --source-endpoint /
+# --fluree-endpoint / FLUREE_URL per serve-options' precedence. See
+# serve-options-demo.md.
+#
+# The $activityType and $indicator placeholders are the cascade: the form
+# binds them to sibling fields (see contribution-design.overlay.json), and
+# serve-options refuses searches that do not fill them.
+
+@prefix ccts:    <https://independentimpact.org/standards/ccts/> .
+@prefix ccts-sr: <https://independentimpact.org/standards/ccts/serveOptions/> .
+@prefix sh:      <http://www.w3.org/ns/shacl#> .
+@prefix ui:      <https://shape2form.dev/vocab/ui#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+
+ccts-sr:RegistersShape a sh:NodeShape ;
+  sh:targetClass ccts-sr:Registers ;
+  sh:property ccts-sr:RegistersShape-targetsIndicator ;
+  sh:property ccts-sr:RegistersShape-appliesMethodology .
+
+ccts-sr:RegistersShape-targetsIndicator a sh:PropertyShape ;
+  sh:path ccts:targetsIndicator ;
+  sh:datatype xsd:anyURI ;
+  ui:optionSource [
+    ui:sourceType "fluree" ;
+    ui:valuePath "@id" ;
+    ui:labelPath "skos:prefLabel" ;
+    ui:query "{ \"from\": \"$FLUREE_LEDGER\", \"@context\": {\"skos\": \"http://www.w3.org/2004/02/skos/core#\", \"ccts\": \"https://independentimpact.org/standards/ccts/\"}, \"where\": {\"@id\": \"?i\", \"skos:inScheme\": {\"@id\": \"https://independentimpact.org/standards/ccts/concepts/Indicators\"}, \"ccts:forActivityType\": {\"@id\": \"$activityType\"}}, \"select\": {\"?i\": [\"@id\", \"skos:prefLabel\"]} }" ;
+  ] .
+
+ccts-sr:RegistersShape-appliesMethodology a sh:PropertyShape ;
+  sh:path ccts:appliesMethodology ;
+  sh:datatype xsd:anyURI ;
+  ui:optionSource [
+    ui:sourceType "fluree" ;
+    ui:valuePath "@id" ;
+    ui:labelPath "skos:prefLabel" ;
+    ui:query "{ \"from\": \"$FLUREE_LEDGER\", \"@context\": {\"skos\": \"http://www.w3.org/2004/02/skos/core#\", \"meth\": \"http://independentimpact.org/methodology/\"}, \"where\": {\"@id\": \"?m\", \"skos:inScheme\": {\"@id\": \"https://independentimpact.org/standards/ccts/concepts/Methodologies\"}, \"meth:forIndicator\": {\"@id\": \"$indicator\"}}, \"select\": {\"?m\": [\"@id\", \"skos:prefLabel\"]} }" ;
+  ] .

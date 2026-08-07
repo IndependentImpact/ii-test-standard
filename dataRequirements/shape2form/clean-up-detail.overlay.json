@@ -1,0 +1,12 @@
+{
+  "https://independentimpact.org/standards/ccts/shape2form/CleanUpDetailUiShape|https://independentimpact.org/standards/ccts/site": {
+    "label": "Clean-up site details",
+    "order": 1,
+    "widget": "https://shape2form.dev/vocab/ui#subform"
+  },
+  "https://independentimpact.org/standards/ccts/shape2form/CleanUpSiteUiShape|https://independentimpact.org/standards/ccts/wasteAreaSqm": {
+    "label": "Identified waste area (m²)",
+    "help": "The extent of the area containing waste, as identified in the geotagged site photograph.",
+    "order": 1
+  }
+}

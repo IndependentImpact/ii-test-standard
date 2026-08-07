@@ -8,8 +8,8 @@
 @prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
 
 ccts-m:VariableRegistry a owl:Ontology ;
-    dcterms:title "Community Contribution Test Standard — CCTS-M001 Variable Registry"@en ;
-    dcterms:description "The variable registry of methodology CCTS-M001: the contract between data collection (the monitoring report form) and the methodology's calculation. Each variable carries the ontology property it is bound to, its role, and its QUDT unit — the GHG_methodologies variable-registry form. meth: terms are a declared platform assumption (docs/platform-assumptions.md entry 4)."@en ;
+    dcterms:title "Community Contribution Test Standard — Methodology Variable Registry"@en ;
+    dcterms:description "The variable registries of methodologies CCTS-M001 and CCTS-M002: the contract between data collection (the monitoring report forms) and each methodology's calculation. Each variable carries the ontology property it is bound to, its role, and its QUDT unit — the GHG_methodologies variable-registry form. meth: terms are a declared platform assumption (docs/platform-assumptions.md entry 4)."@en ;
     dcterms:issued "2026-08-07"^^xsd:date ;
     owl:imports <https://independentimpact.org/standards/ccts/methodologies/> .
 
@@ -49,3 +49,40 @@ ccts-m:mon-survival-check a meth:MonitoringRequirement ;
     rdfs:label "Twelve-month survival check"@en ;
     dcterms:description "One survival check per activity, conducted no earlier than twelve months after the planting date. The check records the survival check date, the count of surviving trees, and at least one geotagged photograph per planting site whose coordinates fall on the site. Enforced by the monitoring report data requirement (dataRequirements/monitoring-report-shapes.ttl)."@en ;
     meth:partOfMethodology ccts-m:ccts-m001 .
+
+# ---------------------------------------------------------------------------
+# CCTS-M002 variables
+# ---------------------------------------------------------------------------
+
+ccts-m:var-waste-area a meth:Variable ;
+    rdfs:label "Waste area (A_waste)"@en ;
+    dcterms:description "The area identified as containing waste, in square metres, recorded at the identification stage with a geotagged photograph."@en ;
+    meth:boundToProperty ccts:wasteAreaSqm ;
+    meth:hasVariableRole meth:MeasuredInput ;
+    meth:hasUnit unit:M2 ;
+    meth:partOfMethodology ccts-m:ccts-m002 .
+
+ccts-m:var-bags-collected a meth:Variable ;
+    rdfs:label "Bags collected (N_bags)"@en ;
+    dcterms:description "The number of waste bags collected, counted and photographed at the collection stage."@en ;
+    meth:boundToProperty ccts:bagsCollected ;
+    meth:hasVariableRole meth:MeasuredInput ;
+    meth:hasUnit unit:NUM ;
+    meth:partOfMethodology ccts-m:ccts-m002 .
+
+ccts-m:var-area-cleaned a meth:Variable ;
+    rdfs:label "Area cleaned (A_cleaned)"@en ;
+    dcterms:description "The area actually cleaned, in square metres. A_cleaned <= A_waste. Reported against the area-cleaned indicator."@en ;
+    meth:boundToProperty ccts:areaCleanedSqm ;
+    meth:hasVariableRole meth:ReportedOutput ;
+    meth:hasUnit unit:M2 ;
+    meth:partOfMethodology ccts-m:ccts-m002 .
+
+# ---------------------------------------------------------------------------
+# CCTS-M002 monitoring requirement
+# ---------------------------------------------------------------------------
+
+ccts-m:mon-staged-evidence a meth:MonitoringRequirement ;
+    rdfs:label "Staged clean-up evidence"@en ;
+    dcterms:description "Per clean-up activity: the identification-stage geotagged site photograph and waste area; the collection-stage bag count and photograph of the collected bags; and the disposal-stage route with the recycling or landfill receipt. Enforced by the clean-up monitoring data requirement (dataRequirements/monitoring-report-shapes.ttl)."@en ;
+    meth:partOfMethodology ccts-m:ccts-m002 .

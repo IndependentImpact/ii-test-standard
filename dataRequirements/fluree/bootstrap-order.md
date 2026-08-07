@@ -1,37 +1,45 @@
 # CCTS Fluree bootstrap order
 
-Deterministic load order for loading the Community Contribution Test Standard into the
-platform ledger (one Fluree ledger, standard's own named graph per ii-backend
-ADR-0005). Turtle files load directly; every file passes `riot --validate`
-before loading (the same gate `check-standard.sh` runs).
+Deterministic load order for loading the Community Contribution Test Standard
+into the platform ledger (one Fluree ledger, standard's own named graph per
+ii-backend ADR-0005). Turtle files load directly; every file passes
+`riot --validate` before loading (the same gate `check-standard.sh` runs).
 
 Do **not** load generated shape2form outputs (merged bundles, Form IR, HTML)
 into the ledger as standard artifacts. The annotation siblings and the derived
 question register ARE loadable: they are part of the standard's published
-corpus.
+corpus. `option-sources.ttl` is loadable but exists primarily as the
+serve-options registry (see serve-options-demo.md).
 
 | Order | File | Why this position |
 |---|---|---|
 | 10 | `catalog/catalog-entry.ttl` | The catalog entry is resolved first; everything else is fetched from its distribution |
 | 20 | `ontology/ccts-ontology.ttl` | All CCTS classes and properties; everything below references them |
-| 30 | `glossary/ccts-glossary.ttl` | Concept schemes referenced by registers and shapes |
+| 30 | `glossary/ccts-glossary.ttl` | Concept schemes (activity types, land cover, disposal routes, approval status) |
 | 40 | `knowledgeDomains/knowledge-domains.ttl` | Referenced by methodologies, KSR rules and review requirements |
-| 50 | `indicators/indicators.ttl` | Referenced by methodologies |
-| 60 | `methodologies/methodologies.ttl` | References indicators + knowledge domains |
-| 61 | `methodologies/applicability-shapes.ttl` | References the methodology register and land cover scheme |
-| 62 | `methodologies/variable-registry.ttl` | References the methodology and ontology properties |
+| 50 | `indicators/indicators.ttl` | Referenced by methodologies; serves the indicator picker |
+| 60 | `methodologies/methodologies.ttl` | References indicators + knowledge domains; serves the methodology picker |
+| 61 | `methodologies/applicability-shapes.ttl` | References the registers and concept schemes |
+| 62 | `methodologies/variable-registry.ttl` | References the methodologies and ontology properties |
 | 70 | `reputationRequirements/ksr-rules.ttl` | References knowledge domains |
-| 80 | `vvr/review-requirements.ttl` | References KSR rules, knowledge domains, mandate/outcome schemes |
-| 90 | `dataRequirements/project-design-shapes.ttl` | Canonical shapes, loaded into the standard's SHACL graph |
-| 91 | `dataRequirements/monitoring-report-shapes.ttl` | References project design shapes |
+| 80 | `vvr/review-requirements.ttl` | References KSR rules, mandate/outcome schemes |
+| 90 | `dataRequirements/contribution-design-shapes.ttl` | Canonical shapes incl. the consistency conditionals, loaded into the standard's SHACL graph |
+| 91 | `dataRequirements/monitoring-report-shapes.ttl` | Per-type monitoring shapes |
 | 92 | `dataRequirements/artifact-identity-contract-shapes.ttl` | Neutral identity core |
 | 93 | `dataRequirements/bindings/independent-impact/artifact-anchoring-shapes.ttl` | Binding profile — load together with 92 to restore full platform enforcement |
-| 100 | `dataRequirements/shape2form/project-design-ui-shapes.ttl` | UI projection (pure structure) |
-| 101 | `dataRequirements/shape2form/project-design-annotations.ttl` | Generated presentation sibling |
-| 102 | `dataRequirements/shape2form/monitoring-report-ui-shapes.ttl` | UI projection (pure structure) |
-| 103 | `dataRequirements/shape2form/monitoring-report-annotations.ttl` | Generated presentation sibling |
+| 100 | `dataRequirements/shape2form/contribution-design-ui-shapes.ttl` | UI projection (pure structure) |
+| 101 | `dataRequirements/shape2form/contribution-design-annotations.ttl` | Generated presentation sibling (carries the cascade optionSource bindings) |
+| 102 | `dataRequirements/shape2form/tree-planting-detail-ui-shapes.ttl` | UI projection |
+| 103 | `dataRequirements/shape2form/tree-planting-detail-annotations.ttl` | Generated presentation sibling |
+| 104 | `dataRequirements/shape2form/clean-up-detail-ui-shapes.ttl` | UI projection |
+| 105 | `dataRequirements/shape2form/clean-up-detail-annotations.ttl` | Generated presentation sibling |
+| 106 | `dataRequirements/shape2form/tree-planting-monitoring-ui-shapes.ttl` | UI projection |
+| 107 | `dataRequirements/shape2form/tree-planting-monitoring-annotations.ttl` | Generated presentation sibling |
+| 108 | `dataRequirements/shape2form/clean-up-monitoring-ui-shapes.ttl` | UI projection |
+| 109 | `dataRequirements/shape2form/clean-up-monitoring-annotations.ttl` | Generated presentation sibling |
 | 110 | `dataRequirements/process-graphs/registration-process.ttl` | References canonical + applicability shapes |
 | 111 | `dataRequirements/process-graphs/monitoring-verification-process.ttl` | References the registration process's check terms |
+| 115 | `dataRequirements/fluree/option-sources.ttl` | serve-options registry (paths reuse the form fields' sh:path IRIs) |
 | 120 | `questionRegister/question-register.jsonld` | Derived register (JSON-LD); references UI property shapes |
 
 Smart functions embedded in the process graphs (`ccts:functionSource`) are

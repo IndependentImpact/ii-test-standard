@@ -1,10 +1,10 @@
 @prefix aiao:    <https://w3id.org/aiao/> .
+@prefix ccts:    <https://independentimpact.org/standards/ccts/> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix iiplat:  <https://independentimpact.org/ns/vocab/> .
 @prefix owl:     <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
-@prefix ccts:    <https://independentimpact.org/standards/ccts/> .
 @prefix vann:    <http://purl.org/vocab/vann/> .
 @prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
 
@@ -14,39 +14,126 @@
 
 ccts: a owl:Ontology ;
     dcterms:title "Community Contribution Test Standard — Ontology"@en ;
-    dcterms:description "The OWL extension of the Community Contribution Test Standard (CCTS). Per the standard's design principle, this ontology contains exactly the unique predicates of the agents and activities that CCTS cares about; every other term is reused from the AIA Ontology Suite, the Independent Impact platform vocabulary, or Dublin Core. CCTS is a development and demonstration fixture, not a real standard."@en ;
+    dcterms:description "The OWL extension of the Community Contribution Test Standard (CCTS). Per the standard's design principle, this ontology contains exactly the unique predicates of the agents and activities that CCTS cares about; every other term is reused from the AIA Ontology Suite, the Independent Impact platform vocabulary, or Dublin Core. CCTS covers two activity types — tree planting and community clean-up — so that the platform's choice mechanisms (register cascades, per-type data requirements, methodology-dependent reviewer eligibility) are exercised. CCTS is a development and demonstration fixture, not a real standard."@en ;
     dcterms:publisher <https://independentimpact.org/> ;
     dcterms:issued "2026-08-07"^^xsd:date ;
     vann:preferredNamespacePrefix "ccts" ;
     vann:preferredNamespaceUri "https://independentimpact.org/standards/ccts/" ;
-    owl:versionInfo "0.1.0" .
+    owl:versionInfo "0.2.0" .
 
 # ---------------------------------------------------------------------------
 # Classes
 # ---------------------------------------------------------------------------
 
-ccts:TreePlantingActivity a owl:Class ;
+ccts:CommunityContributionActivity a owl:Class ;
     rdfs:subClassOf aiao:Activity ;
+    rdfs:label "Community contribution activity"@en ;
+    rdfs:comment "The abstract superclass of all activity types covered by CCTS. The common data requirement (contribution design) targets this class; per-type detail requirements target its subclasses."@en ;
+    rdfs:isDefinedBy ccts: .
+
+ccts:correspondsToActivityType a owl:AnnotationProperty ;
+    rdfs:label "corresponds to activity type"@en ;
+    rdfs:comment "Links an activity class to the glossary activity-type concept it embodies. The contribution design data requirement joins on this to enforce class/activity-type agreement. Platform candidate."@en ;
+    rdfs:range skos:Concept ;
+    rdfs:isDefinedBy ccts: .
+
+ccts:TreePlantingActivity a owl:Class ;
+    rdfs:subClassOf ccts:CommunityContributionActivity ;
     rdfs:label "Tree planting activity"@en ;
-    rdfs:comment "An activity in which trees are planted at one or more planting sites with the intention that they survive. The single activity type covered by CCTS."@en ;
+    rdfs:comment "An activity in which trees are planted at a site with the intention that they survive. Corresponds to the activity-type concept ccts-cs:tree-planting."@en ;
+    ccts:correspondsToActivityType <https://independentimpact.org/standards/ccts/concepts/tree-planting> ;
+    rdfs:isDefinedBy ccts: .
+
+ccts:CommunityCleanUpActivity a owl:Class ;
+    rdfs:subClassOf ccts:CommunityContributionActivity ;
+    rdfs:label "Community clean-up activity"@en ;
+    rdfs:comment "An activity in which waste is collected from an identified area and disposed of by recycling or landfill. Corresponds to the activity-type concept ccts-cs:community-clean-up."@en ;
+    ccts:correspondsToActivityType <https://independentimpact.org/standards/ccts/concepts/community-clean-up> ;
+    rdfs:isDefinedBy ccts: .
+
+ccts:Site a owl:Class ;
+    rdfs:subClassOf aiao:Environment ;
+    rdfs:label "Site"@en ;
+    rdfs:comment "A contiguous parcel of land on which a community contribution activity takes place, evidenced by a geotagged photograph."@en ;
     rdfs:isDefinedBy ccts: .
 
 ccts:PlantingSite a owl:Class ;
-    rdfs:subClassOf aiao:Environment ;
+    rdfs:subClassOf ccts:Site ;
     rdfs:label "Planting site"@en ;
-    rdfs:comment "A contiguous parcel of land on which trees are planted under a tree planting activity."@en ;
+    rdfs:comment "A site on which trees are planted, described by its area and prior land cover."@en ;
+    rdfs:isDefinedBy ccts: .
+
+ccts:CleanUpSite a owl:Class ;
+    rdfs:subClassOf ccts:Site ;
+    rdfs:label "Clean-up site"@en ;
+    rdfs:comment "A site identified as containing waste, described by the area of waste to be cleaned."@en ;
     rdfs:isDefinedBy ccts: .
 
 # ---------------------------------------------------------------------------
-# Properties unique to tree planting
+# Properties shared by all contribution activities
 # ---------------------------------------------------------------------------
 
-ccts:plantingSite a owl:ObjectProperty ;
-    rdfs:label "planting site"@en ;
-    rdfs:comment "Links a tree planting activity to a planting site."@en ;
-    rdfs:domain ccts:TreePlantingActivity ;
-    rdfs:range ccts:PlantingSite ;
+ccts:site a owl:ObjectProperty ;
+    rdfs:label "site"@en ;
+    rdfs:comment "Links a community contribution activity to the site on which it takes place."@en ;
+    rdfs:domain ccts:CommunityContributionActivity ;
+    rdfs:range ccts:Site ;
     rdfs:isDefinedBy ccts: .
+
+ccts:sitePhotoCid a owl:DatatypeProperty ;
+    rdfs:label "site photo content ID"@en ;
+    rdfs:comment "Content address (CID) of a geotagged photograph of the site. The anchor syntax is fixed by the platform binding profile in force."@en ;
+    rdfs:domain ccts:Site ;
+    rdfs:range xsd:string ;
+    rdfs:isDefinedBy ccts: .
+
+ccts:photoLatitude a owl:DatatypeProperty ;
+    rdfs:label "photo latitude"@en ;
+    rdfs:comment "Latitude in decimal degrees (WGS84) recorded in the geotag of the site photograph."@en ;
+    rdfs:domain ccts:Site ;
+    rdfs:range xsd:decimal ;
+    rdfs:isDefinedBy ccts: .
+
+ccts:photoLongitude a owl:DatatypeProperty ;
+    rdfs:label "photo longitude"@en ;
+    rdfs:comment "Longitude in decimal degrees (WGS84) recorded in the geotag of the site photograph."@en ;
+    rdfs:domain ccts:Site ;
+    rdfs:range xsd:decimal ;
+    rdfs:isDefinedBy ccts: .
+
+# ---------------------------------------------------------------------------
+# Choice-wiring properties
+#
+# These carry the standard's conditional logic: the activity declares its
+# type and target indicator; registers declare which activity types their
+# entries serve. The contribution design data requirement enforces
+# consistency across them. Platform candidates (docs/platform-assumptions.md;
+# proposed for the Standard Ontology in ii-namespace#30).
+# ---------------------------------------------------------------------------
+
+ccts:activityType a owl:ObjectProperty ;
+    rdfs:label "activity type"@en ;
+    rdfs:comment "The activity-type concept (from the CCTS glossary) an activity declares. Must agree with the activity's class and with the applied methodology's forActivityType. Platform candidate."@en ;
+    rdfs:domain ccts:CommunityContributionActivity ;
+    rdfs:range skos:Concept ;
+    rdfs:isDefinedBy ccts: .
+
+ccts:targetsIndicator a owl:ObjectProperty ;
+    rdfs:label "targets indicator"@en ;
+    rdfs:comment "The approved indicator an activity declares it will report against. Must equal the applied methodology's meth:forIndicator. Platform candidate."@en ;
+    rdfs:domain ccts:CommunityContributionActivity ;
+    rdfs:range skos:Concept ;
+    rdfs:isDefinedBy ccts: .
+
+ccts:forActivityType a owl:ObjectProperty ;
+    rdfs:label "for activity type"@en ;
+    rdfs:comment "Links a register entry (indicator or methodology) to the activity-type concept it serves. Drives the cascading pickers: indicators are offered per activity type, methodologies per indicator. Platform candidate."@en ;
+    rdfs:range skos:Concept ;
+    rdfs:isDefinedBy ccts: .
+
+# ---------------------------------------------------------------------------
+# Tree planting properties
+# ---------------------------------------------------------------------------
 
 ccts:treeSpecies a owl:DatatypeProperty ;
     rdfs:label "tree species"@en ;
@@ -83,6 +170,13 @@ ccts:survivalCheckDate a owl:DatatypeProperty ;
     rdfs:range xsd:date ;
     rdfs:isDefinedBy ccts: .
 
+ccts:survivalRate a owl:DatatypeProperty ;
+    rdfs:label "survival rate"@en ;
+    rdfs:comment "treesSurviving divided by treesPlanted, expressed as a fraction between 0 and 1. Derived; reported in the monitoring report."@en ;
+    rdfs:domain ccts:TreePlantingActivity ;
+    rdfs:range xsd:decimal ;
+    rdfs:isDefinedBy ccts: .
+
 ccts:siteAreaHectares a owl:DatatypeProperty ;
     rdfs:label "site area (hectares)"@en ;
     rdfs:comment "The area of the planting site in hectares."@en ;
@@ -92,37 +186,59 @@ ccts:siteAreaHectares a owl:DatatypeProperty ;
 
 ccts:priorLandCover a owl:ObjectProperty ;
     rdfs:label "prior land cover"@en ;
-    rdfs:comment "The land cover of the planting site before planting, taken from the CCTS land cover concept scheme. The approved methodology's applicability condition requires a non-forest prior land cover."@en ;
+    rdfs:comment "The land cover of the planting site before planting, taken from the CCTS land cover concept scheme. The tree planting methodology's applicability condition requires a non-forest prior land cover."@en ;
     rdfs:domain ccts:PlantingSite ;
     rdfs:range skos:Concept ;
     rdfs:isDefinedBy ccts: .
 
-ccts:sitePhotoCid a owl:DatatypeProperty ;
-    rdfs:label "site photo content ID"@en ;
-    rdfs:comment "Content address (CID) of a geotagged photograph of the planting site. The anchor syntax is fixed by the platform binding profile in force."@en ;
-    rdfs:domain ccts:PlantingSite ;
+# ---------------------------------------------------------------------------
+# Community clean-up properties
+#
+# The methodology's three evidence stages: identify the area with waste
+# (site photo + GPS + waste area), collect (bag count + photo), dispose
+# (route + receipt).
+# ---------------------------------------------------------------------------
+
+ccts:wasteAreaSqm a owl:DatatypeProperty ;
+    rdfs:label "waste area (square metres)"@en ;
+    rdfs:comment "The area identified as containing waste, in square metres. Identification-stage evidence."@en ;
+    rdfs:domain ccts:CleanUpSite ;
+    rdfs:range xsd:decimal ;
+    rdfs:isDefinedBy ccts: .
+
+ccts:areaCleanedSqm a owl:DatatypeProperty ;
+    rdfs:label "area cleaned (square metres)"@en ;
+    rdfs:comment "The area actually cleaned, in square metres. Cannot exceed the site's waste area. Reported in the monitoring report against the area-cleaned indicator."@en ;
+    rdfs:domain ccts:CommunityCleanUpActivity ;
+    rdfs:range xsd:decimal ;
+    rdfs:isDefinedBy ccts: .
+
+ccts:bagsCollected a owl:DatatypeProperty ;
+    rdfs:label "bags collected"@en ;
+    rdfs:comment "The number of waste bags collected. Collection-stage evidence."@en ;
+    rdfs:domain ccts:CommunityCleanUpActivity ;
+    rdfs:range xsd:integer ;
+    rdfs:isDefinedBy ccts: .
+
+ccts:collectionPhotoCid a owl:DatatypeProperty ;
+    rdfs:label "collection photo content ID"@en ;
+    rdfs:comment "Content address (CID) of a photograph of the collected bags. Collection-stage evidence."@en ;
+    rdfs:domain ccts:CommunityCleanUpActivity ;
     rdfs:range xsd:string ;
     rdfs:isDefinedBy ccts: .
 
-ccts:photoLatitude a owl:DatatypeProperty ;
-    rdfs:label "photo latitude"@en ;
-    rdfs:comment "Latitude in decimal degrees (WGS84) recorded in the geotag of the site photograph."@en ;
-    rdfs:domain ccts:PlantingSite ;
-    rdfs:range xsd:decimal ;
+ccts:disposalRoute a owl:ObjectProperty ;
+    rdfs:label "disposal route"@en ;
+    rdfs:comment "How the collected waste was disposed of, from the CCTS disposal route scheme (recycled or landfilled). Disposal-stage evidence."@en ;
+    rdfs:domain ccts:CommunityCleanUpActivity ;
+    rdfs:range skos:Concept ;
     rdfs:isDefinedBy ccts: .
 
-ccts:photoLongitude a owl:DatatypeProperty ;
-    rdfs:label "photo longitude"@en ;
-    rdfs:comment "Longitude in decimal degrees (WGS84) recorded in the geotag of the site photograph."@en ;
-    rdfs:domain ccts:PlantingSite ;
-    rdfs:range xsd:decimal ;
-    rdfs:isDefinedBy ccts: .
-
-ccts:survivalRate a owl:DatatypeProperty ;
-    rdfs:label "survival rate"@en ;
-    rdfs:comment "treesSurviving divided by treesPlanted, expressed as a fraction between 0 and 1. Derived; reported in the monitoring report."@en ;
-    rdfs:domain ccts:TreePlantingActivity ;
-    rdfs:range xsd:decimal ;
+ccts:disposalReceiptCid a owl:DatatypeProperty ;
+    rdfs:label "disposal receipt content ID"@en ;
+    rdfs:comment "Content address (CID) of the recycling or landfill receipt. Disposal-stage evidence."@en ;
+    rdfs:domain ccts:CommunityCleanUpActivity ;
+    rdfs:range xsd:string ;
     rdfs:isDefinedBy ccts: .
 
 # ---------------------------------------------------------------------------
@@ -138,7 +254,7 @@ ccts:survivalRate a owl:DatatypeProperty ;
 ccts:appliesMethodology a owl:ObjectProperty ;
     rdfs:label "applies methodology"@en ;
     rdfs:comment "Links an activity to the approved methodology it applies. Platform candidate: Standard Ontology / Methodology Ontology."@en ;
-    rdfs:domain ccts:TreePlantingActivity ;
+    rdfs:domain ccts:CommunityContributionActivity ;
     rdfs:isDefinedBy ccts: .
 
 ccts:approvalStatus a owl:ObjectProperty ;

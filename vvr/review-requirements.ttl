@@ -115,8 +115,21 @@ ccts:governedByKsrRule a owl:ObjectProperty ;
     rdfs:domain ccts:ReviewRequirement ;
     rdfs:range ccts:KsrRule .
 
+ccts:knowledgeDomainsFromAppliedMethodology a owl:DatatypeProperty ;
+    rdfs:label "knowledge domains from applied methodology"@en ;
+    rdfs:comment "When true, the knowledge domains in which the reviewer must satisfy the linked KSR rules are not fixed by this requirement but derived from the reviewed project's applied methodology (its ccts:requiresKnowledgeDomain values). This makes seat eligibility data-dependent: the platform evaluates it per project, not per standard. Platform candidate: Standard Ontology."@en ;
+    rdfs:domain ccts:ReviewRequirement ;
+    rdfs:range xsd:boolean .
+
 # ---------------------------------------------------------------------------
 # Review requirements
+#
+# Seat eligibility is CONDITIONAL on project data: which knowledge domains
+# apply is derived from the methodology the reviewed project applies
+# (CCTS-M001 -> tree planting practice + field verification;
+# CCTS-M002 -> local area knowledge + field verification). The linked KSR
+# rules supply the thresholds per candidate domain; the process graphs carry
+# the smart-function check that evaluates this at seat-assignment time.
 # ---------------------------------------------------------------------------
 
 ccts-vvr:validate-project-design a ccts:ReviewRequirement ;
@@ -126,8 +139,8 @@ ccts-vvr:validate-project-design a ccts:ReviewRequirement ;
     ccts:reviewedArtifactType "project-design" ;
     ccts:seatPolicy ccts-cs:open-ksr-qualified ;
     ccts:minimumReviewers 1 ;
-    ccts:requiresKnowledgeDomain ccts-kd:tree-planting-practice ;
-    ccts:governedByKsrRule ccts-rr:rule-validation-review .
+    ccts:knowledgeDomainsFromAppliedMethodology true ;
+    ccts:governedByKsrRule ccts-rr:rule-validation-review , ccts-rr:rule-validation-review-local-area .
 
 ccts-vvr:verify-monitoring-report a ccts:ReviewRequirement ;
     rdfs:label "Verification of the monitoring report"@en ;
@@ -136,5 +149,5 @@ ccts-vvr:verify-monitoring-report a ccts:ReviewRequirement ;
     ccts:reviewedArtifactType "monitoring-report" ;
     ccts:seatPolicy ccts-cs:open-ksr-qualified ;
     ccts:minimumReviewers 1 ;
-    ccts:requiresKnowledgeDomain ccts-kd:field-verification ;
-    ccts:governedByKsrRule ccts-rr:rule-verification-review .
+    ccts:knowledgeDomainsFromAppliedMethodology true ;
+    ccts:governedByKsrRule ccts-rr:rule-verification-review , ccts-rr:rule-verification-review-local-area .

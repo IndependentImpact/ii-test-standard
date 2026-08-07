@@ -11,7 +11,7 @@
 
 ccts-cs: a owl:Ontology ;
     dcterms:title "Community Contribution Test Standard — Glossary and Concept Schemes"@en ;
-    dcterms:description "SKOS concept schemes of the Community Contribution Test Standard: the glossary of the standard's terms including its covered activity type, the land cover vocabulary used by the methodology's applicability condition, and the approval status vocabulary for registers."@en ;
+    dcterms:description "SKOS concept schemes of the Community Contribution Test Standard: the glossary of the standard's terms including its two covered activity types, the land cover vocabulary used by the tree planting methodology's applicability condition, the disposal route vocabulary used by the clean-up methodology, and the approval status vocabulary for registers."@en ;
     dcterms:issued "2026-08-07"^^xsd:date ;
     owl:imports <https://independentimpact.org/standards/ccts/> .
 
@@ -22,11 +22,19 @@ ccts-cs: a owl:Ontology ;
 ccts-cs:Glossary a skos:ConceptScheme ;
     skos:prefLabel "CCTS Glossary"@en ;
     skos:definition "The formally defined terms of the Community Contribution Test Standard, including the identification of the activity types the standard covers (Protocol 05-a, impact standard requirement 2)."@en ;
-    skos:hasTopConcept ccts-cs:tree-planting , ccts-cs:planting-site , ccts-cs:survival-check .
+    skos:hasTopConcept ccts-cs:tree-planting , ccts-cs:community-clean-up , ccts-cs:planting-site , ccts-cs:survival-check .
 
 ccts-cs:tree-planting a skos:Concept ;
     skos:prefLabel "Tree planting"@en ;
-    skos:definition "The activity of planting trees at a planting site with the intention that they survive. The single activity type covered by CCTS; instances are typed ccts:TreePlantingActivity."@en ;
+    skos:notation "TREE_PLANTING" ;
+    skos:definition "The activity of planting trees at a planting site with the intention that they survive. One of the two activity types covered by CCTS; instances are typed ccts:TreePlantingActivity."@en ;
+    skos:inScheme ccts-cs:Glossary ;
+    skos:topConceptOf ccts-cs:Glossary .
+
+ccts-cs:community-clean-up a skos:Concept ;
+    skos:prefLabel "Community clean-up"@en ;
+    skos:notation "COMMUNITY_CLEAN_UP" ;
+    skos:definition "The activity of collecting waste from an identified area and disposing of it by recycling or landfill. One of the two activity types covered by CCTS; instances are typed ccts:CommunityCleanUpActivity."@en ;
     skos:inScheme ccts-cs:Glossary ;
     skos:topConceptOf ccts-cs:Glossary .
 
@@ -75,6 +83,30 @@ ccts-cs:degraded-land a skos:Concept ;
     skos:definition "Land with reduced ecological function due to erosion, overgrazing, mining or similar disturbance."@en ;
     skos:inScheme ccts-cs:LandCover ;
     skos:topConceptOf ccts-cs:LandCover .
+
+# ---------------------------------------------------------------------------
+# Disposal route scheme — referenced by ccts:disposalRoute and the clean-up
+# methodology's semantic applicability condition
+# ---------------------------------------------------------------------------
+
+ccts-cs:DisposalRoutes a skos:ConceptScheme ;
+    skos:prefLabel "CCTS Disposal Routes"@en ;
+    skos:definition "Controlled vocabulary of disposal routes for collected waste under the community clean-up methodology. Each route requires a corresponding receipt as evidence."@en ;
+    skos:hasTopConcept ccts-cs:recycled , ccts-cs:landfilled .
+
+ccts-cs:recycled a skos:Concept ;
+    skos:prefLabel "Recycled"@en ;
+    skos:notation "RECYCLED" ;
+    skos:definition "The collected waste was delivered to a recycling facility, evidenced by a recycling receipt."@en ;
+    skos:inScheme ccts-cs:DisposalRoutes ;
+    skos:topConceptOf ccts-cs:DisposalRoutes .
+
+ccts-cs:landfilled a skos:Concept ;
+    skos:prefLabel "Landfilled"@en ;
+    skos:notation "LANDFILLED" ;
+    skos:definition "The collected waste was delivered to a registered landfill, evidenced by a landfill receipt."@en ;
+    skos:inScheme ccts-cs:DisposalRoutes ;
+    skos:topConceptOf ccts-cs:DisposalRoutes .
 
 # ---------------------------------------------------------------------------
 # Approval status scheme — referenced by ccts:approvalStatus in registers
