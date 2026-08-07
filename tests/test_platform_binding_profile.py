@@ -17,7 +17,7 @@ from rdflib import Graph, Literal, Namespace, URIRef, XSD
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 SH = Namespace("http://www.w3.org/ns/shacl#")
-TPTS = Namespace("https://independentimpact.org/standards/tpts/")
+CCTS = Namespace("https://independentimpact.org/standards/ccts/")
 IIPLAT = Namespace("https://independentimpact.org/ns/vocab/")
 EX = Namespace("https://example.org/")
 
@@ -35,22 +35,22 @@ def shapes_graph(*paths, target):
     graph = Graph()
     for path in paths:
         graph.parse(path, format="turtle")
-    graph.add((TPTS.SubmittedArtifactIdentityShape, SH.targetNode, target))
+    graph.add((CCTS.SubmittedArtifactIdentityShape, SH.targetNode, target))
     return graph
 
 
 def artifact(anchored):
     graph = Graph()
     node = EX.artifact1
-    graph.add((node, TPTS.artifactContentCid, Literal("bafy-test-cid")))
-    graph.add((node, TPTS.artifactAuthor, URIRef("https://example.org/agents/dev1")))
+    graph.add((node, CCTS.artifactContentCid, Literal("bafy-test-cid")))
+    graph.add((node, CCTS.artifactAuthor, URIRef("https://example.org/agents/dev1")))
     graph.add((node, IIPLAT.workflowSubject, URIRef("https://example.org/activities/a1")))
     if anchored:
-        graph.add((node, TPTS.submissionTopicId, Literal("0.0.12345")))
+        graph.add((node, CCTS.submissionTopicId, Literal("0.0.12345")))
         graph.add(
             (
                 node,
-                TPTS.submissionConsensusTimestamp,
+                CCTS.submissionConsensusTimestamp,
                 Literal("2026-08-07T10:00:00Z", datatype=XSD.dateTimeStamp),
             )
         )
@@ -81,11 +81,11 @@ class BindingProfileTest(unittest.TestCase):
 
     def test_profile_fixes_anchor_syntax(self):
         data, node = artifact(anchored=False)
-        data.add((node, TPTS.submissionTopicId, Literal("not-a-topic-id")))
+        data.add((node, CCTS.submissionTopicId, Literal("not-a-topic-id")))
         data.add(
             (
                 node,
-                TPTS.submissionConsensusTimestamp,
+                CCTS.submissionConsensusTimestamp,
                 Literal("2026-08-07T10:00:00Z", datatype=XSD.dateTimeStamp),
             )
         )

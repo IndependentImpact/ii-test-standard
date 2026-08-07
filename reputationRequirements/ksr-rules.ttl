@@ -1,76 +1,81 @@
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix owl:     <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
-@prefix tpts:    <https://independentimpact.org/standards/tpts/> .
-@prefix tpts-kd: <https://independentimpact.org/standards/tpts/knowledgeDomains/> .
-@prefix tpts-rr: <https://independentimpact.org/standards/tpts/reputationRequirements/> .
+@prefix ccts:    <https://independentimpact.org/standards/ccts/> .
+@prefix ccts-kd: <https://independentimpact.org/standards/ccts/knowledgeDomains/> .
+@prefix ccts-rr: <https://independentimpact.org/standards/ccts/reputationRequirements/> .
 @prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
 
-tpts-rr: a owl:Ontology ;
-    dcterms:title "Tree Planting Test Standard — KSR Ruleset"@en ;
-    dcterms:description "The Knowledge and Skills Reputation (KSR) ruleset of the Tree Planting Test Standard: per action, the KSR required to perform it, gained when the work is accepted, and lost when it is rejected, per knowledge domain; plus the bounds of each domain. The modelling terms (KsrRule and its properties) are platform candidates — the Protocol repo holds a draft reputation vocabulary that should supersede them (docs/platform-assumptions.md entry 7)."@en ;
+ccts-rr: a owl:Ontology ;
+    dcterms:title "Community Contribution Test Standard — KSR Ruleset"@en ;
+    dcterms:description "The Knowledge and Skills Reputation (KSR) ruleset of the Community Contribution Test Standard: per action, the KSR required to perform it, gained when the work is accepted, and lost when it is rejected, per knowledge domain; plus the bounds of each domain. The modelling terms (KsrRule and its properties) are platform candidates — the Protocol repo holds a draft reputation vocabulary that should supersede them (docs/platform-assumptions.md entry 7)."@en ;
     dcterms:issued "2026-08-07"^^xsd:date ;
-    owl:imports <https://independentimpact.org/standards/tpts/knowledgeDomains/> .
+    owl:imports <https://independentimpact.org/standards/ccts/knowledgeDomains/> .
 
 # ---------------------------------------------------------------------------
 # Modelling terms (platform candidates)
 # ---------------------------------------------------------------------------
 
-tpts:KsrRule a owl:Class ;
+ccts:KsrRule a owl:Class ;
     rdfs:label "KSR rule"@en ;
     rdfs:comment "The reputation consequences of one action under this standard, in one knowledge domain. Platform candidate."@en .
 
-tpts:KsrDomainBounds a owl:Class ;
+ccts:KsrDomainBounds a owl:Class ;
     rdfs:label "KSR domain bounds"@en ;
     rdfs:comment "The score bounds of one knowledge domain under this standard. Platform candidate."@en .
 
-tpts:forAction a owl:DatatypeProperty ;
+ccts:forAction a owl:DatatypeProperty ;
     rdfs:label "for action"@en ;
-    rdfs:domain tpts:KsrRule ;
+    rdfs:domain ccts:KsrRule ;
     rdfs:range xsd:string .
 
-tpts:inKnowledgeDomain a owl:ObjectProperty ;
+ccts:inKnowledgeDomain a owl:ObjectProperty ;
     rdfs:label "in knowledge domain"@en .
 
-tpts:ksrRequired a owl:DatatypeProperty ;
+ccts:ksrRequired a owl:DatatypeProperty ;
     rdfs:label "KSR required"@en ;
     rdfs:comment "Minimum KSR score in the domain required to perform the action."@en ;
-    rdfs:domain tpts:KsrRule ;
+    rdfs:domain ccts:KsrRule ;
     rdfs:range xsd:integer .
 
-tpts:ksrGainedOnAcceptance a owl:DatatypeProperty ;
+ccts:ksrGainedOnAcceptance a owl:DatatypeProperty ;
     rdfs:label "KSR gained on acceptance"@en ;
-    rdfs:domain tpts:KsrRule ;
+    rdfs:domain ccts:KsrRule ;
     rdfs:range xsd:integer .
 
-tpts:ksrLostOnRejection a owl:DatatypeProperty ;
+ccts:ksrLostOnRejection a owl:DatatypeProperty ;
     rdfs:label "KSR lost on rejection"@en ;
-    rdfs:domain tpts:KsrRule ;
+    rdfs:domain ccts:KsrRule ;
     rdfs:range xsd:integer .
 
-tpts:ksrMinimum a owl:DatatypeProperty ;
+ccts:ksrMinimum a owl:DatatypeProperty ;
     rdfs:label "KSR minimum"@en ;
-    rdfs:domain tpts:KsrDomainBounds ;
+    rdfs:domain ccts:KsrDomainBounds ;
     rdfs:range xsd:integer .
 
-tpts:ksrMaximum a owl:DatatypeProperty ;
+ccts:ksrMaximum a owl:DatatypeProperty ;
     rdfs:label "KSR maximum"@en ;
-    rdfs:domain tpts:KsrDomainBounds ;
+    rdfs:domain ccts:KsrDomainBounds ;
     rdfs:range xsd:integer .
 
 # ---------------------------------------------------------------------------
 # Domain bounds
 # ---------------------------------------------------------------------------
 
-tpts-rr:bounds-tree-planting-practice a tpts:KsrDomainBounds ;
-    tpts:inKnowledgeDomain tpts-kd:tree-planting-practice ;
-    tpts:ksrMinimum 0 ;
-    tpts:ksrMaximum 100 .
+ccts-rr:bounds-tree-planting-practice a ccts:KsrDomainBounds ;
+    ccts:inKnowledgeDomain ccts-kd:tree-planting-practice ;
+    ccts:ksrMinimum 0 ;
+    ccts:ksrMaximum 100 .
 
-tpts-rr:bounds-field-verification a tpts:KsrDomainBounds ;
-    tpts:inKnowledgeDomain tpts-kd:field-verification ;
-    tpts:ksrMinimum 0 ;
-    tpts:ksrMaximum 100 .
+ccts-rr:bounds-field-verification a ccts:KsrDomainBounds ;
+    ccts:inKnowledgeDomain ccts-kd:field-verification ;
+    ccts:ksrMinimum 0 ;
+    ccts:ksrMaximum 100 .
+
+ccts-rr:bounds-local-area-knowledge a ccts:KsrDomainBounds ;
+    ccts:inKnowledgeDomain ccts-kd:local-area-knowledge ;
+    ccts:ksrMinimum 0 ;
+    ccts:ksrMaximum 100 .
 
 # ---------------------------------------------------------------------------
 # Rules
@@ -81,34 +86,71 @@ tpts-rr:bounds-field-verification a tpts:KsrDomainBounds ;
 # body.
 # ---------------------------------------------------------------------------
 
-tpts-rr:rule-submit-project-design a tpts:KsrRule ;
+ccts-rr:rule-submit-project-design a ccts:KsrRule ;
     rdfs:label "Submit project design"@en ;
-    tpts:forAction "submit-project-design" ;
-    tpts:inKnowledgeDomain tpts-kd:tree-planting-practice ;
-    tpts:ksrRequired 0 ;
-    tpts:ksrGainedOnAcceptance 2 ;
-    tpts:ksrLostOnRejection 1 .
+    ccts:forAction "submit-project-design" ;
+    ccts:inKnowledgeDomain ccts-kd:tree-planting-practice ;
+    ccts:ksrRequired 0 ;
+    ccts:ksrGainedOnAcceptance 2 ;
+    ccts:ksrLostOnRejection 1 .
 
-tpts-rr:rule-submit-monitoring-report a tpts:KsrRule ;
+ccts-rr:rule-submit-monitoring-report a ccts:KsrRule ;
     rdfs:label "Submit monitoring report"@en ;
-    tpts:forAction "submit-monitoring-report" ;
-    tpts:inKnowledgeDomain tpts-kd:field-verification ;
-    tpts:ksrRequired 0 ;
-    tpts:ksrGainedOnAcceptance 2 ;
-    tpts:ksrLostOnRejection 1 .
+    ccts:forAction "submit-monitoring-report" ;
+    ccts:inKnowledgeDomain ccts-kd:field-verification ;
+    ccts:ksrRequired 0 ;
+    ccts:ksrGainedOnAcceptance 2 ;
+    ccts:ksrLostOnRejection 1 .
 
-tpts-rr:rule-validation-review a tpts:KsrRule ;
-    rdfs:label "Take a validation review seat"@en ;
-    tpts:forAction "validation-review" ;
-    tpts:inKnowledgeDomain tpts-kd:tree-planting-practice ;
-    tpts:ksrRequired 10 ;
-    tpts:ksrGainedOnAcceptance 3 ;
-    tpts:ksrLostOnRejection 2 .
+ccts-rr:rule-submit-clean-up-design a ccts:KsrRule ;
+    rdfs:label "Submit clean-up design"@en ;
+    ccts:forAction "submit-clean-up-design" ;
+    ccts:inKnowledgeDomain ccts-kd:local-area-knowledge ;
+    ccts:ksrRequired 0 ;
+    ccts:ksrGainedOnAcceptance 2 ;
+    ccts:ksrLostOnRejection 1 .
 
-tpts-rr:rule-verification-review a tpts:KsrRule ;
-    rdfs:label "Take a verification review seat"@en ;
-    tpts:forAction "verification-review" ;
-    tpts:inKnowledgeDomain tpts-kd:field-verification ;
-    tpts:ksrRequired 10 ;
-    tpts:ksrGainedOnAcceptance 3 ;
-    tpts:ksrLostOnRejection 2 .
+ccts-rr:rule-submit-clean-up-report a ccts:KsrRule ;
+    rdfs:label "Submit clean-up monitoring report"@en ;
+    ccts:forAction "submit-clean-up-report" ;
+    ccts:inKnowledgeDomain ccts-kd:local-area-knowledge ;
+    ccts:ksrRequired 0 ;
+    ccts:ksrGainedOnAcceptance 2 ;
+    ccts:ksrLostOnRejection 1 .
+
+# Review seat rules exist per knowledge domain. WHICH rule governs a given
+# seat depends on the methodology the reviewed project applies (its
+# ccts:requiresKnowledgeDomain values) — the data-dependent eligibility
+# conditional stated in vvr/review-requirements.ttl.
+
+ccts-rr:rule-validation-review a ccts:KsrRule ;
+    rdfs:label "Take a validation review seat (tree planting practice)"@en ;
+    ccts:forAction "validation-review" ;
+    ccts:inKnowledgeDomain ccts-kd:tree-planting-practice ;
+    ccts:ksrRequired 10 ;
+    ccts:ksrGainedOnAcceptance 3 ;
+    ccts:ksrLostOnRejection 2 .
+
+ccts-rr:rule-validation-review-local-area a ccts:KsrRule ;
+    rdfs:label "Take a validation review seat (local area knowledge)"@en ;
+    ccts:forAction "validation-review" ;
+    ccts:inKnowledgeDomain ccts-kd:local-area-knowledge ;
+    ccts:ksrRequired 10 ;
+    ccts:ksrGainedOnAcceptance 3 ;
+    ccts:ksrLostOnRejection 2 .
+
+ccts-rr:rule-verification-review a ccts:KsrRule ;
+    rdfs:label "Take a verification review seat (field verification)"@en ;
+    ccts:forAction "verification-review" ;
+    ccts:inKnowledgeDomain ccts-kd:field-verification ;
+    ccts:ksrRequired 10 ;
+    ccts:ksrGainedOnAcceptance 3 ;
+    ccts:ksrLostOnRejection 2 .
+
+ccts-rr:rule-verification-review-local-area a ccts:KsrRule ;
+    rdfs:label "Take a verification review seat (local area knowledge)"@en ;
+    ccts:forAction "verification-review" ;
+    ccts:inKnowledgeDomain ccts-kd:local-area-knowledge ;
+    ccts:ksrRequired 10 ;
+    ccts:ksrGainedOnAcceptance 3 ;
+    ccts:ksrLostOnRejection 2 .

@@ -12,7 +12,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 PROCESS_DIR = REPO_ROOT / "dataRequirements" / "process-graphs"
 
 SH = Namespace("http://www.w3.org/ns/shacl#")
-TPTS = Namespace("https://independentimpact.org/standards/tpts/")
+CCTS = Namespace("https://independentimpact.org/standards/ccts/")
 IIPLAT = Namespace("https://independentimpact.org/ns/vocab/")
 
 
@@ -49,8 +49,8 @@ class ProcessGraphTest(unittest.TestCase):
 
     def test_every_check_is_defined_and_flavoured(self):
         _, graph = process_graphs()
-        shacl_checks = set(graph.subjects(RDF.type, TPTS.ShaclCheck))
-        fsf_checks = set(graph.subjects(RDF.type, TPTS.SmartFunctionCheck))
+        shacl_checks = set(graph.subjects(RDF.type, CCTS.ShaclCheck))
+        fsf_checks = set(graph.subjects(RDF.type, CCTS.SmartFunctionCheck))
         referenced = set(graph.objects(None, IIPLAT.testPrereqsSatisfactionWith)) | set(
             graph.objects(None, IIPLAT.testOutputCritSatisfactionWith)
         )
@@ -63,18 +63,18 @@ class ProcessGraphTest(unittest.TestCase):
                 )
         for check in shacl_checks:
             self.assertIsNotNone(
-                graph.value(check, TPTS.usesShape), f"{check} names no shape"
+                graph.value(check, CCTS.usesShape), f"{check} names no shape"
             )
         for check in fsf_checks:
             self.assertIsNotNone(
-                graph.value(check, TPTS.functionSource),
+                graph.value(check, CCTS.functionSource),
                 f"{check} carries no function source",
             )
 
     def test_each_workflow_exercises_both_check_flavours(self):
         _, graph = process_graphs()
-        shacl_checks = set(graph.subjects(RDF.type, TPTS.ShaclCheck))
-        fsf_checks = set(graph.subjects(RDF.type, TPTS.SmartFunctionCheck))
+        shacl_checks = set(graph.subjects(RDF.type, CCTS.ShaclCheck))
+        fsf_checks = set(graph.subjects(RDF.type, CCTS.SmartFunctionCheck))
         workflows = list(graph.subjects(RDF.type, IIPLAT.Workflow))
         self.assertEqual(len(workflows), 2, "expected exactly two workflows")
         for workflow in workflows:
@@ -96,7 +96,7 @@ class ProcessGraphTest(unittest.TestCase):
         _, graph = process_graphs()
         corpus = corpus_graph()
         node_shapes = set(corpus.subjects(RDF.type, SH.NodeShape))
-        for shape in graph.objects(None, TPTS.usesShape):
+        for shape in graph.objects(None, CCTS.usesShape):
             with self.subTest(shape=str(shape)):
                 self.assertIn(
                     shape, node_shapes, f"{shape} is not a sh:NodeShape in the corpus"

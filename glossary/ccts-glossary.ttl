@@ -1,0 +1,136 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix ccts:    <https://independentimpact.org/standards/ccts/> .
+@prefix ccts-cs: <https://independentimpact.org/standards/ccts/concepts/> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+
+# ---------------------------------------------------------------------------
+# Ontology header
+# ---------------------------------------------------------------------------
+
+ccts-cs: a owl:Ontology ;
+    dcterms:title "Community Contribution Test Standard — Glossary and Concept Schemes"@en ;
+    dcterms:description "SKOS concept schemes of the Community Contribution Test Standard: the glossary of the standard's terms including its two covered activity types, the land cover vocabulary used by the tree planting methodology's applicability condition, the disposal route vocabulary used by the clean-up methodology, and the approval status vocabulary for registers."@en ;
+    dcterms:issued "2026-08-07"^^xsd:date ;
+    owl:imports <https://independentimpact.org/standards/ccts/> .
+
+# ---------------------------------------------------------------------------
+# Glossary scheme — the standard's terms and covered activity types
+# ---------------------------------------------------------------------------
+
+ccts-cs:Glossary a skos:ConceptScheme ;
+    skos:prefLabel "CCTS Glossary"@en ;
+    skos:definition "The formally defined terms of the Community Contribution Test Standard, including the identification of the activity types the standard covers (Protocol 05-a, impact standard requirement 2)."@en ;
+    skos:hasTopConcept ccts-cs:tree-planting , ccts-cs:community-clean-up , ccts-cs:planting-site , ccts-cs:survival-check .
+
+ccts-cs:tree-planting a skos:Concept ;
+    skos:prefLabel "Tree planting"@en ;
+    skos:notation "TREE_PLANTING" ;
+    skos:definition "The activity of planting trees at a planting site with the intention that they survive. One of the two activity types covered by CCTS; instances are typed ccts:TreePlantingActivity."@en ;
+    skos:inScheme ccts-cs:Glossary ;
+    skos:topConceptOf ccts-cs:Glossary .
+
+ccts-cs:community-clean-up a skos:Concept ;
+    skos:prefLabel "Community clean-up"@en ;
+    skos:notation "COMMUNITY_CLEAN_UP" ;
+    skos:definition "The activity of collecting waste from an identified area and disposing of it by recycling or landfill. One of the two activity types covered by CCTS; instances are typed ccts:CommunityCleanUpActivity."@en ;
+    skos:inScheme ccts-cs:Glossary ;
+    skos:topConceptOf ccts-cs:Glossary .
+
+ccts-cs:planting-site a skos:Concept ;
+    skos:prefLabel "Planting site"@en ;
+    skos:definition "A contiguous parcel of land on which trees are planted, described by its area, prior land cover, and a geotagged photograph."@en ;
+    skos:inScheme ccts-cs:Glossary ;
+    skos:topConceptOf ccts-cs:Glossary .
+
+ccts-cs:survival-check a skos:Concept ;
+    skos:prefLabel "Survival check"@en ;
+    skos:definition "A count of planted trees found alive, conducted no earlier than twelve months after the planting date, evidenced by a geotagged photograph per site."@en ;
+    skos:inScheme ccts-cs:Glossary ;
+    skos:topConceptOf ccts-cs:Glossary .
+
+# ---------------------------------------------------------------------------
+# Land cover scheme — referenced by ccts:priorLandCover and the
+# methodology's semantic applicability condition
+# ---------------------------------------------------------------------------
+
+ccts-cs:LandCover a skos:ConceptScheme ;
+    skos:prefLabel "CCTS Land Cover"@en ;
+    skos:definition "Controlled vocabulary of prior land cover classes for planting sites. The approved methodology is applicable only to non-forest prior land cover."@en ;
+    skos:hasTopConcept ccts-cs:forest , ccts-cs:grassland , ccts-cs:cropland , ccts-cs:degraded-land .
+
+ccts-cs:forest a skos:Concept ;
+    skos:prefLabel "Forest"@en ;
+    skos:definition "Land already carrying forest cover. Planting on forest land is outside the applicability of the approved methodology."@en ;
+    skos:inScheme ccts-cs:LandCover ;
+    skos:topConceptOf ccts-cs:LandCover .
+
+ccts-cs:grassland a skos:Concept ;
+    skos:prefLabel "Grassland"@en ;
+    skos:definition "Land predominantly covered by grasses without significant tree cover."@en ;
+    skos:inScheme ccts-cs:LandCover ;
+    skos:topConceptOf ccts-cs:LandCover .
+
+ccts-cs:cropland a skos:Concept ;
+    skos:prefLabel "Cropland"@en ;
+    skos:definition "Land under agricultural cultivation."@en ;
+    skos:inScheme ccts-cs:LandCover ;
+    skos:topConceptOf ccts-cs:LandCover .
+
+ccts-cs:degraded-land a skos:Concept ;
+    skos:prefLabel "Degraded land"@en ;
+    skos:definition "Land with reduced ecological function due to erosion, overgrazing, mining or similar disturbance."@en ;
+    skos:inScheme ccts-cs:LandCover ;
+    skos:topConceptOf ccts-cs:LandCover .
+
+# ---------------------------------------------------------------------------
+# Disposal route scheme — referenced by ccts:disposalRoute and the clean-up
+# methodology's semantic applicability condition
+# ---------------------------------------------------------------------------
+
+ccts-cs:DisposalRoutes a skos:ConceptScheme ;
+    skos:prefLabel "CCTS Disposal Routes"@en ;
+    skos:definition "Controlled vocabulary of disposal routes for collected waste under the community clean-up methodology. Each route requires a corresponding receipt as evidence."@en ;
+    skos:hasTopConcept ccts-cs:recycled , ccts-cs:landfilled .
+
+ccts-cs:recycled a skos:Concept ;
+    skos:prefLabel "Recycled"@en ;
+    skos:notation "RECYCLED" ;
+    skos:definition "The collected waste was delivered to a recycling facility, evidenced by a recycling receipt."@en ;
+    skos:inScheme ccts-cs:DisposalRoutes ;
+    skos:topConceptOf ccts-cs:DisposalRoutes .
+
+ccts-cs:landfilled a skos:Concept ;
+    skos:prefLabel "Landfilled"@en ;
+    skos:notation "LANDFILLED" ;
+    skos:definition "The collected waste was delivered to a registered landfill, evidenced by a landfill receipt."@en ;
+    skos:inScheme ccts-cs:DisposalRoutes ;
+    skos:topConceptOf ccts-cs:DisposalRoutes .
+
+# ---------------------------------------------------------------------------
+# Approval status scheme — referenced by ccts:approvalStatus in registers
+# ---------------------------------------------------------------------------
+
+ccts-cs:ApprovalStatus a skos:ConceptScheme ;
+    skos:prefLabel "CCTS Approval Status"@en ;
+    skos:definition "Controlled vocabulary of approval statuses for indicators, methodologies and instruments registered under CCTS."@en ;
+    skos:hasTopConcept ccts-cs:approved , ccts-cs:provisional , ccts-cs:withdrawn .
+
+ccts-cs:approved a skos:Concept ;
+    skos:prefLabel "Approved"@en ;
+    skos:definition "The item is approved for use under CCTS."@en ;
+    skos:inScheme ccts-cs:ApprovalStatus ;
+    skos:topConceptOf ccts-cs:ApprovalStatus .
+
+ccts-cs:provisional a skos:Concept ;
+    skos:prefLabel "Provisional"@en ;
+    skos:definition "The item may be used under CCTS pending full approval."@en ;
+    skos:inScheme ccts-cs:ApprovalStatus ;
+    skos:topConceptOf ccts-cs:ApprovalStatus .
+
+ccts-cs:withdrawn a skos:Concept ;
+    skos:prefLabel "Withdrawn"@en ;
+    skos:definition "The item is no longer approved for use under CCTS."@en ;
+    skos:inScheme ccts-cs:ApprovalStatus ;
+    skos:topConceptOf ccts-cs:ApprovalStatus .

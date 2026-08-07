@@ -1,7 +1,7 @@
-# Tree Planting Test Standard (TPTS)
+# Community Contribution Test Standard (CCTS)
 
 A structurally complete, deliberately minimal impact-accounting standard for the
-Independent Impact platform. **TPTS is a development and demonstration fixture,
+Independent Impact platform. **CCTS is a development and demonstration fixture,
 not a real standard.** No claim issued under it has any meaning outside testing.
 
 Its purpose is to answer, in runnable form, the question *"what is a standard,
@@ -15,21 +15,44 @@ to be finalised.
 
 ## Domain
 
-One activity type: **tree planting**. One indicator: **trees surviving twelve
-months after planting**. One methodology: **direct count with geotagged photo
-evidence**. Two knowledge domains: tree planting practice, and field
-verification.
+Two activity types, so the platform's **choice mechanisms** are exercised, not
+just its components:
+
+| | Tree planting | Community clean-up |
+|---|---|---|
+| Indicator | trees surviving twelve months after planting | area cleaned (m²) |
+| Methodology | CCTS-M001: direct count with geotagged photo evidence | CCTS-M002: staged evidence — identify (GPS + photo), collect (bag count + photo), dispose (recycling/landfill receipt) |
+| Knowledge domains | tree planting practice + field verification | local area knowledge + field verification |
+
+Three conditional mechanisms are wired end to end:
+
+1. **Register cascades** — the contribution design form's indicator picker is
+   filtered by the chosen activity type and the methodology picker by the
+   chosen indicator, via shape2form `optionSource` constraints served from the
+   CCTS registers (`dataRequirements/fluree/serve-options-demo.md`).
+2. **targetClass branching** — the per-type detail and monitoring data
+   requirements target the concrete activity classes, so one workflow check
+   names both shapes and only the right one fires.
+3. **Methodology-derived reviewer eligibility** — which knowledge domains a
+   review seat requires depends on the methodology the reviewed project
+   applies (`vvr/review-requirements.ttl` + the seat-eligibility smart
+   function in the process graphs).
+
+The canonical consistency conditionals (methodology ↔ indicator ↔ activity
+type ↔ class) are SPARQL constraints in
+`dataRequirements/contribution-design-shapes.ttl`, proven by the fixture
+matrix in `tests/test_conditional_logic.py`.
 
 ## Layout
 
 | Path | Component |
 |---|---|
 | `docs/` | Ecosystem status, the minimum-viable-standard specification, and the platform assumptions register |
-| `ontology/` | The TPTS OWL extension — only the predicates unique to tree planting |
-| `glossary/` | SKOS concept scheme for the standard's terms |
-| `indicators/` | Approved indicator register (1 concept) |
-| `methodologies/` | Approved methodology register, applicability conditions (SHACL), variable registry |
-| `knowledgeDomains/` | Knowledge-domain concept scheme (2 concepts) |
+| `ontology/` | The CCTS OWL extension — only the predicates unique to its two activity types, plus the choice-wiring properties |
+| `glossary/` | SKOS concept schemes: glossary (incl. the two activity types), land cover, disposal routes, approval status |
+| `indicators/` | Approved indicator register (2 concepts, each linked to its activity type) |
+| `methodologies/` | Approved methodology register (2, each linked to its indicator and activity type), applicability conditions (SHACL), variable registries |
+| `knowledgeDomains/` | Knowledge-domain concept scheme (3 concepts) |
 | `reputationRequirements/` | KSR ruleset: required / gained / lost reputation per action per domain |
 | `vvr/` | Validation and verification requirements: review mandates, outcomes, seat policy |
 | `dataRequirements/` | Canonical SHACL data requirements, artifact identity contract, platform binding profile, UI projection (shape2form), workflows, process graphs, Fluree bootstrap, release package |
@@ -46,8 +69,9 @@ verification.
 ```
 
 runs: Turtle validation (`riot --validate`) over every RDF file, the Python
-test suite, question-register regeneration drift check, and the shape2form
-lint/emit/build pipeline for both UI bundles.
+test suite (including the pyshacl conditional-logic fixture matrix and the
+cascade wiring checks), the question-register regeneration drift check, and
+the shape2form lint/emit/build pipeline for all five UI bundles.
 
 ## Provenance of the design
 

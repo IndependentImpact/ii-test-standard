@@ -1,0 +1,76 @@
+@prefix ccts:    <https://independentimpact.org/standards/ccts/> .
+@prefix ccts-ui: <https://independentimpact.org/standards/ccts/shape2form/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix sh:      <http://www.w3.org/ns/shacl#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+
+ccts-ui:TreePlantingMonitoringUiShapes a owl:Ontology ;
+    dcterms:title "CCTS tree planting monitoring shape2form UI shapes"@en ;
+    dcterms:description "The tree planting monitoring report form. Canonical constraints (cross-property rules and the twelve-month SPARQL rule) remain in dataRequirements/monitoring-report-shapes.ttl (TreePlantingMonitoringShape)."@en .
+
+ccts-ui:TreePlantingMonitoringUiShape a sh:NodeShape ;
+    sh:targetClass ccts:TreePlantingActivity ;
+    sh:property ccts-ui:TreePlantingMonitoringUiShape-survivalCheckDate ;
+    sh:property ccts-ui:TreePlantingMonitoringUiShape-treesSurviving ;
+    sh:property ccts-ui:TreePlantingMonitoringUiShape-survivalRate ;
+    sh:property ccts-ui:TreePlantingMonitoringUiShape-site .
+
+ccts-ui:TreePlantingMonitoringUiShape-survivalCheckDate a sh:PropertyShape ;
+    sh:path ccts:survivalCheckDate ;
+    sh:datatype xsd:date ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:description "The date of the survival check. Must be at least twelve months after the planting date."@en .
+
+ccts-ui:TreePlantingMonitoringUiShape-treesSurviving a sh:PropertyShape ;
+    sh:path ccts:treesSurviving ;
+    sh:datatype xsd:integer ;
+    sh:minInclusive 0 ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:description "The number of planted trees found alive at the survival check. Cannot exceed the number planted."@en .
+
+ccts-ui:TreePlantingMonitoringUiShape-survivalRate a sh:PropertyShape ;
+    sh:path ccts:survivalRate ;
+    sh:datatype xsd:decimal ;
+    sh:minInclusive 0 ;
+    sh:maxInclusive 1 ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:description "Surviving trees divided by planted trees, as a fraction between 0 and 1."@en .
+
+ccts-ui:TreePlantingMonitoringUiShape-site a sh:PropertyShape ;
+    sh:path ccts:site ;
+    sh:node ccts-ui:MonitoredPlantingSiteUiShape ;
+    sh:minCount 1 ;
+    sh:description "The monitored planting site with fresh photographic evidence from the survival check."@en .
+
+ccts-ui:MonitoredPlantingSiteUiShape a sh:NodeShape ;
+    sh:targetClass ccts:PlantingSite ;
+    sh:property ccts-ui:MonitoredPlantingSiteUiShape-sitePhotoCid ;
+    sh:property ccts-ui:MonitoredPlantingSiteUiShape-photoLatitude ;
+    sh:property ccts-ui:MonitoredPlantingSiteUiShape-photoLongitude .
+
+ccts-ui:MonitoredPlantingSiteUiShape-sitePhotoCid a sh:PropertyShape ;
+    sh:path ccts:sitePhotoCid ;
+    sh:datatype xsd:string ;
+    sh:pattern "^\\S+$" ;
+    sh:minCount 1 ;
+    sh:description "Content address (CID) of a geotagged photograph taken at the survival check."@en .
+
+ccts-ui:MonitoredPlantingSiteUiShape-photoLatitude a sh:PropertyShape ;
+    sh:path ccts:photoLatitude ;
+    sh:datatype xsd:decimal ;
+    sh:minInclusive -90 ;
+    sh:maxInclusive 90 ;
+    sh:minCount 1 ;
+    sh:description "Latitude of the photograph's geotag, decimal degrees (WGS84)."@en .
+
+ccts-ui:MonitoredPlantingSiteUiShape-photoLongitude a sh:PropertyShape ;
+    sh:path ccts:photoLongitude ;
+    sh:datatype xsd:decimal ;
+    sh:minInclusive -180 ;
+    sh:maxInclusive 180 ;
+    sh:minCount 1 ;
+    sh:description "Longitude of the photograph's geotag, decimal degrees (WGS84)."@en .

@@ -13,10 +13,9 @@ from rdflib import Graph, RDF, Namespace
 REPO_ROOT = Path(__file__).resolve().parent.parent
 SH = Namespace("http://www.w3.org/ns/shacl#")
 REGISTER = REPO_ROOT / "questionRegister" / "question-register.jsonld"
-BUNDLES = [
-    REPO_ROOT / "dataRequirements" / "shape2form" / "project-design-ui-shapes.ttl",
-    REPO_ROOT / "dataRequirements" / "shape2form" / "monitoring-report-ui-shapes.ttl",
-]
+BUNDLES = sorted(
+    (REPO_ROOT / "dataRequirements" / "shape2form").glob("*-ui-shapes.ttl")
+)
 
 
 class QuestionRegisterTest(unittest.TestCase):
@@ -47,7 +46,7 @@ class QuestionRegisterTest(unittest.TestCase):
                 str(s) for s in graph.subjects(RDF.type, SH.PropertyShape)
             }
         answer_shapes = {
-            question["tpts:hasAnswerShape"]["@id"] for question in self.questions()
+            question["ccts:hasAnswerShape"]["@id"] for question in self.questions()
         }
         self.assertEqual(answer_shapes, property_shapes)
 
@@ -55,8 +54,8 @@ class QuestionRegisterTest(unittest.TestCase):
         for question in self.questions():
             with self.subTest(question=question["@id"]):
                 self.assertIn("skos:prefLabel", question, "question has no phrasing")
-                self.assertIn("tpts:elicitsProperty", question)
-                self.assertIn("tpts:hasAnswerShape", question)
+                self.assertIn("ccts:elicitsProperty", question)
+                self.assertIn("ccts:hasAnswerShape", question)
 
 
 if __name__ == "__main__":

@@ -8,8 +8,8 @@ register contract (docs/minimum-viable-test-standard-spec.md section C):
   generated annotations sibling;
 - guidance (dcterms:description) comes from canonical sh:description,
   supplemented by the overlay's ui:help;
-- tpts:elicitsProperty links the question to the ontology property it elicits;
-- tpts:hasAnswerShape links it to the SHACL property shape that constrains an
+- ccts:elicitsProperty links the question to the ontology property it elicits;
+- ccts:hasAnswerShape links it to the SHACL property shape that constrains an
   acceptable answer.
 
 The shapes stay the single source of truth: this file must never be hand-
@@ -25,13 +25,16 @@ from rdflib import Graph, Namespace, RDF, SKOS
 
 SH = Namespace("http://www.w3.org/ns/shacl#")
 UI = Namespace("https://shape2form.dev/vocab/ui#")
-TPTS = Namespace("https://independentimpact.org/standards/tpts/")
-TPTS_QR = Namespace("https://independentimpact.org/standards/tpts/questionRegister/")
+CCTS = Namespace("https://independentimpact.org/standards/ccts/")
+CCTS_QR = Namespace("https://independentimpact.org/standards/ccts/questionRegister/")
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 BUNDLES = [
-    ("project-design", "dataRequirements/shape2form/project-design-ui-shapes.ttl"),
-    ("monitoring-report", "dataRequirements/shape2form/monitoring-report-ui-shapes.ttl"),
+    ("contribution-design", "dataRequirements/shape2form/contribution-design-ui-shapes.ttl"),
+    ("tree-planting-detail", "dataRequirements/shape2form/tree-planting-detail-ui-shapes.ttl"),
+    ("clean-up-detail", "dataRequirements/shape2form/clean-up-detail-ui-shapes.ttl"),
+    ("tree-planting-monitoring", "dataRequirements/shape2form/tree-planting-monitoring-ui-shapes.ttl"),
+    ("clean-up-monitoring", "dataRequirements/shape2form/clean-up-monitoring-ui-shapes.ttl"),
 ]
 OUTPUT = REPO_ROOT / "questionRegister" / "question-register.jsonld"
 
@@ -39,8 +42,8 @@ CONTEXT = {
     "aiao": "https://w3id.org/aiao/",
     "dcterms": "http://purl.org/dc/terms/",
     "skos": "http://www.w3.org/2004/02/skos/core#",
-    "tpts": "https://independentimpact.org/standards/tpts/",
-    "tpts-qr": "https://independentimpact.org/standards/tpts/questionRegister/",
+    "ccts": "https://independentimpact.org/standards/ccts/",
+    "ccts-qr": "https://independentimpact.org/standards/ccts/questionRegister/",
 }
 
 
@@ -68,11 +71,11 @@ def build_register():
 
             local_name = str(prop_shape).rsplit("/", 1)[-1]
             question = {
-                "@id": f"tpts-qr:q-{local_name}",
+                "@id": f"ccts-qr:q-{local_name}",
                 "@type": "aiao:Instrument",
-                "tpts:elicitsProperty": {"@id": str(path)},
-                "tpts:hasAnswerShape": {"@id": str(prop_shape)},
-                "dcterms:isPartOf": {"@id": f"tpts-qr:{bundle_name}"},
+                "ccts:elicitsProperty": {"@id": str(path)},
+                "ccts:hasAnswerShape": {"@id": str(prop_shape)},
+                "dcterms:isPartOf": {"@id": f"ccts-qr:{bundle_name}"},
             }
             if label is not None:
                 question["skos:prefLabel"] = literal_en(label)
@@ -84,9 +87,9 @@ def build_register():
 
     sections = [
         {
-            "@id": f"tpts-qr:{bundle_name}",
-            "@type": "tpts:QuestionRegisterSection",
-            "skos:prefLabel": literal_en(f"TPTS {bundle_name} questions"),
+            "@id": f"ccts-qr:{bundle_name}",
+            "@type": "ccts:QuestionRegisterSection",
+            "skos:prefLabel": literal_en(f"CCTS {bundle_name} questions"),
         }
         for bundle_name, _ in BUNDLES
     ]
@@ -95,10 +98,10 @@ def build_register():
         "@context": CONTEXT,
         "@graph": [
             {
-                "@id": "tpts-qr:register",
-                "@type": "tpts:QuestionRegister",
+                "@id": "ccts-qr:register",
+                "@type": "ccts:QuestionRegister",
                 "skos:prefLabel": literal_en(
-                    "Tree Planting Test Standard — Derived Question Register"
+                    "Community Contribution Test Standard — Derived Question Register"
                 ),
                 "dcterms:description": literal_en(
                     "Generated from the UI shape bundles and their annotation "

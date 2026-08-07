@@ -1,23 +1,32 @@
-workflow_id: https://independentimpact.org/standards/tpts/workflows/registration
-title: TPTS Registration Workflow
-artifact_type: project-design
+workflow_id: https://independentimpact.org/standards/ccts/workflows/registration
+title: CCTS Registration Workflow
+artifact_type: contribution-design
 owner_role: project-developer
-canonical_bundle:
-  ui_shape_bundle: dataRequirements/shape2form/project-design-ui-shapes.ttl
-  generated_output_status: downstream-generated
-  canonical_shape_sources:
-    - ontology/tpts-ontology.ttl
-    - glossary/tpts-glossary.ttl
-    - methodologies/methodologies.ttl
-    - methodologies/applicability-shapes.ttl
-    - dataRequirements/project-design-shapes.ttl
-    - dataRequirements/artifact-identity-contract-shapes.ttl
+canonical_shape_sources:
+  - ontology/ccts-ontology.ttl
+  - glossary/ccts-glossary.ttl
+  - indicators/indicators.ttl
+  - methodologies/methodologies.ttl
+  - methodologies/applicability-shapes.ttl
+  - dataRequirements/contribution-design-shapes.ttl
+  - dataRequirements/artifact-identity-contract-shapes.ttl
 steps:
-  - id: projectDesign
-    label: Project Design
-    form: ProjectDesignUiShape
+  - id: contributionDesign
+    label: Contribution Design
+    form: ContributionDesignUiShape
+    bundle: dataRequirements/shape2form/contribution-design-ui-shapes.ttl
+  - id: activityDetail
+    label: Activity Detail
+    selected_by: https://independentimpact.org/standards/ccts/activityType
+    forms:
+      - form: TreePlantingDetailUiShape
+        bundle: dataRequirements/shape2form/tree-planting-detail-ui-shapes.ttl
+        when: https://independentimpact.org/standards/ccts/concepts/tree-planting
+      - form: CleanUpDetailUiShape
+        bundle: dataRequirements/shape2form/clean-up-detail-ui-shapes.ttl
+        when: https://independentimpact.org/standards/ccts/concepts/community-clean-up
 outputs:
-  - project-design
+  - contribution-design
 artifact_identity_fields:
   - artifactContentCid
   - artifactAuthor

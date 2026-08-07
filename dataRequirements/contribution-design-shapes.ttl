@@ -1,0 +1,208 @@
+@prefix ccts:    <https://independentimpact.org/standards/ccts/> .
+@prefix ccts-cs: <https://independentimpact.org/standards/ccts/concepts/> .
+@prefix ccts-ind: <https://independentimpact.org/standards/ccts/indicators/> .
+@prefix ccts-m:  <https://independentimpact.org/standards/ccts/methodologies/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix iiplat:  <https://independentimpact.org/ns/vocab/> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix sh:      <http://www.w3.org/ns/shacl#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+
+ccts:ContributionDesignShapes a owl:Ontology ;
+    dcterms:title "Community Contribution Test Standard — Contribution Design SHACL Shapes"@en ;
+    dcterms:description "The canonical data requirements for a CCTS contribution design. One common shape targets the abstract activity class and carries the standard's consistency conditionals as SPARQL constraints (methodology matches the declared indicator; methodology matches the declared activity type; the activity's class agrees with its declared activity type). Two detail shapes target the concrete subclasses, so activity class does the branching — validating both shapes at once constrains each activity only by the requirements of its own type. Validation of the SPARQL conditionals requires the CCTS registers (methodologies, indicators) and ontology in the data graph."@en ;
+    dcterms:issued "2026-08-07"^^xsd:date ;
+    owl:imports <https://independentimpact.org/standards/ccts/> ;
+    owl:imports <https://independentimpact.org/standards/ccts/concepts/> .
+
+# ---------------------------------------------------------------------------
+# Common design requirement — all contribution activities
+# ---------------------------------------------------------------------------
+
+ccts:ContributionDesignShape a sh:NodeShape ;
+    sh:targetClass ccts:CommunityContributionActivity ;
+    sh:property [
+        sh:path iiplat:title ;
+        sh:datatype xsd:string ;
+        sh:minLength 3 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "A contribution design must carry exactly one title of at least three characters."@en
+    ] ;
+    sh:property [
+        sh:path ccts:activityType ;
+        sh:in ( ccts-cs:tree-planting ccts-cs:community-clean-up ) ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "A contribution design must declare exactly one CCTS activity type."@en
+    ] ;
+    sh:property [
+        sh:path ccts:targetsIndicator ;
+        sh:in ( ccts-ind:trees-surviving-12m ccts-ind:area-cleaned-sqm ) ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "A contribution design must declare exactly one approved CCTS indicator."@en
+    ] ;
+    sh:property [
+        sh:path ccts:appliesMethodology ;
+        sh:in ( ccts-m:ccts-m001 ccts-m:ccts-m002 ) ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "A contribution design must apply exactly one approved CCTS methodology."@en
+    ] ;
+    sh:property [
+        sh:path ccts:site ;
+        sh:class ccts:Site ;
+        sh:node ccts:SiteShape ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "A contribution design must describe exactly one site."@en
+    ] ;
+    # Conditional 1: the applied methodology must serve the declared indicator.
+    sh:sparql [
+        sh:message "The applied methodology does not serve the declared indicator (meth:forIndicator mismatch)."@en ;
+        sh:select """
+            PREFIX ccts: <https://independentimpact.org/standards/ccts/>
+            PREFIX meth: <http://independentimpact.org/methodology/>
+            SELECT $this WHERE {
+                $this ccts:appliesMethodology ?m ;
+                      ccts:targetsIndicator ?ind .
+                ?m meth:forIndicator ?mInd .
+                FILTER (?mInd != ?ind)
+            }
+        """
+    ] ;
+    # Conditional 2: the applied methodology must serve the declared activity type.
+    sh:sparql [
+        sh:message "The applied methodology does not serve the declared activity type (ccts:forActivityType mismatch)."@en ;
+        sh:select """
+            PREFIX ccts: <https://independentimpact.org/standards/ccts/>
+            SELECT $this WHERE {
+                $this ccts:appliesMethodology ?m ;
+                      ccts:activityType ?at .
+                ?m ccts:forActivityType ?mAt .
+                FILTER (?mAt != ?at)
+            }
+        """
+    ] ;
+    # Conditional 3: the activity's class must agree with its declared activity type.
+    sh:sparql [
+        sh:message "The activity's class does not agree with its declared activity type."@en ;
+        sh:select """
+            PREFIX ccts: <https://independentimpact.org/standards/ccts/>
+            SELECT $this WHERE {
+                $this ccts:activityType ?at .
+                $this a ?cls .
+                ?cls ccts:correspondsToActivityType ?expected .
+                FILTER (?at != ?expected)
+            }
+        """
+    ] .
+
+# ---------------------------------------------------------------------------
+# Common site requirement — identification-stage evidence for every site
+# ---------------------------------------------------------------------------
+
+ccts:SiteShape a sh:NodeShape ;
+    sh:targetClass ccts:Site ;
+    sh:property [
+        sh:path ccts:sitePhotoCid ;
+        sh:datatype xsd:string ;
+        sh:pattern "^\\S+$" ;
+        sh:minCount 1 ;
+        sh:message "A site must carry at least one content-addressed geotagged photograph. The anchor syntax is fixed by the platform binding profile in force."@en
+    ] ;
+    sh:property [
+        sh:path ccts:photoLatitude ;
+        sh:datatype xsd:decimal ;
+        sh:minInclusive -90 ;
+        sh:maxInclusive 90 ;
+        sh:minCount 1 ;
+        sh:message "The site photograph must carry a latitude between -90 and 90 decimal degrees."@en
+    ] ;
+    sh:property [
+        sh:path ccts:photoLongitude ;
+        sh:datatype xsd:decimal ;
+        sh:minInclusive -180 ;
+        sh:maxInclusive 180 ;
+        sh:minCount 1 ;
+        sh:message "The site photograph must carry a longitude between -180 and 180 decimal degrees."@en
+    ] .
+
+# ---------------------------------------------------------------------------
+# Per-type detail requirements — activity class does the branching
+# ---------------------------------------------------------------------------
+
+ccts:TreePlantingDetailShape a sh:NodeShape ;
+    sh:targetClass ccts:TreePlantingActivity ;
+    sh:property [
+        sh:path ccts:treeSpecies ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "A tree planting design must name exactly one tree species."@en
+    ] ;
+    sh:property [
+        sh:path ccts:treesPlanted ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 1 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "A tree planting design must state the number of trees to be planted (at least 1)."@en
+    ] ;
+    sh:property [
+        sh:path ccts:plantingDate ;
+        sh:datatype xsd:date ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "A tree planting design must state exactly one planting date."@en
+    ] ;
+    sh:property [
+        sh:path ccts:site ;
+        sh:class ccts:PlantingSite ;
+        sh:node ccts:PlantingSiteShape ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "A tree planting design must describe exactly one planting site."@en
+    ] .
+
+ccts:PlantingSiteShape a sh:NodeShape ;
+    sh:targetClass ccts:PlantingSite ;
+    sh:property [
+        sh:path ccts:siteAreaHectares ;
+        sh:datatype xsd:decimal ;
+        sh:minExclusive 0 ;
+        sh:maxInclusive 100 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "A planting site must state its area in hectares (greater than 0, at most 100)."@en
+    ] ;
+    sh:property [
+        sh:path ccts:priorLandCover ;
+        sh:in ( ccts-cs:forest ccts-cs:grassland ccts-cs:cropland ccts-cs:degraded-land ) ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "A planting site must state its prior land cover from the CCTS land cover scheme. (The methodology's applicability condition further restricts it to non-forest.)"@en
+    ] .
+
+ccts:CleanUpDetailShape a sh:NodeShape ;
+    sh:targetClass ccts:CommunityCleanUpActivity ;
+    sh:property [
+        sh:path ccts:site ;
+        sh:class ccts:CleanUpSite ;
+        sh:node ccts:CleanUpSiteShape ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "A clean-up design must describe exactly one clean-up site."@en
+    ] .
+
+ccts:CleanUpSiteShape a sh:NodeShape ;
+    sh:targetClass ccts:CleanUpSite ;
+    sh:property [
+        sh:path ccts:wasteAreaSqm ;
+        sh:datatype xsd:decimal ;
+        sh:minExclusive 0 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "A clean-up site must state the identified waste area in square metres (greater than 0)."@en
+    ] .
