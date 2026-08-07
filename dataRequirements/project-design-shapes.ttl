@@ -2,20 +2,20 @@
 @prefix iiplat:  <https://independentimpact.org/ns/vocab/> .
 @prefix owl:     <http://www.w3.org/2002/07/owl#> .
 @prefix sh:      <http://www.w3.org/ns/shacl#> .
-@prefix tpts:    <https://independentimpact.org/standards/tpts/> .
-@prefix tpts-cs: <https://independentimpact.org/standards/tpts/concepts/> .
-@prefix tpts-m:  <https://independentimpact.org/standards/tpts/methodologies/> .
+@prefix ccts:    <https://independentimpact.org/standards/ccts/> .
+@prefix ccts-cs: <https://independentimpact.org/standards/ccts/concepts/> .
+@prefix ccts-m:  <https://independentimpact.org/standards/ccts/methodologies/> .
 @prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
 
-tpts:ProjectDesignShapes a owl:Ontology ;
-    dcterms:title "Tree Planting Test Standard — Project Design SHACL Shapes"@en ;
-    dcterms:description "The canonical data requirement for a TPTS project design: the information corpus a project developer must supply before validation. Combines TPTS's own predicates with platform terms (iiplat:title). These shapes are the validation authority; the UI bundles under dataRequirements/shape2form/ are derived projections."@en ;
+ccts:ProjectDesignShapes a owl:Ontology ;
+    dcterms:title "Community Contribution Test Standard — Project Design SHACL Shapes"@en ;
+    dcterms:description "The canonical data requirement for a CCTS project design: the information corpus a project developer must supply before validation. Combines CCTS's own predicates with platform terms (iiplat:title). These shapes are the validation authority; the UI bundles under dataRequirements/shape2form/ are derived projections."@en ;
     dcterms:issued "2026-08-07"^^xsd:date ;
-    owl:imports <https://independentimpact.org/standards/tpts/> ;
-    owl:imports <https://independentimpact.org/standards/tpts/concepts/> .
+    owl:imports <https://independentimpact.org/standards/ccts/> ;
+    owl:imports <https://independentimpact.org/standards/ccts/concepts/> .
 
-tpts:ProjectDesignShape a sh:NodeShape ;
-    sh:targetClass tpts:TreePlantingActivity ;
+ccts:ProjectDesignShape a sh:NodeShape ;
+    sh:targetClass ccts:TreePlantingActivity ;
     sh:property [
         sh:path iiplat:title ;
         sh:datatype xsd:string ;
@@ -25,21 +25,21 @@ tpts:ProjectDesignShape a sh:NodeShape ;
         sh:message "A project design must carry exactly one title of at least three characters."@en
     ] ;
     sh:property [
-        sh:path tpts:appliesMethodology ;
-        sh:in ( tpts-m:tpts-m001 ) ;
+        sh:path ccts:appliesMethodology ;
+        sh:in ( ccts-m:ccts-m001 ) ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
-        sh:message "A project design must apply exactly one approved TPTS methodology."@en
+        sh:message "A project design must apply exactly one approved CCTS methodology."@en
     ] ;
     sh:property [
-        sh:path tpts:treeSpecies ;
+        sh:path ccts:treeSpecies ;
         sh:datatype xsd:string ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
         sh:message "A project design must name exactly one tree species."@en
     ] ;
     sh:property [
-        sh:path tpts:treesPlanted ;
+        sh:path ccts:treesPlanted ;
         sh:datatype xsd:integer ;
         sh:minInclusive 1 ;
         sh:minCount 1 ;
@@ -47,25 +47,25 @@ tpts:ProjectDesignShape a sh:NodeShape ;
         sh:message "A project design must state the number of trees to be planted (at least 1)."@en
     ] ;
     sh:property [
-        sh:path tpts:plantingDate ;
+        sh:path ccts:plantingDate ;
         sh:datatype xsd:date ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
         sh:message "A project design must state exactly one planting date."@en
     ] ;
     sh:property [
-        sh:path tpts:plantingSite ;
-        sh:class tpts:PlantingSite ;
-        sh:node tpts:PlantingSiteShape ;
+        sh:path ccts:plantingSite ;
+        sh:class ccts:PlantingSite ;
+        sh:node ccts:PlantingSiteShape ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
         sh:message "A project design must describe exactly one planting site."@en
     ] .
 
-tpts:PlantingSiteShape a sh:NodeShape ;
-    sh:targetClass tpts:PlantingSite ;
+ccts:PlantingSiteShape a sh:NodeShape ;
+    sh:targetClass ccts:PlantingSite ;
     sh:property [
-        sh:path tpts:siteAreaHectares ;
+        sh:path ccts:siteAreaHectares ;
         sh:datatype xsd:decimal ;
         sh:minExclusive 0 ;
         sh:maxInclusive 100 ;
@@ -74,14 +74,14 @@ tpts:PlantingSiteShape a sh:NodeShape ;
         sh:message "A planting site must state its area in hectares (greater than 0, at most 100)."@en
     ] ;
     sh:property [
-        sh:path tpts:priorLandCover ;
-        sh:in ( tpts-cs:forest tpts-cs:grassland tpts-cs:cropland tpts-cs:degraded-land ) ;
+        sh:path ccts:priorLandCover ;
+        sh:in ( ccts-cs:forest ccts-cs:grassland ccts-cs:cropland ccts-cs:degraded-land ) ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
-        sh:message "A planting site must state its prior land cover from the TPTS land cover scheme. (The methodology's applicability condition further restricts it to non-forest.)"@en
+        sh:message "A planting site must state its prior land cover from the CCTS land cover scheme. (The methodology's applicability condition further restricts it to non-forest.)"@en
     ] ;
     sh:property [
-        sh:path tpts:sitePhotoCid ;
+        sh:path ccts:sitePhotoCid ;
         sh:datatype xsd:string ;
         sh:pattern "^\\S+$" ;
         sh:minCount 1 ;
@@ -89,7 +89,7 @@ tpts:PlantingSiteShape a sh:NodeShape ;
         sh:message "A planting site must carry exactly one content-addressed geotagged photograph. The anchor syntax is fixed by the platform binding profile in force."@en
     ] ;
     sh:property [
-        sh:path tpts:photoLatitude ;
+        sh:path ccts:photoLatitude ;
         sh:datatype xsd:decimal ;
         sh:minInclusive -90 ;
         sh:maxInclusive 90 ;
@@ -98,7 +98,7 @@ tpts:PlantingSiteShape a sh:NodeShape ;
         sh:message "The site photograph must carry a latitude between -90 and 90 decimal degrees."@en
     ] ;
     sh:property [
-        sh:path tpts:photoLongitude ;
+        sh:path ccts:photoLongitude ;
         sh:datatype xsd:decimal ;
         sh:minInclusive -180 ;
         sh:maxInclusive 180 ;

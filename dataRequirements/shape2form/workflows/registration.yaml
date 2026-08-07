@@ -1,13 +1,13 @@
-workflow_id: https://independentimpact.org/standards/tpts/workflows/registration
-title: TPTS Registration Workflow
+workflow_id: https://independentimpact.org/standards/ccts/workflows/registration
+title: CCTS Registration Workflow
 artifact_type: project-design
 owner_role: project-developer
 canonical_bundle:
   ui_shape_bundle: dataRequirements/shape2form/project-design-ui-shapes.ttl
   generated_output_status: downstream-generated
   canonical_shape_sources:
-    - ontology/tpts-ontology.ttl
-    - glossary/tpts-glossary.ttl
+    - ontology/ccts-ontology.ttl
+    - glossary/ccts-glossary.ttl
     - methodologies/methodologies.ttl
     - methodologies/applicability-shapes.ttl
     - dataRequirements/project-design-shapes.ttl

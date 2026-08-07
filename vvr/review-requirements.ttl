@@ -2,42 +2,42 @@
 @prefix owl:      <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs:     <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix skos:     <http://www.w3.org/2004/02/skos/core#> .
-@prefix tpts:     <https://independentimpact.org/standards/tpts/> .
-@prefix tpts-cs:  <https://independentimpact.org/standards/tpts/concepts/> .
-@prefix tpts-kd:  <https://independentimpact.org/standards/tpts/knowledgeDomains/> .
-@prefix tpts-rr:  <https://independentimpact.org/standards/tpts/reputationRequirements/> .
-@prefix tpts-vvr: <https://independentimpact.org/standards/tpts/vvr/> .
+@prefix ccts:     <https://independentimpact.org/standards/ccts/> .
+@prefix ccts-cs:  <https://independentimpact.org/standards/ccts/concepts/> .
+@prefix ccts-kd:  <https://independentimpact.org/standards/ccts/knowledgeDomains/> .
+@prefix ccts-rr:  <https://independentimpact.org/standards/ccts/reputationRequirements/> .
+@prefix ccts-vvr: <https://independentimpact.org/standards/ccts/vvr/> .
 @prefix xsd:      <http://www.w3.org/2001/XMLSchema#> .
 
-tpts-vvr: a owl:Ontology ;
-    dcterms:title "Tree Planting Test Standard — Validation and Verification Requirements"@en ;
-    dcterms:description "The review requirements of the Tree Planting Test Standard: the review mandate vocabulary (validation of a project design; verification of a monitoring report), the outcome vocabulary that workflow completion checks match against, and the seat policy. Every review seat is open to any reviewer meeting the KSR requirement; no seats are reserved for the standards body. Whether mandate and outcome vocabularies belong at platform level is a declared open question (docs/platform-assumptions.md entry 6)."@en ;
+ccts-vvr: a owl:Ontology ;
+    dcterms:title "Community Contribution Test Standard — Validation and Verification Requirements"@en ;
+    dcterms:description "The review requirements of the Community Contribution Test Standard: the review mandate vocabulary (validation of a project design; verification of a monitoring report), the outcome vocabulary that workflow completion checks match against, and the seat policy. Every review seat is open to any reviewer meeting the KSR requirement; no seats are reserved for the standards body. Whether mandate and outcome vocabularies belong at platform level is a declared open question (docs/platform-assumptions.md entry 6)."@en ;
     dcterms:issued "2026-08-07"^^xsd:date ;
-    owl:imports <https://independentimpact.org/standards/tpts/knowledgeDomains/> ;
-    owl:imports <https://independentimpact.org/standards/tpts/reputationRequirements/> .
+    owl:imports <https://independentimpact.org/standards/ccts/knowledgeDomains/> ;
+    owl:imports <https://independentimpact.org/standards/ccts/reputationRequirements/> .
 
 # ---------------------------------------------------------------------------
 # Review mandate scheme
 # ---------------------------------------------------------------------------
 
-tpts-cs:ReviewMandates a skos:ConceptScheme ;
-    skos:prefLabel "TPTS Review Mandates"@en ;
-    skos:definition "The kinds of review conducted under TPTS. Validation judges the soundness of a project design before implementation; verification judges the veracity and evidential sufficiency of reported results."@en ;
-    skos:hasTopConcept tpts-cs:validation , tpts-cs:verification .
+ccts-cs:ReviewMandates a skos:ConceptScheme ;
+    skos:prefLabel "CCTS Review Mandates"@en ;
+    skos:definition "The kinds of review conducted under CCTS. Validation judges the soundness of a project design before implementation; verification judges the veracity and evidential sufficiency of reported results."@en ;
+    skos:hasTopConcept ccts-cs:validation , ccts-cs:verification .
 
-tpts-cs:validation a skos:Concept ;
+ccts-cs:validation a skos:Concept ;
     skos:prefLabel "Validation"@en ;
     skos:notation "VALIDATION" ;
     skos:definition "Review of a project design against the standard's data requirements and the approved methodology's applicability conditions, before implementation."@en ;
-    skos:inScheme tpts-cs:ReviewMandates ;
-    skos:topConceptOf tpts-cs:ReviewMandates .
+    skos:inScheme ccts-cs:ReviewMandates ;
+    skos:topConceptOf ccts-cs:ReviewMandates .
 
-tpts-cs:verification a skos:Concept ;
+ccts-cs:verification a skos:Concept ;
     skos:prefLabel "Verification"@en ;
     skos:notation "VERIFICATION" ;
     skos:definition "Review of a monitoring report against the approved project design, the methodology's monitoring requirement, and the submitted evidence."@en ;
-    skos:inScheme tpts-cs:ReviewMandates ;
-    skos:topConceptOf tpts-cs:ReviewMandates .
+    skos:inScheme ccts-cs:ReviewMandates ;
+    skos:topConceptOf ccts-cs:ReviewMandates .
 
 # ---------------------------------------------------------------------------
 # Review outcome scheme
@@ -47,94 +47,94 @@ tpts-cs:verification a skos:Concept ;
 # standard's workflows.
 # ---------------------------------------------------------------------------
 
-tpts-cs:ReviewOutcomes a skos:ConceptScheme ;
-    skos:prefLabel "TPTS Review Outcomes"@en ;
-    skos:definition "The possible outcomes of a TPTS review. Deliberately minimal: a review either approves or rejects."@en ;
-    skos:hasTopConcept tpts-cs:review-approved , tpts-cs:review-rejected .
+ccts-cs:ReviewOutcomes a skos:ConceptScheme ;
+    skos:prefLabel "CCTS Review Outcomes"@en ;
+    skos:definition "The possible outcomes of a CCTS review. Deliberately minimal: a review either approves or rejects."@en ;
+    skos:hasTopConcept ccts-cs:review-approved , ccts-cs:review-rejected .
 
-tpts-cs:review-approved a skos:Concept ;
+ccts-cs:review-approved a skos:Concept ;
     skos:prefLabel "Approved"@en ;
     skos:notation "APPROVED" ;
     skos:definition "The reviewed artifact satisfies the requirements of its mandate."@en ;
-    skos:inScheme tpts-cs:ReviewOutcomes ;
-    skos:topConceptOf tpts-cs:ReviewOutcomes .
+    skos:inScheme ccts-cs:ReviewOutcomes ;
+    skos:topConceptOf ccts-cs:ReviewOutcomes .
 
-tpts-cs:review-rejected a skos:Concept ;
+ccts-cs:review-rejected a skos:Concept ;
     skos:prefLabel "Rejected"@en ;
     skos:notation "REJECTED" ;
     skos:definition "The reviewed artifact does not satisfy the requirements of its mandate."@en ;
-    skos:inScheme tpts-cs:ReviewOutcomes ;
-    skos:topConceptOf tpts-cs:ReviewOutcomes .
+    skos:inScheme ccts-cs:ReviewOutcomes ;
+    skos:topConceptOf ccts-cs:ReviewOutcomes .
 
 # ---------------------------------------------------------------------------
 # Seat policy scheme
 # ---------------------------------------------------------------------------
 
-tpts-cs:SeatPolicies a skos:ConceptScheme ;
-    skos:prefLabel "TPTS Review Seat Policies"@en ;
-    skos:definition "Who may take a review seat. TPTS uses a single policy: open to any KSR-qualified reviewer."@en ;
-    skos:hasTopConcept tpts-cs:open-ksr-qualified .
+ccts-cs:SeatPolicies a skos:ConceptScheme ;
+    skos:prefLabel "CCTS Review Seat Policies"@en ;
+    skos:definition "Who may take a review seat. CCTS uses a single policy: open to any KSR-qualified reviewer."@en ;
+    skos:hasTopConcept ccts-cs:open-ksr-qualified .
 
-tpts-cs:open-ksr-qualified a skos:Concept ;
+ccts-cs:open-ksr-qualified a skos:Concept ;
     skos:prefLabel "Open to any KSR-qualified reviewer"@en ;
     skos:notation "OPEN_KSR_QUALIFIED" ;
     skos:definition "Any platform agent whose KSR score in the required knowledge domain meets the linked KSR rule's requirement may take the seat. No seats are reserved for the standards body."@en ;
-    skos:inScheme tpts-cs:SeatPolicies ;
-    skos:topConceptOf tpts-cs:SeatPolicies .
+    skos:inScheme ccts-cs:SeatPolicies ;
+    skos:topConceptOf ccts-cs:SeatPolicies .
 
 # ---------------------------------------------------------------------------
 # Modelling terms (platform candidates)
 # ---------------------------------------------------------------------------
 
-tpts:ReviewRequirement a owl:Class ;
+ccts:ReviewRequirement a owl:Class ;
     rdfs:label "Review requirement"@en ;
     rdfs:comment "A standard's requirement that a class of artifact be reviewed under a given mandate before its workflow may proceed. Platform candidate: Standard Ontology."@en .
 
-tpts:reviewMandate a owl:ObjectProperty ;
+ccts:reviewMandate a owl:ObjectProperty ;
     rdfs:label "review mandate"@en ;
-    rdfs:domain tpts:ReviewRequirement ;
+    rdfs:domain ccts:ReviewRequirement ;
     rdfs:range skos:Concept .
 
-tpts:reviewedArtifactType a owl:DatatypeProperty ;
+ccts:reviewedArtifactType a owl:DatatypeProperty ;
     rdfs:label "reviewed artifact type"@en ;
-    rdfs:domain tpts:ReviewRequirement ;
+    rdfs:domain ccts:ReviewRequirement ;
     rdfs:range xsd:string .
 
-tpts:seatPolicy a owl:ObjectProperty ;
+ccts:seatPolicy a owl:ObjectProperty ;
     rdfs:label "seat policy"@en ;
-    rdfs:domain tpts:ReviewRequirement ;
+    rdfs:domain ccts:ReviewRequirement ;
     rdfs:range skos:Concept .
 
-tpts:minimumReviewers a owl:DatatypeProperty ;
+ccts:minimumReviewers a owl:DatatypeProperty ;
     rdfs:label "minimum reviewers"@en ;
-    rdfs:domain tpts:ReviewRequirement ;
+    rdfs:domain ccts:ReviewRequirement ;
     rdfs:range xsd:integer .
 
-tpts:governedByKsrRule a owl:ObjectProperty ;
+ccts:governedByKsrRule a owl:ObjectProperty ;
     rdfs:label "governed by KSR rule"@en ;
-    rdfs:domain tpts:ReviewRequirement ;
-    rdfs:range tpts:KsrRule .
+    rdfs:domain ccts:ReviewRequirement ;
+    rdfs:range ccts:KsrRule .
 
 # ---------------------------------------------------------------------------
 # Review requirements
 # ---------------------------------------------------------------------------
 
-tpts-vvr:validate-project-design a tpts:ReviewRequirement ;
+ccts-vvr:validate-project-design a ccts:ReviewRequirement ;
     rdfs:label "Validation of the project design"@en ;
-    dcterms:description "Every project design must be validated before the activity may be registered. The reviewer judges conformance to the project design data requirement and the applicability of TPTS-M001."@en ;
-    tpts:reviewMandate tpts-cs:validation ;
-    tpts:reviewedArtifactType "project-design" ;
-    tpts:seatPolicy tpts-cs:open-ksr-qualified ;
-    tpts:minimumReviewers 1 ;
-    tpts:requiresKnowledgeDomain tpts-kd:tree-planting-practice ;
-    tpts:governedByKsrRule tpts-rr:rule-validation-review .
+    dcterms:description "Every project design must be validated before the activity may be registered. The reviewer judges conformance to the project design data requirement and the applicability of CCTS-M001."@en ;
+    ccts:reviewMandate ccts-cs:validation ;
+    ccts:reviewedArtifactType "project-design" ;
+    ccts:seatPolicy ccts-cs:open-ksr-qualified ;
+    ccts:minimumReviewers 1 ;
+    ccts:requiresKnowledgeDomain ccts-kd:tree-planting-practice ;
+    ccts:governedByKsrRule ccts-rr:rule-validation-review .
 
-tpts-vvr:verify-monitoring-report a tpts:ReviewRequirement ;
+ccts-vvr:verify-monitoring-report a ccts:ReviewRequirement ;
     rdfs:label "Verification of the monitoring report"@en ;
     dcterms:description "Every monitoring report must be verified before an impact claim may be issued. The reviewer judges conformance to the monitoring report data requirement, consistency with the validated project design, and the sufficiency of the geotagged photographic evidence."@en ;
-    tpts:reviewMandate tpts-cs:verification ;
-    tpts:reviewedArtifactType "monitoring-report" ;
-    tpts:seatPolicy tpts-cs:open-ksr-qualified ;
-    tpts:minimumReviewers 1 ;
-    tpts:requiresKnowledgeDomain tpts-kd:field-verification ;
-    tpts:governedByKsrRule tpts-rr:rule-verification-review .
+    ccts:reviewMandate ccts-cs:verification ;
+    ccts:reviewedArtifactType "monitoring-report" ;
+    ccts:seatPolicy ccts-cs:open-ksr-qualified ;
+    ccts:minimumReviewers 1 ;
+    ccts:requiresKnowledgeDomain ccts-kd:field-verification ;
+    ccts:governedByKsrRule ccts-rr:rule-verification-review .

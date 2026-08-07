@@ -11,7 +11,7 @@ from rdflib import Graph, RDF, Namespace
 REPO_ROOT = Path(__file__).resolve().parent.parent
 WORKFLOW_DIR = REPO_ROOT / "dataRequirements" / "shape2form" / "workflows"
 SH = Namespace("http://www.w3.org/ns/shacl#")
-TPTS_UI = "https://independentimpact.org/standards/tpts/shape2form/"
+CCTS_UI = "https://independentimpact.org/standards/ccts/shape2form/"
 
 
 class WorkflowShapeBackingTest(unittest.TestCase):
@@ -30,7 +30,7 @@ class WorkflowShapeBackingTest(unittest.TestCase):
             node_shapes = {
                 str(s).rsplit("/", 1)[-1]
                 for s in graph.subjects(RDF.type, SH.NodeShape)
-                if str(s).startswith(TPTS_UI)
+                if str(s).startswith(CCTS_UI)
             }
             for step in workflow["steps"]:
                 with self.subTest(workflow=path.name, step=step["id"]):

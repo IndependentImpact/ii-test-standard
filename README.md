@@ -1,7 +1,7 @@
-# Tree Planting Test Standard (TPTS)
+# Community Contribution Test Standard (CCTS)
 
 A structurally complete, deliberately minimal impact-accounting standard for the
-Independent Impact platform. **TPTS is a development and demonstration fixture,
+Independent Impact platform. **CCTS is a development and demonstration fixture,
 not a real standard.** No claim issued under it has any meaning outside testing.
 
 Its purpose is to answer, in runnable form, the question *"what is a standard,
@@ -25,7 +25,7 @@ verification.
 | Path | Component |
 |---|---|
 | `docs/` | Ecosystem status, the minimum-viable-standard specification, and the platform assumptions register |
-| `ontology/` | The TPTS OWL extension — only the predicates unique to tree planting |
+| `ontology/` | The CCTS OWL extension — only the predicates unique to tree planting |
 | `glossary/` | SKOS concept scheme for the standard's terms |
 | `indicators/` | Approved indicator register (1 concept) |
 | `methodologies/` | Approved methodology register, applicability conditions (SHACL), variable registry |

@@ -21,27 +21,27 @@ class ReleaseManifestTest(unittest.TestCase):
         return [
             node
             for node in manifest["@graph"]
-            if node.get("@type") == "tpts:ReleaseArtifact"
+            if node.get("@type") == "ccts:ReleaseArtifact"
         ]
 
     def test_every_listed_artifact_exists(self):
         for artifact in self.artifacts():
-            with self.subTest(path=artifact["tpts:relativePath"]):
+            with self.subTest(path=artifact["ccts:relativePath"]):
                 self.assertTrue(
-                    (REPO_ROOT / artifact["tpts:relativePath"]).exists(),
-                    f"missing artifact {artifact['tpts:relativePath']}",
+                    (REPO_ROOT / artifact["ccts:relativePath"]).exists(),
+                    f"missing artifact {artifact['ccts:relativePath']}",
                 )
 
     def test_dependency_orders_unique(self):
         orders = [
-            artifact["tpts:dependencyOrder"]
+            artifact["ccts:dependencyOrder"]
             for artifact in self.artifacts()
-            if "tpts:dependencyOrder" in artifact
+            if "ccts:dependencyOrder" in artifact
         ]
         self.assertEqual(len(orders), len(set(orders)), "duplicate dependency orders")
 
     def test_every_corpus_artifact_listed(self):
-        listed = {artifact["tpts:relativePath"] for artifact in self.artifacts()}
+        listed = {artifact["ccts:relativePath"] for artifact in self.artifacts()}
         corpus = {
             str(path.relative_to(REPO_ROOT))
             for pattern in ("*.ttl", "*.jsonld")

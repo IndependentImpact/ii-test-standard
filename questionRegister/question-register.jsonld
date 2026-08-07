@@ -3,15 +3,15 @@
     "aiao": "https://w3id.org/aiao/",
     "dcterms": "http://purl.org/dc/terms/",
     "skos": "http://www.w3.org/2004/02/skos/core#",
-    "tpts": "https://independentimpact.org/standards/tpts/",
-    "tpts-qr": "https://independentimpact.org/standards/tpts/questionRegister/"
+    "ccts": "https://independentimpact.org/standards/ccts/",
+    "ccts-qr": "https://independentimpact.org/standards/ccts/questionRegister/"
   },
   "@graph": [
     {
-      "@id": "tpts-qr:register",
-      "@type": "tpts:QuestionRegister",
+      "@id": "ccts-qr:register",
+      "@type": "ccts:QuestionRegister",
       "skos:prefLabel": {
-        "@value": "Tree Planting Test Standard — Derived Question Register",
+        "@value": "Community Contribution Test Standard — Derived Question Register",
         "@language": "en"
       },
       "dcterms:description": {
@@ -20,32 +20,32 @@
       }
     },
     {
-      "@id": "tpts-qr:project-design",
-      "@type": "tpts:QuestionRegisterSection",
+      "@id": "ccts-qr:project-design",
+      "@type": "ccts:QuestionRegisterSection",
       "skos:prefLabel": {
-        "@value": "TPTS project-design questions",
+        "@value": "CCTS project-design questions",
         "@language": "en"
       }
     },
     {
-      "@id": "tpts-qr:monitoring-report",
-      "@type": "tpts:QuestionRegisterSection",
+      "@id": "ccts-qr:monitoring-report",
+      "@type": "ccts:QuestionRegisterSection",
       "skos:prefLabel": {
-        "@value": "TPTS monitoring-report questions",
+        "@value": "CCTS monitoring-report questions",
         "@language": "en"
       }
     },
     {
-      "@id": "tpts-qr:q-PlantingSiteUiShape-photoLatitude",
+      "@id": "ccts-qr:q-PlantingSiteUiShape-photoLatitude",
       "@type": "aiao:Instrument",
-      "tpts:elicitsProperty": {
-        "@id": "https://independentimpact.org/standards/tpts/photoLatitude"
+      "ccts:elicitsProperty": {
+        "@id": "https://independentimpact.org/standards/ccts/photoLatitude"
       },
-      "tpts:hasAnswerShape": {
-        "@id": "https://independentimpact.org/standards/tpts/shape2form/PlantingSiteUiShape-photoLatitude"
+      "ccts:hasAnswerShape": {
+        "@id": "https://independentimpact.org/standards/ccts/shape2form/PlantingSiteUiShape-photoLatitude"
       },
       "dcterms:isPartOf": {
-        "@id": "tpts-qr:project-design"
+        "@id": "ccts-qr:project-design"
       },
       "skos:prefLabel": {
         "@value": "Photo latitude",
@@ -57,16 +57,16 @@
       }
     },
     {
-      "@id": "tpts-qr:q-PlantingSiteUiShape-photoLongitude",
+      "@id": "ccts-qr:q-PlantingSiteUiShape-photoLongitude",
       "@type": "aiao:Instrument",
-      "tpts:elicitsProperty": {
-        "@id": "https://independentimpact.org/standards/tpts/photoLongitude"
+      "ccts:elicitsProperty": {
+        "@id": "https://independentimpact.org/standards/ccts/photoLongitude"
       },
-      "tpts:hasAnswerShape": {
-        "@id": "https://independentimpact.org/standards/tpts/shape2form/PlantingSiteUiShape-photoLongitude"
+      "ccts:hasAnswerShape": {
+        "@id": "https://independentimpact.org/standards/ccts/shape2form/PlantingSiteUiShape-photoLongitude"
       },
       "dcterms:isPartOf": {
-        "@id": "tpts-qr:project-design"
+        "@id": "ccts-qr:project-design"
       },
       "skos:prefLabel": {
         "@value": "Photo longitude",
@@ -78,62 +78,62 @@
       }
     },
     {
-      "@id": "tpts-qr:q-PlantingSiteUiShape-priorLandCover",
+      "@id": "ccts-qr:q-PlantingSiteUiShape-priorLandCover",
       "@type": "aiao:Instrument",
-      "tpts:elicitsProperty": {
-        "@id": "https://independentimpact.org/standards/tpts/priorLandCover"
+      "ccts:elicitsProperty": {
+        "@id": "https://independentimpact.org/standards/ccts/priorLandCover"
       },
-      "tpts:hasAnswerShape": {
-        "@id": "https://independentimpact.org/standards/tpts/shape2form/PlantingSiteUiShape-priorLandCover"
+      "ccts:hasAnswerShape": {
+        "@id": "https://independentimpact.org/standards/ccts/shape2form/PlantingSiteUiShape-priorLandCover"
       },
       "dcterms:isPartOf": {
-        "@id": "tpts-qr:project-design"
+        "@id": "ccts-qr:project-design"
       },
       "skos:prefLabel": {
         "@value": "Prior land cover",
         "@language": "en"
       },
       "dcterms:description": {
-        "@value": "The land cover of the site before planting. TPTS-M001 applies only to non-forest land.",
+        "@value": "The land cover of the site before planting. CCTS-M001 applies only to non-forest land.",
         "@language": "en"
       },
       "skos:note": {
-        "@value": "TPTS-M001 applies only to non-forest prior land cover (grassland, cropland, or degraded land).",
+        "@value": "CCTS-M001 applies only to non-forest prior land cover (grassland, cropland, or degraded land).",
         "@language": "en"
       }
     },
     {
-      "@id": "tpts-qr:q-PlantingSiteUiShape-siteAreaHectares",
+      "@id": "ccts-qr:q-PlantingSiteUiShape-siteAreaHectares",
       "@type": "aiao:Instrument",
-      "tpts:elicitsProperty": {
-        "@id": "https://independentimpact.org/standards/tpts/siteAreaHectares"
+      "ccts:elicitsProperty": {
+        "@id": "https://independentimpact.org/standards/ccts/siteAreaHectares"
       },
-      "tpts:hasAnswerShape": {
-        "@id": "https://independentimpact.org/standards/tpts/shape2form/PlantingSiteUiShape-siteAreaHectares"
+      "ccts:hasAnswerShape": {
+        "@id": "https://independentimpact.org/standards/ccts/shape2form/PlantingSiteUiShape-siteAreaHectares"
       },
       "dcterms:isPartOf": {
-        "@id": "tpts-qr:project-design"
+        "@id": "ccts-qr:project-design"
       },
       "skos:prefLabel": {
         "@value": "Site area (hectares)",
         "@language": "en"
       },
       "dcterms:description": {
-        "@value": "The area of the planting site in hectares (at most 100 under TPTS-M001).",
+        "@value": "The area of the planting site in hectares (at most 100 under CCTS-M001).",
         "@language": "en"
       }
     },
     {
-      "@id": "tpts-qr:q-PlantingSiteUiShape-sitePhotoCid",
+      "@id": "ccts-qr:q-PlantingSiteUiShape-sitePhotoCid",
       "@type": "aiao:Instrument",
-      "tpts:elicitsProperty": {
-        "@id": "https://independentimpact.org/standards/tpts/sitePhotoCid"
+      "ccts:elicitsProperty": {
+        "@id": "https://independentimpact.org/standards/ccts/sitePhotoCid"
       },
-      "tpts:hasAnswerShape": {
-        "@id": "https://independentimpact.org/standards/tpts/shape2form/PlantingSiteUiShape-sitePhotoCid"
+      "ccts:hasAnswerShape": {
+        "@id": "https://independentimpact.org/standards/ccts/shape2form/PlantingSiteUiShape-sitePhotoCid"
       },
       "dcterms:isPartOf": {
-        "@id": "tpts-qr:project-design"
+        "@id": "ccts-qr:project-design"
       },
       "skos:prefLabel": {
         "@value": "Site photo (content ID)",
@@ -149,41 +149,41 @@
       }
     },
     {
-      "@id": "tpts-qr:q-ProjectDesignUiShape-appliesMethodology",
+      "@id": "ccts-qr:q-ProjectDesignUiShape-appliesMethodology",
       "@type": "aiao:Instrument",
-      "tpts:elicitsProperty": {
-        "@id": "https://independentimpact.org/standards/tpts/appliesMethodology"
+      "ccts:elicitsProperty": {
+        "@id": "https://independentimpact.org/standards/ccts/appliesMethodology"
       },
-      "tpts:hasAnswerShape": {
-        "@id": "https://independentimpact.org/standards/tpts/shape2form/ProjectDesignUiShape-appliesMethodology"
+      "ccts:hasAnswerShape": {
+        "@id": "https://independentimpact.org/standards/ccts/shape2form/ProjectDesignUiShape-appliesMethodology"
       },
       "dcterms:isPartOf": {
-        "@id": "tpts-qr:project-design"
+        "@id": "ccts-qr:project-design"
       },
       "skos:prefLabel": {
         "@value": "Applied methodology",
         "@language": "en"
       },
       "dcterms:description": {
-        "@value": "The approved TPTS methodology this project applies. TPTS-M001 is currently the only approved methodology.",
+        "@value": "The approved CCTS methodology this project applies. CCTS-M001 is currently the only approved methodology.",
         "@language": "en"
       },
       "skos:note": {
-        "@value": "TPTS-M001 (direct count of surviving trees with geotagged photo evidence) is currently the only approved methodology.",
+        "@value": "CCTS-M001 (direct count of surviving trees with geotagged photo evidence) is currently the only approved methodology.",
         "@language": "en"
       }
     },
     {
-      "@id": "tpts-qr:q-ProjectDesignUiShape-plantingDate",
+      "@id": "ccts-qr:q-ProjectDesignUiShape-plantingDate",
       "@type": "aiao:Instrument",
-      "tpts:elicitsProperty": {
-        "@id": "https://independentimpact.org/standards/tpts/plantingDate"
+      "ccts:elicitsProperty": {
+        "@id": "https://independentimpact.org/standards/ccts/plantingDate"
       },
-      "tpts:hasAnswerShape": {
-        "@id": "https://independentimpact.org/standards/tpts/shape2form/ProjectDesignUiShape-plantingDate"
+      "ccts:hasAnswerShape": {
+        "@id": "https://independentimpact.org/standards/ccts/shape2form/ProjectDesignUiShape-plantingDate"
       },
       "dcterms:isPartOf": {
-        "@id": "tpts-qr:project-design"
+        "@id": "ccts-qr:project-design"
       },
       "skos:prefLabel": {
         "@value": "Planting date",
@@ -195,16 +195,16 @@
       }
     },
     {
-      "@id": "tpts-qr:q-ProjectDesignUiShape-plantingSite",
+      "@id": "ccts-qr:q-ProjectDesignUiShape-plantingSite",
       "@type": "aiao:Instrument",
-      "tpts:elicitsProperty": {
-        "@id": "https://independentimpact.org/standards/tpts/plantingSite"
+      "ccts:elicitsProperty": {
+        "@id": "https://independentimpact.org/standards/ccts/plantingSite"
       },
-      "tpts:hasAnswerShape": {
-        "@id": "https://independentimpact.org/standards/tpts/shape2form/ProjectDesignUiShape-plantingSite"
+      "ccts:hasAnswerShape": {
+        "@id": "https://independentimpact.org/standards/ccts/shape2form/ProjectDesignUiShape-plantingSite"
       },
       "dcterms:isPartOf": {
-        "@id": "tpts-qr:project-design"
+        "@id": "ccts-qr:project-design"
       },
       "skos:prefLabel": {
         "@value": "Planting site",
@@ -216,16 +216,16 @@
       }
     },
     {
-      "@id": "tpts-qr:q-ProjectDesignUiShape-title",
+      "@id": "ccts-qr:q-ProjectDesignUiShape-title",
       "@type": "aiao:Instrument",
-      "tpts:elicitsProperty": {
+      "ccts:elicitsProperty": {
         "@id": "https://independentimpact.org/ns/vocab/title"
       },
-      "tpts:hasAnswerShape": {
-        "@id": "https://independentimpact.org/standards/tpts/shape2form/ProjectDesignUiShape-title"
+      "ccts:hasAnswerShape": {
+        "@id": "https://independentimpact.org/standards/ccts/shape2form/ProjectDesignUiShape-title"
       },
       "dcterms:isPartOf": {
-        "@id": "tpts-qr:project-design"
+        "@id": "ccts-qr:project-design"
       },
       "skos:prefLabel": {
         "@value": "Project title",
@@ -237,16 +237,16 @@
       }
     },
     {
-      "@id": "tpts-qr:q-ProjectDesignUiShape-treeSpecies",
+      "@id": "ccts-qr:q-ProjectDesignUiShape-treeSpecies",
       "@type": "aiao:Instrument",
-      "tpts:elicitsProperty": {
-        "@id": "https://independentimpact.org/standards/tpts/treeSpecies"
+      "ccts:elicitsProperty": {
+        "@id": "https://independentimpact.org/standards/ccts/treeSpecies"
       },
-      "tpts:hasAnswerShape": {
-        "@id": "https://independentimpact.org/standards/tpts/shape2form/ProjectDesignUiShape-treeSpecies"
+      "ccts:hasAnswerShape": {
+        "@id": "https://independentimpact.org/standards/ccts/shape2form/ProjectDesignUiShape-treeSpecies"
       },
       "dcterms:isPartOf": {
-        "@id": "tpts-qr:project-design"
+        "@id": "ccts-qr:project-design"
       },
       "skos:prefLabel": {
         "@value": "Tree species",
@@ -258,16 +258,16 @@
       }
     },
     {
-      "@id": "tpts-qr:q-ProjectDesignUiShape-treesPlanted",
+      "@id": "ccts-qr:q-ProjectDesignUiShape-treesPlanted",
       "@type": "aiao:Instrument",
-      "tpts:elicitsProperty": {
-        "@id": "https://independentimpact.org/standards/tpts/treesPlanted"
+      "ccts:elicitsProperty": {
+        "@id": "https://independentimpact.org/standards/ccts/treesPlanted"
       },
-      "tpts:hasAnswerShape": {
-        "@id": "https://independentimpact.org/standards/tpts/shape2form/ProjectDesignUiShape-treesPlanted"
+      "ccts:hasAnswerShape": {
+        "@id": "https://independentimpact.org/standards/ccts/shape2form/ProjectDesignUiShape-treesPlanted"
       },
       "dcterms:isPartOf": {
-        "@id": "tpts-qr:project-design"
+        "@id": "ccts-qr:project-design"
       },
       "skos:prefLabel": {
         "@value": "Number of trees to plant",
@@ -279,16 +279,16 @@
       }
     },
     {
-      "@id": "tpts-qr:q-MonitoredSiteUiShape-photoLatitude",
+      "@id": "ccts-qr:q-MonitoredSiteUiShape-photoLatitude",
       "@type": "aiao:Instrument",
-      "tpts:elicitsProperty": {
-        "@id": "https://independentimpact.org/standards/tpts/photoLatitude"
+      "ccts:elicitsProperty": {
+        "@id": "https://independentimpact.org/standards/ccts/photoLatitude"
       },
-      "tpts:hasAnswerShape": {
-        "@id": "https://independentimpact.org/standards/tpts/shape2form/MonitoredSiteUiShape-photoLatitude"
+      "ccts:hasAnswerShape": {
+        "@id": "https://independentimpact.org/standards/ccts/shape2form/MonitoredSiteUiShape-photoLatitude"
       },
       "dcterms:isPartOf": {
-        "@id": "tpts-qr:monitoring-report"
+        "@id": "ccts-qr:monitoring-report"
       },
       "skos:prefLabel": {
         "@value": "Photo latitude",
@@ -300,16 +300,16 @@
       }
     },
     {
-      "@id": "tpts-qr:q-MonitoredSiteUiShape-photoLongitude",
+      "@id": "ccts-qr:q-MonitoredSiteUiShape-photoLongitude",
       "@type": "aiao:Instrument",
-      "tpts:elicitsProperty": {
-        "@id": "https://independentimpact.org/standards/tpts/photoLongitude"
+      "ccts:elicitsProperty": {
+        "@id": "https://independentimpact.org/standards/ccts/photoLongitude"
       },
-      "tpts:hasAnswerShape": {
-        "@id": "https://independentimpact.org/standards/tpts/shape2form/MonitoredSiteUiShape-photoLongitude"
+      "ccts:hasAnswerShape": {
+        "@id": "https://independentimpact.org/standards/ccts/shape2form/MonitoredSiteUiShape-photoLongitude"
       },
       "dcterms:isPartOf": {
-        "@id": "tpts-qr:monitoring-report"
+        "@id": "ccts-qr:monitoring-report"
       },
       "skos:prefLabel": {
         "@value": "Photo longitude",
@@ -321,16 +321,16 @@
       }
     },
     {
-      "@id": "tpts-qr:q-MonitoredSiteUiShape-sitePhotoCid",
+      "@id": "ccts-qr:q-MonitoredSiteUiShape-sitePhotoCid",
       "@type": "aiao:Instrument",
-      "tpts:elicitsProperty": {
-        "@id": "https://independentimpact.org/standards/tpts/sitePhotoCid"
+      "ccts:elicitsProperty": {
+        "@id": "https://independentimpact.org/standards/ccts/sitePhotoCid"
       },
-      "tpts:hasAnswerShape": {
-        "@id": "https://independentimpact.org/standards/tpts/shape2form/MonitoredSiteUiShape-sitePhotoCid"
+      "ccts:hasAnswerShape": {
+        "@id": "https://independentimpact.org/standards/ccts/shape2form/MonitoredSiteUiShape-sitePhotoCid"
       },
       "dcterms:isPartOf": {
-        "@id": "tpts-qr:monitoring-report"
+        "@id": "ccts-qr:monitoring-report"
       },
       "skos:prefLabel": {
         "@value": "Survival check photo (content ID)",
@@ -346,16 +346,16 @@
       }
     },
     {
-      "@id": "tpts-qr:q-MonitoringReportUiShape-plantingSite",
+      "@id": "ccts-qr:q-MonitoringReportUiShape-plantingSite",
       "@type": "aiao:Instrument",
-      "tpts:elicitsProperty": {
-        "@id": "https://independentimpact.org/standards/tpts/plantingSite"
+      "ccts:elicitsProperty": {
+        "@id": "https://independentimpact.org/standards/ccts/plantingSite"
       },
-      "tpts:hasAnswerShape": {
-        "@id": "https://independentimpact.org/standards/tpts/shape2form/MonitoringReportUiShape-plantingSite"
+      "ccts:hasAnswerShape": {
+        "@id": "https://independentimpact.org/standards/ccts/shape2form/MonitoringReportUiShape-plantingSite"
       },
       "dcterms:isPartOf": {
-        "@id": "tpts-qr:monitoring-report"
+        "@id": "ccts-qr:monitoring-report"
       },
       "skos:prefLabel": {
         "@value": "Monitored site evidence",
@@ -367,16 +367,16 @@
       }
     },
     {
-      "@id": "tpts-qr:q-MonitoringReportUiShape-survivalCheckDate",
+      "@id": "ccts-qr:q-MonitoringReportUiShape-survivalCheckDate",
       "@type": "aiao:Instrument",
-      "tpts:elicitsProperty": {
-        "@id": "https://independentimpact.org/standards/tpts/survivalCheckDate"
+      "ccts:elicitsProperty": {
+        "@id": "https://independentimpact.org/standards/ccts/survivalCheckDate"
       },
-      "tpts:hasAnswerShape": {
-        "@id": "https://independentimpact.org/standards/tpts/shape2form/MonitoringReportUiShape-survivalCheckDate"
+      "ccts:hasAnswerShape": {
+        "@id": "https://independentimpact.org/standards/ccts/shape2form/MonitoringReportUiShape-survivalCheckDate"
       },
       "dcterms:isPartOf": {
-        "@id": "tpts-qr:monitoring-report"
+        "@id": "ccts-qr:monitoring-report"
       },
       "skos:prefLabel": {
         "@value": "Survival check date",
@@ -392,16 +392,16 @@
       }
     },
     {
-      "@id": "tpts-qr:q-MonitoringReportUiShape-survivalRate",
+      "@id": "ccts-qr:q-MonitoringReportUiShape-survivalRate",
       "@type": "aiao:Instrument",
-      "tpts:elicitsProperty": {
-        "@id": "https://independentimpact.org/standards/tpts/survivalRate"
+      "ccts:elicitsProperty": {
+        "@id": "https://independentimpact.org/standards/ccts/survivalRate"
       },
-      "tpts:hasAnswerShape": {
-        "@id": "https://independentimpact.org/standards/tpts/shape2form/MonitoringReportUiShape-survivalRate"
+      "ccts:hasAnswerShape": {
+        "@id": "https://independentimpact.org/standards/ccts/shape2form/MonitoringReportUiShape-survivalRate"
       },
       "dcterms:isPartOf": {
-        "@id": "tpts-qr:monitoring-report"
+        "@id": "ccts-qr:monitoring-report"
       },
       "skos:prefLabel": {
         "@value": "Survival rate (0–1)",
@@ -417,16 +417,16 @@
       }
     },
     {
-      "@id": "tpts-qr:q-MonitoringReportUiShape-treesSurviving",
+      "@id": "ccts-qr:q-MonitoringReportUiShape-treesSurviving",
       "@type": "aiao:Instrument",
-      "tpts:elicitsProperty": {
-        "@id": "https://independentimpact.org/standards/tpts/treesSurviving"
+      "ccts:elicitsProperty": {
+        "@id": "https://independentimpact.org/standards/ccts/treesSurviving"
       },
-      "tpts:hasAnswerShape": {
-        "@id": "https://independentimpact.org/standards/tpts/shape2form/MonitoringReportUiShape-treesSurviving"
+      "ccts:hasAnswerShape": {
+        "@id": "https://independentimpact.org/standards/ccts/shape2form/MonitoringReportUiShape-treesSurviving"
       },
       "dcterms:isPartOf": {
-        "@id": "tpts-qr:monitoring-report"
+        "@id": "ccts-qr:monitoring-report"
       },
       "skos:prefLabel": {
         "@value": "Trees surviving",

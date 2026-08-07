@@ -1,12 +1,12 @@
-workflow_id: https://independentimpact.org/standards/tpts/workflows/monitoring-verification
-title: TPTS Monitoring and Verification Workflow
+workflow_id: https://independentimpact.org/standards/ccts/workflows/monitoring-verification
+title: CCTS Monitoring and Verification Workflow
 artifact_type: monitoring-report
 owner_role: project-developer
 canonical_bundle:
   ui_shape_bundle: dataRequirements/shape2form/monitoring-report-ui-shapes.ttl
   generated_output_status: downstream-generated
   canonical_shape_sources:
-    - ontology/tpts-ontology.ttl
+    - ontology/ccts-ontology.ttl
     - methodologies/variable-registry.ttl
     - dataRequirements/monitoring-report-shapes.ttl
     - dataRequirements/artifact-identity-contract-shapes.ttl

@@ -5,35 +5,35 @@
 
 @prefix ui: <https://shape2form.dev/vocab/ui#> .
 
-<https://independentimpact.org/standards/tpts/shape2form/MonitoredSiteUiShape-photoLatitude>
+<https://independentimpact.org/standards/ccts/shape2form/MonitoredSiteUiShape-photoLatitude>
   ui:label "Photo latitude" ;
   ui:order 2 .
 
-<https://independentimpact.org/standards/tpts/shape2form/MonitoredSiteUiShape-photoLongitude>
+<https://independentimpact.org/standards/ccts/shape2form/MonitoredSiteUiShape-photoLongitude>
   ui:label "Photo longitude" ;
   ui:order 3 .
 
-<https://independentimpact.org/standards/tpts/shape2form/MonitoredSiteUiShape-sitePhotoCid>
+<https://independentimpact.org/standards/ccts/shape2form/MonitoredSiteUiShape-sitePhotoCid>
   ui:label "Survival check photo (content ID)" ;
   ui:help "Geotagged photograph taken at the survival check; paste its content address (CID)." ;
   ui:order 1 .
 
-<https://independentimpact.org/standards/tpts/shape2form/MonitoringReportUiShape-plantingSite>
+<https://independentimpact.org/standards/ccts/shape2form/MonitoringReportUiShape-plantingSite>
   ui:label "Monitored site evidence" ;
   ui:order 4 ;
   ui:widget <https://shape2form.dev/vocab/ui#subform> .
 
-<https://independentimpact.org/standards/tpts/shape2form/MonitoringReportUiShape-survivalCheckDate>
+<https://independentimpact.org/standards/ccts/shape2form/MonitoringReportUiShape-survivalCheckDate>
   ui:label "Survival check date" ;
   ui:help "Must be at least twelve months after the planting date." ;
   ui:order 1 .
 
-<https://independentimpact.org/standards/tpts/shape2form/MonitoringReportUiShape-survivalRate>
+<https://independentimpact.org/standards/ccts/shape2form/MonitoringReportUiShape-survivalRate>
   ui:label "Survival rate (0–1)" ;
   ui:help "Surviving trees divided by planted trees." ;
   ui:order 3 .
 
-<https://independentimpact.org/standards/tpts/shape2form/MonitoringReportUiShape-treesSurviving>
+<https://independentimpact.org/standards/ccts/shape2form/MonitoringReportUiShape-treesSurviving>
   ui:label "Trees surviving" ;
   ui:order 2 .
 

@@ -1,41 +1,41 @@
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix owl:     <http://www.w3.org/2002/07/owl#> .
 @prefix sh:      <http://www.w3.org/ns/shacl#> .
-@prefix tpts:    <https://independentimpact.org/standards/tpts/> .
-@prefix tpts-cs: <https://independentimpact.org/standards/tpts/concepts/> .
-@prefix tpts-m:  <https://independentimpact.org/standards/tpts/methodologies/> .
+@prefix ccts:    <https://independentimpact.org/standards/ccts/> .
+@prefix ccts-cs: <https://independentimpact.org/standards/ccts/concepts/> .
+@prefix ccts-m:  <https://independentimpact.org/standards/ccts/methodologies/> .
 @prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
 
-tpts-m:ApplicabilityShapes a owl:Ontology ;
-    dcterms:title "Tree Planting Test Standard — TPTS-M001 Applicability Shapes"@en ;
-    dcterms:description "SHACL applicability conditions of methodology TPTS-M001, in the GHG_methodologies semantic-expansion form: one semantic condition (prior land cover must be non-forest, via the TPTS land cover concept scheme) and one quantitative condition (site area bounds). A project design conforming to these shapes is prima facie eligible to apply TPTS-M001; validation reviewers confirm the assessment."@en ;
+ccts-m:ApplicabilityShapes a owl:Ontology ;
+    dcterms:title "Community Contribution Test Standard — CCTS-M001 Applicability Shapes"@en ;
+    dcterms:description "SHACL applicability conditions of methodology CCTS-M001, in the GHG_methodologies semantic-expansion form: one semantic condition (prior land cover must be non-forest, via the CCTS land cover concept scheme) and one quantitative condition (site area bounds). A project design conforming to these shapes is prima facie eligible to apply CCTS-M001; validation reviewers confirm the assessment."@en ;
     dcterms:issued "2026-08-07"^^xsd:date ;
-    owl:imports <https://independentimpact.org/standards/tpts/> ;
-    owl:imports <https://independentimpact.org/standards/tpts/concepts/> .
+    owl:imports <https://independentimpact.org/standards/ccts/> ;
+    owl:imports <https://independentimpact.org/standards/ccts/concepts/> .
 
 # Semantic applicability: the methodology applies only where the prior land
 # cover is non-forest. Expressed against the land cover concept scheme rather
 # than by numeric comparison — this is the condition a form cannot check by
 # datatype alone.
-tpts-m:M001SemanticApplicabilityShape a sh:NodeShape ;
-    sh:targetClass tpts:PlantingSite ;
+ccts-m:M001SemanticApplicabilityShape a sh:NodeShape ;
+    sh:targetClass ccts:PlantingSite ;
     sh:property [
-        sh:path tpts:priorLandCover ;
-        sh:in ( tpts-cs:grassland tpts-cs:cropland tpts-cs:degraded-land ) ;
+        sh:path ccts:priorLandCover ;
+        sh:in ( ccts-cs:grassland ccts-cs:cropland ccts-cs:degraded-land ) ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
-        sh:message "TPTS-M001: the planting site's prior land cover must be non-forest (grassland, cropland, or degraded land)."@en
+        sh:message "CCTS-M001: the planting site's prior land cover must be non-forest (grassland, cropland, or degraded land)."@en
     ] .
 
-# Quantitative applicability: TPTS-M001 covers small sites only.
-tpts-m:M001QuantitativeApplicabilityShape a sh:NodeShape ;
-    sh:targetClass tpts:PlantingSite ;
+# Quantitative applicability: CCTS-M001 covers small sites only.
+ccts-m:M001QuantitativeApplicabilityShape a sh:NodeShape ;
+    sh:targetClass ccts:PlantingSite ;
     sh:property [
-        sh:path tpts:siteAreaHectares ;
+        sh:path ccts:siteAreaHectares ;
         sh:datatype xsd:decimal ;
         sh:minExclusive 0 ;
         sh:maxInclusive 100 ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
-        sh:message "TPTS-M001: the planting site area must be greater than 0 and at most 100 hectares."@en
+        sh:message "CCTS-M001: the planting site area must be greater than 0 and at most 100 hectares."@en
     ] .

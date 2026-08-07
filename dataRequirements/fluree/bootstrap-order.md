@@ -1,6 +1,6 @@
-# TPTS Fluree bootstrap order
+# CCTS Fluree bootstrap order
 
-Deterministic load order for loading the Tree Planting Test Standard into the
+Deterministic load order for loading the Community Contribution Test Standard into the
 platform ledger (one Fluree ledger, standard's own named graph per ii-backend
 ADR-0005). Turtle files load directly; every file passes `riot --validate`
 before loading (the same gate `check-standard.sh` runs).
@@ -13,8 +13,8 @@ corpus.
 | Order | File | Why this position |
 |---|---|---|
 | 10 | `catalog/catalog-entry.ttl` | The catalog entry is resolved first; everything else is fetched from its distribution |
-| 20 | `ontology/tpts-ontology.ttl` | All TPTS classes and properties; everything below references them |
-| 30 | `glossary/tpts-glossary.ttl` | Concept schemes referenced by registers and shapes |
+| 20 | `ontology/ccts-ontology.ttl` | All CCTS classes and properties; everything below references them |
+| 30 | `glossary/ccts-glossary.ttl` | Concept schemes referenced by registers and shapes |
 | 40 | `knowledgeDomains/knowledge-domains.ttl` | Referenced by methodologies, KSR rules and review requirements |
 | 50 | `indicators/indicators.ttl` | Referenced by methodologies |
 | 60 | `methodologies/methodologies.ttl` | References indicators + knowledge domains |
@@ -34,6 +34,6 @@ corpus.
 | 111 | `dataRequirements/process-graphs/monitoring-verification-process.ttl` | References the registration process's check terms |
 | 120 | `questionRegister/question-register.jsonld` | Derived register (JSON-LD); references UI property shapes |
 
-Smart functions embedded in the process graphs (`tpts:functionSource`) are
+Smart functions embedded in the process graphs (`ccts:functionSource`) are
 illustrative source only; deploying them as Fluree smart functions is platform
 work (ii-backend ts-0003 — FSFs are invoked ad hoc by application logic).

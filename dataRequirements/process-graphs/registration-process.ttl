@@ -2,45 +2,45 @@
 @prefix iiplat:  <https://independentimpact.org/ns/vocab/> .
 @prefix owl:     <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
-@prefix tpts:    <https://independentimpact.org/standards/tpts/> .
-@prefix tpts-wf: <https://independentimpact.org/standards/tpts/workflows/> .
+@prefix ccts:    <https://independentimpact.org/standards/ccts/> .
+@prefix ccts-wf: <https://independentimpact.org/standards/ccts/workflows/> .
 @prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
 
-tpts-wf:RegistrationProcess a owl:Ontology ;
-    dcterms:title "Tree Planting Test Standard — Registration Process Graph"@en ;
-    dcterms:description "The registration workflow of TPTS as a process graph: each step carries a prerequisite check and a completion check, per ii-backend ts-0003. Checks come in two flavours — SHACL shapes, and Fluree smart functions for criteria SHACL cannot express (the latest review is APPROVED). The gating predicates iiplat:testPrereqsSatisfactionWith and iiplat:testOutputCritSatisfactionWith are a declared platform assumption pending ii-namespace#24; the check modelling classes below are platform candidates on the same issue."@en ;
+ccts-wf:RegistrationProcess a owl:Ontology ;
+    dcterms:title "Community Contribution Test Standard — Registration Process Graph"@en ;
+    dcterms:description "The registration workflow of CCTS as a process graph: each step carries a prerequisite check and a completion check, per ii-backend ts-0003. Checks come in two flavours — SHACL shapes, and Fluree smart functions for criteria SHACL cannot express (the latest review is APPROVED). The gating predicates iiplat:testPrereqsSatisfactionWith and iiplat:testOutputCritSatisfactionWith are a declared platform assumption pending ii-namespace#24; the check modelling classes below are platform candidates on the same issue."@en ;
     dcterms:issued "2026-08-07"^^xsd:date ;
-    owl:imports <https://independentimpact.org/standards/tpts/> .
+    owl:imports <https://independentimpact.org/standards/ccts/> .
 
 # ---------------------------------------------------------------------------
 # Check modelling terms (platform candidates — ii-namespace#24 range design)
 # ---------------------------------------------------------------------------
 
-tpts:WorkflowCheck a owl:Class ;
+ccts:WorkflowCheck a owl:Class ;
     rdfs:label "Workflow check"@en ;
     rdfs:comment "A test of a workflow step's prerequisites or completion criteria. Platform candidate."@en .
 
-tpts:ShaclCheck a owl:Class ;
-    rdfs:subClassOf tpts:WorkflowCheck ;
+ccts:ShaclCheck a owl:Class ;
+    rdfs:subClassOf ccts:WorkflowCheck ;
     rdfs:label "SHACL check"@en ;
     rdfs:comment "A workflow check evaluated by validating the workflow subject's data against one or more SHACL node shapes."@en .
 
-tpts:SmartFunctionCheck a owl:Class ;
-    rdfs:subClassOf tpts:WorkflowCheck ;
+ccts:SmartFunctionCheck a owl:Class ;
+    rdfs:subClassOf ccts:WorkflowCheck ;
     rdfs:label "Smart function check"@en ;
     rdfs:comment "A workflow check evaluated by invoking a Fluree smart function — used for criteria SHACL cannot express, such as 'the latest review is APPROVED'. Invoked ad hoc by application logic, never as an auto-execute rule (ts-0003)."@en .
 
-tpts:usesShape a owl:ObjectProperty ;
+ccts:usesShape a owl:ObjectProperty ;
     rdfs:label "uses shape"@en ;
-    rdfs:domain tpts:ShaclCheck .
+    rdfs:domain ccts:ShaclCheck .
 
-tpts:functionSource a owl:DatatypeProperty ;
+ccts:functionSource a owl:DatatypeProperty ;
     rdfs:label "function source"@en ;
     rdfs:comment "Illustrative source of the Fluree smart function implementing the check."@en ;
-    rdfs:domain tpts:SmartFunctionCheck ;
+    rdfs:domain ccts:SmartFunctionCheck ;
     rdfs:range xsd:string .
 
-tpts:stepOrder a owl:DatatypeProperty ;
+ccts:stepOrder a owl:DatatypeProperty ;
     rdfs:label "step order"@en ;
     rdfs:range xsd:integer .
 
@@ -48,57 +48,57 @@ tpts:stepOrder a owl:DatatypeProperty ;
 # The workflow
 # ---------------------------------------------------------------------------
 
-<https://independentimpact.org/standards/tpts/> iiplat:prescribesWorkflow tpts-wf:registration .
+<https://independentimpact.org/standards/ccts/> iiplat:prescribesWorkflow ccts-wf:registration .
 
-tpts-wf:registration a iiplat:Workflow ;
-    rdfs:label "TPTS Registration Workflow"@en ;
+ccts-wf:registration a iiplat:Workflow ;
+    rdfs:label "CCTS Registration Workflow"@en ;
     dcterms:description "From project design to registered tree planting activity: the developer compiles the project design; an open KSR-qualified reviewer validates it; the activity is registered and the design locked."@en ;
-    iiplat:hasWorkflowStep tpts-wf:reg-s1 , tpts-wf:reg-s2 , tpts-wf:reg-s3 .
+    iiplat:hasWorkflowStep ccts-wf:reg-s1 , ccts-wf:reg-s2 , ccts-wf:reg-s3 .
 
-tpts-wf:reg-s1 a iiplat:WorkflowStep ;
+ccts-wf:reg-s1 a iiplat:WorkflowStep ;
     rdfs:label "Compile project design"@en ;
-    tpts:stepOrder 1 ;
-    iiplat:testPrereqsSatisfactionWith tpts-wf:check-activity-initialised ;
-    iiplat:testOutputCritSatisfactionWith tpts-wf:check-project-design-conforms .
+    ccts:stepOrder 1 ;
+    iiplat:testPrereqsSatisfactionWith ccts-wf:check-activity-initialised ;
+    iiplat:testOutputCritSatisfactionWith ccts-wf:check-project-design-conforms .
 
-tpts-wf:reg-s2 a iiplat:WorkflowStep ;
+ccts-wf:reg-s2 a iiplat:WorkflowStep ;
     rdfs:label "Validation review"@en ;
     dcterms:description "Seat policy: open to any reviewer with KSR >= 10 in Tree Planting Practice (vvr/review-requirements.ttl, reputationRequirements/ksr-rules.ttl)."@en ;
-    tpts:stepOrder 2 ;
-    iiplat:testPrereqsSatisfactionWith tpts-wf:check-project-design-conforms ;
-    iiplat:testOutputCritSatisfactionWith tpts-wf:check-latest-validation-review-approved .
+    ccts:stepOrder 2 ;
+    iiplat:testPrereqsSatisfactionWith ccts-wf:check-project-design-conforms ;
+    iiplat:testOutputCritSatisfactionWith ccts-wf:check-latest-validation-review-approved .
 
-tpts-wf:reg-s3 a iiplat:WorkflowStep ;
+ccts-wf:reg-s3 a iiplat:WorkflowStep ;
     rdfs:label "Register activity"@en ;
-    tpts:stepOrder 3 ;
-    iiplat:testPrereqsSatisfactionWith tpts-wf:check-latest-validation-review-approved ;
-    iiplat:testOutputCritSatisfactionWith tpts-wf:check-activity-registered .
+    ccts:stepOrder 3 ;
+    iiplat:testPrereqsSatisfactionWith ccts-wf:check-latest-validation-review-approved ;
+    iiplat:testOutputCritSatisfactionWith ccts-wf:check-activity-registered .
 
 # ---------------------------------------------------------------------------
 # Checks — both flavours
 # ---------------------------------------------------------------------------
 
-tpts-wf:check-activity-initialised a tpts:SmartFunctionCheck ;
+ccts-wf:check-activity-initialised a ccts:SmartFunctionCheck ;
     rdfs:label "Activity is initialised on the platform"@en ;
-    tpts:functionSource """(defn tpts/activity-initialised? [activity-id]
+    ccts:functionSource """(defn ccts/activity-initialised? [activity-id]
   (not (nil? (get-entity activity-id))))""" .
 
-tpts-wf:check-project-design-conforms a tpts:ShaclCheck ;
-    rdfs:label "Project design conforms to the TPTS data requirement and TPTS-M001 applicability"@en ;
-    tpts:usesShape tpts:ProjectDesignShape ,
-        <https://independentimpact.org/standards/tpts/methodologies/M001SemanticApplicabilityShape> ,
-        <https://independentimpact.org/standards/tpts/methodologies/M001QuantitativeApplicabilityShape> .
+ccts-wf:check-project-design-conforms a ccts:ShaclCheck ;
+    rdfs:label "Project design conforms to the CCTS data requirement and CCTS-M001 applicability"@en ;
+    ccts:usesShape ccts:ProjectDesignShape ,
+        <https://independentimpact.org/standards/ccts/methodologies/M001SemanticApplicabilityShape> ,
+        <https://independentimpact.org/standards/ccts/methodologies/M001QuantitativeApplicabilityShape> .
 
 # The criterion SHACL cannot express: not "a review exists" but "the LATEST
 # validation review has outcome APPROVED". The outcome notation matches
-# tpts-cs:ReviewOutcomes verbatim.
-tpts-wf:check-latest-validation-review-approved a tpts:SmartFunctionCheck ;
+# ccts-cs:ReviewOutcomes verbatim.
+ccts-wf:check-latest-validation-review-approved a ccts:SmartFunctionCheck ;
     rdfs:label "The latest validation review is APPROVED"@en ;
-    tpts:functionSource """(defn tpts/latest-validation-review-approved? [activity-id]
+    ccts:functionSource """(defn ccts/latest-validation-review-approved? [activity-id]
   (= "APPROVED"
      (get (latest-review activity-id "VALIDATION") "outcome")))""" .
 
-tpts-wf:check-activity-registered a tpts:SmartFunctionCheck ;
+ccts-wf:check-activity-registered a ccts:SmartFunctionCheck ;
     rdfs:label "Activity is registered and its project design locked"@en ;
-    tpts:functionSource """(defn tpts/activity-registered? [activity-id]
+    ccts:functionSource """(defn ccts/activity-registered? [activity-id]
   (= "REGISTERED" (get-entity-status activity-id)))""" .

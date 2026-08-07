@@ -4,7 +4,7 @@
 @prefix owl:     <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
-@prefix tpts:    <https://independentimpact.org/standards/tpts/> .
+@prefix ccts:    <https://independentimpact.org/standards/ccts/> .
 @prefix vann:    <http://purl.org/vocab/vann/> .
 @prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
 
@@ -12,153 +12,153 @@
 # Ontology header
 # ---------------------------------------------------------------------------
 
-tpts: a owl:Ontology ;
-    dcterms:title "Tree Planting Test Standard — Ontology"@en ;
-    dcterms:description "The OWL extension of the Tree Planting Test Standard (TPTS). Per the standard's design principle, this ontology contains exactly the unique predicates of the agents and activities that TPTS cares about; every other term is reused from the AIA Ontology Suite, the Independent Impact platform vocabulary, or Dublin Core. TPTS is a development and demonstration fixture, not a real standard."@en ;
+ccts: a owl:Ontology ;
+    dcterms:title "Community Contribution Test Standard — Ontology"@en ;
+    dcterms:description "The OWL extension of the Community Contribution Test Standard (CCTS). Per the standard's design principle, this ontology contains exactly the unique predicates of the agents and activities that CCTS cares about; every other term is reused from the AIA Ontology Suite, the Independent Impact platform vocabulary, or Dublin Core. CCTS is a development and demonstration fixture, not a real standard."@en ;
     dcterms:publisher <https://independentimpact.org/> ;
     dcterms:issued "2026-08-07"^^xsd:date ;
-    vann:preferredNamespacePrefix "tpts" ;
-    vann:preferredNamespaceUri "https://independentimpact.org/standards/tpts/" ;
+    vann:preferredNamespacePrefix "ccts" ;
+    vann:preferredNamespaceUri "https://independentimpact.org/standards/ccts/" ;
     owl:versionInfo "0.1.0" .
 
 # ---------------------------------------------------------------------------
 # Classes
 # ---------------------------------------------------------------------------
 
-tpts:TreePlantingActivity a owl:Class ;
+ccts:TreePlantingActivity a owl:Class ;
     rdfs:subClassOf aiao:Activity ;
     rdfs:label "Tree planting activity"@en ;
-    rdfs:comment "An activity in which trees are planted at one or more planting sites with the intention that they survive. The single activity type covered by TPTS."@en ;
-    rdfs:isDefinedBy tpts: .
+    rdfs:comment "An activity in which trees are planted at one or more planting sites with the intention that they survive. The single activity type covered by CCTS."@en ;
+    rdfs:isDefinedBy ccts: .
 
-tpts:PlantingSite a owl:Class ;
+ccts:PlantingSite a owl:Class ;
     rdfs:subClassOf aiao:Environment ;
     rdfs:label "Planting site"@en ;
     rdfs:comment "A contiguous parcel of land on which trees are planted under a tree planting activity."@en ;
-    rdfs:isDefinedBy tpts: .
+    rdfs:isDefinedBy ccts: .
 
 # ---------------------------------------------------------------------------
 # Properties unique to tree planting
 # ---------------------------------------------------------------------------
 
-tpts:plantingSite a owl:ObjectProperty ;
+ccts:plantingSite a owl:ObjectProperty ;
     rdfs:label "planting site"@en ;
     rdfs:comment "Links a tree planting activity to a planting site."@en ;
-    rdfs:domain tpts:TreePlantingActivity ;
-    rdfs:range tpts:PlantingSite ;
-    rdfs:isDefinedBy tpts: .
+    rdfs:domain ccts:TreePlantingActivity ;
+    rdfs:range ccts:PlantingSite ;
+    rdfs:isDefinedBy ccts: .
 
-tpts:treeSpecies a owl:DatatypeProperty ;
+ccts:treeSpecies a owl:DatatypeProperty ;
     rdfs:label "tree species"@en ;
     rdfs:comment "The botanical or common name of the tree species planted."@en ;
-    rdfs:domain tpts:TreePlantingActivity ;
+    rdfs:domain ccts:TreePlantingActivity ;
     rdfs:range xsd:string ;
-    rdfs:isDefinedBy tpts: .
+    rdfs:isDefinedBy ccts: .
 
-tpts:treesPlanted a owl:DatatypeProperty ;
+ccts:treesPlanted a owl:DatatypeProperty ;
     rdfs:label "trees planted"@en ;
     rdfs:comment "The number of trees planted during the activity."@en ;
-    rdfs:domain tpts:TreePlantingActivity ;
+    rdfs:domain ccts:TreePlantingActivity ;
     rdfs:range xsd:integer ;
-    rdfs:isDefinedBy tpts: .
+    rdfs:isDefinedBy ccts: .
 
-tpts:treesSurviving a owl:DatatypeProperty ;
+ccts:treesSurviving a owl:DatatypeProperty ;
     rdfs:label "trees surviving"@en ;
     rdfs:comment "The number of planted trees found alive at the survival check."@en ;
-    rdfs:domain tpts:TreePlantingActivity ;
+    rdfs:domain ccts:TreePlantingActivity ;
     rdfs:range xsd:integer ;
-    rdfs:isDefinedBy tpts: .
+    rdfs:isDefinedBy ccts: .
 
-tpts:plantingDate a owl:DatatypeProperty ;
+ccts:plantingDate a owl:DatatypeProperty ;
     rdfs:label "planting date"@en ;
     rdfs:comment "The date on which planting was completed."@en ;
-    rdfs:domain tpts:TreePlantingActivity ;
+    rdfs:domain ccts:TreePlantingActivity ;
     rdfs:range xsd:date ;
-    rdfs:isDefinedBy tpts: .
+    rdfs:isDefinedBy ccts: .
 
-tpts:survivalCheckDate a owl:DatatypeProperty ;
+ccts:survivalCheckDate a owl:DatatypeProperty ;
     rdfs:label "survival check date"@en ;
     rdfs:comment "The date on which the surviving trees were counted. Must be at least twelve months after the planting date (enforced by the monitoring report data requirement)."@en ;
-    rdfs:domain tpts:TreePlantingActivity ;
+    rdfs:domain ccts:TreePlantingActivity ;
     rdfs:range xsd:date ;
-    rdfs:isDefinedBy tpts: .
+    rdfs:isDefinedBy ccts: .
 
-tpts:siteAreaHectares a owl:DatatypeProperty ;
+ccts:siteAreaHectares a owl:DatatypeProperty ;
     rdfs:label "site area (hectares)"@en ;
     rdfs:comment "The area of the planting site in hectares."@en ;
-    rdfs:domain tpts:PlantingSite ;
+    rdfs:domain ccts:PlantingSite ;
     rdfs:range xsd:decimal ;
-    rdfs:isDefinedBy tpts: .
+    rdfs:isDefinedBy ccts: .
 
-tpts:priorLandCover a owl:ObjectProperty ;
+ccts:priorLandCover a owl:ObjectProperty ;
     rdfs:label "prior land cover"@en ;
-    rdfs:comment "The land cover of the planting site before planting, taken from the TPTS land cover concept scheme. The approved methodology's applicability condition requires a non-forest prior land cover."@en ;
-    rdfs:domain tpts:PlantingSite ;
+    rdfs:comment "The land cover of the planting site before planting, taken from the CCTS land cover concept scheme. The approved methodology's applicability condition requires a non-forest prior land cover."@en ;
+    rdfs:domain ccts:PlantingSite ;
     rdfs:range skos:Concept ;
-    rdfs:isDefinedBy tpts: .
+    rdfs:isDefinedBy ccts: .
 
-tpts:sitePhotoCid a owl:DatatypeProperty ;
+ccts:sitePhotoCid a owl:DatatypeProperty ;
     rdfs:label "site photo content ID"@en ;
     rdfs:comment "Content address (CID) of a geotagged photograph of the planting site. The anchor syntax is fixed by the platform binding profile in force."@en ;
-    rdfs:domain tpts:PlantingSite ;
+    rdfs:domain ccts:PlantingSite ;
     rdfs:range xsd:string ;
-    rdfs:isDefinedBy tpts: .
+    rdfs:isDefinedBy ccts: .
 
-tpts:photoLatitude a owl:DatatypeProperty ;
+ccts:photoLatitude a owl:DatatypeProperty ;
     rdfs:label "photo latitude"@en ;
     rdfs:comment "Latitude in decimal degrees (WGS84) recorded in the geotag of the site photograph."@en ;
-    rdfs:domain tpts:PlantingSite ;
+    rdfs:domain ccts:PlantingSite ;
     rdfs:range xsd:decimal ;
-    rdfs:isDefinedBy tpts: .
+    rdfs:isDefinedBy ccts: .
 
-tpts:photoLongitude a owl:DatatypeProperty ;
+ccts:photoLongitude a owl:DatatypeProperty ;
     rdfs:label "photo longitude"@en ;
     rdfs:comment "Longitude in decimal degrees (WGS84) recorded in the geotag of the site photograph."@en ;
-    rdfs:domain tpts:PlantingSite ;
+    rdfs:domain ccts:PlantingSite ;
     rdfs:range xsd:decimal ;
-    rdfs:isDefinedBy tpts: .
+    rdfs:isDefinedBy ccts: .
 
-tpts:survivalRate a owl:DatatypeProperty ;
+ccts:survivalRate a owl:DatatypeProperty ;
     rdfs:label "survival rate"@en ;
     rdfs:comment "treesSurviving divided by treesPlanted, expressed as a fraction between 0 and 1. Derived; reported in the monitoring report."@en ;
-    rdfs:domain tpts:TreePlantingActivity ;
+    rdfs:domain ccts:TreePlantingActivity ;
     rdfs:range xsd:decimal ;
-    rdfs:isDefinedBy tpts: .
+    rdfs:isDefinedBy ccts: .
 
 # ---------------------------------------------------------------------------
 # Platform-candidate properties
 #
 # The following terms fail the "would every standard need to mint this?"
 # test and are therefore candidates for the (unpublished) Standard Ontology
-# or platform vocabulary. TPTS mints them in its own namespace to remain
+# or platform vocabulary. CCTS mints them in its own namespace to remain
 # self-sufficient; each is registered in docs/platform-assumptions.md with
 # the ii-namespace issue proposing its platform-side definition.
 # ---------------------------------------------------------------------------
 
-tpts:appliesMethodology a owl:ObjectProperty ;
+ccts:appliesMethodology a owl:ObjectProperty ;
     rdfs:label "applies methodology"@en ;
     rdfs:comment "Links an activity to the approved methodology it applies. Platform candidate: Standard Ontology / Methodology Ontology."@en ;
-    rdfs:domain tpts:TreePlantingActivity ;
-    rdfs:isDefinedBy tpts: .
+    rdfs:domain ccts:TreePlantingActivity ;
+    rdfs:isDefinedBy ccts: .
 
-tpts:approvalStatus a owl:ObjectProperty ;
+ccts:approvalStatus a owl:ObjectProperty ;
     rdfs:label "approval status"@en ;
     rdfs:comment "The approval status of an indicator, methodology or instrument under this standard. Platform candidate: Standard Ontology."@en ;
     rdfs:range skos:Concept ;
-    rdfs:isDefinedBy tpts: .
+    rdfs:isDefinedBy ccts: .
 
-tpts:requiresKnowledgeDomain a owl:ObjectProperty ;
+ccts:requiresKnowledgeDomain a owl:ObjectProperty ;
     rdfs:label "requires knowledge domain"@en ;
     rdfs:comment "Links a methodology or review requirement to a knowledge domain in which competence is required. Platform candidate: Standard Ontology."@en ;
     rdfs:range skos:Concept ;
-    rdfs:isDefinedBy tpts: .
+    rdfs:isDefinedBy ccts: .
 
-tpts:elicitsProperty a owl:ObjectProperty ;
+ccts:elicitsProperty a owl:ObjectProperty ;
     rdfs:label "elicits property"@en ;
     rdfs:comment "Links a question (aiao:Instrument) in the derived question register to the ontology property whose value it elicits. Platform candidate: question-register projection contract."@en ;
-    rdfs:isDefinedBy tpts: .
+    rdfs:isDefinedBy ccts: .
 
-tpts:hasAnswerShape a owl:ObjectProperty ;
+ccts:hasAnswerShape a owl:ObjectProperty ;
     rdfs:label "has answer shape"@en ;
     rdfs:comment "Links a question (aiao:Instrument) in the derived question register to the SHACL property shape that constrains an acceptable answer. Platform candidate: question-register projection contract."@en ;
-    rdfs:isDefinedBy tpts: .
+    rdfs:isDefinedBy ccts: .

@@ -2,102 +2,102 @@
 @prefix iiplat:  <https://independentimpact.org/ns/vocab/> .
 @prefix owl:     <http://www.w3.org/2002/07/owl#> .
 @prefix sh:      <http://www.w3.org/ns/shacl#> .
-@prefix tpts:    <https://independentimpact.org/standards/tpts/> .
-@prefix tpts-cs: <https://independentimpact.org/standards/tpts/concepts/> .
-@prefix tpts-m:  <https://independentimpact.org/standards/tpts/methodologies/> .
-@prefix tpts-ui: <https://independentimpact.org/standards/tpts/shape2form/> .
+@prefix ccts:    <https://independentimpact.org/standards/ccts/> .
+@prefix ccts-cs: <https://independentimpact.org/standards/ccts/concepts/> .
+@prefix ccts-m:  <https://independentimpact.org/standards/ccts/methodologies/> .
+@prefix ccts-ui: <https://independentimpact.org/standards/ccts/shape2form/> .
 @prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
 
-tpts-ui:ProjectDesignUiShapes a owl:Ontology ;
-    dcterms:title "TPTS project design shape2form UI shapes"@en ;
+ccts-ui:ProjectDesignUiShapes a owl:Ontology ;
+    dcterms:title "CCTS project design shape2form UI shapes"@en ;
     dcterms:description "Flattened UI-facing SHACL views for shape2form generation of the project design form. Pure structure inside shape2form's parsed subset; canonical constraints (including cross-property rules) remain in dataRequirements/project-design-shapes.ttl. Presentation lives in project-design.overlay.json and its generated annotations sibling."@en .
 
-tpts-ui:ProjectDesignUiShape a sh:NodeShape ;
-    sh:targetClass tpts:TreePlantingActivity ;
-    sh:property tpts-ui:ProjectDesignUiShape-title ;
-    sh:property tpts-ui:ProjectDesignUiShape-appliesMethodology ;
-    sh:property tpts-ui:ProjectDesignUiShape-treeSpecies ;
-    sh:property tpts-ui:ProjectDesignUiShape-treesPlanted ;
-    sh:property tpts-ui:ProjectDesignUiShape-plantingDate ;
-    sh:property tpts-ui:ProjectDesignUiShape-plantingSite .
+ccts-ui:ProjectDesignUiShape a sh:NodeShape ;
+    sh:targetClass ccts:TreePlantingActivity ;
+    sh:property ccts-ui:ProjectDesignUiShape-title ;
+    sh:property ccts-ui:ProjectDesignUiShape-appliesMethodology ;
+    sh:property ccts-ui:ProjectDesignUiShape-treeSpecies ;
+    sh:property ccts-ui:ProjectDesignUiShape-treesPlanted ;
+    sh:property ccts-ui:ProjectDesignUiShape-plantingDate ;
+    sh:property ccts-ui:ProjectDesignUiShape-plantingSite .
 
-tpts-ui:ProjectDesignUiShape-title a sh:PropertyShape ;
+ccts-ui:ProjectDesignUiShape-title a sh:PropertyShape ;
     sh:path iiplat:title ;
     sh:datatype xsd:string ;
     sh:minCount 1 ;
     sh:maxCount 1 ;
     sh:description "A short name for the tree planting project."@en .
 
-tpts-ui:ProjectDesignUiShape-appliesMethodology a sh:PropertyShape ;
-    sh:path tpts:appliesMethodology ;
-    sh:in ( tpts-m:tpts-m001 ) ;
+ccts-ui:ProjectDesignUiShape-appliesMethodology a sh:PropertyShape ;
+    sh:path ccts:appliesMethodology ;
+    sh:in ( ccts-m:ccts-m001 ) ;
     sh:minCount 1 ;
     sh:maxCount 1 ;
-    sh:description "The approved TPTS methodology this project applies. TPTS-M001 is currently the only approved methodology."@en .
+    sh:description "The approved CCTS methodology this project applies. CCTS-M001 is currently the only approved methodology."@en .
 
-tpts-ui:ProjectDesignUiShape-treeSpecies a sh:PropertyShape ;
-    sh:path tpts:treeSpecies ;
+ccts-ui:ProjectDesignUiShape-treeSpecies a sh:PropertyShape ;
+    sh:path ccts:treeSpecies ;
     sh:datatype xsd:string ;
     sh:minCount 1 ;
     sh:maxCount 1 ;
     sh:description "The botanical or common name of the tree species to be planted."@en .
 
-tpts-ui:ProjectDesignUiShape-treesPlanted a sh:PropertyShape ;
-    sh:path tpts:treesPlanted ;
+ccts-ui:ProjectDesignUiShape-treesPlanted a sh:PropertyShape ;
+    sh:path ccts:treesPlanted ;
     sh:datatype xsd:integer ;
     sh:minInclusive 1 ;
     sh:minCount 1 ;
     sh:maxCount 1 ;
     sh:description "The number of trees to be planted (at least 1)."@en .
 
-tpts-ui:ProjectDesignUiShape-plantingDate a sh:PropertyShape ;
-    sh:path tpts:plantingDate ;
+ccts-ui:ProjectDesignUiShape-plantingDate a sh:PropertyShape ;
+    sh:path ccts:plantingDate ;
     sh:datatype xsd:date ;
     sh:minCount 1 ;
     sh:maxCount 1 ;
     sh:description "The date on which planting will be (or was) completed."@en .
 
-tpts-ui:ProjectDesignUiShape-plantingSite a sh:PropertyShape ;
-    sh:path tpts:plantingSite ;
-    sh:node tpts-ui:PlantingSiteUiShape ;
+ccts-ui:ProjectDesignUiShape-plantingSite a sh:PropertyShape ;
+    sh:path ccts:plantingSite ;
+    sh:node ccts-ui:PlantingSiteUiShape ;
     sh:minCount 1 ;
     sh:maxCount 1 ;
     sh:description "The planting site: location evidence, area, and prior land cover."@en .
 
-tpts-ui:PlantingSiteUiShape a sh:NodeShape ;
-    sh:targetClass tpts:PlantingSite ;
-    sh:property tpts-ui:PlantingSiteUiShape-siteAreaHectares ;
-    sh:property tpts-ui:PlantingSiteUiShape-priorLandCover ;
-    sh:property tpts-ui:PlantingSiteUiShape-sitePhotoCid ;
-    sh:property tpts-ui:PlantingSiteUiShape-photoLatitude ;
-    sh:property tpts-ui:PlantingSiteUiShape-photoLongitude .
+ccts-ui:PlantingSiteUiShape a sh:NodeShape ;
+    sh:targetClass ccts:PlantingSite ;
+    sh:property ccts-ui:PlantingSiteUiShape-siteAreaHectares ;
+    sh:property ccts-ui:PlantingSiteUiShape-priorLandCover ;
+    sh:property ccts-ui:PlantingSiteUiShape-sitePhotoCid ;
+    sh:property ccts-ui:PlantingSiteUiShape-photoLatitude ;
+    sh:property ccts-ui:PlantingSiteUiShape-photoLongitude .
 
-tpts-ui:PlantingSiteUiShape-siteAreaHectares a sh:PropertyShape ;
-    sh:path tpts:siteAreaHectares ;
+ccts-ui:PlantingSiteUiShape-siteAreaHectares a sh:PropertyShape ;
+    sh:path ccts:siteAreaHectares ;
     sh:datatype xsd:decimal ;
     sh:minInclusive 0.01 ;
     sh:maxInclusive 100 ;
     sh:minCount 1 ;
     sh:maxCount 1 ;
-    sh:description "The area of the planting site in hectares (at most 100 under TPTS-M001)."@en .
+    sh:description "The area of the planting site in hectares (at most 100 under CCTS-M001)."@en .
 
-tpts-ui:PlantingSiteUiShape-priorLandCover a sh:PropertyShape ;
-    sh:path tpts:priorLandCover ;
-    sh:in ( tpts-cs:forest tpts-cs:grassland tpts-cs:cropland tpts-cs:degraded-land ) ;
+ccts-ui:PlantingSiteUiShape-priorLandCover a sh:PropertyShape ;
+    sh:path ccts:priorLandCover ;
+    sh:in ( ccts-cs:forest ccts-cs:grassland ccts-cs:cropland ccts-cs:degraded-land ) ;
     sh:minCount 1 ;
     sh:maxCount 1 ;
-    sh:description "The land cover of the site before planting. TPTS-M001 applies only to non-forest land."@en .
+    sh:description "The land cover of the site before planting. CCTS-M001 applies only to non-forest land."@en .
 
-tpts-ui:PlantingSiteUiShape-sitePhotoCid a sh:PropertyShape ;
-    sh:path tpts:sitePhotoCid ;
+ccts-ui:PlantingSiteUiShape-sitePhotoCid a sh:PropertyShape ;
+    sh:path ccts:sitePhotoCid ;
     sh:datatype xsd:string ;
     sh:pattern "^\\S+$" ;
     sh:minCount 1 ;
     sh:maxCount 1 ;
     sh:description "Content address (CID) of a geotagged photograph of the planting site."@en .
 
-tpts-ui:PlantingSiteUiShape-photoLatitude a sh:PropertyShape ;
-    sh:path tpts:photoLatitude ;
+ccts-ui:PlantingSiteUiShape-photoLatitude a sh:PropertyShape ;
+    sh:path ccts:photoLatitude ;
     sh:datatype xsd:decimal ;
     sh:minInclusive -90 ;
     sh:maxInclusive 90 ;
@@ -105,8 +105,8 @@ tpts-ui:PlantingSiteUiShape-photoLatitude a sh:PropertyShape ;
     sh:maxCount 1 ;
     sh:description "Latitude of the photograph's geotag, decimal degrees (WGS84)."@en .
 
-tpts-ui:PlantingSiteUiShape-photoLongitude a sh:PropertyShape ;
-    sh:path tpts:photoLongitude ;
+ccts-ui:PlantingSiteUiShape-photoLongitude a sh:PropertyShape ;
+    sh:path ccts:photoLongitude ;
     sh:datatype xsd:decimal ;
     sh:minInclusive -180 ;
     sh:maxInclusive 180 ;

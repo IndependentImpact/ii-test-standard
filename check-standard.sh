@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Single verification entry point for the Tree Planting Test Standard.
+# Single verification entry point for the Community Contribution Test Standard.
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"

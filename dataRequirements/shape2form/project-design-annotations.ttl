@@ -5,53 +5,53 @@
 
 @prefix ui: <https://shape2form.dev/vocab/ui#> .
 
-<https://independentimpact.org/standards/tpts/shape2form/PlantingSiteUiShape-photoLatitude>
+<https://independentimpact.org/standards/ccts/shape2form/PlantingSiteUiShape-photoLatitude>
   ui:label "Photo latitude" ;
   ui:order 4 .
 
-<https://independentimpact.org/standards/tpts/shape2form/PlantingSiteUiShape-photoLongitude>
+<https://independentimpact.org/standards/ccts/shape2form/PlantingSiteUiShape-photoLongitude>
   ui:label "Photo longitude" ;
   ui:order 5 .
 
-<https://independentimpact.org/standards/tpts/shape2form/PlantingSiteUiShape-priorLandCover>
+<https://independentimpact.org/standards/ccts/shape2form/PlantingSiteUiShape-priorLandCover>
   ui:label "Prior land cover" ;
-  ui:help "TPTS-M001 applies only to non-forest prior land cover (grassland, cropland, or degraded land)." ;
+  ui:help "CCTS-M001 applies only to non-forest prior land cover (grassland, cropland, or degraded land)." ;
   ui:order 2 ;
   ui:widget <https://shape2form.dev/vocab/ui#radio> .
 
-<https://independentimpact.org/standards/tpts/shape2form/PlantingSiteUiShape-siteAreaHectares>
+<https://independentimpact.org/standards/ccts/shape2form/PlantingSiteUiShape-siteAreaHectares>
   ui:label "Site area (hectares)" ;
   ui:order 1 .
 
-<https://independentimpact.org/standards/tpts/shape2form/PlantingSiteUiShape-sitePhotoCid>
+<https://independentimpact.org/standards/ccts/shape2form/PlantingSiteUiShape-sitePhotoCid>
   ui:label "Site photo (content ID)" ;
   ui:help "Upload a geotagged photograph of the site; paste its content address (CID) here." ;
   ui:order 3 .
 
-<https://independentimpact.org/standards/tpts/shape2form/ProjectDesignUiShape-appliesMethodology>
+<https://independentimpact.org/standards/ccts/shape2form/ProjectDesignUiShape-appliesMethodology>
   ui:label "Applied methodology" ;
-  ui:help "TPTS-M001 (direct count of surviving trees with geotagged photo evidence) is currently the only approved methodology." ;
+  ui:help "CCTS-M001 (direct count of surviving trees with geotagged photo evidence) is currently the only approved methodology." ;
   ui:order 2 ;
   ui:widget <https://shape2form.dev/vocab/ui#radio> .
 
-<https://independentimpact.org/standards/tpts/shape2form/ProjectDesignUiShape-plantingDate>
+<https://independentimpact.org/standards/ccts/shape2form/ProjectDesignUiShape-plantingDate>
   ui:label "Planting date" ;
   ui:order 5 .
 
-<https://independentimpact.org/standards/tpts/shape2form/ProjectDesignUiShape-plantingSite>
+<https://independentimpact.org/standards/ccts/shape2form/ProjectDesignUiShape-plantingSite>
   ui:label "Planting site" ;
   ui:order 6 ;
   ui:widget <https://shape2form.dev/vocab/ui#subform> .
 
-<https://independentimpact.org/standards/tpts/shape2form/ProjectDesignUiShape-title>
+<https://independentimpact.org/standards/ccts/shape2form/ProjectDesignUiShape-title>
   ui:label "Project title" ;
   ui:order 1 .
 
-<https://independentimpact.org/standards/tpts/shape2form/ProjectDesignUiShape-treeSpecies>
+<https://independentimpact.org/standards/ccts/shape2form/ProjectDesignUiShape-treeSpecies>
   ui:label "Tree species" ;
   ui:order 3 .
 
-<https://independentimpact.org/standards/tpts/shape2form/ProjectDesignUiShape-treesPlanted>
+<https://independentimpact.org/standards/ccts/shape2form/ProjectDesignUiShape-treesPlanted>
   ui:label "Number of trees to plant" ;
   ui:order 4 .
 

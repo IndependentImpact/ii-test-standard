@@ -3,13 +3,13 @@ set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 SHAPE2FORM_BIN="${SHAPE2FORM_BIN:-shape2form}"
-OUT_ROOT="${OUT_ROOT:-${TMPDIR:-/tmp}/tpts-shape2form/project-design}"
+OUT_ROOT="${OUT_ROOT:-${TMPDIR:-/tmp}/ccts-shape2form/project-design}"
 SHAPES_FILE="$ROOT_DIR/dataRequirements/shape2form/project-design-ui-shapes.ttl"
 ANNOTATIONS_FILE="${SHAPES_FILE%-ui-shapes.ttl}-annotations.ttl"
 SCHEMA_DIR="$OUT_ROOT/schema"
 HTML_DIR="$OUT_ROOT/html"
 
-ALLOWED_PREFIXES="https://independentimpact.org/standards/tpts/,https://independentimpact.org/ns/vocab/"
+ALLOWED_PREFIXES="https://independentimpact.org/standards/ccts/,https://independentimpact.org/ns/vocab/"
 
 mkdir -p "$SCHEMA_DIR" "$HTML_DIR"
 
