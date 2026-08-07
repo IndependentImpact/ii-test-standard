@@ -1,0 +1,40 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix tpts-cs: <https://independentimpact.org/standards/tpts/concepts/> .
+@prefix tpts-kd: <https://independentimpact.org/standards/tpts/knowledgeDomains/> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+
+# ---------------------------------------------------------------------------
+# Ontology header
+# ---------------------------------------------------------------------------
+
+tpts-kd: a owl:Ontology ;
+    dcterms:title "Tree Planting Test Standard — Knowledge Domains"@en ;
+    dcterms:description "Knowledge domains in which reviewers must demonstrate competence (KSR) to take review seats under the Tree Planting Test Standard. All review seats are open to any reviewer meeting the KSR requirement; none are reserved for the standards body."@en ;
+    dcterms:issued "2026-08-07"^^xsd:date .
+
+# ---------------------------------------------------------------------------
+# Knowledge-domain concept scheme
+# ---------------------------------------------------------------------------
+
+tpts-cs:KnowledgeDomains a skos:ConceptScheme ;
+    skos:prefLabel "TPTS Knowledge Domains"@en ;
+    skos:definition "Controlled vocabulary of knowledge domains required for the validation and verification of tree planting activities under the Tree Planting Test Standard."@en ;
+    skos:hasTopConcept tpts-kd:tree-planting-practice , tpts-kd:field-verification .
+
+# ---------------------------------------------------------------------------
+# Knowledge-domain concepts
+# ---------------------------------------------------------------------------
+
+tpts-kd:tree-planting-practice a skos:Concept ;
+    skos:prefLabel "Tree Planting Practice"@en ;
+    skos:definition "Knowledge of tree species selection, site preparation, planting technique, and the factors affecting seedling survival."@en ;
+    skos:inScheme tpts-cs:KnowledgeDomains ;
+    skos:topConceptOf tpts-cs:KnowledgeDomains .
+
+tpts-kd:field-verification a skos:Concept ;
+    skos:prefLabel "Field Verification"@en ;
+    skos:definition "Knowledge of field counting methods, geotagged photographic evidence, and the assessment of monitoring reports against reported evidence."@en ;
+    skos:inScheme tpts-cs:KnowledgeDomains ;
+    skos:topConceptOf tpts-cs:KnowledgeDomains .

@@ -1,0 +1,101 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix iiplat:  <https://independentimpact.org/ns/vocab/> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh:      <http://www.w3.org/ns/shacl#> .
+@prefix tpts:    <https://independentimpact.org/standards/tpts/> .
+@prefix tpts-cs: <https://independentimpact.org/standards/tpts/concepts/> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+
+tpts:ArtifactIdentityContractShapes a owl:Ontology ;
+    dcterms:title "Tree Planting Test Standard — Artifact Identity Contract SHACL Shapes"@en ;
+    dcterms:description "Infrastructure-neutral identity contract for submitted and reviewed artifacts, after NIAS ADR-0001: an artifact must be content-addressed and may carry an anchoring record, but the syntax of a ledger anchor is supplied by a platform binding profile under dataRequirements/bindings/. Validating the core together with a profile yields the platform's full enforcement; SHACL composes the two additively."@en ;
+    dcterms:issued "2026-08-07"^^xsd:date ;
+    owl:imports <https://independentimpact.org/standards/tpts/> .
+
+# ---------------------------------------------------------------------------
+# Identity predicates (platform candidates — every standard needs these; see
+# docs/platform-assumptions.md entry 3)
+# ---------------------------------------------------------------------------
+
+tpts:artifactContentCid a owl:DatatypeProperty ;
+    rdfs:label "artifact content CID"@en ;
+    rdfs:range xsd:string .
+
+tpts:artifactAuthor a owl:ObjectProperty ;
+    rdfs:label "artifact author"@en .
+
+tpts:submissionTopicId a owl:DatatypeProperty ;
+    rdfs:label "submission anchor topic ID"@en ;
+    rdfs:range xsd:string .
+
+tpts:submissionConsensusTimestamp a owl:DatatypeProperty ;
+    rdfs:label "submission consensus timestamp"@en ;
+    rdfs:range xsd:dateTimeStamp .
+
+tpts:reviewedArtifactContentCid a owl:DatatypeProperty ;
+    rdfs:label "reviewed artifact content CID"@en ;
+    rdfs:range xsd:string .
+
+tpts:reviewOutcome a owl:ObjectProperty ;
+    rdfs:label "review outcome"@en ;
+    rdfs:comment "The outcome of a review, from the TPTS review outcome scheme. Workflow completion checks match its notation."@en .
+
+# ---------------------------------------------------------------------------
+# Shapes
+# ---------------------------------------------------------------------------
+
+tpts:SubmittedArtifactIdentityShape a sh:NodeShape ;
+    sh:property [
+        sh:path tpts:artifactContentCid ;
+        sh:datatype xsd:string ;
+        sh:pattern "^\\S+$" ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "A submitted artifact version must identify exactly one content CID."@en
+    ] ;
+    sh:property [
+        sh:path tpts:artifactAuthor ;
+        sh:nodeKind sh:IRI ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "A submitted artifact version must identify exactly one artifact author."@en
+    ] ;
+    sh:property [
+        sh:path iiplat:workflowSubject ;
+        sh:nodeKind sh:IRI ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "A submitted artifact version must identify exactly one workflow subject."@en
+    ] ;
+    sh:property [
+        sh:path tpts:submissionTopicId ;
+        sh:datatype xsd:string ;
+        sh:pattern "^\\S+$" ;
+        sh:maxCount 1 ;
+        sh:message "A submitted artifact version identifies at most one submission anchor topic. Its syntax is fixed by the platform binding profile in force."@en
+    ] ;
+    sh:property [
+        sh:path tpts:submissionConsensusTimestamp ;
+        sh:datatype xsd:dateTimeStamp ;
+        sh:maxCount 1 ;
+        sh:message "A submitted artifact version identifies at most one submission consensus timestamp."@en
+    ] .
+
+tpts:ReviewedArtifactIdentityShape a sh:NodeShape ;
+    sh:node tpts:SubmittedArtifactIdentityShape ;
+    sh:property [
+        sh:path tpts:reviewedArtifactContentCid ;
+        sh:datatype xsd:string ;
+        sh:pattern "^\\S+$" ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "A review artifact must identify the exact reviewed artifact content CID."@en
+    ] ;
+    sh:property [
+        sh:path tpts:reviewOutcome ;
+        sh:in ( tpts-cs:review-approved tpts-cs:review-rejected ) ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "A review artifact must carry exactly one outcome from the TPTS review outcome scheme."@en
+    ] .

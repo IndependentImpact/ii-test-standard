@@ -1,0 +1,51 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix meth:    <http://independentimpact.org/methodology/> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix tpts:    <https://independentimpact.org/standards/tpts/> .
+@prefix tpts-m:  <https://independentimpact.org/standards/tpts/methodologies/> .
+@prefix unit:    <http://qudt.org/vocab/unit/> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+
+tpts-m:VariableRegistry a owl:Ontology ;
+    dcterms:title "Tree Planting Test Standard — TPTS-M001 Variable Registry"@en ;
+    dcterms:description "The variable registry of methodology TPTS-M001: the contract between data collection (the monitoring report form) and the methodology's calculation. Each variable carries the ontology property it is bound to, its role, and its QUDT unit — the GHG_methodologies variable-registry form. meth: terms are a declared platform assumption (docs/platform-assumptions.md entry 4)."@en ;
+    dcterms:issued "2026-08-07"^^xsd:date ;
+    owl:imports <https://independentimpact.org/standards/tpts/methodologies/> .
+
+# ---------------------------------------------------------------------------
+# Variables
+# ---------------------------------------------------------------------------
+
+tpts-m:var-trees-planted a meth:Variable ;
+    rdfs:label "Trees planted (N_planted)"@en ;
+    dcterms:description "Total number of trees planted, recorded in the project design and confirmed in the monitoring report."@en ;
+    meth:boundToProperty tpts:treesPlanted ;
+    meth:hasVariableRole meth:MeasuredInput ;
+    meth:hasUnit unit:NUM ;
+    meth:partOfMethodology tpts-m:tpts-m001 .
+
+tpts-m:var-trees-surviving a meth:Variable ;
+    rdfs:label "Trees surviving (N_surviving)"@en ;
+    dcterms:description "Number of planted trees found alive at the survival check, counted directly per site."@en ;
+    meth:boundToProperty tpts:treesSurviving ;
+    meth:hasVariableRole meth:MeasuredInput ;
+    meth:hasUnit unit:NUM ;
+    meth:partOfMethodology tpts-m:tpts-m001 .
+
+tpts-m:var-survival-rate a meth:Variable ;
+    rdfs:label "Survival rate (R)"@en ;
+    dcterms:description "R = N_surviving / N_planted. The single equation of TPTS-M001. Reported as a fraction between 0 and 1."@en ;
+    meth:boundToProperty tpts:survivalRate ;
+    meth:hasVariableRole meth:DerivedOutput ;
+    meth:hasUnit unit:UNITLESS ;
+    meth:partOfMethodology tpts-m:tpts-m001 .
+
+# ---------------------------------------------------------------------------
+# Monitoring requirement
+# ---------------------------------------------------------------------------
+
+tpts-m:mon-survival-check a meth:MonitoringRequirement ;
+    rdfs:label "Twelve-month survival check"@en ;
+    dcterms:description "One survival check per activity, conducted no earlier than twelve months after the planting date. The check records the survival check date, the count of surviving trees, and at least one geotagged photograph per planting site whose coordinates fall on the site. Enforced by the monitoring report data requirement (dataRequirements/monitoring-report-shapes.ttl)."@en ;
+    meth:partOfMethodology tpts-m:tpts-m001 .

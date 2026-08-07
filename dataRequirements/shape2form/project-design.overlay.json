@@ -1,0 +1,52 @@
+{
+  "https://independentimpact.org/standards/tpts/shape2form/ProjectDesignUiShape|https://independentimpact.org/ns/vocab/title": {
+    "label": "Project title",
+    "order": 1
+  },
+  "https://independentimpact.org/standards/tpts/shape2form/ProjectDesignUiShape|https://independentimpact.org/standards/tpts/appliesMethodology": {
+    "label": "Applied methodology",
+    "help": "TPTS-M001 (direct count of surviving trees with geotagged photo evidence) is currently the only approved methodology.",
+    "order": 2,
+    "widget": "https://shape2form.dev/vocab/ui#radio"
+  },
+  "https://independentimpact.org/standards/tpts/shape2form/ProjectDesignUiShape|https://independentimpact.org/standards/tpts/treeSpecies": {
+    "label": "Tree species",
+    "order": 3
+  },
+  "https://independentimpact.org/standards/tpts/shape2form/ProjectDesignUiShape|https://independentimpact.org/standards/tpts/treesPlanted": {
+    "label": "Number of trees to plant",
+    "order": 4
+  },
+  "https://independentimpact.org/standards/tpts/shape2form/ProjectDesignUiShape|https://independentimpact.org/standards/tpts/plantingDate": {
+    "label": "Planting date",
+    "order": 5
+  },
+  "https://independentimpact.org/standards/tpts/shape2form/ProjectDesignUiShape|https://independentimpact.org/standards/tpts/plantingSite": {
+    "label": "Planting site",
+    "order": 6,
+    "widget": "https://shape2form.dev/vocab/ui#subform"
+  },
+  "https://independentimpact.org/standards/tpts/shape2form/PlantingSiteUiShape|https://independentimpact.org/standards/tpts/siteAreaHectares": {
+    "label": "Site area (hectares)",
+    "order": 1
+  },
+  "https://independentimpact.org/standards/tpts/shape2form/PlantingSiteUiShape|https://independentimpact.org/standards/tpts/priorLandCover": {
+    "label": "Prior land cover",
+    "help": "TPTS-M001 applies only to non-forest prior land cover (grassland, cropland, or degraded land).",
+    "order": 2,
+    "widget": "https://shape2form.dev/vocab/ui#radio"
+  },
+  "https://independentimpact.org/standards/tpts/shape2form/PlantingSiteUiShape|https://independentimpact.org/standards/tpts/sitePhotoCid": {
+    "label": "Site photo (content ID)",
+    "help": "Upload a geotagged photograph of the site; paste its content address (CID) here.",
+    "order": 3
+  },
+  "https://independentimpact.org/standards/tpts/shape2form/PlantingSiteUiShape|https://independentimpact.org/standards/tpts/photoLatitude": {
+    "label": "Photo latitude",
+    "order": 4
+  },
+  "https://independentimpact.org/standards/tpts/shape2form/PlantingSiteUiShape|https://independentimpact.org/standards/tpts/photoLongitude": {
+    "label": "Photo longitude",
+    "order": 5
+  }
+}

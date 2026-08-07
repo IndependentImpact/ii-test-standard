@@ -1,0 +1,92 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix sh:      <http://www.w3.org/ns/shacl#> .
+@prefix tpts:    <https://independentimpact.org/standards/tpts/> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+
+tpts:MonitoringReportShapes a owl:Ontology ;
+    dcterms:title "Tree Planting Test Standard — Monitoring Report SHACL Shapes"@en ;
+    dcterms:description "The canonical data requirement for a TPTS monitoring report: the survival check results a project developer must supply before verification. Includes the standard's cross-property constraints (planting date before survival check date; surviving trees at most planted trees) and the twelve-month monitoring rule, which SHACL core cannot express and is therefore a SPARQL constraint — the two-flavour completion checking that the workflow engine must support."@en ;
+    dcterms:issued "2026-08-07"^^xsd:date ;
+    owl:imports <https://independentimpact.org/standards/tpts/> ;
+    owl:imports tpts:ProjectDesignShapes .
+
+tpts:MonitoringReportShape a sh:NodeShape ;
+    sh:targetClass tpts:TreePlantingActivity ;
+    sh:property [
+        sh:path tpts:survivalCheckDate ;
+        sh:datatype xsd:date ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "A monitoring report must state exactly one survival check date."@en
+    ] ;
+    sh:property [
+        sh:path tpts:plantingDate ;
+        sh:lessThan tpts:survivalCheckDate ;
+        sh:message "The planting date must precede the survival check date."@en
+    ] ;
+    sh:property [
+        sh:path tpts:treesSurviving ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:lessThanOrEquals tpts:treesPlanted ;
+        sh:message "A monitoring report must state the number of surviving trees (at least 0, at most the number planted)."@en
+    ] ;
+    sh:property [
+        sh:path tpts:survivalRate ;
+        sh:datatype xsd:decimal ;
+        sh:minInclusive 0 ;
+        sh:maxInclusive 1 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "A monitoring report must state the survival rate as a fraction between 0 and 1."@en
+    ] ;
+    sh:property [
+        sh:path tpts:plantingSite ;
+        sh:class tpts:PlantingSite ;
+        sh:node tpts:MonitoredSiteShape ;
+        sh:minCount 1 ;
+        sh:message "A monitoring report must include the monitored planting site with fresh photographic evidence."@en
+    ] ;
+    # The twelve-month rule: SHACL core has no date arithmetic, so this is a
+    # SPARQL constraint. Its counterpart at workflow level is the Fluree smart
+    # function check in dataRequirements/process-graphs/.
+    sh:sparql [
+        sh:message "The survival check must take place no earlier than twelve months after the planting date."@en ;
+        sh:select """
+            PREFIX tpts: <https://independentimpact.org/standards/tpts/>
+            PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+            SELECT $this WHERE {
+                $this tpts:plantingDate ?planted ;
+                      tpts:survivalCheckDate ?checked .
+                FILTER (?checked < (?planted + "P12M"^^xsd:yearMonthDuration))
+            }
+        """
+    ] .
+
+tpts:MonitoredSiteShape a sh:NodeShape ;
+    sh:property [
+        sh:path tpts:sitePhotoCid ;
+        sh:datatype xsd:string ;
+        sh:pattern "^\\S+$" ;
+        sh:minCount 1 ;
+        sh:message "The monitored site must carry at least one content-addressed geotagged photograph taken at the survival check."@en
+    ] ;
+    sh:property [
+        sh:path tpts:photoLatitude ;
+        sh:datatype xsd:decimal ;
+        sh:minInclusive -90 ;
+        sh:maxInclusive 90 ;
+        sh:minCount 1 ;
+        sh:message "The survival check photograph must carry a latitude between -90 and 90 decimal degrees."@en
+    ] ;
+    sh:property [
+        sh:path tpts:photoLongitude ;
+        sh:datatype xsd:decimal ;
+        sh:minInclusive -180 ;
+        sh:maxInclusive 180 ;
+        sh:minCount 1 ;
+        sh:message "The survival check photograph must carry a longitude between -180 and 180 decimal degrees."@en
+    ] .

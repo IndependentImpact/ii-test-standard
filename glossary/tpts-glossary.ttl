@@ -1,0 +1,104 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix tpts:    <https://independentimpact.org/standards/tpts/> .
+@prefix tpts-cs: <https://independentimpact.org/standards/tpts/concepts/> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+
+# ---------------------------------------------------------------------------
+# Ontology header
+# ---------------------------------------------------------------------------
+
+tpts-cs: a owl:Ontology ;
+    dcterms:title "Tree Planting Test Standard — Glossary and Concept Schemes"@en ;
+    dcterms:description "SKOS concept schemes of the Tree Planting Test Standard: the glossary of the standard's terms including its covered activity type, the land cover vocabulary used by the methodology's applicability condition, and the approval status vocabulary for registers."@en ;
+    dcterms:issued "2026-08-07"^^xsd:date ;
+    owl:imports <https://independentimpact.org/standards/tpts/> .
+
+# ---------------------------------------------------------------------------
+# Glossary scheme — the standard's terms and covered activity types
+# ---------------------------------------------------------------------------
+
+tpts-cs:Glossary a skos:ConceptScheme ;
+    skos:prefLabel "TPTS Glossary"@en ;
+    skos:definition "The formally defined terms of the Tree Planting Test Standard, including the identification of the activity types the standard covers (Protocol 05-a, impact standard requirement 2)."@en ;
+    skos:hasTopConcept tpts-cs:tree-planting , tpts-cs:planting-site , tpts-cs:survival-check .
+
+tpts-cs:tree-planting a skos:Concept ;
+    skos:prefLabel "Tree planting"@en ;
+    skos:definition "The activity of planting trees at a planting site with the intention that they survive. The single activity type covered by TPTS; instances are typed tpts:TreePlantingActivity."@en ;
+    skos:inScheme tpts-cs:Glossary ;
+    skos:topConceptOf tpts-cs:Glossary .
+
+tpts-cs:planting-site a skos:Concept ;
+    skos:prefLabel "Planting site"@en ;
+    skos:definition "A contiguous parcel of land on which trees are planted, described by its area, prior land cover, and a geotagged photograph."@en ;
+    skos:inScheme tpts-cs:Glossary ;
+    skos:topConceptOf tpts-cs:Glossary .
+
+tpts-cs:survival-check a skos:Concept ;
+    skos:prefLabel "Survival check"@en ;
+    skos:definition "A count of planted trees found alive, conducted no earlier than twelve months after the planting date, evidenced by a geotagged photograph per site."@en ;
+    skos:inScheme tpts-cs:Glossary ;
+    skos:topConceptOf tpts-cs:Glossary .
+
+# ---------------------------------------------------------------------------
+# Land cover scheme — referenced by tpts:priorLandCover and the
+# methodology's semantic applicability condition
+# ---------------------------------------------------------------------------
+
+tpts-cs:LandCover a skos:ConceptScheme ;
+    skos:prefLabel "TPTS Land Cover"@en ;
+    skos:definition "Controlled vocabulary of prior land cover classes for planting sites. The approved methodology is applicable only to non-forest prior land cover."@en ;
+    skos:hasTopConcept tpts-cs:forest , tpts-cs:grassland , tpts-cs:cropland , tpts-cs:degraded-land .
+
+tpts-cs:forest a skos:Concept ;
+    skos:prefLabel "Forest"@en ;
+    skos:definition "Land already carrying forest cover. Planting on forest land is outside the applicability of the approved methodology."@en ;
+    skos:inScheme tpts-cs:LandCover ;
+    skos:topConceptOf tpts-cs:LandCover .
+
+tpts-cs:grassland a skos:Concept ;
+    skos:prefLabel "Grassland"@en ;
+    skos:definition "Land predominantly covered by grasses without significant tree cover."@en ;
+    skos:inScheme tpts-cs:LandCover ;
+    skos:topConceptOf tpts-cs:LandCover .
+
+tpts-cs:cropland a skos:Concept ;
+    skos:prefLabel "Cropland"@en ;
+    skos:definition "Land under agricultural cultivation."@en ;
+    skos:inScheme tpts-cs:LandCover ;
+    skos:topConceptOf tpts-cs:LandCover .
+
+tpts-cs:degraded-land a skos:Concept ;
+    skos:prefLabel "Degraded land"@en ;
+    skos:definition "Land with reduced ecological function due to erosion, overgrazing, mining or similar disturbance."@en ;
+    skos:inScheme tpts-cs:LandCover ;
+    skos:topConceptOf tpts-cs:LandCover .
+
+# ---------------------------------------------------------------------------
+# Approval status scheme — referenced by tpts:approvalStatus in registers
+# ---------------------------------------------------------------------------
+
+tpts-cs:ApprovalStatus a skos:ConceptScheme ;
+    skos:prefLabel "TPTS Approval Status"@en ;
+    skos:definition "Controlled vocabulary of approval statuses for indicators, methodologies and instruments registered under TPTS."@en ;
+    skos:hasTopConcept tpts-cs:approved , tpts-cs:provisional , tpts-cs:withdrawn .
+
+tpts-cs:approved a skos:Concept ;
+    skos:prefLabel "Approved"@en ;
+    skos:definition "The item is approved for use under TPTS."@en ;
+    skos:inScheme tpts-cs:ApprovalStatus ;
+    skos:topConceptOf tpts-cs:ApprovalStatus .
+
+tpts-cs:provisional a skos:Concept ;
+    skos:prefLabel "Provisional"@en ;
+    skos:definition "The item may be used under TPTS pending full approval."@en ;
+    skos:inScheme tpts-cs:ApprovalStatus ;
+    skos:topConceptOf tpts-cs:ApprovalStatus .
+
+tpts-cs:withdrawn a skos:Concept ;
+    skos:prefLabel "Withdrawn"@en ;
+    skos:definition "The item is no longer approved for use under TPTS."@en ;
+    skos:inScheme tpts-cs:ApprovalStatus ;
+    skos:topConceptOf tpts-cs:ApprovalStatus .

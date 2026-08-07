@@ -1,0 +1,31 @@
+@prefix dcat:    <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix schema:  <https://schema.org/> .
+@prefix tpts:    <https://independentimpact.org/standards/tpts/> .
+@prefix vann:    <http://purl.org/vocab/vann/> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+
+# DCAT catalog entry for the Tree Planting Test Standard, in the form the
+# ii-namespace platform catalog expects (DCAT + VANN, per-version
+# distributions). Entries without a dcat:distribution are not loadable; the
+# distribution below points at the release package in this repository and is
+# replaced by an ipfs:// CID when the release is pinned.
+
+tpts:catalog-entry a dcat:Dataset ;
+    dcterms:title "Tree Planting Test Standard (TPTS)"@en ;
+    dcterms:description "A structurally complete, deliberately minimal impact-accounting standard used as a development and demonstration fixture for the Independent Impact platform. Not a real standard: no claim issued under it has meaning outside testing."@en ;
+    dcterms:publisher <https://independentimpact.org/> ;
+    dcterms:type "impact-accounting-standard" ;
+    dcterms:accessRights "public" ;
+    schema:creativeWorkStatus "prototype" ;
+    vann:preferredNamespacePrefix "tpts" ;
+    vann:preferredNamespaceUri "https://independentimpact.org/standards/tpts/" ;
+    dcterms:issued "2026-08-07"^^xsd:date ;
+    dcat:distribution [
+        a dcat:Distribution ;
+        dcterms:title "TPTS release 0.1.0"@en ;
+        dcterms:hasVersion "0.1.0" ;
+        dcterms:format "application/ld+json" ;
+        dcat:downloadURL <https://github.com/IndependentImpact/ii-test-standard/blob/main/dataRequirements/releases/0.1.0/release-manifest.jsonld> ;
+        dcterms:description "Release manifest enumerating every artifact of the standard with its role and load order. The downloadURL becomes an ipfs:// CID when the release is pinned; CIDs are authoritative, HTTPS URLs are human conveniences."@en
+    ] .

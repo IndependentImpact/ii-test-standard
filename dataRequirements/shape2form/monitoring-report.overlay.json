@@ -1,0 +1,34 @@
+{
+  "https://independentimpact.org/standards/tpts/shape2form/MonitoringReportUiShape|https://independentimpact.org/standards/tpts/survivalCheckDate": {
+    "label": "Survival check date",
+    "help": "Must be at least twelve months after the planting date.",
+    "order": 1
+  },
+  "https://independentimpact.org/standards/tpts/shape2form/MonitoringReportUiShape|https://independentimpact.org/standards/tpts/treesSurviving": {
+    "label": "Trees surviving",
+    "order": 2
+  },
+  "https://independentimpact.org/standards/tpts/shape2form/MonitoringReportUiShape|https://independentimpact.org/standards/tpts/survivalRate": {
+    "label": "Survival rate (0–1)",
+    "help": "Surviving trees divided by planted trees.",
+    "order": 3
+  },
+  "https://independentimpact.org/standards/tpts/shape2form/MonitoringReportUiShape|https://independentimpact.org/standards/tpts/plantingSite": {
+    "label": "Monitored site evidence",
+    "order": 4,
+    "widget": "https://shape2form.dev/vocab/ui#subform"
+  },
+  "https://independentimpact.org/standards/tpts/shape2form/MonitoredSiteUiShape|https://independentimpact.org/standards/tpts/sitePhotoCid": {
+    "label": "Survival check photo (content ID)",
+    "help": "Geotagged photograph taken at the survival check; paste its content address (CID).",
+    "order": 1
+  },
+  "https://independentimpact.org/standards/tpts/shape2form/MonitoredSiteUiShape|https://independentimpact.org/standards/tpts/photoLatitude": {
+    "label": "Photo latitude",
+    "order": 2
+  },
+  "https://independentimpact.org/standards/tpts/shape2form/MonitoredSiteUiShape|https://independentimpact.org/standards/tpts/photoLongitude": {
+    "label": "Photo longitude",
+    "order": 3
+  }
+}

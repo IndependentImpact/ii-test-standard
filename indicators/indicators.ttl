@@ -1,0 +1,43 @@
+@prefix dcterms:  <http://purl.org/dc/terms/> .
+@prefix ind:      <http://independentimpact.org/indicator-owl/> .
+@prefix owl:      <http://www.w3.org/2002/07/owl#> .
+@prefix skos:     <http://www.w3.org/2004/02/skos/core#> .
+@prefix tpts:     <https://independentimpact.org/standards/tpts/> .
+@prefix tpts-cs:  <https://independentimpact.org/standards/tpts/concepts/> .
+@prefix tpts-ind: <https://independentimpact.org/standards/tpts/indicators/> .
+@prefix unit:     <http://qudt.org/vocab/unit/> .
+@prefix xsd:      <http://www.w3.org/2001/XMLSchema#> .
+
+# ---------------------------------------------------------------------------
+# Ontology header
+# ---------------------------------------------------------------------------
+
+tpts-ind: a owl:Ontology ;
+    dcterms:title "Tree Planting Test Standard — Approved Indicators"@en ;
+    dcterms:description "Approved indicator definitions of the Tree Planting Test Standard. Indicators are typed as ind:IndicatorDefinition (Indicator Ontology) and as skos:Concept for catalogue use. The Indicator Ontology namespace is a declared platform assumption (docs/platform-assumptions.md, entry 5)."@en ;
+    dcterms:issued "2026-08-07"^^xsd:date ;
+    owl:imports <http://independentimpact.org/indicator-owl/> .
+
+# ---------------------------------------------------------------------------
+# Indicator concept scheme
+# ---------------------------------------------------------------------------
+
+tpts-cs:Indicators a skos:ConceptScheme ;
+    skos:prefLabel "TPTS Indicators"@en ;
+    skos:definition "Controlled vocabulary of approved indicator definitions under the Tree Planting Test Standard."@en ;
+    skos:hasTopConcept tpts-ind:trees-surviving-12m .
+
+# ---------------------------------------------------------------------------
+# Indicator definitions
+# ---------------------------------------------------------------------------
+
+tpts-ind:trees-surviving-12m a ind:IndicatorDefinition, skos:Concept ;
+    skos:prefLabel "Trees surviving twelve months after planting (count)"@en ;
+    skos:altLabel "surviving trees"@en ;
+    skos:definition "The number of planted trees found alive at a survival check conducted no earlier than twelve months after the planting date."@en ;
+    ind:hasIndicatorStage ind:ImpactIndicator ;
+    ind:hasUnit unit:NUM ;
+    tpts:approvalStatus tpts-cs:approved ;
+    dcterms:description "The single approved indicator of the Tree Planting Test Standard. Reported per tree planting activity in the monitoring report as tpts:treesSurviving, with tpts:survivalRate as the derived companion value."@en ;
+    skos:inScheme tpts-cs:Indicators ;
+    skos:topConceptOf tpts-cs:Indicators .
