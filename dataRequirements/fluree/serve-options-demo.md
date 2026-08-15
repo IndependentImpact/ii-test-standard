@@ -31,14 +31,22 @@ shape2form lint; this doc runs it live.
    ```sh
    FLUREE_URL=http://localhost:8090 \
    shape2form serve-options --port 8095 \
-     --fluree-ledger ccts/demo \
+     --ledger ccts/demo \
      --options dataRequirements/shape2form/contribution-design.overlay.json \
      dataRequirements/fluree/option-sources.ttl
    ```
 
-4. Compile and render the contribution design form (the shape2form
-   `examples/nias-demo` React harness applies unchanged — point its
-   `createHttpOptionProvider` at `http://localhost:8095`).
+4. Render the contribution design form: shape2form's `examples/ccts-demo`
+   is CCTS-native (it ships these bundles compiled) — run
+   `VITE_USE_FLUREE=1 npm run dev -w ccts-demo` there and its Vite proxy
+   forwards `/api/options` to serve-options on port 8095; nothing needs
+   repointing.
+
+> Turnkey variant: the shape2form repo's `scripts/fluree-up.sh` +
+> `scripts/fluree-seed.sh` stand up Fluree and seed *slim demo registers*
+> (IRI + prefLabel + cascade edges only) into `independent-impact/ccts`.
+> The recipe above instead loads the standard's real TTLs per
+> `bootstrap-order.md` — same cascade, richer graph.
 
 ## What to demo
 
