@@ -145,7 +145,7 @@ registers; recorded in `platform-assumptions.md` and as an ii-namespace issue.
 
 1. Load CCTS into a local Fluree per `dataRequirements/fluree/bootstrap-order.md`;
    wire shape2form's `serve-options` at the methodology/knowledge-domain
-   registers (the shape2form `examples/nias-demo` pattern applies unchanged).
+   registers (the shape2form `examples/ccts-demo` pattern applies unchanged).
 2. Use CCTS as the fixture for ii-backend P1 (semantic-artifact catalog
    bootstrap) and P2/P3 (workflow engine slice: SHACL checks + the one FSF).
 3. Register CCTS in the ii-namespace catalog once the catalog-ownership
