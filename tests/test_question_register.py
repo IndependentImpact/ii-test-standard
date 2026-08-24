@@ -20,7 +20,7 @@ BUNDLES = sorted(
 
 class QuestionRegisterTest(unittest.TestCase):
     def load_register(self):
-        return json.loads(REGISTER.read_text())
+        return json.loads(REGISTER.read_text(encoding="utf-8"))
 
     def questions(self):
         return [
