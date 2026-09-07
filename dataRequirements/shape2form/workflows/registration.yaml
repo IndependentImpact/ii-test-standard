@@ -11,11 +11,11 @@ canonical_shape_sources:
   - dataRequirements/contribution-design-shapes.ttl
   - dataRequirements/artifact-identity-contract-shapes.ttl
 steps:
-  - id: contributionDesign
+  - id: ccts-wf:reg-s1
     label: Contribution Design
     form: ContributionDesignUiShape
     bundle: dataRequirements/shape2form/contribution-design-ui-shapes.ttl
-  - id: activityDetail
+  - id: ccts-wf:reg-s2
     label: Activity Detail
     selected_by: https://independentimpact.org/standards/ccts/activityType
     forms:
