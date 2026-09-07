@@ -48,7 +48,7 @@ class ReleaseManifestTest(unittest.TestCase):
             rel
             for pattern in ("*.ttl", "*.jsonld")
             for path in REPO_ROOT.rglob(pattern)
-            if not (rel := str(path.relative_to(REPO_ROOT))).startswith(
+            if not (rel := path.relative_to(REPO_ROOT).as_posix()).startswith(
                 EXCLUDED_PREFIXES
             )
         }

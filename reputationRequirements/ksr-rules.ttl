@@ -139,6 +139,22 @@ ccts-rr:rule-validation-review-local-area a ccts:KsrRule ;
     ccts:ksrGainedOnAcceptance 3 ;
     ccts:ksrLostOnRejection 2 .
 
+ccts-rr:rule-validation-review-field-verification a ccts:KsrRule ;
+    rdfs:label "Take a validation review seat (field verification)"@en ;
+    ccts:forAction "validation-review" ;
+    ccts:inKnowledgeDomain ccts-kd:field-verification ;
+    ccts:ksrRequired 10 ;
+    ccts:ksrGainedOnAcceptance 3 ;
+    ccts:ksrLostOnRejection 2 .
+
+ccts-rr:rule-verification-review-tree-planting a ccts:KsrRule ;
+    rdfs:label "Take a verification review seat (tree planting practice)"@en ;
+    ccts:forAction "verification-review" ;
+    ccts:inKnowledgeDomain ccts-kd:tree-planting-practice ;
+    ccts:ksrRequired 10 ;
+    ccts:ksrGainedOnAcceptance 3 ;
+    ccts:ksrLostOnRejection 2 .
+
 ccts-rr:rule-verification-review a ccts:KsrRule ;
     rdfs:label "Take a verification review seat (field verification)"@en ;
     ccts:forAction "verification-review" ;

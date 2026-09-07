@@ -119,7 +119,7 @@ def main():
     register = build_register()
     rendered = json.dumps(register, indent=2, ensure_ascii=False, sort_keys=False)
     if "--check" in sys.argv:
-        current = OUTPUT.read_text() if OUTPUT.exists() else ""
+        current = OUTPUT.read_text(encoding="utf-8") if OUTPUT.exists() else ""
         if current.strip() != rendered.strip():
             print(
                 "question register is stale: rerun tooling/generate_question_register.py",
@@ -129,7 +129,7 @@ def main():
         print("question register is up to date")
         return 0
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
-    OUTPUT.write_text(rendered + "\n")
+    OUTPUT.write_text(rendered + "\n", encoding="utf-8", newline="\n")
     print(f"wrote {OUTPUT.relative_to(REPO_ROOT)} ({len(register['@graph'])} nodes)")
     return 0
 

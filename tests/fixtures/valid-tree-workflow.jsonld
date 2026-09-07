@@ -1,0 +1,319 @@
+{
+  "@context": {
+    "@version": 1.1,
+    "aiao": "https://w3id.org/aiao/",
+    "claim": "https://w3id.org/claimont/",
+    "ccts": "https://independentimpact.org/standards/ccts/",
+    "ccts-cs": "https://independentimpact.org/standards/ccts/concepts/",
+    "ccts-ind": "https://independentimpact.org/standards/ccts/indicators/",
+    "ccts-kd": "https://independentimpact.org/standards/ccts/knowledgeDomains/",
+    "ccts-m": "https://independentimpact.org/standards/ccts/methodologies/",
+    "ccts-wf": "https://independentimpact.org/standards/ccts/workflows/",
+    "data": "https://jellyfiiish.xyz/ns/",
+    "fixture": "https://independentimpact.org/standards/ccts/test-fixture/",
+    "iiplat": "https://independentimpact.org/ns/vocab/",
+    "xsd": "http://www.w3.org/2001/XMLSchema#"
+  },
+  "@graph": [
+    {
+      "@id": "fixture:tree-workflow-scenario",
+      "@type": "fixture:WorkflowScenario",
+      "fixture:activity": {
+        "@id": "fixture:tree-activity-1"
+      },
+      "fixture:reviewer": {
+        "@id": "fixture:tree-reviewer-1"
+      },
+      "fixture:contributionDesignArtifact": {
+        "@id": "fixture:tree-design-v1"
+      },
+      "fixture:monitoringReportArtifact": {
+        "@id": "fixture:tree-monitoring-v1"
+      },
+      "fixture:validationReviews": [
+        {
+          "@id": "fixture:tree-validation-review-1"
+        },
+        {
+          "@id": "fixture:tree-validation-review-2"
+        }
+      ],
+      "fixture:verificationReviews": [
+        {
+          "@id": "fixture:tree-verification-review-1"
+        },
+        {
+          "@id": "fixture:tree-verification-review-2"
+        }
+      ],
+      "fixture:impactClaim": {
+        "@id": "fixture:tree-impact-claim-1"
+      },
+      "fixture:expectsTrue": [
+        {
+          "@id": "ccts-wf:check-activity-initialised"
+        },
+        {
+          "@id": "ccts-wf:check-reviewer-domains-match-methodology"
+        },
+        {
+          "@id": "ccts-wf:check-latest-validation-review-approved"
+        },
+        {
+          "@id": "ccts-wf:check-activity-registered"
+        },
+        {
+          "@id": "ccts-wf:check-latest-verification-review-approved"
+        },
+        {
+          "@id": "ccts-wf:check-impact-claim-issued"
+        }
+      ]
+    },
+    {
+      "@id": "fixture:tree-activity-1",
+      "@type": "ccts:TreePlantingActivity",
+      "ccts:treeSpecies": "Salix mucronata",
+      "iiplat:title": "Willow planting at the school grounds",
+      "ccts:activityType": {
+        "@id": "ccts-cs:tree-planting"
+      },
+      "ccts:targetsIndicator": {
+        "@id": "ccts-ind:trees-surviving-12m"
+      },
+      "ccts:appliesMethodology": {
+        "@id": "ccts-m:ccts-m001"
+      },
+      "fixture:entityStatus": "REGISTERED",
+      "ccts:treesPlanted": 100,
+      "ccts:plantingDate": {
+        "@value": "2025-01-15",
+        "@type": "xsd:date"
+      },
+      "ccts:survivalCheckDate": {
+        "@value": "2026-02-01",
+        "@type": "xsd:date"
+      },
+      "ccts:treesSurviving": 80,
+      "ccts:survivalRate": {
+        "@value": "0.8",
+        "@type": "xsd:decimal"
+      },
+      "ccts:site": {
+        "@id": "fixture:tree-site-1"
+      }
+    },
+    {
+      "@id": "fixture:tree-site-1",
+      "@type": "ccts:PlantingSite",
+      "ccts:sitePhotoCid": "bafy-tree-monitoring-photo",
+      "ccts:priorLandCover": {
+        "@id": "ccts-cs:grassland"
+      },
+      "ccts:photoLatitude": {
+        "@value": "-25.7461",
+        "@type": "xsd:decimal"
+      },
+      "ccts:photoLongitude": {
+        "@value": "28.1881",
+        "@type": "xsd:decimal"
+      },
+      "ccts:siteAreaHectares": {
+        "@value": "2.5",
+        "@type": "xsd:decimal"
+      }
+    },
+    {
+      "@id": "fixture:tree-developer-1",
+      "@type": "aiao:Agent"
+    },
+    {
+      "@id": "fixture:tree-reviewer-1",
+      "@type": "aiao:Agent",
+      "fixture:ksrScores": [
+        {
+          "@id": "fixture:tree-reviewer-tree-practice-score"
+        },
+        {
+          "@id": "fixture:tree-reviewer-field-verification-score"
+        }
+      ]
+    },
+    {
+      "@id": "fixture:tree-reviewer-tree-practice-score",
+      "@type": "fixture:KsrScore",
+      "fixture:reviewer": {
+        "@id": "fixture:tree-reviewer-1"
+      },
+      "fixture:knowledgeDomain": {
+        "@id": "ccts-kd:tree-planting-practice"
+      },
+      "fixture:score": 25
+    },
+    {
+      "@id": "fixture:tree-reviewer-field-verification-score",
+      "@type": "fixture:KsrScore",
+      "fixture:reviewer": {
+        "@id": "fixture:tree-reviewer-1"
+      },
+      "fixture:knowledgeDomain": {
+        "@id": "ccts-kd:field-verification"
+      },
+      "fixture:score": 25
+    },
+    {
+      "@id": "fixture:tree-design-v1",
+      "@type": [
+        "data:Document",
+        "fixture:SubmittedArtifact"
+      ],
+      "ccts:artifactContentCid": "bafy-tree-design-v1",
+      "ccts:artifactAuthor": {
+        "@id": "fixture:tree-developer-1"
+      },
+      "iiplat:workflowSubject": {
+        "@id": "fixture:tree-activity-1"
+      },
+      "ccts:submissionTopicId": "0.0.41001",
+      "ccts:submissionConsensusTimestamp": {
+        "@value": "2025-01-10T08:00:00Z",
+        "@type": "xsd:dateTimeStamp"
+      }
+    },
+    {
+      "@id": "fixture:tree-monitoring-v1",
+      "@type": [
+        "data:Document",
+        "fixture:SubmittedArtifact"
+      ],
+      "ccts:artifactContentCid": "bafy-tree-monitoring-v1",
+      "ccts:artifactAuthor": {
+        "@id": "fixture:tree-developer-1"
+      },
+      "iiplat:workflowSubject": {
+        "@id": "fixture:tree-activity-1"
+      },
+      "ccts:submissionTopicId": "0.0.41002",
+      "ccts:submissionConsensusTimestamp": {
+        "@value": "2026-02-01T09:00:00Z",
+        "@type": "xsd:dateTimeStamp"
+      }
+    },
+    {
+      "@id": "fixture:tree-validation-review-1",
+      "@type": [
+        "data:Document",
+        "fixture:ReviewedArtifact"
+      ],
+      "ccts:artifactContentCid": "bafy-tree-validation-review-1",
+      "ccts:artifactAuthor": {
+        "@id": "fixture:tree-reviewer-1"
+      },
+      "iiplat:workflowSubject": {
+        "@id": "fixture:tree-activity-1"
+      },
+      "ccts:submissionTopicId": "0.0.41003",
+      "ccts:submissionConsensusTimestamp": {
+        "@value": "2025-01-11T08:00:00Z",
+        "@type": "xsd:dateTimeStamp"
+      },
+      "ccts:reviewedArtifactContentCid": "bafy-tree-design-v1",
+      "ccts:reviewOutcome": {
+        "@id": "ccts-cs:review-rejected"
+      },
+      "fixture:reviewMandate": {
+        "@id": "ccts-cs:validation"
+      },
+      "fixture:reviewSequence": 1
+    },
+    {
+      "@id": "fixture:tree-validation-review-2",
+      "@type": [
+        "data:Document",
+        "fixture:ReviewedArtifact"
+      ],
+      "ccts:artifactContentCid": "bafy-tree-validation-review-2",
+      "ccts:artifactAuthor": {
+        "@id": "fixture:tree-reviewer-1"
+      },
+      "iiplat:workflowSubject": {
+        "@id": "fixture:tree-activity-1"
+      },
+      "ccts:submissionTopicId": "0.0.41004",
+      "ccts:submissionConsensusTimestamp": {
+        "@value": "2025-01-12T08:00:00Z",
+        "@type": "xsd:dateTimeStamp"
+      },
+      "ccts:reviewedArtifactContentCid": "bafy-tree-design-v1",
+      "ccts:reviewOutcome": {
+        "@id": "ccts-cs:review-approved"
+      },
+      "fixture:reviewMandate": {
+        "@id": "ccts-cs:validation"
+      },
+      "fixture:reviewSequence": 2
+    },
+    {
+      "@id": "fixture:tree-verification-review-1",
+      "@type": [
+        "data:Document",
+        "fixture:ReviewedArtifact"
+      ],
+      "ccts:artifactContentCid": "bafy-tree-verification-review-1",
+      "ccts:artifactAuthor": {
+        "@id": "fixture:tree-reviewer-1"
+      },
+      "iiplat:workflowSubject": {
+        "@id": "fixture:tree-activity-1"
+      },
+      "ccts:submissionTopicId": "0.0.41005",
+      "ccts:submissionConsensusTimestamp": {
+        "@value": "2026-02-02T08:00:00Z",
+        "@type": "xsd:dateTimeStamp"
+      },
+      "ccts:reviewedArtifactContentCid": "bafy-tree-monitoring-v1",
+      "ccts:reviewOutcome": {
+        "@id": "ccts-cs:review-rejected"
+      },
+      "fixture:reviewMandate": {
+        "@id": "ccts-cs:verification"
+      },
+      "fixture:reviewSequence": 1
+    },
+    {
+      "@id": "fixture:tree-verification-review-2",
+      "@type": [
+        "data:Document",
+        "fixture:ReviewedArtifact"
+      ],
+      "ccts:artifactContentCid": "bafy-tree-verification-review-2",
+      "ccts:artifactAuthor": {
+        "@id": "fixture:tree-reviewer-1"
+      },
+      "iiplat:workflowSubject": {
+        "@id": "fixture:tree-activity-1"
+      },
+      "ccts:submissionTopicId": "0.0.41006",
+      "ccts:submissionConsensusTimestamp": {
+        "@value": "2026-02-03T08:00:00Z",
+        "@type": "xsd:dateTimeStamp"
+      },
+      "ccts:reviewedArtifactContentCid": "bafy-tree-monitoring-v1",
+      "ccts:reviewOutcome": {
+        "@id": "ccts-cs:review-approved"
+      },
+      "fixture:reviewMandate": {
+        "@id": "ccts-cs:verification"
+      },
+      "fixture:reviewSequence": 2
+    },
+    {
+      "@id": "fixture:tree-impact-claim-1",
+      "@type": "claim:Claim",
+      "fixture:forActivity": {
+        "@id": "fixture:tree-activity-1"
+      },
+      "fixture:forMonitoringReportCid": "bafy-tree-monitoring-v1"
+    }
+  ]
+}

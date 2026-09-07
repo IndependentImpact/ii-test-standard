@@ -140,7 +140,9 @@ ccts-vvr:validate-project-design a ccts:ReviewRequirement ;
     ccts:seatPolicy ccts-cs:open-ksr-qualified ;
     ccts:minimumReviewers 1 ;
     ccts:knowledgeDomainsFromAppliedMethodology true ;
-    ccts:governedByKsrRule ccts-rr:rule-validation-review , ccts-rr:rule-validation-review-local-area .
+    ccts:governedByKsrRule ccts-rr:rule-validation-review ,
+        ccts-rr:rule-validation-review-local-area ,
+        ccts-rr:rule-validation-review-field-verification .
 
 ccts-vvr:verify-monitoring-report a ccts:ReviewRequirement ;
     rdfs:label "Verification of the monitoring report"@en ;
@@ -150,4 +152,6 @@ ccts-vvr:verify-monitoring-report a ccts:ReviewRequirement ;
     ccts:seatPolicy ccts-cs:open-ksr-qualified ;
     ccts:minimumReviewers 1 ;
     ccts:knowledgeDomainsFromAppliedMethodology true ;
-    ccts:governedByKsrRule ccts-rr:rule-verification-review , ccts-rr:rule-verification-review-local-area .
+    ccts:governedByKsrRule ccts-rr:rule-verification-review ,
+        ccts-rr:rule-verification-review-local-area ,
+        ccts-rr:rule-verification-review-tree-planting .
