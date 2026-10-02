@@ -44,6 +44,7 @@ ccts-ui:TreePlantingMonitoringUiShape-site a sh:PropertyShape ;
     sh:path ccts:site ;
     sh:node ccts-ui:MonitoredPlantingSiteUiShape ;
     sh:minCount 1 ;
+    sh:maxCount 1 ;
     sh:description "The monitored planting site with fresh photographic evidence from the survival check."@en .
 
 ccts-ui:MonitoredPlantingSiteUiShape a sh:NodeShape ;
