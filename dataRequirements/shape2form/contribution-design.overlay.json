@@ -39,8 +39,9 @@
     "widget": "https://shape2form.dev/vocab/ui#subform"
   },
   "https://independentimpact.org/standards/ccts/shape2form/SiteUiShape|https://independentimpact.org/standards/ccts/sitePhotoCid": {
-    "label": "Site photo (content ID)",
-    "help": "Upload a geotagged photograph of the site; paste its content address (CID) here.",
+    "widget": "https://shape2form.dev/vocab/ui#imageCapture",
+    "label": "Site photo",
+    "help": "Take or choose a geotagged photograph of the site.",
     "order": 1
   },
   "https://independentimpact.org/standards/ccts/shape2form/SiteUiShape|https://independentimpact.org/standards/ccts/photoLatitude": {

@@ -19,8 +19,9 @@
     "widget": "https://shape2form.dev/vocab/ui#subform"
   },
   "https://independentimpact.org/standards/ccts/shape2form/MonitoredPlantingSiteUiShape|https://independentimpact.org/standards/ccts/sitePhotoCid": {
-    "label": "Survival check photo (content ID)",
-    "help": "Geotagged photograph taken at the survival check; paste its content address (CID).",
+    "widget": "https://shape2form.dev/vocab/ui#imageCapture",
+    "label": "Survival check photo",
+    "help": "Take or choose a geotagged photograph at the survival check.",
     "order": 1
   },
   "https://independentimpact.org/standards/ccts/shape2form/MonitoredPlantingSiteUiShape|https://independentimpact.org/standards/ccts/photoLatitude": {
