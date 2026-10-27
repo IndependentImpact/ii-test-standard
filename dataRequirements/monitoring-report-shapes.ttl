@@ -53,6 +53,7 @@ ccts:TreePlantingMonitoringShape a sh:NodeShape ;
         sh:class ccts:Site ;
         sh:node ccts:MonitoredSiteShape ;
         sh:minCount 1 ;
+        sh:maxCount 1 ;
         sh:message "A tree planting monitoring report must include the monitored site with fresh photographic evidence."@en
     ] ;
     # The twelve-month rule: SHACL core has no date arithmetic, so this is a
@@ -121,6 +122,7 @@ ccts:CleanUpMonitoringShape a sh:NodeShape ;
         sh:class ccts:Site ;
         sh:node ccts:MonitoredSiteShape ;
         sh:minCount 1 ;
+        sh:maxCount 1 ;
         sh:message "A clean-up monitoring report must include the monitored site with fresh photographic evidence."@en
     ] ;
     # Cross-node conditional: the area cleaned cannot exceed the waste area

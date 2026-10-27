@@ -4,8 +4,9 @@
     "order": 1
   },
   "https://independentimpact.org/standards/ccts/shape2form/CleanUpMonitoringUiShape|https://independentimpact.org/standards/ccts/collectionPhotoCid": {
-    "label": "Collection photo (content ID)",
-    "help": "Photograph of the collected bags; paste its content address (CID).",
+    "widget": "https://shape2form.dev/vocab/ui#imageCapture",
+    "label": "Collection photo",
+    "help": "Take or choose a photograph of the collected bags.",
     "order": 2
   },
   "https://independentimpact.org/standards/ccts/shape2form/CleanUpMonitoringUiShape|https://independentimpact.org/standards/ccts/disposalRoute": {
@@ -15,8 +16,9 @@
     "widget": "https://shape2form.dev/vocab/ui#radio"
   },
   "https://independentimpact.org/standards/ccts/shape2form/CleanUpMonitoringUiShape|https://independentimpact.org/standards/ccts/disposalReceiptCid": {
-    "label": "Disposal receipt (content ID)",
-    "help": "The recycling or landfill receipt; paste its content address (CID).",
+    "widget": "https://shape2form.dev/vocab/ui#imageCapture",
+    "label": "Disposal receipt",
+    "help": "Take or choose a photograph of the recycling or landfill receipt.",
     "order": 4
   },
   "https://independentimpact.org/standards/ccts/shape2form/CleanUpMonitoringUiShape|https://independentimpact.org/standards/ccts/areaCleanedSqm": {
@@ -30,8 +32,9 @@
     "widget": "https://shape2form.dev/vocab/ui#subform"
   },
   "https://independentimpact.org/standards/ccts/shape2form/MonitoredCleanUpSiteUiShape|https://independentimpact.org/standards/ccts/sitePhotoCid": {
-    "label": "After-clean-up photo (content ID)",
-    "help": "Geotagged photograph of the site after the clean-up; paste its content address (CID).",
+    "widget": "https://shape2form.dev/vocab/ui#imageCapture",
+    "label": "After-clean-up photo",
+    "help": "Take or choose a geotagged photograph of the site after the clean-up.",
     "order": 1
   },
   "https://independentimpact.org/standards/ccts/shape2form/MonitoredCleanUpSiteUiShape|https://independentimpact.org/standards/ccts/photoLatitude": {
