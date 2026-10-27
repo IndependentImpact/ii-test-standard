@@ -8,7 +8,7 @@
 
 ccts-wf:MonitoringVerificationProcess a owl:Ontology ;
     dcterms:title "Community Contribution Test Standard — Monitoring and Verification Process Graph"@en ;
-    dcterms:description "The monitoring and verification workflow of CCTS as a process graph: the developer compiles the monitoring report of the activity's type (tree planting survival check, or staged clean-up evidence — the completion check names both monitoring shapes and activity class makes the right one fire); an open KSR-qualified reviewer, qualified in the applied methodology's knowledge domains, verifies it; an impact claim for the declared indicator is issued. Check modelling terms are defined in registration-process.ttl."@en ;
+    dcterms:description "The monitoring and verification workflow of CCTS as a process graph: the developer compiles the monitoring report of the activity's type (tree planting survival check, or staged clean-up evidence — the completion check names both monitoring shapes and activity class makes the right one fire); an open KSR-qualified reviewer, qualified in the applied methodology's knowledge domains, verifies that claim; on an approving review the standards body issues the project owner a verifiable credential attesting the verified impact. Check modelling terms are defined in registration-process.ttl."@en ;
     dcterms:issued "2026-08-07"^^xsd:date ;
     owl:imports ccts-wf:RegistrationProcess .
 
@@ -16,7 +16,7 @@ ccts-wf:MonitoringVerificationProcess a owl:Ontology ;
 
 ccts-wf:monitoring-verification a iiplat:Workflow ;
     rdfs:label "CCTS Monitoring and Verification Workflow"@en ;
-    dcterms:description "From monitoring evidence to verified impact claim. Prerequisite: the activity completed the registration workflow."@en ;
+    dcterms:description "From impact claim to issued certificate. The monitoring report is itself the project owner's impact claim: it says what impact the activity achieved over the monitoring period, and on what evidence. The verification review tests that claim; an approving review earns the project owner a verifiable credential from the standards body. Prerequisite: the activity completed the registration workflow."@en ;
     iiplat:hasWorkflowStep ccts-wf:mv-s1 , ccts-wf:mv-s2 , ccts-wf:mv-s3 .
 
 ccts-wf:mv-s1 a iiplat:WorkflowStep ;
@@ -34,8 +34,8 @@ ccts-wf:mv-s2 a iiplat:WorkflowStep ;
     iiplat:testOutputCritSatisfactionWith ccts-wf:check-latest-verification-review-approved .
 
 ccts-wf:mv-s3 a iiplat:WorkflowStep ;
-    rdfs:label "Issue impact claim"@en ;
-    dcterms:description "Issues a claim on the activity's declared indicator for the verified value."@en ;
+    rdfs:label "Issue impact verification certificate"@en ;
+    dcterms:description "The standards body issues the project owner a verifiable credential attesting that, by completing this workflow, they have sufficiently demonstrated the impact their monitoring report claimed: the magnitude and unit of the activity's declared indicator, over the monitoring period. Issuance is automatic on an approving verification review; the certificate is the workflow's output, not a further claim."@en ;
     ccts:stepOrder 3 ;
     iiplat:testPrereqsSatisfactionWith ccts-wf:check-latest-verification-review-approved ;
     iiplat:testOutputCritSatisfactionWith ccts-wf:check-impact-claim-issued .
@@ -55,6 +55,7 @@ ccts-wf:check-latest-verification-review-approved a ccts:SmartFunctionCheck ;
      (get (latest-review activity-id "VERIFICATION") "outcome")))""" .
 
 ccts-wf:check-impact-claim-issued a ccts:SmartFunctionCheck ;
-    rdfs:label "An impact claim has been issued for the verified monitoring report"@en ;
-    ccts:functionSource """(defn ccts/impact-claim-issued? [activity-id monitoring-report-cid]
-  (not (nil? (get-claim-for activity-id monitoring-report-cid))))""" .
+    rdfs:label "An impact verification certificate has been issued to the project owner for the verified monitoring report"@en ;
+    rdfs:comment "The IRI is retained from CCTS 0.2.0, where the issued artefact was called an impact claim; the claim is now understood to be the monitoring report itself, and what this check tests for is the certificate issued once that claim is verified."@en ;
+    ccts:functionSource """(defn ccts/verification-certificate-issued? [activity-id monitoring-report-cid]
+  (not (nil? (get-certificate-for activity-id monitoring-report-cid))))""" .
