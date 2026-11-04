@@ -2,15 +2,18 @@
   "@context": {
     "@version": 1.1,
     "aiao": "https://w3id.org/aiao/",
-    "claim": "https://w3id.org/claimont/",
     "ccts": "https://independentimpact.org/standards/ccts/",
     "ccts-cs": "https://independentimpact.org/standards/ccts/concepts/",
     "ccts-ind": "https://independentimpact.org/standards/ccts/indicators/",
     "ccts-kd": "https://independentimpact.org/standards/ccts/knowledgeDomains/",
     "ccts-m": "https://independentimpact.org/standards/ccts/methodologies/",
     "ccts-wf": "https://independentimpact.org/standards/ccts/workflows/",
+    "cctsshp": "https://independentimpact.org/ns/shapes/standards/ccts/",
     "data": "https://jellyfiiish.xyz/ns/",
+    "dcterms": "http://purl.org/dc/terms/",
     "fixture": "https://independentimpact.org/standards/ccts/test-fixture/",
+    "hgo": "https://hashgraphontology.xyz/core/",
+    "iibount": "https://independentimpact.org/ns/vocab/bounties/",
     "iiplat": "https://independentimpact.org/ns/vocab/",
     "xsd": "http://www.w3.org/2001/XMLSchema#"
   },
@@ -46,29 +49,61 @@
           "@id": "fixture:clean-up-verification-review-2"
         }
       ],
-      "fixture:impactClaim": {
-        "@id": "fixture:clean-up-impact-claim-1"
-      },
       "fixture:expectsTrue": [
         {
-          "@id": "ccts-wf:check-activity-initialised"
+          "@id": "cctsshp:check-governed-by-ccts"
         },
         {
-          "@id": "ccts-wf:check-reviewer-domains-match-methodology"
+          "@id": "cctsshp:contribution-design-conforms"
         },
         {
-          "@id": "ccts-wf:check-latest-validation-review-approved"
+          "@id": "cctsshp:activity-detail-conforms"
         },
         {
-          "@id": "ccts-wf:check-activity-registered"
+          "@id": "cctsshp:check-applies-m002"
         },
         {
-          "@id": "ccts-wf:check-latest-verification-review-approved"
+          "@id": "cctsshp:check-latest-validation-review-approved"
         },
         {
-          "@id": "ccts-wf:check-impact-claim-issued"
+          "@id": "cctsshp:monitoring-report-conforms"
+        },
+        {
+          "@id": "cctsshp:check-latest-verification-review-approved"
+        }
+      ],
+      "fixture:governingStandard": {
+        "@id": "fixture:ccts-standard"
+      },
+      "fixture:validationBounties": [
+        {
+          "@id": "fixture:clean-up-validation-bounty-1"
+        }
+      ],
+      "fixture:verificationBounties": [
+        {
+          "@id": "fixture:clean-up-verification-bounty-1"
+        },
+        {
+          "@id": "fixture:clean-up-verification-bounty-2"
+        }
+      ],
+      "fixture:expectsFalse": [
+        {
+          "@id": "cctsshp:check-applies-m001"
         }
       ]
+    },
+    {
+      "@id": "fixture:ccts-standard",
+      "@type": [
+        "iiplat:Standard",
+        "iiplat:ImpactActivityStandard"
+      ],
+      "dcterms:title": "Community Contribution Test Standard",
+      "iiplat:shapesGraph": {
+        "@id": "https://independentimpact.org/graphs/ii-shapes-standard-ccts"
+      }
     },
     {
       "@id": "fixture:clean-up-activity-1",
@@ -88,7 +123,6 @@
       "ccts:appliesMethodology": {
         "@id": "ccts-m:ccts-m002"
       },
-      "fixture:entityStatus": "REGISTERED",
       "ccts:bagsCollected": 42,
       "ccts:areaCleanedSqm": {
         "@value": "180.0",
@@ -96,6 +130,9 @@
       },
       "ccts:site": {
         "@id": "fixture:clean-up-site-1"
+      },
+      "aiao:isGovernedBy": {
+        "@id": "fixture:ccts-standard"
       }
     },
     {
@@ -194,6 +231,7 @@
     {
       "@id": "fixture:clean-up-validation-review-1",
       "@type": [
+        "ccts:ValidationReview",
         "data:Document",
         "fixture:ReviewedArtifact"
       ],
@@ -213,14 +251,17 @@
       "ccts:reviewOutcome": {
         "@id": "ccts-cs:review-rejected"
       },
-      "fixture:reviewMandate": {
-        "@id": "ccts-cs:validation"
+      "iibount:isDeliverableFor": {
+        "@id": "fixture:clean-up-validation-bounty-1-task-1"
       },
-      "fixture:reviewSequence": 1
+      "iibount:submissionRecord": {
+        "@id": "fixture:clean-up-validation-review-1-registration"
+      }
     },
     {
       "@id": "fixture:clean-up-validation-review-2",
       "@type": [
+        "ccts:ValidationReview",
         "data:Document",
         "fixture:ReviewedArtifact"
       ],
@@ -240,14 +281,17 @@
       "ccts:reviewOutcome": {
         "@id": "ccts-cs:review-approved"
       },
-      "fixture:reviewMandate": {
-        "@id": "ccts-cs:validation"
+      "iibount:isDeliverableFor": {
+        "@id": "fixture:clean-up-validation-bounty-1-task-1"
       },
-      "fixture:reviewSequence": 2
+      "iibount:submissionRecord": {
+        "@id": "fixture:clean-up-validation-review-2-registration"
+      }
     },
     {
       "@id": "fixture:clean-up-verification-review-1",
       "@type": [
+        "ccts:VerificationReview",
         "data:Document",
         "fixture:ReviewedArtifact"
       ],
@@ -267,14 +311,17 @@
       "ccts:reviewOutcome": {
         "@id": "ccts-cs:review-rejected"
       },
-      "fixture:reviewMandate": {
-        "@id": "ccts-cs:verification"
+      "iibount:isDeliverableFor": {
+        "@id": "fixture:clean-up-verification-bounty-1-task-1"
       },
-      "fixture:reviewSequence": 1
+      "iibount:submissionRecord": {
+        "@id": "fixture:clean-up-verification-review-1-registration"
+      }
     },
     {
       "@id": "fixture:clean-up-verification-review-2",
       "@type": [
+        "ccts:VerificationReview",
         "data:Document",
         "fixture:ReviewedArtifact"
       ],
@@ -294,18 +341,134 @@
       "ccts:reviewOutcome": {
         "@id": "ccts-cs:review-approved"
       },
-      "fixture:reviewMandate": {
-        "@id": "ccts-cs:verification"
+      "iibount:isDeliverableFor": {
+        "@id": "fixture:clean-up-verification-bounty-2-task-1"
       },
-      "fixture:reviewSequence": 2
+      "iibount:submissionRecord": {
+        "@id": "fixture:clean-up-verification-review-2-registration"
+      }
     },
     {
-      "@id": "fixture:clean-up-impact-claim-1",
-      "@type": "claim:Claim",
-      "fixture:forActivity": {
+      "@id": "fixture:clean-up-validation-bounty-1",
+      "@type": "iibount:Bounty",
+      "dcterms:title": "Validation of Riverside park clean-up",
+      "iiplat:workflowSubject": {
         "@id": "fixture:clean-up-activity-1"
       },
-      "fixture:forMonitoringReportCid": "bafy-clean-up-monitoring-v1"
+      "iibount:forWorkflowStep": {
+        "@id": "ccts-wf:reg-s3-m002"
+      },
+      "iibount:hasTask": {
+        "@id": "fixture:clean-up-validation-bounty-1-task-1"
+      },
+      "iibount:hasSeat": {
+        "@id": "fixture:clean-up-validation-bounty-1-seat-1"
+      }
+    },
+    {
+      "@id": "fixture:clean-up-validation-bounty-1-task-1",
+      "@type": "iibount:BountyTask",
+      "iibount:requiredDeliverableType": {
+        "@id": "ccts:ValidationReview"
+      },
+      "iibount:isAssignedToSeat": {
+        "@id": "fixture:clean-up-validation-bounty-1-seat-1"
+      }
+    },
+    {
+      "@id": "fixture:clean-up-validation-bounty-1-seat-1",
+      "@type": "iibount:BountySeat",
+      "iibount:isHeldBy": {
+        "@id": "fixture:clean-up-reviewer-1"
+      }
+    },
+    {
+      "@id": "fixture:clean-up-validation-review-1-registration",
+      "@type": "hgo:TransactionRecord",
+      "hgo:hasConsensusTimestamp": "1740823200.000000001"
+    },
+    {
+      "@id": "fixture:clean-up-validation-review-2-registration",
+      "@type": "hgo:TransactionRecord",
+      "hgo:hasConsensusTimestamp": "1740826800.000000002"
+    },
+    {
+      "@id": "fixture:clean-up-verification-bounty-1",
+      "@type": "iibount:Bounty",
+      "dcterms:title": "Verification of Riverside park clean-up",
+      "iiplat:workflowSubject": {
+        "@id": "fixture:clean-up-activity-1"
+      },
+      "iibount:forWorkflowStep": {
+        "@id": "ccts-wf:mv-s2-m002"
+      },
+      "iibount:hasTask": {
+        "@id": "fixture:clean-up-verification-bounty-1-task-1"
+      },
+      "iibount:hasSeat": {
+        "@id": "fixture:clean-up-verification-bounty-1-seat-1"
+      }
+    },
+    {
+      "@id": "fixture:clean-up-verification-bounty-1-task-1",
+      "@type": "iibount:BountyTask",
+      "iibount:requiredDeliverableType": {
+        "@id": "ccts:VerificationReview"
+      },
+      "iibount:isAssignedToSeat": {
+        "@id": "fixture:clean-up-verification-bounty-1-seat-1"
+      }
+    },
+    {
+      "@id": "fixture:clean-up-verification-bounty-1-seat-1",
+      "@type": "iibount:BountySeat",
+      "iibount:isHeldBy": {
+        "@id": "fixture:clean-up-reviewer-1"
+      }
+    },
+    {
+      "@id": "fixture:clean-up-verification-review-1-registration",
+      "@type": "hgo:TransactionRecord",
+      "hgo:hasConsensusTimestamp": "1740909600.000000001"
+    },
+    {
+      "@id": "fixture:clean-up-verification-bounty-2",
+      "@type": "iibount:Bounty",
+      "dcterms:title": "Verification of Riverside park clean-up",
+      "iiplat:workflowSubject": {
+        "@id": "fixture:clean-up-activity-1"
+      },
+      "iibount:forWorkflowStep": {
+        "@id": "ccts-wf:mv-s2-m002"
+      },
+      "iibount:hasTask": {
+        "@id": "fixture:clean-up-verification-bounty-2-task-1"
+      },
+      "iibount:hasSeat": {
+        "@id": "fixture:clean-up-verification-bounty-2-seat-1"
+      }
+    },
+    {
+      "@id": "fixture:clean-up-verification-bounty-2-task-1",
+      "@type": "iibount:BountyTask",
+      "iibount:requiredDeliverableType": {
+        "@id": "ccts:VerificationReview"
+      },
+      "iibount:isAssignedToSeat": {
+        "@id": "fixture:clean-up-verification-bounty-2-seat-1"
+      }
+    },
+    {
+      "@id": "fixture:clean-up-verification-bounty-2-seat-1",
+      "@type": "iibount:BountySeat",
+      "iibount:isHeldBy": {
+        "@id": "fixture:clean-up-reviewer-1"
+      }
+    },
+    {
+      "@id": "fixture:clean-up-verification-review-2-registration",
+      "@type": "hgo:TransactionRecord",
+      "hgo:hasConsensusTimestamp": "1740913200.000000001"
     }
   ]
 }

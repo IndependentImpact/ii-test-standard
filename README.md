@@ -37,10 +37,12 @@ Three conditional mechanisms are wired end to end:
 3. **Methodology-derived reviewer eligibility** — which knowledge domains a
    review seat requires depends on the methodology the reviewed project
    applies (`vvr/review-requirements.ttl`). The workflows realise it as one
-   bounty-anchored review step per methodology, offered only to an activity
-   applying that methodology (a SPARQL ASK readiness test) and naming the
+   bounty-anchored review step per methodology, each applicable only to an
+   activity applying that methodology — an `iiplat:applicabilityTest`, which
+   is a different question from the step's readiness — and naming the
    bounty template whose reputation requirements are that methodology's
-   knowledge domains (`dataRequirements/process-graphs/`).
+   knowledge domains (`dataRequirements/process-graphs/`). A step that does
+   not apply is neither offered nor required.
 
 The canonical consistency conditionals (methodology ↔ indicator ↔ activity
 type ↔ class) are SPARQL constraints in
@@ -59,7 +61,7 @@ matrix in `tests/test_conditional_logic.py`.
 | `knowledgeDomains/` | Knowledge-domain concept scheme (3 concepts) |
 | `reputationRequirements/` | KSR ruleset: required / gained / lost reputation per action per domain |
 | `vvr/` | Validation and verification requirements: review mandates, outcomes, seat policy |
-| `dataRequirements/` | Canonical SHACL data requirements, artifact identity contract, platform binding profile, workflow tests (`workflow-tests.ttl` — the SHACL node shapes and SPARQL ASK queries the workflows' steps name, loaded into the standard's shapes graph), UI projection (shape2form), the workflows (`process-graphs/` — `iiplat:Workflow` definitions per ii-backend TS-0003), Fluree bootstrap, release package |
+| `dataRequirements/` | Canonical SHACL data requirements, artifact identity contract, platform binding profile, workflow and applicability tests (`workflow-tests.ttl` — the SHACL node shapes and SPARQL ASK queries the workflows and their steps name, loaded into the standard's shapes graph), UI projection (shape2form), the workflows (`process-graphs/` — `iiplat:Workflow` definitions per ii-backend TS-0003), Fluree bootstrap, release package |
 | `catalog/` | DCAT catalog entry for the whole standard |
 | `questionRegister/` | **Generated** — derived question register (one `aiao:Instrument` per property shape). Do not hand-edit. |
 | `tooling/` | Generators: question register; workflow publication payloads (`emit_workflow_payload.py` turns a workflow definition into the `data` of a `POST /workflows/create` request — the standard's repository carries no platform UUIDs, II assigns them at the first draft save) |

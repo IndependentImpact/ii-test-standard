@@ -1,0 +1,225 @@
+@prefix ccts:    <https://independentimpact.org/standards/ccts/> .
+@prefix ccts-cs: <https://independentimpact.org/standards/ccts/concepts/> .
+@prefix ccts-m:  <https://independentimpact.org/standards/ccts/methodologies/> .
+@prefix cctsshp: <https://independentimpact.org/ns/shapes/standards/ccts/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix iiplat:  <https://independentimpact.org/ns/vocab/> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh:      <http://www.w3.org/ns/shacl#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+
+cctsshp: a owl:Ontology ;
+    dcterms:title "Community Contribution Test Standard — Workflow Tests"@en ;
+    dcterms:description "The tests of CCTS's workflows (ii-backend TS-0003 \"Workflow Tests\"): every test the registration and the monitoring and verification workflow or their steps name, each of one of two kinds. What a test decides is said by the predicate that names it, not by any class of the test's own: iiplat:applicabilityTest on a workflow or a step decides whether it applies to the activity at all — a step that does not apply is neither offered nor required, which is how the review steps branch on the applied methodology without a completion test that passes vacuously — and iiplat:readinessTest and iiplat:completionTest on a step decide whether the activity may start it and whether it is done. The kind says how the test is evaluated. A SHACL test is a sh:NodeShape with no target — it is applied by the Workflow Handler to one subject, the activity, never on the write path — and reaches the standard's targeted data requirements through sh:node. A SPARQL test is an iiplat:SparqlAskQuery whose iiplat:askQuery is one ASK query in which the subject is $this; these replace the Fluree smart functions of CCTS 0.2.0, which Fluree 4.x has no mechanism for. The tests are identified in the standard's shapes namespace, https://independentimpact.org/ns/shapes/standards/ccts/, and are loaded into the standard's shapes graph, https://independentimpact.org/graphs/ii-shapes-standard-ccts, by PUT /standards/{standardId}/shapes (TS-0013 §11.6), which wraps this Turtle in the graph block. Because Fluree accepts no anonymous node inside a named graph (TS-0024 Addendum A, finding 6a), every intermediate node here — property shapes, the alternatives of an sh:xone and the cells of its list — carries an explicit IRI."@en ;
+    dcterms:issued "2026-10-31"^^xsd:date ;
+    dcterms:modified "2026-11-04"^^xsd:date ;
+    owl:imports <https://independentimpact.org/standards/ccts/> ;
+    owl:imports ccts:ContributionDesignShapes ;
+    owl:imports ccts:MonitoringReportShapes .
+
+# ---------------------------------------------------------------------------
+# SHACL tests — named under iiplat:readinessTest and iiplat:completionTest
+#
+# Each wraps the standard's targeted data requirements (which apply on every
+# write of an activity governed by CCTS) as a target-less test the workflow
+# machinery applies to one subject at a step boundary. Where a step covers
+# both activity types, the test is an sh:xone of two class-conditioned
+# alternatives: exactly one matches the activity's class, so each activity is
+# held only to the requirement of its own type — the targetClass branching of
+# CCTS 0.2.0, expressed without a target.
+# ---------------------------------------------------------------------------
+
+cctsshp:contribution-design-conforms
+    a sh:NodeShape ;
+    rdfs:comment "The contribution design conforms to the common CCTS data requirement: title, activity type, indicator, methodology and site, with the methodology consistent with the declared indicator and activity type and the activity's class consistent with its declared type."@en ;
+    sh:node ccts:ContributionDesignShape .
+
+cctsshp:activity-detail-conforms
+    a sh:NodeShape ;
+    rdfs:comment "The detail of the declared activity type conforms, including the applied methodology's applicability conditions: for tree planting, the planting detail and CCTS-M001's non-forest, at-most-100-hectare site; for a community clean-up, the clean-up detail and CCTS-M002's receipted disposal route and positive waste area."@en ;
+    sh:xone cctsshp:activity-detail-alternatives .
+
+cctsshp:activity-detail-alternatives
+    rdf:first cctsshp:tree-planting-detail ;
+    rdf:rest  cctsshp:activity-detail-alternatives-1 .
+
+cctsshp:activity-detail-alternatives-1
+    rdf:first cctsshp:clean-up-detail ;
+    rdf:rest  rdf:nil .
+
+cctsshp:tree-planting-detail a sh:NodeShape ;
+    rdfs:comment "Alternative for a tree planting activity: the planting detail, and CCTS-M001's applicability conditions on the planting site."@en ;
+    sh:class ccts:TreePlantingActivity ;
+    sh:node ccts:TreePlantingDetailShape ;
+    sh:property cctsshp:tree-planting-detail-site .
+
+cctsshp:tree-planting-detail-site a sh:PropertyShape ;
+    sh:path ccts:site ;
+    sh:node ccts-m:M001SemanticApplicabilityShape , ccts-m:M001QuantitativeApplicabilityShape .
+
+cctsshp:clean-up-detail a sh:NodeShape ;
+    rdfs:comment "Alternative for a community clean-up activity: the clean-up detail, CCTS-M002's semantic applicability condition on the activity and its quantitative condition on the clean-up site."@en ;
+    sh:class ccts:CommunityCleanUpActivity ;
+    sh:node ccts:CleanUpDetailShape , ccts-m:M002SemanticApplicabilityShape ;
+    sh:property cctsshp:clean-up-detail-site .
+
+cctsshp:clean-up-detail-site a sh:PropertyShape ;
+    sh:path ccts:site ;
+    sh:node ccts-m:M002QuantitativeApplicabilityShape .
+
+cctsshp:monitoring-report-conforms
+    a sh:NodeShape ;
+    rdfs:comment "The monitoring report of the declared activity type conforms: for tree planting, the survival check no earlier than twelve months after planting with surviving trees at most those planted; for a community clean-up, the staged collection and disposal evidence with the area cleaned at most the identified waste area."@en ;
+    sh:xone cctsshp:monitoring-report-alternatives .
+
+cctsshp:monitoring-report-alternatives
+    rdf:first cctsshp:tree-planting-monitoring ;
+    rdf:rest  cctsshp:monitoring-report-alternatives-1 .
+
+cctsshp:monitoring-report-alternatives-1
+    rdf:first cctsshp:clean-up-monitoring ;
+    rdf:rest  rdf:nil .
+
+cctsshp:tree-planting-monitoring a sh:NodeShape ;
+    rdfs:comment "Alternative for a tree planting activity: the survival check monitoring report."@en ;
+    sh:class ccts:TreePlantingActivity ;
+    sh:node ccts:TreePlantingMonitoringShape .
+
+cctsshp:clean-up-monitoring a sh:NodeShape ;
+    rdfs:comment "Alternative for a community clean-up activity: the staged-evidence monitoring report."@en ;
+    sh:class ccts:CommunityCleanUpActivity ;
+    sh:node ccts:CleanUpMonitoringShape .
+
+# ---------------------------------------------------------------------------
+# SPARQL ASK tests — the tests below are of this kind.
+#
+# The criteria SHACL cannot express: facts about other nodes, and order. The
+# subject is $this, which the Workflow Handler binds to the activity's IRI;
+# the query runs through the query gateway against the run's branch, on which
+# a bounty's deliverables are published and onto which main is rebased.
+#
+# A review is a deliverable of a task of a bounty instantiated for the
+# activity from the review step's template (TS-0001 "Bounty templates"). It
+# is typed by the task's iibount:requiredDeliverableType — ccts:ValidationReview
+# or ccts:VerificationReview (vvr/review-requirements.ttl) — and counts only
+# once II has registered it on the bounty contract, which is what
+# iibount:submissionRecord asserts; its registration time is the record's
+# hgo:hasConsensusTimestamp, a "seconds.nanoseconds" string whose lexical
+# order is chronological, so "latest" is a string comparison (TS-0003 "What
+# the completion test reads"). A seat holder may resubmit and a step may be
+# repeated with a fresh bounty, so "the latest review" ranges over every
+# review of the mandate registered for the activity, whichever bounty it
+# answers; the state of the bounty contract is deliberately not consulted.
+# ---------------------------------------------------------------------------
+
+# ---------------------------------------------------------------------------
+# Applicability tests — the nodes named under iiplat:applicabilityTest
+#
+# Named by the workflows and the review steps.
+# Both workflows apply only to an activity governed by CCTS; each review step
+# applies only to an activity applying the methodology the step's bounty
+# template requires reputation for.
+# ---------------------------------------------------------------------------
+
+cctsshp:check-governed-by-ccts
+    a iiplat:SparqlAskQuery ;
+    rdfs:comment "The workflow applies to an activity that names CCTS as its governing standard (aiao:isGovernedBy), so that the standard's data requirements apply to what it publishes. CCTS's node on the platform is recognised by its shapes graph, the one identifier the standard controls (docs/platform-assumptions.md entry 12)."@en ;
+    iiplat:askQuery """
+        PREFIX aiao:   <https://w3id.org/aiao/>
+        PREFIX iiplat: <https://independentimpact.org/ns/vocab/>
+        ASK {
+          $this aiao:isGovernedBy ?standard .
+          ?standard iiplat:shapesGraph <https://independentimpact.org/graphs/ii-shapes-standard-ccts> .
+        }
+    """ .
+
+cctsshp:check-applies-m001
+    a iiplat:SparqlAskQuery ;
+    rdfs:comment "The step applies to an activity applying CCTS-M001 (direct count with geotagged photo evidence), the tree planting methodology."@en ;
+    iiplat:askQuery """
+        PREFIX ccts:   <https://independentimpact.org/standards/ccts/>
+        PREFIX ccts-m: <https://independentimpact.org/standards/ccts/methodologies/>
+        ASK { $this ccts:appliesMethodology ccts-m:ccts-m001 . }
+    """ .
+
+cctsshp:check-applies-m002
+    a iiplat:SparqlAskQuery ;
+    rdfs:comment "The step applies to an activity applying CCTS-M002 (staged evidence), the community clean-up methodology."@en ;
+    iiplat:askQuery """
+        PREFIX ccts:   <https://independentimpact.org/standards/ccts/>
+        PREFIX ccts-m: <https://independentimpact.org/standards/ccts/methodologies/>
+        ASK { $this ccts:appliesMethodology ccts-m:ccts-m002 . }
+    """ .
+
+# ---------------------------------------------------------------------------
+# Readiness and completion tests of the SPARQL kind — the nodes named under
+# iiplat:readinessTest and iiplat:completionTest
+# ---------------------------------------------------------------------------
+
+# The criterion a shape cannot express: not "a validation review exists" but
+# "the LATEST validation review registered for the activity has outcome
+# APPROVED". The completion test of both validation review steps (only the
+# applicable one is evaluated for an activity), and the readiness test of
+# the monitoring workflow's first step: the registration workflow's merge
+# put this review on main, which is what "registered under CCTS" means on
+# the platform.
+cctsshp:check-latest-validation-review-approved
+    a iiplat:SparqlAskQuery ;
+    rdfs:comment "The latest validation review registered on a bounty of this activity approved its contribution design — the activity is registered under CCTS."@en ;
+    iiplat:askQuery """
+        PREFIX iiplat:  <https://independentimpact.org/ns/vocab/>
+        PREFIX iibount: <https://independentimpact.org/ns/vocab/bounties/>
+        PREFIX hgo:     <https://hashgraphontology.xyz/core/>
+        PREFIX ccts:    <https://independentimpact.org/standards/ccts/>
+        PREFIX ccts-cs: <https://independentimpact.org/standards/ccts/concepts/>
+        ASK {
+          ?bounty iiplat:workflowSubject $this ;
+                  iibount:hasTask ?task .
+          ?review a ccts:ValidationReview ;
+                  iibount:isDeliverableFor ?task ;
+                  iibount:submissionRecord ?record ;
+                  ccts:reviewOutcome ccts-cs:review-approved .
+          ?record hgo:hasConsensusTimestamp ?registered .
+          FILTER NOT EXISTS {
+            ?laterBounty iiplat:workflowSubject $this ;
+                         iibount:hasTask ?laterTask .
+            ?later a ccts:ValidationReview ;
+                   iibount:isDeliverableFor ?laterTask ;
+                   iibount:submissionRecord ?laterRecord .
+            ?laterRecord hgo:hasConsensusTimestamp ?laterRegistered .
+            FILTER (STR(?laterRegistered) > STR(?registered))
+          }
+        }
+    """ .
+
+# The completion test of both verification review steps.
+cctsshp:check-latest-verification-review-approved
+    a iiplat:SparqlAskQuery ;
+    rdfs:comment "The latest verification review registered on a bounty of this activity approved its monitoring report."@en ;
+    iiplat:askQuery """
+        PREFIX iiplat:  <https://independentimpact.org/ns/vocab/>
+        PREFIX iibount: <https://independentimpact.org/ns/vocab/bounties/>
+        PREFIX hgo:     <https://hashgraphontology.xyz/core/>
+        PREFIX ccts:    <https://independentimpact.org/standards/ccts/>
+        PREFIX ccts-cs: <https://independentimpact.org/standards/ccts/concepts/>
+        ASK {
+          ?bounty iiplat:workflowSubject $this ;
+                  iibount:hasTask ?task .
+          ?review a ccts:VerificationReview ;
+                  iibount:isDeliverableFor ?task ;
+                  iibount:submissionRecord ?record ;
+                  ccts:reviewOutcome ccts-cs:review-approved .
+          ?record hgo:hasConsensusTimestamp ?registered .
+          FILTER NOT EXISTS {
+            ?laterBounty iiplat:workflowSubject $this ;
+                         iibount:hasTask ?laterTask .
+            ?later a ccts:VerificationReview ;
+                   iibount:isDeliverableFor ?laterTask ;
+                   iibount:submissionRecord ?laterRecord .
+            ?laterRecord hgo:hasConsensusTimestamp ?laterRegistered .
+            FILTER (STR(?laterRegistered) > STR(?registered))
+          }
+        }
+    """ .

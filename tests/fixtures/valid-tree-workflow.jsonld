@@ -2,15 +2,18 @@
   "@context": {
     "@version": 1.1,
     "aiao": "https://w3id.org/aiao/",
-    "claim": "https://w3id.org/claimont/",
     "ccts": "https://independentimpact.org/standards/ccts/",
     "ccts-cs": "https://independentimpact.org/standards/ccts/concepts/",
     "ccts-ind": "https://independentimpact.org/standards/ccts/indicators/",
     "ccts-kd": "https://independentimpact.org/standards/ccts/knowledgeDomains/",
     "ccts-m": "https://independentimpact.org/standards/ccts/methodologies/",
     "ccts-wf": "https://independentimpact.org/standards/ccts/workflows/",
+    "cctsshp": "https://independentimpact.org/ns/shapes/standards/ccts/",
     "data": "https://jellyfiiish.xyz/ns/",
+    "dcterms": "http://purl.org/dc/terms/",
     "fixture": "https://independentimpact.org/standards/ccts/test-fixture/",
+    "hgo": "https://hashgraphontology.xyz/core/",
+    "iibount": "https://independentimpact.org/ns/vocab/bounties/",
     "iiplat": "https://independentimpact.org/ns/vocab/",
     "xsd": "http://www.w3.org/2001/XMLSchema#"
   },
@@ -46,29 +49,61 @@
           "@id": "fixture:tree-verification-review-2"
         }
       ],
-      "fixture:impactClaim": {
-        "@id": "fixture:tree-impact-claim-1"
-      },
       "fixture:expectsTrue": [
         {
-          "@id": "ccts-wf:check-activity-initialised"
+          "@id": "cctsshp:check-governed-by-ccts"
         },
         {
-          "@id": "ccts-wf:check-reviewer-domains-match-methodology"
+          "@id": "cctsshp:contribution-design-conforms"
         },
         {
-          "@id": "ccts-wf:check-latest-validation-review-approved"
+          "@id": "cctsshp:activity-detail-conforms"
         },
         {
-          "@id": "ccts-wf:check-activity-registered"
+          "@id": "cctsshp:check-applies-m001"
         },
         {
-          "@id": "ccts-wf:check-latest-verification-review-approved"
+          "@id": "cctsshp:check-latest-validation-review-approved"
         },
         {
-          "@id": "ccts-wf:check-impact-claim-issued"
+          "@id": "cctsshp:monitoring-report-conforms"
+        },
+        {
+          "@id": "cctsshp:check-latest-verification-review-approved"
+        }
+      ],
+      "fixture:governingStandard": {
+        "@id": "fixture:ccts-standard"
+      },
+      "fixture:validationBounties": [
+        {
+          "@id": "fixture:tree-validation-bounty-1"
+        }
+      ],
+      "fixture:verificationBounties": [
+        {
+          "@id": "fixture:tree-verification-bounty-1"
+        },
+        {
+          "@id": "fixture:tree-verification-bounty-2"
+        }
+      ],
+      "fixture:expectsFalse": [
+        {
+          "@id": "cctsshp:check-applies-m002"
         }
       ]
+    },
+    {
+      "@id": "fixture:ccts-standard",
+      "@type": [
+        "iiplat:Standard",
+        "iiplat:ImpactActivityStandard"
+      ],
+      "dcterms:title": "Community Contribution Test Standard",
+      "iiplat:shapesGraph": {
+        "@id": "https://independentimpact.org/graphs/ii-shapes-standard-ccts"
+      }
     },
     {
       "@id": "fixture:tree-activity-1",
@@ -84,7 +119,6 @@
       "ccts:appliesMethodology": {
         "@id": "ccts-m:ccts-m001"
       },
-      "fixture:entityStatus": "REGISTERED",
       "ccts:treesPlanted": 100,
       "ccts:plantingDate": {
         "@value": "2025-01-15",
@@ -101,6 +135,9 @@
       },
       "ccts:site": {
         "@id": "fixture:tree-site-1"
+      },
+      "aiao:isGovernedBy": {
+        "@id": "fixture:ccts-standard"
       }
     },
     {
@@ -202,6 +239,7 @@
     {
       "@id": "fixture:tree-validation-review-1",
       "@type": [
+        "ccts:ValidationReview",
         "data:Document",
         "fixture:ReviewedArtifact"
       ],
@@ -221,14 +259,17 @@
       "ccts:reviewOutcome": {
         "@id": "ccts-cs:review-rejected"
       },
-      "fixture:reviewMandate": {
-        "@id": "ccts-cs:validation"
+      "iibount:isDeliverableFor": {
+        "@id": "fixture:tree-validation-bounty-1-task-1"
       },
-      "fixture:reviewSequence": 1
+      "iibount:submissionRecord": {
+        "@id": "fixture:tree-validation-review-1-registration"
+      }
     },
     {
       "@id": "fixture:tree-validation-review-2",
       "@type": [
+        "ccts:ValidationReview",
         "data:Document",
         "fixture:ReviewedArtifact"
       ],
@@ -248,14 +289,17 @@
       "ccts:reviewOutcome": {
         "@id": "ccts-cs:review-approved"
       },
-      "fixture:reviewMandate": {
-        "@id": "ccts-cs:validation"
+      "iibount:isDeliverableFor": {
+        "@id": "fixture:tree-validation-bounty-1-task-1"
       },
-      "fixture:reviewSequence": 2
+      "iibount:submissionRecord": {
+        "@id": "fixture:tree-validation-review-2-registration"
+      }
     },
     {
       "@id": "fixture:tree-verification-review-1",
       "@type": [
+        "ccts:VerificationReview",
         "data:Document",
         "fixture:ReviewedArtifact"
       ],
@@ -275,14 +319,17 @@
       "ccts:reviewOutcome": {
         "@id": "ccts-cs:review-rejected"
       },
-      "fixture:reviewMandate": {
-        "@id": "ccts-cs:verification"
+      "iibount:isDeliverableFor": {
+        "@id": "fixture:tree-verification-bounty-1-task-1"
       },
-      "fixture:reviewSequence": 1
+      "iibount:submissionRecord": {
+        "@id": "fixture:tree-verification-review-1-registration"
+      }
     },
     {
       "@id": "fixture:tree-verification-review-2",
       "@type": [
+        "ccts:VerificationReview",
         "data:Document",
         "fixture:ReviewedArtifact"
       ],
@@ -302,18 +349,134 @@
       "ccts:reviewOutcome": {
         "@id": "ccts-cs:review-approved"
       },
-      "fixture:reviewMandate": {
-        "@id": "ccts-cs:verification"
+      "iibount:isDeliverableFor": {
+        "@id": "fixture:tree-verification-bounty-2-task-1"
       },
-      "fixture:reviewSequence": 2
+      "iibount:submissionRecord": {
+        "@id": "fixture:tree-verification-review-2-registration"
+      }
     },
     {
-      "@id": "fixture:tree-impact-claim-1",
-      "@type": "claim:Claim",
-      "fixture:forActivity": {
+      "@id": "fixture:tree-validation-bounty-1",
+      "@type": "iibount:Bounty",
+      "dcterms:title": "Validation of Willow planting at the school grounds",
+      "iiplat:workflowSubject": {
         "@id": "fixture:tree-activity-1"
       },
-      "fixture:forMonitoringReportCid": "bafy-tree-monitoring-v1"
+      "iibount:forWorkflowStep": {
+        "@id": "ccts-wf:reg-s3-m001"
+      },
+      "iibount:hasTask": {
+        "@id": "fixture:tree-validation-bounty-1-task-1"
+      },
+      "iibount:hasSeat": {
+        "@id": "fixture:tree-validation-bounty-1-seat-1"
+      }
+    },
+    {
+      "@id": "fixture:tree-validation-bounty-1-task-1",
+      "@type": "iibount:BountyTask",
+      "iibount:requiredDeliverableType": {
+        "@id": "ccts:ValidationReview"
+      },
+      "iibount:isAssignedToSeat": {
+        "@id": "fixture:tree-validation-bounty-1-seat-1"
+      }
+    },
+    {
+      "@id": "fixture:tree-validation-bounty-1-seat-1",
+      "@type": "iibount:BountySeat",
+      "iibount:isHeldBy": {
+        "@id": "fixture:tree-reviewer-1"
+      }
+    },
+    {
+      "@id": "fixture:tree-validation-review-1-registration",
+      "@type": "hgo:TransactionRecord",
+      "hgo:hasConsensusTimestamp": "1736582400.000000001"
+    },
+    {
+      "@id": "fixture:tree-validation-review-2-registration",
+      "@type": "hgo:TransactionRecord",
+      "hgo:hasConsensusTimestamp": "1736668800.000000002"
+    },
+    {
+      "@id": "fixture:tree-verification-bounty-1",
+      "@type": "iibount:Bounty",
+      "dcterms:title": "Verification of Willow planting at the school grounds",
+      "iiplat:workflowSubject": {
+        "@id": "fixture:tree-activity-1"
+      },
+      "iibount:forWorkflowStep": {
+        "@id": "ccts-wf:mv-s2-m001"
+      },
+      "iibount:hasTask": {
+        "@id": "fixture:tree-verification-bounty-1-task-1"
+      },
+      "iibount:hasSeat": {
+        "@id": "fixture:tree-verification-bounty-1-seat-1"
+      }
+    },
+    {
+      "@id": "fixture:tree-verification-bounty-1-task-1",
+      "@type": "iibount:BountyTask",
+      "iibount:requiredDeliverableType": {
+        "@id": "ccts:VerificationReview"
+      },
+      "iibount:isAssignedToSeat": {
+        "@id": "fixture:tree-verification-bounty-1-seat-1"
+      }
+    },
+    {
+      "@id": "fixture:tree-verification-bounty-1-seat-1",
+      "@type": "iibount:BountySeat",
+      "iibount:isHeldBy": {
+        "@id": "fixture:tree-reviewer-1"
+      }
+    },
+    {
+      "@id": "fixture:tree-verification-review-1-registration",
+      "@type": "hgo:TransactionRecord",
+      "hgo:hasConsensusTimestamp": "1770019200.000000001"
+    },
+    {
+      "@id": "fixture:tree-verification-bounty-2",
+      "@type": "iibount:Bounty",
+      "dcterms:title": "Verification of Willow planting at the school grounds",
+      "iiplat:workflowSubject": {
+        "@id": "fixture:tree-activity-1"
+      },
+      "iibount:forWorkflowStep": {
+        "@id": "ccts-wf:mv-s2-m001"
+      },
+      "iibount:hasTask": {
+        "@id": "fixture:tree-verification-bounty-2-task-1"
+      },
+      "iibount:hasSeat": {
+        "@id": "fixture:tree-verification-bounty-2-seat-1"
+      }
+    },
+    {
+      "@id": "fixture:tree-verification-bounty-2-task-1",
+      "@type": "iibount:BountyTask",
+      "iibount:requiredDeliverableType": {
+        "@id": "ccts:VerificationReview"
+      },
+      "iibount:isAssignedToSeat": {
+        "@id": "fixture:tree-verification-bounty-2-seat-1"
+      }
+    },
+    {
+      "@id": "fixture:tree-verification-bounty-2-seat-1",
+      "@type": "iibount:BountySeat",
+      "iibount:isHeldBy": {
+        "@id": "fixture:tree-reviewer-1"
+      }
+    },
+    {
+      "@id": "fixture:tree-verification-review-2-registration",
+      "@type": "hgo:TransactionRecord",
+      "hgo:hasConsensusTimestamp": "1770105600.000000001"
     }
   ]
 }

@@ -27,6 +27,7 @@ serve-options registry (see serve-options-demo.md).
 | 91 | `dataRequirements/monitoring-report-shapes.ttl` | Per-type monitoring shapes |
 | 92 | `dataRequirements/artifact-identity-contract-shapes.ttl` | Neutral identity core |
 | 93 | `dataRequirements/bindings/independent-impact/artifact-anchoring-shapes.ttl` | Binding profile — load together with 92 to restore full platform enforcement |
+| 94 | `dataRequirements/workflow-tests.ttl` | The workflow tests (target-less SHACL tests reaching 61, 90 and 91 through `sh:node`; SPARQL ASK queries), in the standard's shapes graph beside the shapes they reach — the bundle `PUT /standards/{standardId}/shapes` loads |
 | 100 | `dataRequirements/shape2form/contribution-design-ui-shapes.ttl` | UI projection (pure structure) |
 | 101 | `dataRequirements/shape2form/contribution-design-annotations.ttl` | Generated presentation sibling (carries the cascade optionSource bindings) |
 | 102 | `dataRequirements/shape2form/tree-planting-detail-ui-shapes.ttl` | UI projection |
@@ -37,11 +38,17 @@ serve-options registry (see serve-options-demo.md).
 | 107 | `dataRequirements/shape2form/tree-planting-monitoring-annotations.ttl` | Generated presentation sibling |
 | 108 | `dataRequirements/shape2form/clean-up-monitoring-ui-shapes.ttl` | UI projection |
 | 109 | `dataRequirements/shape2form/clean-up-monitoring-annotations.ttl` | Generated presentation sibling |
-| 110 | `dataRequirements/process-graphs/registration-process.ttl` | References canonical + applicability shapes |
-| 111 | `dataRequirements/process-graphs/monitoring-verification-process.ttl` | References the registration process's check terms |
+| 110 | `dataRequirements/process-graphs/registration-process.ttl` | The registration workflow; names tests of 94 (default graph, not the shapes graph — ii-backend ADR-0005) |
+| 111 | `dataRequirements/process-graphs/monitoring-verification-process.ttl` | The monitoring and verification workflow; names tests of 94 |
 | 115 | `dataRequirements/fluree/option-sources.ttl` | serve-options registry (paths reuse the form fields' sh:path IRIs) |
 | 120 | `questionRegister/question-register.jsonld` | Derived register (JSON-LD); references UI property shapes |
 
-Smart functions embedded in the process graphs (`ccts:functionSource`) are
-illustrative source only; deploying them as Fluree smart functions is platform
-work (ii-backend ts-0003 — FSFs are invoked ad hoc by application logic).
+The two workflow definitions (110, 111) are published to the platform through
+the Workflows endpoint group rather than loaded: `tooling/emit_workflow_payload.py`
+turns each into the `data` member of a `POST /workflows/create` request, with
+the platform identifiers II assigns substituted for the standard's own names
+(ii-backend TS-0013 §18.1). The workflow tests (94) are loaded into the
+standard's shapes graph by `PUT /standards/{standardId}/shapes`; the Workflow
+Handler evaluates them against a subject on its run's branch — a SHACL test in
+process, a SPARQL ASK query through the query gateway (TS-0003 "Workflow
+Tests"). Nothing here is enforced by the ledger itself.

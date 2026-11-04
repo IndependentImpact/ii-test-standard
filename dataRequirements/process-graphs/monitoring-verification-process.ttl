@@ -1,5 +1,8 @@
 @prefix ccts:    <https://independentimpact.org/standards/ccts/> .
+@prefix ccts-cs: <https://independentimpact.org/standards/ccts/concepts/> .
 @prefix ccts-wf: <https://independentimpact.org/standards/ccts/workflows/> .
+@prefix cctsshp: <https://independentimpact.org/ns/shapes/standards/ccts/> .
+@prefix aiao:    <https://w3id.org/aiao/> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix iiplat:  <https://independentimpact.org/ns/vocab/> .
 @prefix owl:     <http://www.w3.org/2002/07/owl#> .
@@ -7,55 +10,38 @@
 @prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
 
 ccts-wf:MonitoringVerificationProcess a owl:Ontology ;
-    dcterms:title "Community Contribution Test Standard — Monitoring and Verification Process Graph"@en ;
-    dcterms:description "The monitoring and verification workflow of CCTS as a process graph: the developer compiles the monitoring report of the activity's type (tree planting survival check, or staged clean-up evidence — the completion check names both monitoring shapes and activity class makes the right one fire); an open KSR-qualified reviewer, qualified in the applied methodology's knowledge domains, verifies that claim; on an approving review the standards body issues the project owner a verifiable credential attesting the verified impact. Check modelling terms are defined in registration-process.ttl."@en ;
+    dcterms:title "Community Contribution Test Standard — Monitoring and Verification Workflow"@en ;
+    dcterms:description "The monitoring and verification workflow of CCTS as an iiplat:Workflow (ii-backend TS-0003): the developer compiles the monitoring report of the activity's type (tree planting survival check, or staged clean-up evidence — the completion test is satisfied by exactly one of two class-conditioned alternatives, so the activity class makes the right one fire); an open KSR-qualified reviewer, qualified in the applied methodology's knowledge domains, verifies that claim under the bounty the methodology's review step anchors — one review step per methodology, each applicable only to an activity applying its methodology (iiplat:applicabilityTest), the workflow itself applicable only to an activity governed by CCTS; on an approving review the run completes and the standards body issues the project owner the impact verification certificate the workflow names. The tests are defined in dataRequirements/workflow-tests.ttl; the identity conventions are those of registration-process.ttl."@en ;
     dcterms:issued "2026-08-07"^^xsd:date ;
+    dcterms:modified "2026-11-04"^^xsd:date ;
     owl:imports ccts-wf:RegistrationProcess .
 
-<https://independentimpact.org/standards/ccts/> iiplat:prescribesWorkflow ccts-wf:monitoring-verification .
-
 ccts-wf:monitoring-verification a iiplat:Workflow ;
-    rdfs:label "CCTS Monitoring and Verification Workflow"@en ;
-    dcterms:description "From impact claim to issued certificate. The monitoring report is itself the project owner's impact claim: it says what impact the activity achieved over the monitoring period, and on what evidence. The verification review tests that claim; an approving review earns the project owner a verifiable credential from the standards body. Prerequisite: the activity completed the registration workflow."@en ;
-    iiplat:hasWorkflowStep ccts-wf:mv-s1 , ccts-wf:mv-s2 , ccts-wf:mv-s3 .
+    dcterms:title "CCTS Monitoring and Verification Workflow"@en ;
+    dcterms:description "From impact claim to issued certificate. The monitoring report is itself the project owner's impact claim: it says what impact the activity achieved over the monitoring period, and on what evidence. The verification review tests that claim; an approving review completes the run and earns the project owner a verifiable credential from the standards body — the impact verification certificate, attesting that they have sufficiently demonstrated the impact their monitoring report claimed: the magnitude and unit of the activity's declared indicator, over the monitoring period. Issuance is automatic on the run's completion; the certificate is the workflow's output, not a further claim. Prerequisite: the activity completed the registration workflow, which its first step's readiness test checks by the approving validation review now on main."@en ;
+    iiplat:isPrescribedBy <https://independentimpact.org/> ;
+    iiplat:isPrescribedFor <https://independentimpact.org/standards/ccts/> ;
+    iiplat:subjectClass aiao:Activity ;
+    iiplat:applicabilityTest cctsshp:check-governed-by-ccts ;
+    iiplat:hasWorkflowStep ( ccts-wf:mv-s1 ccts-wf:mv-s2-m001 ccts-wf:mv-s2-m002 ) ;
+    iiplat:issuesCredentialType ccts-cs:impact-verification-certificate .
 
 ccts-wf:mv-s1 a iiplat:WorkflowStep ;
-    rdfs:label "Compile monitoring report"@en ;
-    ccts:stepOrder 1 ;
-    iiplat:testPrereqsSatisfactionWith ccts-wf:check-activity-registered ;
-    iiplat:testOutputCritSatisfactionWith ccts-wf:check-monitoring-report-conforms .
+    dcterms:title "Compile monitoring report"@en ;
+    dcterms:description "The developer supplies the monitoring report of the activity's type: the survival check for tree planting, the staged collection and disposal evidence for a clean-up. Ready once the activity is registered — its latest validation review, merged to main by the registration workflow, approved it; complete when the report conforms to the monitoring data requirement of the activity's class."@en ;
+    iiplat:readinessTest cctsshp:check-latest-validation-review-approved ;
+    iiplat:completionTest cctsshp:monitoring-report-conforms .
 
-ccts-wf:mv-s2 a iiplat:WorkflowStep ;
-    rdfs:label "Verification review"@en ;
-    dcterms:description "Seat policy: open to any reviewer meeting the KSR requirement in the knowledge domains of the methodology the project applies (vvr/review-requirements.ttl, reputationRequirements/ksr-rules.ttl)."@en ;
-    ccts:stepOrder 2 ;
-    iiplat:testPrereqsSatisfactionWith ccts-wf:check-monitoring-report-conforms ,
-        ccts-wf:check-reviewer-domains-match-methodology ;
-    iiplat:testOutputCritSatisfactionWith ccts-wf:check-latest-verification-review-approved .
+ccts-wf:mv-s2-m001 a iiplat:WorkflowStep ;
+    dcterms:title "Verification review (CCTS-M001)"@en ;
+    dcterms:description "Bounty-anchored. Applies only to an activity applying CCTS-M001 (tree planting); ready once the monitoring report conforms. Its bounty template's review task requires the reviewer to hold the KSR that ccts-rr:rule-verification-review-tree-planting and ccts-rr:rule-verification-review demand in tree planting practice and field verification — the methodology's knowledge domains. Seat policy: open to any reviewer meeting that requirement (vvr/review-requirements.ttl). Complete when the latest verification review registered on a bounty of this activity approved it."@en ;
+    iiplat:applicabilityTest cctsshp:check-applies-m001 ;
+    iiplat:readinessTest cctsshp:monitoring-report-conforms ;
+    iiplat:completionTest cctsshp:check-latest-verification-review-approved .
 
-ccts-wf:mv-s3 a iiplat:WorkflowStep ;
-    rdfs:label "Issue impact verification certificate"@en ;
-    dcterms:description "The standards body issues the project owner a verifiable credential attesting that, by completing this workflow, they have sufficiently demonstrated the impact their monitoring report claimed: the magnitude and unit of the activity's declared indicator, over the monitoring period. Issuance is automatic on an approving verification review; the certificate is the workflow's output, not a further claim."@en ;
-    ccts:stepOrder 3 ;
-    iiplat:testPrereqsSatisfactionWith ccts-wf:check-latest-verification-review-approved ;
-    iiplat:testOutputCritSatisfactionWith ccts-wf:check-impact-claim-issued .
-
-# ---------------------------------------------------------------------------
-# Checks — both flavours
-# ---------------------------------------------------------------------------
-
-ccts-wf:check-monitoring-report-conforms a ccts:ShaclCheck ;
-    rdfs:label "The monitoring report of the declared activity type conforms"@en ;
-    ccts:usesShape ccts:TreePlantingMonitoringShape , ccts:CleanUpMonitoringShape .
-
-ccts-wf:check-latest-verification-review-approved a ccts:SmartFunctionCheck ;
-    rdfs:label "The latest verification review is APPROVED"@en ;
-    ccts:functionSource """(defn ccts/latest-verification-review-approved? [activity-id]
-  (= "APPROVED"
-     (get (latest-review activity-id "VERIFICATION") "outcome")))""" .
-
-ccts-wf:check-impact-claim-issued a ccts:SmartFunctionCheck ;
-    rdfs:label "An impact verification certificate has been issued to the project owner for the verified monitoring report"@en ;
-    rdfs:comment "The IRI is retained from CCTS 0.2.0, where the issued artefact was called an impact claim; the claim is now understood to be the monitoring report itself, and what this check tests for is the certificate issued once that claim is verified."@en ;
-    ccts:functionSource """(defn ccts/verification-certificate-issued? [activity-id monitoring-report-cid]
-  (not (nil? (get-certificate-for activity-id monitoring-report-cid))))""" .
+ccts-wf:mv-s2-m002 a iiplat:WorkflowStep ;
+    dcterms:title "Verification review (CCTS-M002)"@en ;
+    dcterms:description "Bounty-anchored. Applies only to an activity applying CCTS-M002 (community clean-up); ready once the monitoring report conforms. Its bounty template's review task requires the reviewer to hold the KSR that ccts-rr:rule-verification-review-local-area and ccts-rr:rule-verification-review demand in local area knowledge and field verification — the methodology's knowledge domains. Seat policy: open to any reviewer meeting that requirement (vvr/review-requirements.ttl). Complete when the latest verification review registered on a bounty of this activity approved it."@en ;
+    iiplat:applicabilityTest cctsshp:check-applies-m002 ;
+    iiplat:readinessTest cctsshp:monitoring-report-conforms ;
+    iiplat:completionTest cctsshp:check-latest-verification-review-approved .

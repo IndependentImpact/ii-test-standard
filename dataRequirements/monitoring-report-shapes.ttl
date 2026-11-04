@@ -7,8 +7,9 @@
 
 ccts:MonitoringReportShapes a owl:Ontology ;
     dcterms:title "Community Contribution Test Standard — Monitoring Report SHACL Shapes"@en ;
-    dcterms:description "The canonical data requirements for CCTS monitoring reports, one shape per activity type — activity class does the branching, so validating both shapes at once constrains each activity only by its own methodology's monitoring requirement. Tree planting: survival check results with cross-property constraints (planting date before check date; surviving at most planted) and the twelve-month rule as a SPARQL constraint. Community clean-up: staged evidence (bag count and photo; receipted disposal route; area cleaned) with the cross-node SPARQL constraint that the area cleaned cannot exceed the site's identified waste area. The SPARQL rules are the criteria SHACL core cannot express — the two-flavour completion checking the workflow engine must support."@en ;
+    dcterms:description "The canonical data requirements for CCTS monitoring reports, one shape per activity type — activity class does the branching, so validating both shapes at once constrains each activity only by its own methodology's monitoring requirement. Tree planting: survival check results with cross-property constraints (planting date before check date; surviving at most planted) and the twelve-month rule as a SPARQL constraint. Community clean-up: staged evidence (bag count and photo; receipted disposal route; area cleaned) with the cross-node SPARQL constraint that the area cleaned cannot exceed the site's identified waste area. The SPARQL rules are the criteria SHACL core cannot express — the two kinds of workflow test (SHACL node shape, SPARQL ASK query) the platform's Workflow Handler evaluates."@en ;
     dcterms:issued "2026-08-07"^^xsd:date ;
+    dcterms:modified "2026-10-31"^^xsd:date ;
     owl:imports <https://independentimpact.org/standards/ccts/> ;
     owl:imports ccts:ContributionDesignShapes .
 
@@ -57,8 +58,8 @@ ccts:TreePlantingMonitoringShape a sh:NodeShape ;
         sh:message "A tree planting monitoring report must include the monitored site with fresh photographic evidence."@en
     ] ;
     # The twelve-month rule: SHACL core has no date arithmetic, so this is a
-    # SPARQL constraint. Its counterpart at workflow level is the Fluree smart
-    # function check in dataRequirements/process-graphs/.
+    # SPARQL constraint. Its counterparts at workflow level are the SPARQL ASK
+    # tests in dataRequirements/workflow-tests.ttl.
     sh:sparql [
         sh:message "The survival check must take place no earlier than twelve months after the planting date."@en ;
         sh:select """
