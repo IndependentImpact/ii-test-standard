@@ -11,8 +11,9 @@
 
 ccts-cs: a owl:Ontology ;
     dcterms:title "Community Contribution Test Standard — Glossary and Concept Schemes"@en ;
-    dcterms:description "SKOS concept schemes of the Community Contribution Test Standard: the glossary of the standard's terms including its two covered activity types, the land cover vocabulary used by the tree planting methodology's applicability condition, the disposal route vocabulary used by the clean-up methodology, and the approval status vocabulary for registers."@en ;
+    dcterms:description "SKOS concept schemes of the Community Contribution Test Standard: the glossary of the standard's terms including its two covered activity types, the land cover vocabulary used by the tree planting methodology's applicability condition, the disposal route vocabulary used by the clean-up methodology, the approval status vocabulary for registers, and the certificate vocabulary naming the credential each workflow issues."@en ;
     dcterms:issued "2026-08-07"^^xsd:date ;
+    dcterms:modified "2026-10-31"^^xsd:date ;
     owl:imports <https://independentimpact.org/standards/ccts/> .
 
 # ---------------------------------------------------------------------------
@@ -134,3 +135,31 @@ ccts-cs:withdrawn a skos:Concept ;
     skos:definition "The item is no longer approved for use under CCTS."@en ;
     skos:inScheme ccts-cs:ApprovalStatus ;
     skos:topConceptOf ccts-cs:ApprovalStatus .
+
+# ---------------------------------------------------------------------------
+# Certificate scheme — the credential types the standard's workflows issue
+# (iiplat:issuesCredentialType on each iiplat:Workflow in
+# dataRequirements/process-graphs/). ii-backend TS-0003 requires the type to
+# be a SKOS concept declared in the concept scheme of the standard that
+# defines the workflow; II issues the credential to the workflow subject on
+# the run's completion.
+# ---------------------------------------------------------------------------
+
+ccts-cs:Certificates a skos:ConceptScheme ;
+    skos:prefLabel "CCTS Certificates"@en ;
+    skos:definition "The verifiable credentials the standards body issues on completion of a CCTS workflow: registration of an activity, and verification of the impact its monitoring report claims. Deliberately minimal: one certificate per workflow."@en ;
+    skos:hasTopConcept ccts-cs:registration-certificate , ccts-cs:impact-verification-certificate .
+
+ccts-cs:registration-certificate a skos:Concept ;
+    skos:prefLabel "CCTS registration certificate"@en ;
+    skos:notation "CCTS_REGISTRATION_CERT" ;
+    skos:definition "Issued to an activity on completion of the CCTS Registration Workflow: its contribution design, validated by a KSR-qualified reviewer in the applied methodology's knowledge domains, is the activity's registered design under CCTS."@en ;
+    skos:inScheme ccts-cs:Certificates ;
+    skos:topConceptOf ccts-cs:Certificates .
+
+ccts-cs:impact-verification-certificate a skos:Concept ;
+    skos:prefLabel "CCTS impact verification certificate"@en ;
+    skos:notation "CCTS_IMPACT_VERIFICATION_CERT" ;
+    skos:definition "Issued to an activity on completion of the CCTS Monitoring and Verification Workflow: the project owner has sufficiently demonstrated the impact their monitoring report claimed — the magnitude and unit of the activity's declared indicator over the monitoring period — as verified by a KSR-qualified reviewer in the applied methodology's knowledge domains."@en ;
+    skos:inScheme ccts-cs:Certificates ;
+    skos:topConceptOf ccts-cs:Certificates .
