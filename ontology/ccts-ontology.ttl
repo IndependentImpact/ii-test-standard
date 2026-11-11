@@ -25,16 +25,16 @@ ccts: a owl:Ontology ;
 # Classes
 # ---------------------------------------------------------------------------
 
-ccts:CommunityContributionActivity a owl:Class ;
-    rdfs:subClassOf aiao:Activity ;
-    rdfs:label "Community contribution activity"@en ;
-    rdfs:comment "The abstract superclass of all activity types covered by CCTS. The common data requirement (contribution design) targets this class; per-type detail requirements target its subclasses."@en ;
-    rdfs:isDefinedBy ccts: .
-
 ccts:correspondsToActivityType a owl:AnnotationProperty ;
     rdfs:label "corresponds to activity type"@en ;
     rdfs:comment "Links an activity class to the glossary activity-type concept it embodies. The contribution design data requirement joins on this to enforce class/activity-type agreement. Platform candidate."@en ;
     rdfs:range skos:Concept ;
+    rdfs:isDefinedBy ccts: .
+
+ccts:CommunityContributionActivity a owl:Class ;
+    rdfs:subClassOf aiao:Activity ;
+    rdfs:label "Community contribution activity"@en ;
+    rdfs:comment "The abstract superclass of all activity types covered by CCTS. The common data requirement (contribution design) targets this class; per-type detail requirements target its subclasses."@en ;
     rdfs:isDefinedBy ccts: .
 
 ccts:TreePlantingActivity a owl:Class ;

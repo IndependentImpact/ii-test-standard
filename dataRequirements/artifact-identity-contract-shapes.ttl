@@ -9,7 +9,7 @@
 
 ccts:ArtifactIdentityContractShapes a owl:Ontology ;
     dcterms:title "Community Contribution Test Standard — Artifact Identity Contract SHACL Shapes"@en ;
-    dcterms:description "Infrastructure-neutral identity contract for submitted and reviewed artifacts, after NIAS ADR-0001: an artifact must be content-addressed and may carry an anchoring record, but the syntax of a ledger anchor is supplied by a platform binding profile under dataRequirements/bindings/. Validating the core together with a profile yields the platform's full enforcement; SHACL composes the two additively."@en ;
+    dcterms:description "Infrastructure-neutral identity contract for submitted and reviewed artifacts: an artifact must be content-addressed and may carry an anchoring record, but the syntax of a ledger anchor is supplied by a platform binding profile under dataRequirements/bindings/. Validating the core together with a profile yields the platform's full enforcement; SHACL composes the two additively."@en ;
     dcterms:issued "2026-08-07"^^xsd:date ;
     owl:imports <https://independentimpact.org/standards/ccts/> .
 

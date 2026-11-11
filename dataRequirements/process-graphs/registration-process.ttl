@@ -13,7 +13,7 @@ ccts-wf:RegistrationProcess a owl:Ontology ;
     dcterms:title "Community Contribution Test Standard — Registration Workflow"@en ;
     dcterms:description "The registration workflow of CCTS as an iiplat:Workflow (ii-backend TS-0003 \"Workflow Definition\"): an ordered list of iiplat:WorkflowStep nodes, each gated by readiness tests and decided by completion tests. The tests — SHACL node shapes and SPARQL ASK queries, carrying no class for what they decide: the naming predicate says that — are defined in dataRequirements/workflow-tests.ttl, the bundle loaded into the standard's shapes graph; this file only names them. Sequence is a property of the tests, not of a counter: each step's completion test is the next step's readiness test. Whether the workflow applies to an activity at all, and whether a step does, is a separate question from readiness, answered by applicability tests (iiplat:applicabilityTest): the workflow applies to an activity governed by CCTS; the validation review is a bounty-anchored step that branches on the applied methodology, because which knowledge domains the reviewer must hold reputation in is derived from that methodology and a bounty template is fixed per step — two review steps, each applicable only to an activity applying its methodology and naming the template whose reputation requirements are that methodology's domains. A step that does not apply is neither offered nor required. Completing the run — every applicable step's completion test passing — is the activity's registration under CCTS: the run's branch is merged, the contribution design on main becomes the official version, and the registration certificate is issued."@en ;
     dcterms:issued "2026-08-07"^^xsd:date ;
-    dcterms:modified "2026-11-04"^^xsd:date ;
+    dcterms:modified "2026-11-11"^^xsd:date ;
     owl:imports <https://independentimpact.org/standards/ccts/> .
 
 # ---------------------------------------------------------------------------
@@ -24,10 +24,21 @@ ccts-wf:RegistrationProcess a owl:Ontology ;
 # (TS-0013 §18.1), so this repository carries none: the IRIs below are the
 # standard's own names for its workflows and steps, and the publication
 # payload (tooling/emit_workflow_payload.py) drops them, letting II assign the
-# platform identifiers. Two references are to platform nodes and are
-# substituted at publication: the prescribing agent (iiplat:isPrescribedBy,
-# here the standard's publisher) and the standard (iiplat:isPrescribedFor,
-# here the standard's namespace IRI).
+# platform identifiers. One reference is to a platform node and is
+# substituted at publication: the workflow's target (iiplat:workflowTarget,
+# here the standard's namespace IRI; on II the standard's ii: node).
+#
+# The workflow says what it targets; the standard says what it prescribes.
+# The two edges have different authors on II — only an entity's author
+# writes edges whose subject it is — so the workflow's node carries
+# iiplat:workflowTarget and the STANDARD's node carries
+# iiplat:prescribesWorkflow (TS-0003 "Vocabulary"; decided 2026-11-08). Both
+# are CCTS's here, since CCTS authors its own workflows; on the platform the
+# prescription is written by the standard's author on the standard's node
+# (PUT /standards/{standardId}), and a run is started only for a prescribed
+# workflow. A methodology or an agent — a certification body, say — may
+# prescribe a workflow the same way, on its own node (since 2026-11-11);
+# CCTS's two workflows are prescribed by CCTS itself.
 #
 # Workflow tests are NOT UUID-identified (TS-0003 "Identity"): they live under
 # the standard's shapes namespace, https://independentimpact.org/ns/shapes/
@@ -44,11 +55,13 @@ ccts-wf:RegistrationProcess a owl:Ontology ;
 # its CID cannot be known from this repository.
 # ---------------------------------------------------------------------------
 
+# The standard prescribes the workflow — the standard's own edge.
+<https://independentimpact.org/standards/ccts/> iiplat:prescribesWorkflow ccts-wf:registration .
+
 ccts-wf:registration a iiplat:Workflow ;
     dcterms:title "CCTS Registration Workflow"@en ;
     dcterms:description "From contribution design to registered activity: the developer completes the common design form (activity type, cascaded indicator and methodology choices, site evidence), then the detail form of the chosen activity type; an open KSR-qualified reviewer — qualified in the applied methodology's knowledge domains, which the review step's bounty template requires — validates the design. An approving validation review completes the run: the design is merged to main, locked as the activity's registered design, and the registration certificate is issued."@en ;
-    iiplat:isPrescribedBy <https://independentimpact.org/> ;
-    iiplat:isPrescribedFor <https://independentimpact.org/standards/ccts/> ;
+    iiplat:workflowTarget <https://independentimpact.org/standards/ccts/> ;
     iiplat:subjectClass aiao:Activity ;
     iiplat:applicabilityTest cctsshp:check-governed-by-ccts ;
     iiplat:hasWorkflowStep ( ccts-wf:reg-s1 ccts-wf:reg-s2 ccts-wf:reg-s3-m001 ccts-wf:reg-s3-m002 ) ;

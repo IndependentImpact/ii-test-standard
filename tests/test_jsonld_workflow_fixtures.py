@@ -53,8 +53,10 @@ BACKGROUND_FILES = (
     REPO_ROOT / "vvr" / "review-requirements.ttl",
 )
 
-# What the standard's shapes graph holds: the targeted data requirements and
-# the target-less workflow tests that reach them through sh:node.
+# What the ledger's shapes graphs hold for a run: the standard's targeted
+# data requirements (the standard's graph) and the target-less workflow
+# tests that reach them through sh:node (each workflow's own graph), read
+# together here as the Workflow Handler reads them.
 SHAPES_GRAPH_FILES = (
     REPO_ROOT / "dataRequirements" / "workflow-tests.ttl",
     REPO_ROOT / "dataRequirements" / "contribution-design-shapes.ttl",

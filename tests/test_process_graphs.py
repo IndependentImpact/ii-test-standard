@@ -1,14 +1,16 @@
 """Workflow definition integrity, against the platform's rules for a workflow
 (ii-backend TS-0003 "Workflow Definition", "Workflow Tests", "Applicability
 tests"; the platform shapes iishape:Workflow, iishape:WorkflowStep and
-iishape:SparqlAskQuery): every workflow names its prescribing agent, its
-standard, its subject class, an ordered list of steps and a credential type
-declared in the standard's own concept scheme; every step is listed by
+iishape:SparqlAskQuery): every workflow names its target (the standard),
+its subject class, an ordered list of steps and a credential type declared
+in the standard's own concept scheme, and the standard prescribes it — the
+two edges with their two authors kept apart; every step is listed by
 exactly one workflow and has a title and at least one completion test; every
 test a workflow or a step names — under iiplat:applicabilityTest,
 iiplat:readinessTest or iiplat:completionTest, which is all that says what a
-test decides — is defined in the workflow-tests bundle, in the standard's
-shapes namespace, as exactly one of a SHACL node shape or a SPARQL ASK query;
+test decides — is defined in the workflow-tests bundle, which each
+workflow's author loads into the workflow's own shapes graph (TS-0003
+"Identity"), as exactly one of a SHACL node shape or a SPARQL ASK query;
 a SHACL test carries no target; a SPARQL test's query is one ASK in which
 the subject is $this, with a comment; each workflow exercises both kinds;
 and every shape a SHACL test reaches through sh:node is a real sh:NodeShape
@@ -29,6 +31,7 @@ SH = Namespace("http://www.w3.org/ns/shacl#")
 IIPLAT = Namespace("https://independentimpact.org/ns/vocab/")
 CCTS = Namespace("https://independentimpact.org/standards/ccts/")
 CCTS_CS = Namespace("https://independentimpact.org/standards/ccts/concepts/")
+STANDARD = URIRef("https://independentimpact.org/standards/ccts/")
 
 STANDARD_SLUG = "ccts"
 TEST_NAMESPACE = f"https://independentimpact.org/ns/shapes/standards/{STANDARD_SLUG}/"
@@ -92,8 +95,7 @@ class WorkflowDefinitionTest(unittest.TestCase):
         for workflow in workflows:
             with self.subTest(workflow=str(workflow)):
                 for predicate in (
-                    IIPLAT.isPrescribedBy,
-                    IIPLAT.isPrescribedFor,
+                    IIPLAT.workflowTarget,
                     IIPLAT.subjectClass,
                     IIPLAT.issuesCredentialType,
                 ):
@@ -101,6 +103,13 @@ class WorkflowDefinitionTest(unittest.TestCase):
                         len(list(graph.objects(workflow, predicate))), 1,
                         f"{workflow} needs exactly one {predicate}",
                     )
+                # The workflow targets the standard, and the standard prescribes
+                # the workflow: the workflow's edge and the standard's edge.
+                self.assertEqual(graph.value(workflow, IIPLAT.workflowTarget), STANDARD)
+                self.assertIn((STANDARD, IIPLAT.prescribesWorkflow, workflow), graph)
+                # Nothing carries the retired predicates.
+                for retired in ("isPrescribedBy", "isPrescribedFor"):
+                    self.assertIsNone(graph.value(workflow, IIPLAT[retired]), f"iiplat:{retired} is retired")
                 titles = [t for t in graph.objects(workflow, URIRef("http://purl.org/dc/terms/title"))]
                 self.assertEqual(len(titles), 1, f"{workflow} needs exactly one dcterms:title")
                 steps = steps_of(graph, workflow)
@@ -250,8 +259,8 @@ class WorkflowDefinitionTest(unittest.TestCase):
 
     def test_bundle_has_no_anonymous_nodes(self):
         """Fluree accepts no anonymous node inside a named graph (ii-backend
-        TS-0024 Addendum A, finding 6a), and the bundle is loaded into the
-        standard's shapes graph."""
+        TS-0024 Addendum A, finding 6a), and the bundle is loaded into each
+        workflow's shapes graph."""
         from rdflib import BNode
 
         bundle = tests_graph()

@@ -13,14 +13,17 @@ ccts-wf:MonitoringVerificationProcess a owl:Ontology ;
     dcterms:title "Community Contribution Test Standard — Monitoring and Verification Workflow"@en ;
     dcterms:description "The monitoring and verification workflow of CCTS as an iiplat:Workflow (ii-backend TS-0003): the developer compiles the monitoring report of the activity's type (tree planting survival check, or staged clean-up evidence — the completion test is satisfied by exactly one of two class-conditioned alternatives, so the activity class makes the right one fire); an open KSR-qualified reviewer, qualified in the applied methodology's knowledge domains, verifies that claim under the bounty the methodology's review step anchors — one review step per methodology, each applicable only to an activity applying its methodology (iiplat:applicabilityTest), the workflow itself applicable only to an activity governed by CCTS; on an approving review the run completes and the standards body issues the project owner the impact verification certificate the workflow names. The tests are defined in dataRequirements/workflow-tests.ttl; the identity conventions are those of registration-process.ttl."@en ;
     dcterms:issued "2026-08-07"^^xsd:date ;
-    dcterms:modified "2026-11-04"^^xsd:date ;
+    dcterms:modified "2026-11-08"^^xsd:date ;
     owl:imports ccts-wf:RegistrationProcess .
+
+# The standard prescribes the workflow — the standard's own edge
+# (registration-process.ttl "Identity on the platform").
+<https://independentimpact.org/standards/ccts/> iiplat:prescribesWorkflow ccts-wf:monitoring-verification .
 
 ccts-wf:monitoring-verification a iiplat:Workflow ;
     dcterms:title "CCTS Monitoring and Verification Workflow"@en ;
     dcterms:description "From impact claim to issued certificate. The monitoring report is itself the project owner's impact claim: it says what impact the activity achieved over the monitoring period, and on what evidence. The verification review tests that claim; an approving review completes the run and earns the project owner a verifiable credential from the standards body — the impact verification certificate, attesting that they have sufficiently demonstrated the impact their monitoring report claimed: the magnitude and unit of the activity's declared indicator, over the monitoring period. Issuance is automatic on the run's completion; the certificate is the workflow's output, not a further claim. Prerequisite: the activity completed the registration workflow, which its first step's readiness test checks by the approving validation review now on main."@en ;
-    iiplat:isPrescribedBy <https://independentimpact.org/> ;
-    iiplat:isPrescribedFor <https://independentimpact.org/standards/ccts/> ;
+    iiplat:workflowTarget <https://independentimpact.org/standards/ccts/> ;
     iiplat:subjectClass aiao:Activity ;
     iiplat:applicabilityTest cctsshp:check-governed-by-ccts ;
     iiplat:hasWorkflowStep ( ccts-wf:mv-s1 ccts-wf:mv-s2-m001 ccts-wf:mv-s2-m002 ) ;

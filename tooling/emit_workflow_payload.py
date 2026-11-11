@@ -5,17 +5,23 @@ The workflows in dataRequirements/process-graphs/ are authored under the
 standard's own IRIs (ccts-wf:registration, ccts-wf:reg-s1, ...). On the
 Independent Impact platform a workflow and its steps are entities identified
 by UUIDv4s that the Workflow Handler reserves when the workflow is first saved
-as a draft, and two of the workflow's references are to platform nodes: the
-prescribing agent and the standard (ii-backend TS-0003 "Placement and
-identity"; TS-0013 §18.1). This tool turns one process graph into the `data`
+as a draft, and one of the workflow's references is to a platform node: its
+target, the standard (ii-backend TS-0003 "Placement and identity"; TS-0013
+§18.1). This tool turns one process graph into the `data`
 member of a `POST /workflows/create` request:
 
 - the workflow's and the steps' own IRIs are dropped, so that the handler
   reserves identifiers for them (first draft save), unless `--id` and
   `--step-id` supply the identifiers reserved earlier (later saves and the
   publication, which must carry them);
-- `iiplat:isPrescribedBy` and `iiplat:isPrescribedFor` are replaced by the
-  platform IRIs given on the command line;
+- `iiplat:workflowTarget` is replaced by the standard's platform IRI given
+  on the command line. The standard's own edge, `iiplat:prescribesWorkflow`,
+  is not part of this payload: it is written on the standard's node by the
+  standard's author (`PUT /standards/{standardId}`, TS-0013 §11.4) once the
+  workflow is published and has its identifier — as a methodology's or a
+  certification body's prescription is written on that entity's own node —
+  and a run can be started only for a prescribed workflow (TS-0003
+  "Vocabulary");
 - the bounty-anchored steps receive their `iiplat:bountyTemplate`, the
   ipfs://<CID> of the template the author pinned (TS-0003 "Bounty-anchored
   steps"); a publication without one is refused, a draft (`--draft`) is not;
@@ -28,7 +34,7 @@ Example:
 
     python3 tooling/emit_workflow_payload.py \\
         dataRequirements/process-graphs/registration-process.ttl \\
-        --standard ii:3f0c...-uuid --prescribed-by ii:9a1e...-uuid \\
+        --standard ii:3f0c...-uuid \\
         --bounty-template reg-s3-m001=ipfs://bafkrei... \\
         --bounty-template reg-s3-m002=ipfs://bafkrei... > registration.json
 
@@ -127,8 +133,7 @@ def emit(graph, args):
     description = graph.value(workflow, DCTERMS.description)
     if description is not None:
         root["dcterms:description"] = literal(description)
-    root["iiplat:isPrescribedBy"] = {"@id": args.prescribed_by}
-    root["iiplat:isPrescribedFor"] = {"@id": args.standard}
+    root["iiplat:workflowTarget"] = {"@id": args.standard}
     root["iiplat:subjectClass"] = ref(graph.value(workflow, IIPLAT.subjectClass))
     if applicability := sorted(graph.objects(workflow, IIPLAT.applicabilityTest)):
         root["iiplat:applicabilityTest"] = [ref(t) for t in applicability]
@@ -143,8 +148,7 @@ def emit(graph, args):
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("process_graph", type=Path, help="a workflow definition under dataRequirements/process-graphs/")
-    parser.add_argument("--standard", required=True, help="the standard's platform IRI (ii:<uuid>) for iiplat:isPrescribedFor")
-    parser.add_argument("--prescribed-by", required=True, help="the prescribing agent's platform IRI (ii:<uuid>) for iiplat:isPrescribedBy")
+    parser.add_argument("--standard", required=True, help="the standard's platform IRI (ii:<uuid>) for iiplat:workflowTarget")
     parser.add_argument("--bounty-template", action="append", default=[], metavar="STEP=ipfs://CID",
                         help="the bounty template of a bounty-anchored step, by the step's local name (reg-s3-m001=ipfs://bafkrei...)")
     parser.add_argument("--id", help="the workflow's reserved platform IRI (ii:<uuid>), on a later save or the publication")

@@ -61,7 +61,7 @@ matrix in `tests/test_conditional_logic.py`.
 | `knowledgeDomains/` | Knowledge-domain concept scheme (3 concepts) |
 | `reputationRequirements/` | KSR ruleset: required / gained / lost reputation per action per domain |
 | `vvr/` | Validation and verification requirements: review mandates, outcomes, seat policy |
-| `dataRequirements/` | Canonical SHACL data requirements, artifact identity contract, platform binding profile, workflow and applicability tests (`workflow-tests.ttl` — the SHACL node shapes and SPARQL ASK queries the workflows and their steps name, loaded into the standard's shapes graph), UI projection (shape2form), the workflows (`process-graphs/` — `iiplat:Workflow` definitions per ii-backend TS-0003), Fluree bootstrap, release package |
+| `dataRequirements/` | Canonical SHACL data requirements, artifact identity contract, platform binding profile, workflow and applicability tests (`workflow-tests.ttl` — the SHACL node shapes and SPARQL ASK queries the workflows and their steps name, loaded into each workflow's own shapes graph by its author), UI projection (shape2form), the workflows (`process-graphs/` — `iiplat:Workflow` definitions per ii-backend TS-0003), Fluree bootstrap, release package |
 | `catalog/` | DCAT catalog entry for the whole standard |
 | `questionRegister/` | **Generated** — derived question register (one `aiao:Instrument` per property shape). Do not hand-edit. |
 | `tooling/` | Generators: question register; workflow publication payloads (`emit_workflow_payload.py` turns a workflow definition into the `data` of a `POST /workflows/create` request — the standard's repository carries no platform UUIDs, II assigns them at the first draft save) |
