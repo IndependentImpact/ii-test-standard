@@ -41,7 +41,7 @@ ccts-ui:ContributionDesignUiShape-targetsIndicator a sh:PropertyShape ;
     sh:description "The approved indicator the project will report against. Offered from the CCTS indicator register, filtered by the chosen activity type."@en .
 
 ccts-ui:ContributionDesignUiShape-appliesMethodology a sh:PropertyShape ;
-    sh:path ccts:appliesMethodology ;
+    sh:path iiplat:appliesMethodology ;
     sh:datatype xsd:anyURI ;
     sh:minCount 1 ;
     sh:maxCount 1 ;

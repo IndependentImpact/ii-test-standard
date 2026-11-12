@@ -14,8 +14,8 @@
 ex:tree-activity-bad-class a ccts:TreePlantingActivity ;
     iiplat:title "Willow planting declared as a clean-up" ;
     ccts:activityType ccts-cs:community-clean-up ;
-    ccts:targetsIndicator ccts-ind:trees-surviving-12m ;
-    ccts:appliesMethodology ccts-m:ccts-m001 ;
+    ccts:targetsIndicator <https://data.independentimpact.org/00000000-0000-4000-8000-000000000021> ;
+    iiplat:appliesMethodology <https://data.independentimpact.org/00000000-0000-4000-8000-000000000011> ;
     ccts:treeSpecies "Salix mucronata" ;
     ccts:treesPlanted 100 ;
     ccts:plantingDate "2025-01-15"^^xsd:date ;

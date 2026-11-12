@@ -20,6 +20,7 @@
 # serve-options refuses searches that do not fill them.
 
 @prefix ccts:    <https://independentimpact.org/standards/ccts/> .
+@prefix iiplat:  <https://independentimpact.org/ns/vocab/> .
 @prefix ccts-sr: <https://independentimpact.org/standards/ccts/serveOptions/> .
 @prefix sh:      <http://www.w3.org/ns/shacl#> .
 @prefix ui:      <https://shape2form.dev/vocab/ui#> .
@@ -41,7 +42,7 @@ ccts-sr:RegistersShape-targetsIndicator a sh:PropertyShape ;
   ] .
 
 ccts-sr:RegistersShape-appliesMethodology a sh:PropertyShape ;
-  sh:path ccts:appliesMethodology ;
+  sh:path iiplat:appliesMethodology ;
   sh:datatype xsd:anyURI ;
   ui:optionSource [
     ui:sourceType "fluree" ;

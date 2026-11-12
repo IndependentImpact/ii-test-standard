@@ -11,7 +11,7 @@
 
 ccts-wf:RegistrationProcess a owl:Ontology ;
     dcterms:title "Community Contribution Test Standard — Registration Workflow"@en ;
-    dcterms:description "The registration workflow of CCTS as an iiplat:Workflow (ii-backend TS-0003 \"Workflow Definition\"): an ordered list of iiplat:WorkflowStep nodes, each gated by readiness tests and decided by completion tests. The tests — SHACL node shapes and SPARQL ASK queries, carrying no class for what they decide: the naming predicate says that — are defined in dataRequirements/workflow-tests.ttl, the bundle loaded into the standard's shapes graph; this file only names them. Sequence is a property of the tests, not of a counter: each step's completion test is the next step's readiness test. Whether the workflow applies to an activity at all, and whether a step does, is a separate question from readiness, answered by applicability tests (iiplat:applicabilityTest): the workflow applies to an activity governed by CCTS; the validation review is a bounty-anchored step that branches on the applied methodology, because which knowledge domains the reviewer must hold reputation in is derived from that methodology and a bounty template is fixed per step — two review steps, each applicable only to an activity applying its methodology and naming the template whose reputation requirements are that methodology's domains. A step that does not apply is neither offered nor required. Completing the run — every applicable step's completion test passing — is the activity's registration under CCTS: the run's branch is merged, the contribution design on main becomes the official version, and the registration certificate is issued."@en ;
+    dcterms:description "The registration workflow of CCTS as an iiplat:Workflow (ii-backend TS-0003 \"Workflow Definition\"): an ordered list of iiplat:WorkflowStep nodes, each gated by readiness tests and decided by completion tests. The tests — SHACL node shapes and SPARQL ASK queries, carrying no class for what they decide: the naming predicate says that — are defined in dataRequirements/workflow-tests.ttl, the bundle the workflow's author loads into the workflow's own shapes graph once the workflow is published; this file only names them. Sequence is a property of the tests, not of a counter: each step's completion test is the next step's readiness test. Whether the workflow applies to an activity at all, and whether a step does, is a separate question from readiness, answered by applicability tests (iiplat:applicabilityTest): the workflow applies to an activity governed by CCTS; the validation review is a bounty-anchored step that branches on the applied methodology, because which knowledge domains the reviewer must hold reputation in is derived from that methodology and a bounty template is fixed per step — two review steps, each applicable only to an activity applying its methodology and naming the template whose reputation requirements are that methodology's domains. A step that does not apply is neither offered nor required. Completing the run — every applicable step's completion test passing — is the activity's registration under CCTS: the run's branch is merged, the contribution design on main becomes the official version, and the registration certificate is issued."@en ;
     dcterms:issued "2026-08-07"^^xsd:date ;
     dcterms:modified "2026-11-11"^^xsd:date ;
     owl:imports <https://independentimpact.org/standards/ccts/> .
@@ -26,7 +26,8 @@ ccts-wf:RegistrationProcess a owl:Ontology ;
 # payload (tooling/emit_workflow_payload.py) drops them, letting II assign the
 # platform identifiers. One reference is to a platform node and is
 # substituted at publication: the workflow's target (iiplat:workflowTarget,
-# here the standard's namespace IRI; on II the standard's ii: node).
+# here the standard's namespace IRI; on II the standard's official IRI,
+# catalog/official-iris.ttl, which the generator is given).
 #
 # The workflow says what it targets; the standard says what it prescribes.
 # The two edges have different authors on II — only an entity's author
@@ -40,11 +41,19 @@ ccts-wf:RegistrationProcess a owl:Ontology ;
 # prescribe a workflow the same way, on its own node (since 2026-11-11);
 # CCTS's two workflows are prescribed by CCTS itself.
 #
-# Workflow tests are NOT UUID-identified (TS-0003 "Identity"): they live under
-# the standard's shapes namespace, https://independentimpact.org/ns/shapes/
-# standards/<standard-slug>/, where the slug is the suffix of the standard's
-# shapes-graph IRI. CCTS assumes the slug `ccts` (docs/platform-assumptions.md
-# entry 12).
+# Workflow tests are NOT UUID-identified (TS-0003 "Identity"): each test is a
+# node of the workflow's own shapes graph,
+# https://independentimpact.org/graphs/ii-shapes-workflow-<the workflow's UUID>,
+# which the workflow's author loads once the workflow is published
+# (PUT /workflows/{workflowId}/shapes, TS-0013 §18.8) — the one bundle
+# dataRequirements/workflow-tests.ttl, into each workflow's graph. The graph is
+# the test's namespace, so its IRI is the author's to choose; CCTS names its
+# tests under the standard's shapes prefix, cctsshp:, by convention only
+# (docs/platform-assumptions.md entry 12). A test that names the standard or a
+# methodology — the applicability tests — names it by its official IRI
+# (catalog/official-iris.ttl; entry 18): the workflow may target only a
+# published standard or methodology, so the IRIs are known when the tests are
+# written.
 #
 # The two review steps are bounty-anchored (TS-0003 "Bounty-anchored steps"):
 # each names, at publication, the ipfs://<CID> of the bounty template whose

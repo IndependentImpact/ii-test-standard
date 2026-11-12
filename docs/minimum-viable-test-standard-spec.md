@@ -103,7 +103,7 @@ mechanisms are testable:
    requirements are those of the step's bounty template, fixed per step, so
    each review is a pair of bounty-anchored steps, one per methodology, each
    applicable only to an activity applying its methodology (an
-   `iiplat:applicabilityTest`, a SPARQL ASK on `ccts:appliesMethodology` —
+   `iiplat:applicabilityTest`, a SPARQL ASK on `iiplat:appliesMethodology` naming the methodology's official IRI —
    distinct from the step's readiness) and naming the template whose
    reputation requirements are that methodology's domains. Verified by the fixture matrix (2 valid, 4 invalid) in
    `tests/test_conditional_logic.py` and the seat-holder KSR check in

@@ -120,37 +120,33 @@ cctsshp:clean-up-monitoring a sh:NodeShape ;
 # Named by the workflows and the review steps.
 # Both workflows apply only to an activity governed by CCTS; each review step
 # applies only to an activity applying the methodology the step's bounty
-# template requires reputation for.
+# template requires reputation for. The standard and the methodologies are
+# named by their official IRIs (catalog/official-iris.ttl) — placeholders
+# until CCTS is published.
 # ---------------------------------------------------------------------------
 
 cctsshp:check-governed-by-ccts
     a iiplat:SparqlAskQuery ;
-    rdfs:comment "The workflow applies to an activity that names CCTS as its governing standard (aiao:isGovernedBy), so that the standard's data requirements apply to what it publishes. CCTS's node on the platform is recognised by its shapes graph, the one identifier the standard controls (docs/platform-assumptions.md entry 12)."@en ;
+    rdfs:comment "The workflow applies to an activity that names CCTS as its governing standard (aiao:isGovernedBy), so that the standard's data requirements apply to what it publishes. CCTS is named by its official IRI (catalog/official-iris.ttl): a workflow targets only a published standard, so its author knows it."@en ;
     iiplat:askQuery """
-        PREFIX aiao:   <https://w3id.org/aiao/>
-        PREFIX iiplat: <https://independentimpact.org/ns/vocab/>
-        ASK {
-          $this aiao:isGovernedBy ?standard .
-          ?standard iiplat:shapesGraph <https://independentimpact.org/graphs/ii-shapes-standard-ccts> .
-        }
+        PREFIX aiao: <https://w3id.org/aiao/>
+        ASK { $this aiao:isGovernedBy <https://data.independentimpact.org/00000000-0000-4000-8000-000000000001> . }
     """ .
 
 cctsshp:check-applies-m001
     a iiplat:SparqlAskQuery ;
-    rdfs:comment "The step applies to an activity applying CCTS-M001 (direct count with geotagged photo evidence), the tree planting methodology."@en ;
+    rdfs:comment "The step applies to an activity applying CCTS-M001 (direct count with geotagged photo evidence), the tree planting methodology, named by its official IRI (catalog/official-iris.ttl)."@en ;
     iiplat:askQuery """
-        PREFIX ccts:   <https://independentimpact.org/standards/ccts/>
-        PREFIX ccts-m: <https://independentimpact.org/standards/ccts/methodologies/>
-        ASK { $this ccts:appliesMethodology ccts-m:ccts-m001 . }
+        PREFIX iiplat: <https://independentimpact.org/ns/vocab/>
+        ASK { $this iiplat:appliesMethodology <https://data.independentimpact.org/00000000-0000-4000-8000-000000000011> . }
     """ .
 
 cctsshp:check-applies-m002
     a iiplat:SparqlAskQuery ;
-    rdfs:comment "The step applies to an activity applying CCTS-M002 (staged evidence), the community clean-up methodology."@en ;
+    rdfs:comment "The step applies to an activity applying CCTS-M002 (staged evidence), the community clean-up methodology, named by its official IRI (catalog/official-iris.ttl)."@en ;
     iiplat:askQuery """
-        PREFIX ccts:   <https://independentimpact.org/standards/ccts/>
-        PREFIX ccts-m: <https://independentimpact.org/standards/ccts/methodologies/>
-        ASK { $this ccts:appliesMethodology ccts-m:ccts-m002 . }
+        PREFIX iiplat: <https://independentimpact.org/ns/vocab/>
+        ASK { $this iiplat:appliesMethodology <https://data.independentimpact.org/00000000-0000-4000-8000-000000000012> . }
     """ .
 
 # ---------------------------------------------------------------------------

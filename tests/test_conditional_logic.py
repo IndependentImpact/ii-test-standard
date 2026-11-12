@@ -19,12 +19,16 @@ from pathlib import Path
 from pyshacl import validate
 from rdflib import Graph
 
+from ledger import published
+
 REPO_ROOT = Path(__file__).resolve().parent.parent
 FIXTURES = REPO_ROOT / "tests" / "fixtures"
 
 # Registers + ontology must be in the data graph: the SPARQL conditionals
 # join across them, and targetClass/sh:class resolution follows the
-# subclass hierarchy.
+# subclass hierarchy. They are read as the ledger holds them, the register
+# entries under their official IRIs (tests/ledger.py), which the fixtures and
+# the shapes name.
 BACKGROUND = [
     REPO_ROOT / "ontology" / "ccts-ontology.ttl",
     REPO_ROOT / "glossary" / "ccts-glossary.ttl",
@@ -45,7 +49,8 @@ def graph_of(paths):
 
 
 def check(fixture_name):
-    data = graph_of(BACKGROUND + [FIXTURES / fixture_name])
+    data = published(graph_of(BACKGROUND))
+    data.parse(FIXTURES / fixture_name, format="turtle")
     conforms, _, report = validate(data, shacl_graph=graph_of(SHAPE_FILES))
     return conforms, str(report)
 
@@ -82,9 +87,9 @@ class ConditionalLogicTest(unittest.TestCase):
     def test_no_cross_firing_between_activity_types(self):
         # Both activity types in one graph, all shapes at once: still conforms,
         # i.e. the tree shapes never fire on the clean-up activity or vice versa.
-        data = graph_of(
-            BACKGROUND + [FIXTURES / "valid-tree.ttl", FIXTURES / "valid-clean-up.ttl"]
-        )
+        data = published(graph_of(BACKGROUND))
+        for fixture in ("valid-tree.ttl", "valid-clean-up.ttl"):
+            data.parse(FIXTURES / fixture, format="turtle")
         conforms, _, report = validate(data, shacl_graph=graph_of(SHAPE_FILES))
         self.assertTrue(conforms, str(report))
 

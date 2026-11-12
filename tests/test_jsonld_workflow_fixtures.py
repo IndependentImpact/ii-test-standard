@@ -26,6 +26,8 @@ from pyshacl import validate
 from rdflib import Graph, Literal, Namespace, RDF, URIRef
 from rdflib.collection import Collection
 
+from ledger import OFFICIAL, REGISTER, published
+
 REPO_ROOT = Path(__file__).resolve().parent.parent
 FIXTURES = REPO_ROOT / "tests" / "fixtures"
 
@@ -91,7 +93,11 @@ def graph_of(paths):
 
 
 def fixture_graph(path):
-    return graph_of(BACKGROUND_FILES + (path,))
+    """The ledger's view: the standard's registers under their official IRIs
+    (tests/ledger.py), and the fixture, which names them by those IRIs."""
+    graph = published(graph_of(BACKGROUND_FILES))
+    graph.parse(path)
+    return graph
 
 
 def bind_this(query, subject):
@@ -205,8 +211,8 @@ class JsonLdWorkflowFixtureTest(unittest.TestCase):
         for path in FIXTURE_FILES:
             graph = fixture_graph(path)
             scenario, activity = self.scenario(graph)
-            methodology = graph.value(activity, CCTS.appliesMethodology)
-            other = {CCTS["methodologies/ccts-m001"], CCTS["methodologies/ccts-m002"]} - {methodology}
+            methodology = graph.value(activity, IIPLAT.appliesMethodology)
+            other = {OFFICIAL[CCTS["methodologies/ccts-m001"]], OFFICIAL[CCTS["methodologies/ccts-m002"]]} - {methodology}
             for workflow in self.workflows.subjects(RDF.type, IIPLAT.Workflow):
                 with self.subTest(fixture=path.name, workflow=str(workflow)):
                     self.assertTrue(self.applies(graph, workflow, activity), f"{workflow} does not apply")
@@ -220,7 +226,7 @@ class JsonLdWorkflowFixtureTest(unittest.TestCase):
                         if not self.applies(graph, step, activity):
                             # The branch of the other methodology, and nothing else
                             self.assertTrue(
-                                any(m.rsplit("/", 1)[-1].upper()[-4:] in title for m in map(str, other)),
+                                any(str(REGISTER[m]).rsplit("/", 1)[-1].upper()[-4:] in title for m in other),
                                 f"{step} ({title}) does not apply to the activity",
                             )
                             continue
@@ -286,7 +292,7 @@ class JsonLdWorkflowFixtureTest(unittest.TestCase):
         for path in FIXTURE_FILES:
             graph = fixture_graph(path)
             scenario, activity = self.scenario(graph)
-            methodology = graph.value(activity, CCTS.appliesMethodology)
+            methodology = graph.value(activity, IIPLAT.appliesMethodology)
             domains = set(graph.objects(methodology, CCTS.requiresKnowledgeDomain))
             self.assertTrue(domains)
             for bounty in list(graph.objects(scenario, FIXTURE.validationBounties)) + list(

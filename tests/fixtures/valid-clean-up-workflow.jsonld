@@ -73,7 +73,7 @@
         }
       ],
       "fixture:governingStandard": {
-        "@id": "fixture:ccts-standard"
+        "@id": "https://data.independentimpact.org/00000000-0000-4000-8000-000000000001"
       },
       "fixture:validationBounties": [
         {
@@ -95,7 +95,7 @@
       ]
     },
     {
-      "@id": "fixture:ccts-standard",
+      "@id": "https://data.independentimpact.org/00000000-0000-4000-8000-000000000001",
       "@type": [
         "iiplat:Standard",
         "iiplat:ImpactActivityStandard"
@@ -118,10 +118,10 @@
         "@id": "ccts-cs:community-clean-up"
       },
       "ccts:targetsIndicator": {
-        "@id": "ccts-ind:area-cleaned-sqm"
+        "@id": "https://data.independentimpact.org/00000000-0000-4000-8000-000000000022"
       },
-      "ccts:appliesMethodology": {
-        "@id": "ccts-m:ccts-m002"
+      "iiplat:appliesMethodology": {
+        "@id": "https://data.independentimpact.org/00000000-0000-4000-8000-000000000012"
       },
       "ccts:bagsCollected": 42,
       "ccts:areaCleanedSqm": {
@@ -132,7 +132,7 @@
         "@id": "fixture:clean-up-site-1"
       },
       "aiao:isGovernedBy": {
-        "@id": "fixture:ccts-standard"
+        "@id": "https://data.independentimpact.org/00000000-0000-4000-8000-000000000001"
       }
     },
     {

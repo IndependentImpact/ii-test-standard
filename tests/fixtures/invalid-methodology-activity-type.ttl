@@ -13,8 +13,8 @@
 ex:tree-activity-bad-methodology a ccts:TreePlantingActivity ;
     iiplat:title "Willow planting with the clean-up methodology" ;
     ccts:activityType ccts-cs:tree-planting ;
-    ccts:targetsIndicator ccts-ind:area-cleaned-sqm ;
-    ccts:appliesMethodology ccts-m:ccts-m002 ;
+    ccts:targetsIndicator <https://data.independentimpact.org/00000000-0000-4000-8000-000000000022> ;
+    iiplat:appliesMethodology <https://data.independentimpact.org/00000000-0000-4000-8000-000000000012> ;
     ccts:treeSpecies "Salix mucronata" ;
     ccts:treesPlanted 100 ;
     ccts:plantingDate "2025-01-15"^^xsd:date ;

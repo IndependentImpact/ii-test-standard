@@ -21,7 +21,7 @@
       }
     }
   },
-  "https://independentimpact.org/standards/ccts/shape2form/ContributionDesignUiShape|https://independentimpact.org/standards/ccts/appliesMethodology": {
+  "https://independentimpact.org/standards/ccts/shape2form/ContributionDesignUiShape|https://independentimpact.org/ns/vocab/appliesMethodology": {
     "label": "Methodology",
     "help": "Approved methodologies serving the chosen indicator, from the CCTS methodology register.",
     "order": 4,

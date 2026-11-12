@@ -38,14 +38,16 @@ ccts:ContributionDesignShape a sh:NodeShape ;
     ] ;
     sh:property [
         sh:path ccts:targetsIndicator ;
-        sh:in ( ccts-ind:trees-surviving-12m ccts-ind:area-cleaned-sqm ) ;
+        # The indicators by their official IRIs (catalog/official-iris.ttl): CCTS-I trees surviving, CCTS-I area cleaned.
+        sh:in ( <https://data.independentimpact.org/00000000-0000-4000-8000-000000000021> <https://data.independentimpact.org/00000000-0000-4000-8000-000000000022> ) ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
         sh:message "A contribution design must declare exactly one approved CCTS indicator."@en
     ] ;
     sh:property [
-        sh:path ccts:appliesMethodology ;
-        sh:in ( ccts-m:ccts-m001 ccts-m:ccts-m002 ) ;
+        sh:path iiplat:appliesMethodology ;
+        # The methodologies by their official IRIs (catalog/official-iris.ttl): CCTS-M001, CCTS-M002.
+        sh:in ( <https://data.independentimpact.org/00000000-0000-4000-8000-000000000011> <https://data.independentimpact.org/00000000-0000-4000-8000-000000000012> ) ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
         sh:message "A contribution design must apply exactly one approved CCTS methodology."@en
@@ -63,9 +65,10 @@ ccts:ContributionDesignShape a sh:NodeShape ;
         sh:message "The applied methodology does not serve the declared indicator (meth:forIndicator mismatch)."@en ;
         sh:select """
             PREFIX ccts: <https://independentimpact.org/standards/ccts/>
+            PREFIX iiplat: <https://independentimpact.org/ns/vocab/>
             PREFIX meth: <http://independentimpact.org/methodology/>
             SELECT $this WHERE {
-                $this ccts:appliesMethodology ?m ;
+                $this iiplat:appliesMethodology ?m ;
                       ccts:targetsIndicator ?ind .
                 ?m meth:forIndicator ?mInd .
                 FILTER (?mInd != ?ind)
@@ -77,8 +80,9 @@ ccts:ContributionDesignShape a sh:NodeShape ;
         sh:message "The applied methodology does not serve the declared activity type (ccts:forActivityType mismatch)."@en ;
         sh:select """
             PREFIX ccts: <https://independentimpact.org/standards/ccts/>
+            PREFIX iiplat: <https://independentimpact.org/ns/vocab/>
             SELECT $this WHERE {
-                $this ccts:appliesMethodology ?m ;
+                $this iiplat:appliesMethodology ?m ;
                       ccts:activityType ?at .
                 ?m ccts:forActivityType ?mAt .
                 FILTER (?mAt != ?at)

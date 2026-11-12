@@ -5,9 +5,13 @@ standalone JSON-LD test-data graphs: the ledger's view, as the Independent
 Impact platform would hold it on a run's branch rebased onto `main`, of one
 activity that has completed both CCTS workflows. Each graph contains:
 
-- one activity, governed by CCTS (`aiao:isGovernedBy` a stand-in for the
-  standard's platform node, which carries the standard's `iiplat:shapesGraph`),
-  with contribution-design, detail and monitoring values;
+- one activity, governed by CCTS (`aiao:isGovernedBy` the standard's official
+  IRI, whose node carries the standard's `iiplat:shapesGraph`), targeting an
+  indicator and applying a methodology (`iiplat:appliesMethodology`) by their
+  official IRIs, with contribution-design, detail and monitoring values. The
+  official IRIs are `catalog/official-iris.ttl`'s — placeholders until CCTS is
+  published — and the harness reads the registers as the ledger holds them,
+  under those IRIs (`tests/ledger.py`);
 - its site and the applicable register choices;
 - anchored contribution-design and monitoring-report artifacts;
 - the review bounties instantiated for the activity from the review steps'

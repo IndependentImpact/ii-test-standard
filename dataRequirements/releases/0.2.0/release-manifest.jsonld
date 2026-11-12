@@ -16,10 +16,11 @@
       "dcterms:title": "Community Contribution Test Standard — semantic release 0.2.0",
       "dcterms:hasVersion": "0.2.0",
       "dcterms:issued": "2026-08-07",
-      "dcterms:modified": "2026-10-31",
-      "dcterms:description": "Second release: two activity types (tree planting, community clean-up) with the choice machinery — register cascades, class-branched detail and monitoring requirements, consistency conditionals, and methodology-derived reviewer eligibility. Workflows are iiplat:Workflow definitions whose tests (SHACL node shapes and SPARQL ASK queries) are the workflow-tests bundle, loaded into the standard's shapes graph. dependencyOrder follows dataRequirements/fluree/bootstrap-order.md; artifacts without a dependencyOrder are not loaded into the ledger.",
+      "dcterms:modified": "2026-11-11",
+      "dcterms:description": "Second release: two activity types (tree planting, community clean-up) with the choice machinery — register cascades, class-branched detail and monitoring requirements, consistency conditionals, and methodology-derived reviewer eligibility. Workflows are iiplat:Workflow definitions whose tests (SHACL node shapes and SPARQL ASK queries) are the workflow-tests bundle, loaded into each workflow's own shapes graph; the standard and its register entries are named there, and in the standard's shapes, by their official platform IRIs (catalog/official-iris.ttl; placeholders until published). dependencyOrder follows dataRequirements/fluree/bootstrap-order.md; artifacts without a dependencyOrder are not loaded into the ledger.",
       "ccts:hasArtifact": [
         "ccts:release-0.2.0-catalog",
+        "ccts:release-0.2.0-official-iris",
         "ccts:release-0.2.0-ontology",
         "ccts:release-0.2.0-glossary",
         "ccts:release-0.2.0-knowledge-domains",
@@ -58,6 +59,7 @@
       ]
     },
     { "@id": "ccts:release-0.2.0-catalog", "@type": "ccts:ReleaseArtifact", "ccts:relativePath": "catalog/catalog-entry.ttl", "ccts:artifactRole": "catalog-entry", "ccts:parseFormat": "text/turtle", "ccts:sourceStatus": "authored", "ccts:dependencyOrder": 10 },
+    { "@id": "ccts:release-0.2.0-official-iris", "@type": "ccts:ReleaseArtifact", "ccts:relativePath": "catalog/official-iris.ttl", "ccts:artifactRole": "official-iri-map", "ccts:parseFormat": "text/turtle", "ccts:sourceStatus": "authored" },
     { "@id": "ccts:release-0.2.0-ontology", "@type": "ccts:ReleaseArtifact", "ccts:relativePath": "ontology/ccts-ontology.ttl", "ccts:artifactRole": "ontology", "ccts:parseFormat": "text/turtle", "ccts:sourceStatus": "authored", "ccts:dependencyOrder": 20 },
     { "@id": "ccts:release-0.2.0-glossary", "@type": "ccts:ReleaseArtifact", "ccts:relativePath": "glossary/ccts-glossary.ttl", "ccts:artifactRole": "concept-scheme", "ccts:parseFormat": "text/turtle", "ccts:sourceStatus": "authored", "ccts:dependencyOrder": 30 },
     { "@id": "ccts:release-0.2.0-knowledge-domains", "@type": "ccts:ReleaseArtifact", "ccts:relativePath": "knowledgeDomains/knowledge-domains.ttl", "ccts:artifactRole": "concept-scheme", "ccts:parseFormat": "text/turtle", "ccts:sourceStatus": "authored", "ccts:dependencyOrder": 40 },

@@ -13,8 +13,8 @@
 ex:clean-up-activity-bad-area a ccts:CommunityCleanUpActivity ;
     iiplat:title "Riverside park clean-up with inflated area" ;
     ccts:activityType ccts-cs:community-clean-up ;
-    ccts:targetsIndicator ccts-ind:area-cleaned-sqm ;
-    ccts:appliesMethodology ccts-m:ccts-m002 ;
+    ccts:targetsIndicator <https://data.independentimpact.org/00000000-0000-4000-8000-000000000022> ;
+    iiplat:appliesMethodology <https://data.independentimpact.org/00000000-0000-4000-8000-000000000012> ;
     ccts:bagsCollected 42 ;
     ccts:collectionPhotoCid "bafy-bags-photo" ;
     ccts:disposalRoute ccts-cs:landfilled ;

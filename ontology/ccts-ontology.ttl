@@ -251,12 +251,6 @@ ccts:disposalReceiptCid a owl:DatatypeProperty ;
 # the ii-namespace issue proposing its platform-side definition.
 # ---------------------------------------------------------------------------
 
-ccts:appliesMethodology a owl:ObjectProperty ;
-    rdfs:label "applies methodology"@en ;
-    rdfs:comment "Links an activity to the approved methodology it applies. Platform candidate: Standard Ontology / Methodology Ontology."@en ;
-    rdfs:domain ccts:CommunityContributionActivity ;
-    rdfs:isDefinedBy ccts: .
-
 ccts:approvalStatus a owl:ObjectProperty ;
     rdfs:label "approval status"@en ;
     rdfs:comment "The approval status of an indicator, methodology or instrument under this standard. Platform candidate: Standard Ontology."@en ;
