@@ -23,7 +23,7 @@ import unittest
 from pathlib import Path
 
 from pyshacl import validate
-from rdflib import Graph, Literal, Namespace, RDF, URIRef
+from rdflib import Graph, Namespace, RDF, URIRef
 from rdflib.collection import Collection
 
 from ledger import OFFICIAL, REGISTER, published
@@ -33,12 +33,15 @@ FIXTURES = REPO_ROOT / "tests" / "fixtures"
 
 CCTS = Namespace("https://independentimpact.org/standards/ccts/")
 CCTS_CS = Namespace("https://independentimpact.org/standards/ccts/concepts/")
+CCTS_RR = Namespace("https://independentimpact.org/standards/ccts/reputationRequirements/")
 CCTSSHP = Namespace("https://independentimpact.org/ns/shapes/standards/ccts/")
 FIXTURE = Namespace("https://independentimpact.org/standards/ccts/test-fixture/")
 IIPLAT = Namespace("https://independentimpact.org/ns/vocab/")
 IIBOUNT = Namespace("https://independentimpact.org/ns/vocab/bounties/")
 HGO = Namespace("https://hashgraphontology.xyz/core/")
 SH = Namespace("http://www.w3.org/ns/shacl#")
+
+STANDARD = URIRef("https://independentimpact.org/standards/ccts/")
 
 FIXTURE_FILES = (
     FIXTURES / "valid-tree-workflow.jsonld",
@@ -79,9 +82,13 @@ PROCESS_GRAPH_FILES = tuple(
     sorted((REPO_ROOT / "dataRequirements" / "process-graphs").glob("*.ttl"))
 )
 
+# The reputation action (a concept of the standard's scheme,
+# reputationRequirements/ksr-rules.ttl) that taking a seat whose task requires
+# this deliverable type performs: the action the seat's
+# iiplat:ReputationRequirement nodes gate.
 DELIVERABLE_ACTION = {
-    CCTS.ValidationReview: "validation-review",
-    CCTS.VerificationReview: "verification-review",
+    CCTS.ValidationReview: CCTS_RR["validation-review"],
+    CCTS.VerificationReview: CCTS_RR["verification-review"],
 }
 
 
@@ -313,13 +320,24 @@ class JsonLdWorkflowFixtureTest(unittest.TestCase):
                             len(score_nodes), 1, f"expected one KSR score for {holder} in {domain}"
                         )
                         score = int(graph.value(next(iter(score_nodes)), FIXTURE.score))
-                        rules = set(graph.subjects(CCTS.forAction, Literal(action))) & set(
-                            graph.subjects(CCTS.inKnowledgeDomain, domain)
+                        requirements = (
+                            set(graph.subjects(RDF.type, IIPLAT.ReputationRequirement))
+                            & set(graph.subjects(IIPLAT.reputationAction, action))
+                            & set(graph.subjects(IIPLAT.reputationDomain, domain))
                         )
                         self.assertEqual(
-                            len(rules), 1, f"expected one KSR rule for {action} in {domain}"
+                            len(requirements),
+                            1,
+                            f"expected one reputation requirement for {action} in {domain}",
                         )
-                        required = int(graph.value(next(iter(rules)), CCTS.ksrRequired))
+                        requirement = next(iter(requirements))
+                        # The standard carries the rule (TS-0006), under its official IRI
+                        # in the ledger's view.
+                        self.assertIn(
+                            (OFFICIAL.get(STANDARD, STANDARD), IIPLAT.hasReputationRule, requirement),
+                            graph,
+                        )
+                        required = int(graph.value(requirement, IIPLAT.minimumReputationScore))
                         self.assertGreaterEqual(score, required)
 
     def test_all_artifacts_conform_to_identity_and_anchoring_shapes(self):

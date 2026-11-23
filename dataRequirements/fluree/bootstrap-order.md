@@ -21,8 +21,8 @@ serve-options registry (see serve-options-demo.md).
 | 60 | `methodologies/methodologies.ttl` | References indicators + knowledge domains; serves the methodology picker |
 | 61 | `methodologies/applicability-shapes.ttl` | References the registers and concept schemes |
 | 62 | `methodologies/variable-registry.ttl` | References the methodologies and ontology properties |
-| 70 | `reputationRequirements/ksr-rules.ttl` | References knowledge domains |
-| 80 | `vvr/review-requirements.ttl` | References KSR rules, mandate/outcome schemes |
+| 70 | `reputationRequirements/ksr-rules.ttl` | References knowledge domains; types the standard's node `iiplat:ExpertiseStandard` and attaches its `iiplat:ReputationRequirement` / `iiplat:ReputationAdjustmentRule` nodes |
+| 80 | `vvr/review-requirements.ttl` | References the reputation requirements (`iiplat:hasReputationRequirement`), mandate/outcome schemes |
 | 90 | `dataRequirements/contribution-design-shapes.ttl` | Canonical shapes incl. the consistency conditionals, loaded into the standard's SHACL graph |
 | 91 | `dataRequirements/monitoring-report-shapes.ttl` | Per-type monitoring shapes |
 | 92 | `dataRequirements/artifact-identity-contract-shapes.ttl` | Neutral identity core |

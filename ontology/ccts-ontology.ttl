@@ -12,7 +12,14 @@
 # Ontology header
 # ---------------------------------------------------------------------------
 
-ccts: a owl:Ontology ;
+# The standard's node is also the iiplat:ExpertiseStandard that carries the
+# KSR rules and the skos:ConceptScheme of their domains, actions and events
+# (ii-backend TS-0006 "Reputation standards"): one standard that is both an
+# impact activity standard and the expertise standard for its own knowledge
+# domains. The rules, the concepts and the scheme's label live in
+# reputationRequirements/ksr-rules.ttl; the typing is here, the node's one
+# definition site.
+ccts: a owl:Ontology , iiplat:ExpertiseStandard , skos:ConceptScheme ;
     dcterms:title "Community Contribution Test Standard — Ontology"@en ;
     dcterms:description "The OWL extension of the Community Contribution Test Standard (CCTS). Per the standard's design principle, this ontology contains exactly the unique predicates of the agents and activities that CCTS cares about; every other term is reused from the AIA Ontology Suite, the Independent Impact platform vocabulary, or Dublin Core. CCTS covers two activity types — tree planting and community clean-up — so that the platform's choice mechanisms (register cascades, per-type data requirements, methodology-dependent reviewer eligibility) are exercised. CCTS is a development and demonstration fixture, not a real standard."@en ;
     dcterms:publisher <https://independentimpact.org/> ;

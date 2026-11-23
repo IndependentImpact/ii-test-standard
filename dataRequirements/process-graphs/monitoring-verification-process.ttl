@@ -37,14 +37,14 @@ ccts-wf:mv-s1 a iiplat:WorkflowStep ;
 
 ccts-wf:mv-s2-m001 a iiplat:WorkflowStep ;
     dcterms:title "Verification review (CCTS-M001)"@en ;
-    dcterms:description "Bounty-anchored. Applies only to an activity applying CCTS-M001 (tree planting); ready once the monitoring report conforms. Its bounty template's review task requires the reviewer to hold the KSR that ccts-rr:rule-verification-review-tree-planting and ccts-rr:rule-verification-review demand in tree planting practice and field verification — the methodology's knowledge domains. Seat policy: open to any reviewer meeting that requirement (vvr/review-requirements.ttl). Complete when the latest verification review registered on a bounty of this activity approved it."@en ;
+    dcterms:description "Bounty-anchored. Applies only to an activity applying CCTS-M001 (tree planting); ready once the monitoring report conforms. Its bounty template's review task requires the reviewer to hold the KSR that ccts-rr:req-verification-review-tree-planting-practice and ccts-rr:req-verification-review-field-verification demand in tree planting practice and field verification — the methodology's knowledge domains. Seat policy: open to any reviewer meeting that requirement (vvr/review-requirements.ttl). Complete when the latest verification review registered on a bounty of this activity approved it."@en ;
     iiplat:applicabilityTest cctsshp:check-applies-m001 ;
     iiplat:readinessTest cctsshp:monitoring-report-conforms ;
     iiplat:completionTest cctsshp:check-latest-verification-review-approved .
 
 ccts-wf:mv-s2-m002 a iiplat:WorkflowStep ;
     dcterms:title "Verification review (CCTS-M002)"@en ;
-    dcterms:description "Bounty-anchored. Applies only to an activity applying CCTS-M002 (community clean-up); ready once the monitoring report conforms. Its bounty template's review task requires the reviewer to hold the KSR that ccts-rr:rule-verification-review-local-area and ccts-rr:rule-verification-review demand in local area knowledge and field verification — the methodology's knowledge domains. Seat policy: open to any reviewer meeting that requirement (vvr/review-requirements.ttl). Complete when the latest verification review registered on a bounty of this activity approved it."@en ;
+    dcterms:description "Bounty-anchored. Applies only to an activity applying CCTS-M002 (community clean-up); ready once the monitoring report conforms. Its bounty template's review task requires the reviewer to hold the KSR that ccts-rr:req-verification-review-local-area-knowledge and ccts-rr:req-verification-review-field-verification demand in local area knowledge and field verification — the methodology's knowledge domains. Seat policy: open to any reviewer meeting that requirement (vvr/review-requirements.ttl). Complete when the latest verification review registered on a bounty of this activity approved it."@en ;
     iiplat:applicabilityTest cctsshp:check-applies-m002 ;
     iiplat:readinessTest cctsshp:monitoring-report-conforms ;
     iiplat:completionTest cctsshp:check-latest-verification-review-approved .

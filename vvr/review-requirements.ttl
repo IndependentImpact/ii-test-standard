@@ -7,6 +7,7 @@
 @prefix ccts-kd:  <https://independentimpact.org/standards/ccts/knowledgeDomains/> .
 @prefix ccts-rr:  <https://independentimpact.org/standards/ccts/reputationRequirements/> .
 @prefix ccts-vvr: <https://independentimpact.org/standards/ccts/vvr/> .
+@prefix iiplat:   <https://independentimpact.org/ns/vocab/> .
 @prefix xsd:      <http://www.w3.org/2001/XMLSchema#> .
 
 ccts-vvr: a owl:Ontology ;
@@ -79,7 +80,7 @@ ccts-cs:SeatPolicies a skos:ConceptScheme ;
 ccts-cs:open-ksr-qualified a skos:Concept ;
     skos:prefLabel "Open to any KSR-qualified reviewer"@en ;
     skos:notation "OPEN_KSR_QUALIFIED" ;
-    skos:definition "Any platform agent whose KSR score in the required knowledge domain meets the linked KSR rule's requirement may take the seat. No seats are reserved for the standards body."@en ;
+    skos:definition "Any platform agent whose KSR score in the required knowledge domain meets the linked reputation requirement (iiplat:ReputationRequirement) may take the seat. No seats are reserved for the standards body."@en ;
     skos:inScheme ccts-cs:SeatPolicies ;
     skos:topConceptOf ccts-cs:SeatPolicies .
 
@@ -111,14 +112,17 @@ ccts:minimumReviewers a owl:DatatypeProperty ;
     rdfs:domain ccts:ReviewRequirement ;
     rdfs:range xsd:integer .
 
-ccts:governedByKsrRule a owl:ObjectProperty ;
-    rdfs:label "governed by KSR rule"@en ;
-    rdfs:domain ccts:ReviewRequirement ;
-    rdfs:range ccts:KsrRule .
+# The reputation requirements a review requirement's seat is subject to are
+# named with the platform's iiplat:hasReputationRequirement (ii-namespace
+# vocab.ttl: "relates an action, such as claiming a bounty seat, to a
+# reputation requirement that an agent must meet to perform it"); the
+# requirements are iiplat:ReputationRequirement nodes of
+# reputationRequirements/ksr-rules.ttl. ccts:governedByKsrRule (range
+# ccts:KsrRule) is retired with the ccts:KsrRule modelling (2026-11-23).
 
 ccts:knowledgeDomainsFromAppliedMethodology a owl:DatatypeProperty ;
     rdfs:label "knowledge domains from applied methodology"@en ;
-    rdfs:comment "When true, the knowledge domains in which the reviewer must satisfy the linked KSR rules are not fixed by this requirement but derived from the reviewed project's applied methodology (its ccts:requiresKnowledgeDomain values). This makes seat eligibility data-dependent: it is evaluated per project, not per standard. On the Independent Impact platform a review step's seat requirements are those of the step's bounty template, which is fixed per step, so the workflows realise this requirement as one bounty-anchored review step per methodology, each offered only to an activity applying that methodology and each naming the template whose reputation requirements are that methodology's domains (dataRequirements/process-graphs/). Platform candidate: Standard Ontology."@en ;
+    rdfs:comment "When true, the knowledge domains in which the reviewer must satisfy the linked reputation requirements are not fixed by this requirement but derived from the reviewed project's applied methodology (its ccts:requiresKnowledgeDomain values). This makes seat eligibility data-dependent: it is evaluated per project, not per standard. On the Independent Impact platform a review step's seat requirements are those of the step's bounty template, which is fixed per step, so the workflows realise this requirement as one bounty-anchored review step per methodology, each offered only to an activity applying that methodology and each naming the template whose reputation requirements are that methodology's domains (dataRequirements/process-graphs/). Platform candidate: Standard Ontology."@en ;
     rdfs:domain ccts:ReviewRequirement ;
     rdfs:range xsd:boolean .
 
@@ -157,8 +161,9 @@ ccts:VerificationReview a owl:Class ;
 # Seat eligibility is CONDITIONAL on project data: which knowledge domains
 # apply is derived from the methodology the reviewed project applies
 # (CCTS-M001 -> tree planting practice + field verification;
-# CCTS-M002 -> local area knowledge + field verification). The linked KSR
-# rules supply the thresholds per candidate domain; the workflows realise the
+# CCTS-M002 -> local area knowledge + field verification). The linked
+# reputation requirements supply the thresholds per candidate domain; the
+# workflows realise the
 # conditional as one bounty-anchored review step per methodology, whose bounty
 # template requires exactly those domains (dataRequirements/process-graphs/),
 # and the platform enforces the requirement when a reviewer claims the seat.
@@ -172,9 +177,9 @@ ccts-vvr:validate-project-design a ccts:ReviewRequirement ;
     ccts:seatPolicy ccts-cs:open-ksr-qualified ;
     ccts:minimumReviewers 1 ;
     ccts:knowledgeDomainsFromAppliedMethodology true ;
-    ccts:governedByKsrRule ccts-rr:rule-validation-review ,
-        ccts-rr:rule-validation-review-local-area ,
-        ccts-rr:rule-validation-review-field-verification .
+    iiplat:hasReputationRequirement ccts-rr:req-validation-review-tree-planting-practice ,
+        ccts-rr:req-validation-review-local-area-knowledge ,
+        ccts-rr:req-validation-review-field-verification .
 
 ccts-vvr:verify-monitoring-report a ccts:ReviewRequirement ;
     rdfs:label "Verification of the monitoring report"@en ;
@@ -184,6 +189,6 @@ ccts-vvr:verify-monitoring-report a ccts:ReviewRequirement ;
     ccts:seatPolicy ccts-cs:open-ksr-qualified ;
     ccts:minimumReviewers 1 ;
     ccts:knowledgeDomainsFromAppliedMethodology true ;
-    ccts:governedByKsrRule ccts-rr:rule-verification-review ,
-        ccts-rr:rule-verification-review-local-area ,
-        ccts-rr:rule-verification-review-tree-planting .
+    iiplat:hasReputationRequirement ccts-rr:req-verification-review-field-verification ,
+        ccts-rr:req-verification-review-local-area-knowledge ,
+        ccts-rr:req-verification-review-tree-planting-practice .
