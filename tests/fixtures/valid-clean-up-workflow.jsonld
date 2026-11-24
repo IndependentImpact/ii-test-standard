@@ -101,9 +101,14 @@
         "iiplat:ImpactActivityStandard"
       ],
       "dcterms:title": "Community Contribution Test Standard",
-      "iiplat:shapesGraph": {
-        "@id": "https://independentimpact.org/graphs/ii-shapes-standard-ccts"
-      }
+      "iiplat:hasNamespace": [
+        {
+          "@id": "https://independentimpact.org/standards/ccts/"
+        },
+        {
+          "@id": "https://independentimpact.org/ns/shapes/standards/ccts/"
+        }
+      ]
     },
     {
       "@id": "fixture:clean-up-activity-1",

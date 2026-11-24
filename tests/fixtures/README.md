@@ -6,7 +6,7 @@ Impact platform would hold it on a run's branch rebased onto `main`, of one
 activity that has completed both CCTS workflows. Each graph contains:
 
 - one activity, governed by CCTS (`aiao:isGovernedBy` the standard's official
-  IRI, whose node carries the standard's `iiplat:shapesGraph`), targeting an
+  IRI, whose node names the standard's namespaces under `iiplat:hasNamespace`), targeting an
   indicator and applying a methodology (`iiplat:appliesMethodology`) by their
   official IRIs, with contribution-design, detail and monitoring values. The
   official IRIs are `catalog/official-iris.ttl`'s — placeholders until CCTS is
