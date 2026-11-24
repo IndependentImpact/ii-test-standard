@@ -31,6 +31,10 @@ ccts-rr: a owl:Ontology ;
 # ii:<standard-uuid>/rules/<ruleNumber>; the publication payload assigns the
 # numbers, as it substitutes the platform node for the namespace IRI.
 #
+# Each rule is typed both iiplat:ReputationRule and its kind, as the platform
+# shapes require of a standard's rules (iishape:ReputationRule; validators
+# without rdfs:subClassOf entailment target the base class by name).
+#
 # The knowledge domains are defined in knowledgeDomains/knowledge-domains.ttl
 # (scheme ccts-cs:KnowledgeDomains); they are additionally placed in the
 # standard's own scheme here, as TS-0006 requires of a rule's domain.
@@ -202,37 +206,37 @@ ccts-rr:verification-review-rejected a skos:Concept ;
 # expressed by the absence of a requirement, not by a minimum of 0.
 # ---------------------------------------------------------------------------
 
-ccts-rr:req-validation-review-tree-planting-practice a iiplat:ReputationRequirement ;
+ccts-rr:req-validation-review-tree-planting-practice a iiplat:ReputationRule , iiplat:ReputationRequirement ;
     rdfs:label "Validation review seat requires KSR in tree planting practice"@en ;
     iiplat:reputationAction ccts-rr:validation-review ;
     iiplat:reputationDomain ccts-kd:tree-planting-practice ;
     iiplat:minimumReputationScore 10 .
 
-ccts-rr:req-validation-review-field-verification a iiplat:ReputationRequirement ;
+ccts-rr:req-validation-review-field-verification a iiplat:ReputationRule , iiplat:ReputationRequirement ;
     rdfs:label "Validation review seat requires KSR in field verification"@en ;
     iiplat:reputationAction ccts-rr:validation-review ;
     iiplat:reputationDomain ccts-kd:field-verification ;
     iiplat:minimumReputationScore 10 .
 
-ccts-rr:req-validation-review-local-area-knowledge a iiplat:ReputationRequirement ;
+ccts-rr:req-validation-review-local-area-knowledge a iiplat:ReputationRule , iiplat:ReputationRequirement ;
     rdfs:label "Validation review seat requires KSR in local area knowledge"@en ;
     iiplat:reputationAction ccts-rr:validation-review ;
     iiplat:reputationDomain ccts-kd:local-area-knowledge ;
     iiplat:minimumReputationScore 10 .
 
-ccts-rr:req-verification-review-tree-planting-practice a iiplat:ReputationRequirement ;
+ccts-rr:req-verification-review-tree-planting-practice a iiplat:ReputationRule , iiplat:ReputationRequirement ;
     rdfs:label "Verification review seat requires KSR in tree planting practice"@en ;
     iiplat:reputationAction ccts-rr:verification-review ;
     iiplat:reputationDomain ccts-kd:tree-planting-practice ;
     iiplat:minimumReputationScore 10 .
 
-ccts-rr:req-verification-review-field-verification a iiplat:ReputationRequirement ;
+ccts-rr:req-verification-review-field-verification a iiplat:ReputationRule , iiplat:ReputationRequirement ;
     rdfs:label "Verification review seat requires KSR in field verification"@en ;
     iiplat:reputationAction ccts-rr:verification-review ;
     iiplat:reputationDomain ccts-kd:field-verification ;
     iiplat:minimumReputationScore 10 .
 
-ccts-rr:req-verification-review-local-area-knowledge a iiplat:ReputationRequirement ;
+ccts-rr:req-verification-review-local-area-knowledge a iiplat:ReputationRule , iiplat:ReputationRequirement ;
     rdfs:label "Verification review seat requires KSR in local area knowledge"@en ;
     iiplat:reputationAction ccts-rr:verification-review ;
     iiplat:reputationDomain ccts-kd:local-area-knowledge ;
@@ -252,49 +256,49 @@ ccts-rr:req-verification-review-local-area-knowledge a iiplat:ReputationRequirem
 ## Submissions: +2 on acceptance, -1 on rejection, in the one domain each
 ## submission exercises.
 
-ccts-rr:adj-project-design-accepted-tree-planting-practice a iiplat:ReputationAdjustmentRule ;
+ccts-rr:adj-project-design-accepted-tree-planting-practice a iiplat:ReputationRule , iiplat:ReputationAdjustmentRule ;
     rdfs:label "Project design accepted: +2 tree planting practice"@en ;
     iiplat:reputationEvent ccts-rr:project-design-accepted ;
     iiplat:reputationDomain ccts-kd:tree-planting-practice ;
     iiplat:reputationDelta 2 .
 
-ccts-rr:adj-project-design-rejected-tree-planting-practice a iiplat:ReputationAdjustmentRule ;
+ccts-rr:adj-project-design-rejected-tree-planting-practice a iiplat:ReputationRule , iiplat:ReputationAdjustmentRule ;
     rdfs:label "Project design rejected: -1 tree planting practice"@en ;
     iiplat:reputationEvent ccts-rr:project-design-rejected ;
     iiplat:reputationDomain ccts-kd:tree-planting-practice ;
     iiplat:reputationDelta -1 .
 
-ccts-rr:adj-monitoring-report-accepted-field-verification a iiplat:ReputationAdjustmentRule ;
+ccts-rr:adj-monitoring-report-accepted-field-verification a iiplat:ReputationRule , iiplat:ReputationAdjustmentRule ;
     rdfs:label "Monitoring report accepted: +2 field verification"@en ;
     iiplat:reputationEvent ccts-rr:monitoring-report-accepted ;
     iiplat:reputationDomain ccts-kd:field-verification ;
     iiplat:reputationDelta 2 .
 
-ccts-rr:adj-monitoring-report-rejected-field-verification a iiplat:ReputationAdjustmentRule ;
+ccts-rr:adj-monitoring-report-rejected-field-verification a iiplat:ReputationRule , iiplat:ReputationAdjustmentRule ;
     rdfs:label "Monitoring report rejected: -1 field verification"@en ;
     iiplat:reputationEvent ccts-rr:monitoring-report-rejected ;
     iiplat:reputationDomain ccts-kd:field-verification ;
     iiplat:reputationDelta -1 .
 
-ccts-rr:adj-clean-up-design-accepted-local-area-knowledge a iiplat:ReputationAdjustmentRule ;
+ccts-rr:adj-clean-up-design-accepted-local-area-knowledge a iiplat:ReputationRule , iiplat:ReputationAdjustmentRule ;
     rdfs:label "Clean-up design accepted: +2 local area knowledge"@en ;
     iiplat:reputationEvent ccts-rr:clean-up-design-accepted ;
     iiplat:reputationDomain ccts-kd:local-area-knowledge ;
     iiplat:reputationDelta 2 .
 
-ccts-rr:adj-clean-up-design-rejected-local-area-knowledge a iiplat:ReputationAdjustmentRule ;
+ccts-rr:adj-clean-up-design-rejected-local-area-knowledge a iiplat:ReputationRule , iiplat:ReputationAdjustmentRule ;
     rdfs:label "Clean-up design rejected: -1 local area knowledge"@en ;
     iiplat:reputationEvent ccts-rr:clean-up-design-rejected ;
     iiplat:reputationDomain ccts-kd:local-area-knowledge ;
     iiplat:reputationDelta -1 .
 
-ccts-rr:adj-clean-up-report-accepted-local-area-knowledge a iiplat:ReputationAdjustmentRule ;
+ccts-rr:adj-clean-up-report-accepted-local-area-knowledge a iiplat:ReputationRule , iiplat:ReputationAdjustmentRule ;
     rdfs:label "Clean-up monitoring report accepted: +2 local area knowledge"@en ;
     iiplat:reputationEvent ccts-rr:clean-up-report-accepted ;
     iiplat:reputationDomain ccts-kd:local-area-knowledge ;
     iiplat:reputationDelta 2 .
 
-ccts-rr:adj-clean-up-report-rejected-local-area-knowledge a iiplat:ReputationAdjustmentRule ;
+ccts-rr:adj-clean-up-report-rejected-local-area-knowledge a iiplat:ReputationRule , iiplat:ReputationAdjustmentRule ;
     rdfs:label "Clean-up monitoring report rejected: -1 local area knowledge"@en ;
     iiplat:reputationEvent ccts-rr:clean-up-report-rejected ;
     iiplat:reputationDomain ccts-kd:local-area-knowledge ;
@@ -303,73 +307,73 @@ ccts-rr:adj-clean-up-report-rejected-local-area-knowledge a iiplat:ReputationAdj
 ## Review seats: +3 on acceptance, -2 on rejection, per knowledge domain the
 ## applied methodology requires.
 
-ccts-rr:adj-validation-review-accepted-tree-planting-practice a iiplat:ReputationAdjustmentRule ;
+ccts-rr:adj-validation-review-accepted-tree-planting-practice a iiplat:ReputationRule , iiplat:ReputationAdjustmentRule ;
     rdfs:label "Validation review accepted: +3 tree planting practice"@en ;
     iiplat:reputationEvent ccts-rr:validation-review-accepted ;
     iiplat:reputationDomain ccts-kd:tree-planting-practice ;
     iiplat:reputationDelta 3 .
 
-ccts-rr:adj-validation-review-rejected-tree-planting-practice a iiplat:ReputationAdjustmentRule ;
+ccts-rr:adj-validation-review-rejected-tree-planting-practice a iiplat:ReputationRule , iiplat:ReputationAdjustmentRule ;
     rdfs:label "Validation review rejected: -2 tree planting practice"@en ;
     iiplat:reputationEvent ccts-rr:validation-review-rejected ;
     iiplat:reputationDomain ccts-kd:tree-planting-practice ;
     iiplat:reputationDelta -2 .
 
-ccts-rr:adj-validation-review-accepted-field-verification a iiplat:ReputationAdjustmentRule ;
+ccts-rr:adj-validation-review-accepted-field-verification a iiplat:ReputationRule , iiplat:ReputationAdjustmentRule ;
     rdfs:label "Validation review accepted: +3 field verification"@en ;
     iiplat:reputationEvent ccts-rr:validation-review-accepted ;
     iiplat:reputationDomain ccts-kd:field-verification ;
     iiplat:reputationDelta 3 .
 
-ccts-rr:adj-validation-review-rejected-field-verification a iiplat:ReputationAdjustmentRule ;
+ccts-rr:adj-validation-review-rejected-field-verification a iiplat:ReputationRule , iiplat:ReputationAdjustmentRule ;
     rdfs:label "Validation review rejected: -2 field verification"@en ;
     iiplat:reputationEvent ccts-rr:validation-review-rejected ;
     iiplat:reputationDomain ccts-kd:field-verification ;
     iiplat:reputationDelta -2 .
 
-ccts-rr:adj-validation-review-accepted-local-area-knowledge a iiplat:ReputationAdjustmentRule ;
+ccts-rr:adj-validation-review-accepted-local-area-knowledge a iiplat:ReputationRule , iiplat:ReputationAdjustmentRule ;
     rdfs:label "Validation review accepted: +3 local area knowledge"@en ;
     iiplat:reputationEvent ccts-rr:validation-review-accepted ;
     iiplat:reputationDomain ccts-kd:local-area-knowledge ;
     iiplat:reputationDelta 3 .
 
-ccts-rr:adj-validation-review-rejected-local-area-knowledge a iiplat:ReputationAdjustmentRule ;
+ccts-rr:adj-validation-review-rejected-local-area-knowledge a iiplat:ReputationRule , iiplat:ReputationAdjustmentRule ;
     rdfs:label "Validation review rejected: -2 local area knowledge"@en ;
     iiplat:reputationEvent ccts-rr:validation-review-rejected ;
     iiplat:reputationDomain ccts-kd:local-area-knowledge ;
     iiplat:reputationDelta -2 .
 
-ccts-rr:adj-verification-review-accepted-tree-planting-practice a iiplat:ReputationAdjustmentRule ;
+ccts-rr:adj-verification-review-accepted-tree-planting-practice a iiplat:ReputationRule , iiplat:ReputationAdjustmentRule ;
     rdfs:label "Verification review accepted: +3 tree planting practice"@en ;
     iiplat:reputationEvent ccts-rr:verification-review-accepted ;
     iiplat:reputationDomain ccts-kd:tree-planting-practice ;
     iiplat:reputationDelta 3 .
 
-ccts-rr:adj-verification-review-rejected-tree-planting-practice a iiplat:ReputationAdjustmentRule ;
+ccts-rr:adj-verification-review-rejected-tree-planting-practice a iiplat:ReputationRule , iiplat:ReputationAdjustmentRule ;
     rdfs:label "Verification review rejected: -2 tree planting practice"@en ;
     iiplat:reputationEvent ccts-rr:verification-review-rejected ;
     iiplat:reputationDomain ccts-kd:tree-planting-practice ;
     iiplat:reputationDelta -2 .
 
-ccts-rr:adj-verification-review-accepted-field-verification a iiplat:ReputationAdjustmentRule ;
+ccts-rr:adj-verification-review-accepted-field-verification a iiplat:ReputationRule , iiplat:ReputationAdjustmentRule ;
     rdfs:label "Verification review accepted: +3 field verification"@en ;
     iiplat:reputationEvent ccts-rr:verification-review-accepted ;
     iiplat:reputationDomain ccts-kd:field-verification ;
     iiplat:reputationDelta 3 .
 
-ccts-rr:adj-verification-review-rejected-field-verification a iiplat:ReputationAdjustmentRule ;
+ccts-rr:adj-verification-review-rejected-field-verification a iiplat:ReputationRule , iiplat:ReputationAdjustmentRule ;
     rdfs:label "Verification review rejected: -2 field verification"@en ;
     iiplat:reputationEvent ccts-rr:verification-review-rejected ;
     iiplat:reputationDomain ccts-kd:field-verification ;
     iiplat:reputationDelta -2 .
 
-ccts-rr:adj-verification-review-accepted-local-area-knowledge a iiplat:ReputationAdjustmentRule ;
+ccts-rr:adj-verification-review-accepted-local-area-knowledge a iiplat:ReputationRule , iiplat:ReputationAdjustmentRule ;
     rdfs:label "Verification review accepted: +3 local area knowledge"@en ;
     iiplat:reputationEvent ccts-rr:verification-review-accepted ;
     iiplat:reputationDomain ccts-kd:local-area-knowledge ;
     iiplat:reputationDelta 3 .
 
-ccts-rr:adj-verification-review-rejected-local-area-knowledge a iiplat:ReputationAdjustmentRule ;
+ccts-rr:adj-verification-review-rejected-local-area-knowledge a iiplat:ReputationRule , iiplat:ReputationAdjustmentRule ;
     rdfs:label "Verification review rejected: -2 local area knowledge"@en ;
     iiplat:reputationEvent ccts-rr:verification-review-rejected ;
     iiplat:reputationDomain ccts-kd:local-area-knowledge ;
