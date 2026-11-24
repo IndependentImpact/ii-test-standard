@@ -8,9 +8,9 @@ two edges with their two authors kept apart; every step is listed by
 exactly one workflow and has a title and at least one completion test; every
 test a workflow or a step names — under iiplat:applicabilityTest,
 iiplat:readinessTest or iiplat:completionTest, which is all that says what a
-test decides — is defined in the workflow-tests bundle, which each
-workflow's author loads into the workflow's own shapes graph (TS-0003
-"Identity"), as exactly one of a SHACL node shape or a SPARQL ASK query;
+test decides — is defined in the workflow-tests bundle, the cctsshp:
+namespace's content, as exactly one of a SHACL node shape or
+a SPARQL ASK query;
 a SHACL test carries no target; a SPARQL test's query is one ASK in which
 the subject is $this, with a comment; each workflow exercises both kinds;
 and every shape a SHACL test reaches through sh:node is a real sh:NodeShape
@@ -42,7 +42,8 @@ TEST_IRI_PATTERN = re.compile(
 # iishape:SparqlAskQuery's two patterns on iiplat:askQuery
 ASK_PATTERN = re.compile(r"(^|\s)ASK\s*(\{|FROM|WHERE)")
 THIS_PATTERN = re.compile(r"\$this\b")
-TARGETS = (SH.targetClass, SH.targetNode, SH.targetSubjectsOf, SH.targetObjectsOf)
+TARGETS = (SH.targetClass, SH.targetNode,
+           SH.targetSubjectsOf, SH.targetObjectsOf)
 
 
 def corpus_graph():
@@ -105,16 +106,22 @@ class WorkflowDefinitionTest(unittest.TestCase):
                     )
                 # The workflow targets the standard, and the standard prescribes
                 # the workflow: the workflow's edge and the standard's edge.
-                self.assertEqual(graph.value(workflow, IIPLAT.workflowTarget), STANDARD)
-                self.assertIn((STANDARD, IIPLAT.prescribesWorkflow, workflow), graph)
+                self.assertEqual(graph.value(
+                    workflow, IIPLAT.workflowTarget), STANDARD)
+                self.assertIn(
+                    (STANDARD, IIPLAT.prescribesWorkflow, workflow), graph)
                 # Nothing carries the retired predicates.
                 for retired in ("isPrescribedBy", "isPrescribedFor"):
-                    self.assertIsNone(graph.value(workflow, IIPLAT[retired]), f"iiplat:{retired} is retired")
-                titles = [t for t in graph.objects(workflow, URIRef("http://purl.org/dc/terms/title"))]
-                self.assertEqual(len(titles), 1, f"{workflow} needs exactly one dcterms:title")
+                    self.assertIsNone(graph.value(
+                        workflow, IIPLAT[retired]), f"iiplat:{retired} is retired")
+                titles = [t for t in graph.objects(
+                    workflow, URIRef("http://purl.org/dc/terms/title"))]
+                self.assertEqual(
+                    len(titles), 1, f"{workflow} needs exactly one dcterms:title")
                 steps = steps_of(graph, workflow)
                 self.assertTrue(steps, f"{workflow} lists no steps")
-                self.assertEqual(len(steps), len(set(steps)), f"{workflow} lists a step twice")
+                self.assertEqual(len(steps), len(set(steps)),
+                                 f"{workflow} lists a step twice")
                 for step in steps:
                     self.assertIn((step, RDF.type, IIPLAT.WorkflowStep), graph)
                 credential = graph.value(workflow, IIPLAT.issuesCredentialType)
@@ -142,7 +149,8 @@ class WorkflowDefinitionTest(unittest.TestCase):
                     f"{step} is listed by {len(listed_by.get(step, ()))} workflows; a step belongs to one",
                 )
                 self.assertIsNotNone(
-                    graph.value(step, URIRef("http://purl.org/dc/terms/title")),
+                    graph.value(step, URIRef(
+                        "http://purl.org/dc/terms/title")),
                     f"{step} has no dcterms:title",
                 )
                 self.assertTrue(
@@ -155,7 +163,8 @@ class WorkflowDefinitionTest(unittest.TestCase):
                     IIPLAT.testPrereqsSatisfactionWith,
                     IIPLAT.testOutputCritSatisfactionWith,
                 ):
-                    self.assertIsNone(graph.value(step, legacy), f"{step} carries {legacy}")
+                    self.assertIsNone(graph.value(step, legacy),
+                                      f"{step} carries {legacy}")
 
     def test_every_named_test_is_defined_in_the_bundle_as_one_kind_in_the_namespace(self):
         graph = process_graphs()
@@ -166,7 +175,8 @@ class WorkflowDefinitionTest(unittest.TestCase):
         named = tests_named(graph)
         for test in named:
             with self.subTest(test=str(test)):
-                self.assertTrue(TEST_IRI_PATTERN.match(str(test)), f"{test} is not a test IRI")
+                self.assertTrue(TEST_IRI_PATTERN.match(
+                    str(test)), f"{test} is not a test IRI")
                 self.assertTrue(
                     str(test).startswith(TEST_NAMESPACE),
                     f"{test} is outside the standard's shapes namespace {TEST_NAMESPACE}",
@@ -177,12 +187,14 @@ class WorkflowDefinitionTest(unittest.TestCase):
                 )
         # Nothing in the bundle carries a role class: the predicate says it.
         for retired in ("WorkflowTest", "ApplicabilityTest"):
-            self.assertEqual(list(bundle.subjects(RDF.type, IIPLAT[retired])), [], f"iiplat:{retired} is retired")
+            self.assertEqual(list(bundle.subjects(RDF.type, IIPLAT[retired])), [
+            ], f"iiplat:{retired} is retired")
         # Every query is named by something; a shape not named is a helper
         # (an sh:xone alternative), reached from a test and never a test.
         for query in queries:
             with self.subTest(query=str(query)):
-                self.assertIn(query, named, f"{query} is defined but nothing names it")
+                self.assertIn(
+                    query, named, f"{query} is defined but nothing names it")
 
     def test_applicability_is_kept_apart_from_readiness(self):
         """A test plays one role here: nothing named as an applicability test
@@ -190,12 +202,14 @@ class WorkflowDefinitionTest(unittest.TestCase):
         — does the step apply, may it be started — stay distinct."""
         graph = process_graphs()
         self.assertEqual(
-            applicability_tests_named(graph) & workflow_tests_named(graph), set()
+            applicability_tests_named(
+                graph) & workflow_tests_named(graph), set()
         )
         # The workflows themselves name an applicability test; the branched
         # review steps do, and the branch is on no readiness test.
         for workflow in graph.subjects(RDF.type, IIPLAT.Workflow):
-            self.assertTrue(list(graph.objects(workflow, IIPLAT.applicabilityTest)))
+            self.assertTrue(
+                list(graph.objects(workflow, IIPLAT.applicabilityTest)))
 
     def test_sparql_tests_carry_a_comment(self):
         """iishape:SparqlAskQuery: a query's rdfs:comment is its one message,
@@ -203,10 +217,13 @@ class WorkflowDefinitionTest(unittest.TestCase):
         bundle = tests_graph()
         for query in bundle.subjects(RDF.type, IIPLAT.SparqlAskQuery):
             with self.subTest(test=str(query)):
-                self.assertNotIn((query, RDF.type, SH.NodeShape), bundle, f"{query} is of both kinds")
+                self.assertNotIn((query, RDF.type, SH.NodeShape),
+                                 bundle, f"{query} is of both kinds")
                 comments = list(bundle.objects(query, RDFS.comment))
-                self.assertEqual(len(comments), 1, f"{query} needs exactly one rdfs:comment")
-                self.assertTrue(str(comments[0]).strip(), f"{query} has an empty rdfs:comment")
+                self.assertEqual(len(comments), 1,
+                                 f"{query} needs exactly one rdfs:comment")
+                self.assertTrue(str(comments[0]).strip(
+                ), f"{query} has an empty rdfs:comment")
 
     def test_shacl_tests_carry_no_target(self):
         """A shape named as a test is applied to one subject by the workflow
@@ -228,10 +245,13 @@ class WorkflowDefinitionTest(unittest.TestCase):
         for query in bundle.subjects(RDF.type, IIPLAT.SparqlAskQuery):
             with self.subTest(test=str(query)):
                 texts = list(bundle.objects(query, IIPLAT.askQuery))
-                self.assertEqual(len(texts), 1, f"{query} needs exactly one iiplat:askQuery")
+                self.assertEqual(
+                    len(texts), 1, f"{query} needs exactly one iiplat:askQuery")
                 text = str(texts[0])
-                self.assertTrue(ASK_PATTERN.search(text), f"{query} is not an ASK query")
-                self.assertTrue(THIS_PATTERN.search(text), f"{query} does not name $this")
+                self.assertTrue(ASK_PATTERN.search(text),
+                                f"{query} is not an ASK query")
+                self.assertTrue(THIS_PATTERN.search(text),
+                                f"{query} does not name $this")
                 self.assertNotIn("INSERT", text.upper())
                 self.assertNotIn("DELETE", text.upper())
 
@@ -246,8 +266,10 @@ class WorkflowDefinitionTest(unittest.TestCase):
                 tests |= set(graph.objects(step, IIPLAT.readinessTest))
                 tests |= set(graph.objects(step, IIPLAT.completionTest))
             with self.subTest(workflow=str(workflow)):
-                self.assertTrue(tests & shapes, f"{workflow} exercises no SHACL test")
-                self.assertTrue(tests & queries, f"{workflow} exercises no SPARQL test")
+                self.assertTrue(
+                    tests & shapes, f"{workflow} exercises no SHACL test")
+                self.assertTrue(tests & queries,
+                                f"{workflow} exercises no SPARQL test")
 
     def test_shapes_reached_by_sh_node_exist_in_corpus(self):
         bundle = tests_graph()
@@ -255,19 +277,22 @@ class WorkflowDefinitionTest(unittest.TestCase):
         node_shapes = set(corpus.subjects(RDF.type, SH.NodeShape))
         for shape in bundle.objects(None, SH.node):
             with self.subTest(shape=str(shape)):
-                self.assertIn(shape, node_shapes, f"{shape} is not a sh:NodeShape in the corpus")
+                self.assertIn(shape, node_shapes,
+                              f"{shape} is not a sh:NodeShape in the corpus")
 
     def test_bundle_has_no_anonymous_nodes(self):
-        """Fluree accepts no anonymous node inside a named graph (ii-backend
-        TS-0024 Addendum A, finding 6a), and the bundle is loaded into each
-        workflow's shapes graph."""
+        """Every node of the bundle is a definition in its own right, named
+        by an IRI, so that a revision replaces it by name (ii-backend TS-0013
+        §4.8.8); a blank node would be rewritten on every publication and its
+        predecessor never retracted (TS-0030 "Open Items")."""
         from rdflib import BNode
 
         bundle = tests_graph()
         anonymous = {s for s, _, _ in bundle if isinstance(s, BNode)} | {
             o for _, _, o in bundle if isinstance(o, BNode)
         }
-        self.assertEqual(anonymous, set(), "the workflow-tests bundle has blank nodes")
+        self.assertEqual(anonymous, set(),
+                         "the workflow-tests bundle has blank nodes")
 
 
 if __name__ == "__main__":

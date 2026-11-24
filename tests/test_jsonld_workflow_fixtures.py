@@ -33,9 +33,11 @@ FIXTURES = REPO_ROOT / "tests" / "fixtures"
 
 CCTS = Namespace("https://independentimpact.org/standards/ccts/")
 CCTS_CS = Namespace("https://independentimpact.org/standards/ccts/concepts/")
-CCTS_RR = Namespace("https://independentimpact.org/standards/ccts/reputationRequirements/")
+CCTS_RR = Namespace(
+    "https://independentimpact.org/standards/ccts/reputationRequirements/")
 CCTSSHP = Namespace("https://independentimpact.org/ns/shapes/standards/ccts/")
-FIXTURE = Namespace("https://independentimpact.org/standards/ccts/test-fixture/")
+FIXTURE = Namespace(
+    "https://independentimpact.org/standards/ccts/test-fixture/")
 IIPLAT = Namespace("https://independentimpact.org/ns/vocab/")
 IIBOUNT = Namespace("https://independentimpact.org/ns/vocab/bounties/")
 HGO = Namespace("https://hashgraphontology.xyz/core/")
@@ -58,10 +60,10 @@ BACKGROUND_FILES = (
     REPO_ROOT / "vvr" / "review-requirements.ttl",
 )
 
-# What the ledger's shapes graphs hold for a run: the standard's targeted
-# data requirements (the standard's graph) and the target-less workflow
-# tests that reach them through sh:node (each workflow's own graph), read
-# together here as the Workflow Handler reads them.
+# What the namespaces' graphs hold for a run: the standard's targeted data
+# requirements (content of the ccts: namespace) and the target-less workflow
+# tests that reach them through sh:node (content of cctsshp:), read together
+# here as the Workflow Handler reads them, each by its IRI.
 SHAPES_GRAPH_FILES = (
     REPO_ROOT / "dataRequirements" / "workflow-tests.ttl",
     REPO_ROOT / "dataRequirements" / "contribution-design-shapes.ttl",
@@ -117,7 +119,8 @@ class JsonLdWorkflowFixtureTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.shapes = graph_of(SHAPES_GRAPH_FILES)
-        cls.tests = graph_of((REPO_ROOT / "dataRequirements" / "workflow-tests.ttl",))
+        cls.tests = graph_of(
+            (REPO_ROOT / "dataRequirements" / "workflow-tests.ttl",))
         cls.workflows = graph_of(PROCESS_GRAPH_FILES)
 
     # -- scenario plumbing -------------------------------------------------
@@ -154,7 +157,8 @@ class JsonLdWorkflowFixtureTest(unittest.TestCase):
             elif isinstance(value, dict):
                 for key, item in value.items():
                     if not key.startswith("@"):
-                        self.assertIn(":", key, f"unprefixed JSON-LD predicate: {key}")
+                        self.assertIn(
+                            ":", key, f"unprefixed JSON-LD predicate: {key}")
                     assert_compact_iri_keys(item)
 
         for path in FIXTURE_FILES:
@@ -183,8 +187,10 @@ class JsonLdWorkflowFixtureTest(unittest.TestCase):
             with self.subTest(fixture=path.name):
                 graph = fixture_graph(path)
                 scenario, _ = self.scenario(graph)
-                expects_true = set(graph.objects(scenario, FIXTURE.expectsTrue))
-                expects_false = set(graph.objects(scenario, FIXTURE.expectsFalse))
+                expects_true = set(graph.objects(
+                    scenario, FIXTURE.expectsTrue))
+                expects_false = set(graph.objects(
+                    scenario, FIXTURE.expectsFalse))
                 self.assertEqual(expects_true & expects_false, set())
                 self.assertEqual(expects_true | expects_false, named)
 
@@ -219,31 +225,40 @@ class JsonLdWorkflowFixtureTest(unittest.TestCase):
             graph = fixture_graph(path)
             scenario, activity = self.scenario(graph)
             methodology = graph.value(activity, IIPLAT.appliesMethodology)
-            other = {OFFICIAL[CCTS["methodologies/ccts-m001"]], OFFICIAL[CCTS["methodologies/ccts-m002"]]} - {methodology}
+            other = {OFFICIAL[CCTS["methodologies/ccts-m001"]],
+                     OFFICIAL[CCTS["methodologies/ccts-m002"]]} - {methodology}
             for workflow in self.workflows.subjects(RDF.type, IIPLAT.Workflow):
                 with self.subTest(fixture=path.name, workflow=str(workflow)):
-                    self.assertTrue(self.applies(graph, workflow, activity), f"{workflow} does not apply")
+                    self.assertTrue(self.applies(
+                        graph, workflow, activity), f"{workflow} does not apply")
                 steps = list(
-                    Collection(self.workflows, self.workflows.value(workflow, IIPLAT.hasWorkflowStep))
+                    Collection(self.workflows, self.workflows.value(
+                        workflow, IIPLAT.hasWorkflowStep))
                 )
                 applicable = 0
                 for step in steps:
                     with self.subTest(fixture=path.name, step=str(step)):
-                        title = str(self.workflows.value(step, URIRef("http://purl.org/dc/terms/title")))
+                        title = str(self.workflows.value(
+                            step, URIRef("http://purl.org/dc/terms/title")))
                         if not self.applies(graph, step, activity):
                             # The branch of the other methodology, and nothing else
                             self.assertTrue(
-                                any(str(REGISTER[m]).rsplit("/", 1)[-1].upper()[-4:] in title for m in other),
+                                any(str(REGISTER[m]).rsplit(
+                                    "/", 1)[-1].upper()[-4:] in title for m in other),
                                 f"{step} ({title}) does not apply to the activity",
                             )
                             continue
                         applicable += 1
                         for test in self.workflows.objects(step, IIPLAT.readinessTest):
-                            passed, detail = self.run_test(graph, test, activity)
-                            self.assertTrue(passed, f"readiness test {test}: {detail}")
+                            passed, detail = self.run_test(
+                                graph, test, activity)
+                            self.assertTrue(
+                                passed, f"readiness test {test}: {detail}")
                         for test in self.workflows.objects(step, IIPLAT.completionTest):
-                            passed, detail = self.run_test(graph, test, activity)
-                            self.assertTrue(passed, f"completion test {test}: {detail}")
+                            passed, detail = self.run_test(
+                                graph, test, activity)
+                            self.assertTrue(
+                                passed, f"completion test {test}: {detail}")
                 self.assertEqual(
                     applicable, len(steps) - 1,
                     f"{workflow}: exactly one step, the other methodology's review, must not apply",
@@ -265,12 +280,16 @@ class JsonLdWorkflowFixtureTest(unittest.TestCase):
                     self.assertGreaterEqual(len(reviews), 2)
                     for review in reviews:
                         self.assertIn((review, RDF.type, mandate_class), graph)
-                        self.assertEqual(graph.value(review, IIPLAT.workflowSubject), activity)
+                        self.assertEqual(graph.value(
+                            review, IIPLAT.workflowSubject), activity)
                         task = graph.value(review, IIBOUNT.isDeliverableFor)
-                        bounty = graph.value(predicate=IIBOUNT.hasTask, object=task)
-                        self.assertEqual(graph.value(bounty, IIPLAT.workflowSubject), activity)
+                        bounty = graph.value(
+                            predicate=IIBOUNT.hasTask, object=task)
+                        self.assertEqual(graph.value(
+                            bounty, IIPLAT.workflowSubject), activity)
                         self.assertEqual(
-                            graph.value(task, IIBOUNT.requiredDeliverableType), mandate_class
+                            graph.value(
+                                task, IIBOUNT.requiredDeliverableType), mandate_class
                         )
                     registered = {
                         review: str(
@@ -283,12 +302,14 @@ class JsonLdWorkflowFixtureTest(unittest.TestCase):
                     }
                     latest = max(reviews, key=registered.__getitem__)
                     self.assertEqual(
-                        graph.value(latest, CCTS.reviewOutcome), CCTS_CS["review-approved"]
+                        graph.value(
+                            latest, CCTS.reviewOutcome), CCTS_CS["review-approved"]
                     )
                     earlier = set(reviews) - {latest}
                     self.assertIn(
                         CCTS_CS["review-rejected"],
-                        {graph.value(review, CCTS.reviewOutcome) for review in earlier},
+                        {graph.value(review, CCTS.reviewOutcome)
+                         for review in earlier},
                     )
 
     def test_seat_holders_meet_the_methodology_derived_ksr_requirement(self):
@@ -300,28 +321,34 @@ class JsonLdWorkflowFixtureTest(unittest.TestCase):
             graph = fixture_graph(path)
             scenario, activity = self.scenario(graph)
             methodology = graph.value(activity, IIPLAT.appliesMethodology)
-            domains = set(graph.objects(methodology, CCTS.requiresKnowledgeDomain))
+            domains = set(graph.objects(
+                methodology, CCTS.requiresKnowledgeDomain))
             self.assertTrue(domains)
             for bounty in list(graph.objects(scenario, FIXTURE.validationBounties)) + list(
                 graph.objects(scenario, FIXTURE.verificationBounties)
             ):
                 with self.subTest(fixture=path.name, bounty=str(bounty)):
                     task = graph.value(bounty, IIBOUNT.hasTask)
-                    action = DELIVERABLE_ACTION[graph.value(task, IIBOUNT.requiredDeliverableType)]
+                    action = DELIVERABLE_ACTION[graph.value(
+                        task, IIBOUNT.requiredDeliverableType)]
                     seat = graph.value(task, IIBOUNT.isAssignedToSeat)
                     self.assertIn((bounty, IIBOUNT.hasSeat, seat), graph)
                     holder = graph.value(seat, IIBOUNT.isHeldBy)
-                    self.assertEqual(holder, graph.value(scenario, FIXTURE.reviewer))
+                    self.assertEqual(holder, graph.value(
+                        scenario, FIXTURE.reviewer))
                     for domain in domains:
                         score_nodes = set(graph.subjects(FIXTURE.reviewer, holder)) & set(
                             graph.subjects(FIXTURE.knowledgeDomain, domain)
                         )
                         self.assertEqual(
-                            len(score_nodes), 1, f"expected one KSR score for {holder} in {domain}"
+                            len(
+                                score_nodes), 1, f"expected one KSR score for {holder} in {domain}"
                         )
-                        score = int(graph.value(next(iter(score_nodes)), FIXTURE.score))
+                        score = int(graph.value(
+                            next(iter(score_nodes)), FIXTURE.score))
                         requirements = (
-                            set(graph.subjects(RDF.type, IIPLAT.ReputationRequirement))
+                            set(graph.subjects(
+                                RDF.type, IIPLAT.ReputationRequirement))
                             & set(graph.subjects(IIPLAT.reputationAction, action))
                             & set(graph.subjects(IIPLAT.reputationDomain, domain))
                         )
@@ -334,10 +361,12 @@ class JsonLdWorkflowFixtureTest(unittest.TestCase):
                         # The standard carries the rule (TS-0006), under its official IRI
                         # in the ledger's view.
                         self.assertIn(
-                            (OFFICIAL.get(STANDARD, STANDARD), IIPLAT.hasReputationRule, requirement),
+                            (OFFICIAL.get(STANDARD, STANDARD),
+                             IIPLAT.hasReputationRule, requirement),
                             graph,
                         )
-                        required = int(graph.value(requirement, IIPLAT.minimumReputationScore))
+                        required = int(graph.value(
+                            requirement, IIPLAT.minimumReputationScore))
                         self.assertGreaterEqual(score, required)
 
     def test_all_artifacts_conform_to_identity_and_anchoring_shapes(self):
@@ -345,15 +374,19 @@ class JsonLdWorkflowFixtureTest(unittest.TestCase):
             with self.subTest(fixture=path.name):
                 data = fixture_graph(path)
                 shapes = graph_of(IDENTITY_SHAPE_FILES)
-                submitted = set(data.subjects(RDF.type, FIXTURE.SubmittedArtifact))
-                reviewed = set(data.subjects(RDF.type, FIXTURE.ReviewedArtifact))
+                submitted = set(data.subjects(
+                    RDF.type, FIXTURE.SubmittedArtifact))
+                reviewed = set(data.subjects(
+                    RDF.type, FIXTURE.ReviewedArtifact))
                 self.assertTrue(submitted)
                 self.assertTrue(reviewed)
 
                 for node in submitted | reviewed:
-                    shapes.add((CCTS.SubmittedArtifactIdentityShape, SH.targetNode, node))
+                    shapes.add(
+                        (CCTS.SubmittedArtifactIdentityShape, SH.targetNode, node))
                 for node in reviewed:
-                    shapes.add((CCTS.ReviewedArtifactIdentityShape, SH.targetNode, node))
+                    shapes.add(
+                        (CCTS.ReviewedArtifactIdentityShape, SH.targetNode, node))
 
                 conforms, _, report = validate(data, shacl_graph=shapes)
                 self.assertTrue(conforms, str(report))

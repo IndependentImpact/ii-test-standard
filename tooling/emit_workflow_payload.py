@@ -28,7 +28,19 @@ member of a `POST /workflows/create` request:
 - the step list becomes a JSON-LD `@list` with the step nodes nested in it,
   as §18.1 asks, and the tests — the workflow's and the steps' applicability
   tests, the steps' readiness and completion tests — keep their IRIs, which
-  are not platform identifiers (TS-0003 "Identity").
+  are not platform identifiers (TS-0003 "Identity"): each is a node of the
+  `cctsshp:` namespace, which the platform catalogues as ledger-authored
+  under CCTS's authority (TS-0030 "Namespace Authority");
+- with `--definitions PATH`, the tests themselves — every node of
+  dataRequirements/workflow-tests.ttl but the namespace's own ontology
+  header — are written to PATH as the envelope's `definitions` member
+  (TS-0013 §4.8.8): a JSON-LD document of `data`'s form whose root nodes the
+  Workflow Handler writes into the `cctsshp:` graph, under CCTS's DID as
+  their `dcterms:creator`, before the workflow is published. The client signs
+  it separately (`definitionsSig`), since `data` goes to HCS byte for byte and
+  the definitions never do. Every publication of either workflow may carry
+  the whole bundle: a definition is revised by its author and replaced by
+  name, so a repeat is idempotent.
 
 Example:
 
@@ -36,10 +48,12 @@ Example:
         dataRequirements/process-graphs/registration-process.ttl \\
         --standard ii:3f0c...-uuid \\
         --bounty-template reg-s3-m001=ipfs://bafkrei... \\
-        --bounty-template reg-s3-m002=ipfs://bafkrei... > registration.json
+        --bounty-template reg-s3-m002=ipfs://bafkrei... \\
+        --definitions registration-definitions.json > registration.json
 
 The output is the `data` member only; the client wraps it in the §4.8
-envelope (`b`, `data`, `sig`, `pubkey`) and signs it.
+envelope (`b`, `data`, `sig`, `pubkey`, and `definitions` with
+`definitionsSig` where PATH was written) and signs both.
 """
 
 import argparse
@@ -52,7 +66,27 @@ from rdflib.collection import Collection
 
 IIPLAT = Namespace("https://independentimpact.org/ns/vocab/")
 DCTERMS = Namespace("http://purl.org/dc/terms/")
+OWL = Namespace("http://www.w3.org/2002/07/owl#")
 CCTS_WF = "https://independentimpact.org/standards/ccts/workflows/"
+TESTS_BUNDLE = Path(__file__).resolve().parent.parent / "dataRequirements" / "workflow-tests.ttl"
+CCTSSHP = "https://independentimpact.org/ns/shapes/standards/ccts/"
+
+# The @context the definitions are compacted under: the vocabularies the
+# tests are written in (dataRequirements/workflow-tests.ttl's prefixes).
+DEFINITIONS_CONTEXT = {
+    "iiplat": "https://independentimpact.org/ns/vocab/",
+    "dcterms": "http://purl.org/dc/terms/",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "sh": "http://www.w3.org/ns/shacl#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "aiao": "https://w3id.org/aiao/",
+    "iibount": "https://independentimpact.org/ns/vocab/bounties/",
+    "ccts": "https://independentimpact.org/standards/ccts/",
+    "ccts-cs": "https://independentimpact.org/standards/ccts/concepts/",
+    "ccts-m": "https://independentimpact.org/standards/ccts/methodologies/",
+    "cctsshp": CCTSSHP,
+}
 
 CONTEXT = {
     "ii": "https://data.independentimpact.org/",
@@ -145,6 +179,34 @@ def emit(graph, args):
     return {"@context": CONTEXT, "@graph": [root]}
 
 
+def emit_definitions(bundle_path=TESTS_BUNDLE):
+    """The `definitions` member (TS-0013 §4.8.8): the workflow-tests bundle
+    as a JSON-LD document whose root nodes are the definitions — every IRI
+    node of the bundle, each written into the cctsshp: graph by name. The
+    namespace's own ontology header (cctsshp: a owl:Ontology) is catalogue
+    content and is left out; so is any node under another namespace, which
+    this publication has no authority over."""
+    graph = Graph()
+    graph.parse(bundle_path, format="turtle")
+    for header in list(graph.subjects(RDF.type, OWL.Ontology)):
+        graph.remove((header, None, None))
+    doc = json.loads(graph.serialize(format="json-ld", context=DEFINITIONS_CONTEXT, auto_compact=True))
+    roots = doc.get("@graph", [])
+    if not roots and "@id" in doc:
+        roots = [{k: v for k, v in doc.items() if k != "@context"}]
+    kept = []
+    for node in roots:
+        iri = node.get("@id", "")
+        if iri.startswith("_:") or not iri:
+            sys.exit("the workflow-tests bundle holds a blank node; every definition is named by an IRI")
+        expanded = CCTSSHP + iri[len("cctsshp:"):] if iri.startswith("cctsshp:") else iri
+        if not expanded.startswith(CCTSSHP):
+            sys.exit(f"{iri} is not a node of the cctsshp: namespace; this publication defines nothing elsewhere")
+        kept.append(node)
+    kept.sort(key=lambda n: n["@id"])
+    return {"@context": DEFINITIONS_CONTEXT, "@graph": kept}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("process_graph", type=Path, help="a workflow definition under dataRequirements/process-graphs/")
@@ -155,12 +217,18 @@ def main():
     parser.add_argument("--step-id", action="append", default=[], metavar="STEP=ii:UUID",
                         help="a step's reserved platform IRI, by the step's local name (reg-s1=ii:<uuid>)")
     parser.add_argument("--draft", action="store_true", help="emit a draft payload: bounty-anchored steps may lack their template")
+    parser.add_argument("--definitions", type=Path, metavar="PATH",
+                        help="also write the envelope's definitions member — the workflow tests, as the Workflow Handler writes them into the cctsshp: graph — to PATH")
     args = parser.parse_args()
 
     graph = Graph()
     graph.parse(args.process_graph, format="turtle")
     json.dump(emit(graph, args), sys.stdout, indent=2, ensure_ascii=False)
     sys.stdout.write("\n")
+    if args.definitions:
+        with open(args.definitions, "w", encoding="utf-8") as out:
+            json.dump(emit_definitions(), out, indent=2, ensure_ascii=False)
+            out.write("\n")
 
 
 if __name__ == "__main__":

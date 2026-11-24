@@ -4,8 +4,8 @@ A structurally complete, deliberately minimal impact-accounting standard for the
 Independent Impact platform. **CCTS is a development and demonstration fixture,
 not a real standard.** No claim issued under it has any meaning outside testing.
 
-Its purpose is to answer, in runnable form, the question *"what is a standard,
-concretely, in the Independent Impact ecosystem?"* — every component type a
+Its purpose is to answer, in runnable form, the question _"what is a standard,
+concretely, in the Independent Impact ecosystem?"_ — every component type a
 standard must supply is present here in its simplest possible instantiation, so
 the platform's full functionality (onboarding, forms, workflows, validation,
 verification, reputation gating, packaging and ledger bootstrap) can be
@@ -18,11 +18,11 @@ to be finalised.
 Two activity types, so the platform's **choice mechanisms** are exercised, not
 just its components:
 
-| | Tree planting | Community clean-up |
-|---|---|---|
-| Indicator | trees surviving twelve months after planting | area cleaned (m²) |
-| Methodology | CCTS-M001: direct count with geotagged photo evidence | CCTS-M002: staged evidence — identify (GPS + photo), collect (bag count + photo), dispose (recycling/landfill receipt) |
-| Knowledge domains | tree planting practice + field verification | local area knowledge + field verification |
+|                   | Tree planting                                         | Community clean-up                                                                                                     |
+| ----------------- | ----------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| Indicator         | trees surviving twelve months after planting          | area cleaned (m²)                                                                                                      |
+| Methodology       | CCTS-M001: direct count with geotagged photo evidence | CCTS-M002: staged evidence — identify (GPS + photo), collect (bag count + photo), dispose (recycling/landfill receipt) |
+| Knowledge domains | tree planting practice + field verification           | local area knowledge + field verification                                                                              |
 
 Three conditional mechanisms are wired end to end:
 
@@ -51,22 +51,22 @@ matrix in `tests/test_conditional_logic.py`.
 
 ## Layout
 
-| Path | Component |
-|---|---|
-| `docs/` | Ecosystem status, the minimum-viable-standard specification, and the platform assumptions register |
-| `ontology/` | The CCTS OWL extension — only the predicates unique to its two activity types, plus the choice-wiring properties |
-| `glossary/` | SKOS concept schemes: glossary (incl. the two activity types), land cover, disposal routes, approval status |
-| `indicators/` | Approved indicator register (2 concepts, each linked to its activity type) |
-| `methodologies/` | Approved methodology register (2, each linked to its indicator and activity type), applicability conditions (SHACL), variable registries |
-| `knowledgeDomains/` | Knowledge-domain concept scheme (3 concepts) |
-| `reputationRequirements/` | KSR ruleset: required / gained / lost reputation per action per domain |
-| `vvr/` | Validation and verification requirements: review mandates, outcomes, seat policy |
-| `dataRequirements/` | Canonical SHACL data requirements, artifact identity contract, platform binding profile, workflow and applicability tests (`workflow-tests.ttl` — the SHACL node shapes and SPARQL ASK queries the workflows and their steps name, loaded into each workflow's own shapes graph by its author), UI projection (shape2form), the workflows (`process-graphs/` — `iiplat:Workflow` definitions per ii-backend TS-0003), Fluree bootstrap, release package |
-| `catalog/` | DCAT catalog entry for the whole standard |
-| `questionRegister/` | **Generated** — derived question register (one `aiao:Instrument` per property shape). Do not hand-edit. |
-| `tooling/` | Generators: question register; workflow publication payloads (`emit_workflow_payload.py` turns a workflow definition into the `data` of a `POST /workflows/create` request — the standard's repository carries no platform UUIDs, II assigns them at the first draft save) |
-| `tests/` | Conformance test suite |
-| `check-standard.sh` | Single verification entry point |
+| Path                      | Component                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `docs/`                   | Ecosystem status, the minimum-viable-standard specification, and the platform assumptions register                                                                                                                                                                                                                                                                                                                               |
+| `ontology/`               | The CCTS OWL extension — only the predicates unique to its two activity types, plus the choice-wiring properties                                                                                                                                                                                                                                                                                                                 |
+| `glossary/`               | SKOS concept schemes: glossary (incl. the two activity types), land cover, disposal routes, approval status                                                                                                                                                                                                                                                                                                                      |
+| `indicators/`             | Approved indicator register (2 concepts, each linked to its activity type)                                                                                                                                                                                                                                                                                                                                                       |
+| `methodologies/`          | Approved methodology register (2, each linked to its indicator and activity type), applicability conditions (SHACL), variable registries                                                                                                                                                                                                                                                                                         |
+| `knowledgeDomains/`       | Knowledge-domain concept scheme (3 concepts)                                                                                                                                                                                                                                                                                                                                                                                     |
+| `reputationRequirements/` | KSR ruleset: required / gained / lost reputation per action per domain                                                                                                                                                                                                                                                                                                                                                           |
+| `vvr/`                    | Validation and verification requirements: review mandates, outcomes, seat policy                                                                                                                                                                                                                                                                                                                                                 |
+| `dataRequirements/`       | Canonical SHACL data requirements, artifact identity contract, platform binding profile, workflow and applicability tests (`workflow-tests.ttl` — the SHACL node shapes and SPARQL ASK queries the workflows and their steps name, content of the `cctsshp:` namespace), UI projection (shape2form), the workflows (`process-graphs/` — `iiplat:Workflow` definitions per ii-backend TS-0003), Fluree bootstrap, release package |
+| `catalog/`                | DCAT catalog entry for the whole standard                                                                                                                                                                                                                                                                                                                                                                                        |
+| `questionRegister/`       | **Generated** — derived question register (one `aiao:Instrument` per property shape). Do not hand-edit.                                                                                                                                                                                                                                                                                                                          |
+| `tooling/`                | Generators: question register; workflow publication payloads (`emit_workflow_payload.py` turns a workflow definition into the `data` of a `POST /workflows/create` request — the standard's repository carries no platform UUIDs, II assigns them at the first draft save)                                                                                                                                                       |
+| `tests/`                  | Conformance test suite                                                                                                                                                                                                                                                                                                                                                                                                           |
+| `check-standard.sh`       | Single verification entry point                                                                                                                                                                                                                                                                                                                                                                                                  |
 
 ## Verification
 

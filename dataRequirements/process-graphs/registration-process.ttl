@@ -42,14 +42,13 @@ ccts-wf:RegistrationProcess a owl:Ontology ;
 # CCTS's two workflows are prescribed by CCTS itself.
 #
 # Workflow tests are NOT UUID-identified (TS-0003 "Identity"): each test is a
-# node of the workflow's own shapes graph,
-# https://independentimpact.org/graphs/ii-shapes-workflow-<the workflow's UUID>,
-# which the workflow's author loads once the workflow is published
-# (PUT /workflows/{workflowId}/shapes, TS-0013 §18.8) — the one bundle
-# dataRequirements/workflow-tests.ttl, into each workflow's graph. The graph is
-# the test's namespace, so its IRI is the author's to choose; CCTS names its
-# tests under the standard's shapes prefix, cctsshp:, by convention only
-# (docs/platform-assumptions.md entry 12). A test that names the standard or a
+# node of the namespace that declares it — CCTS's shapes namespace, cctsshp:,
+# catalogued on the platform as ledger-authored under CCTS's authority — and
+# travels with the workflow's publication as a member of the request's `definitions` (TS-0013 §4.8.8,
+# §18.1; decided 2026-11-23): the one bundle dataRequirements/workflow-tests.ttl,
+# emitted by tooling/emit_workflow_payload.py --definitions, written by the
+# Workflow Handler into the cctsshp: graph, and resolved by IRI when a run
+# evaluates it (docs/platform-assumptions.md entry 12). A test that names the standard or a
 # methodology — the applicability tests — names it by its official IRI
 # (catalog/official-iris.ttl; entry 18): the workflow may target only a
 # published standard or methodology, so the IRIs are known when the tests are
