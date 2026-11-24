@@ -36,8 +36,9 @@ ccts-rr: a owl:Ontology ;
 # without rdfs:subClassOf entailment target the base class by name).
 #
 # The knowledge domains are defined in knowledgeDomains/knowledge-domains.ttl
-# (scheme ccts-cs:KnowledgeDomains); they are additionally placed in the
-# standard's own scheme here, as TS-0006 requires of a rule's domain.
+# (scheme ccts-cs:KnowledgeDomains), each typed iiplat:ReputationDomain beside
+# skos:Concept; they are additionally placed in the standard's own scheme
+# here, as TS-0006 requires of a rule's domain.
 # ---------------------------------------------------------------------------
 
 ccts: skos:prefLabel "Community Contribution Test Standard — reputation scheme"@en ;
@@ -385,7 +386,9 @@ ccts-rr:adj-verification-review-rejected-local-area-knowledge a iiplat:Reputatio
 # The platform vocabulary has no term for the score bounds of a reputation
 # domain (nor for decay); on the platform a domain's token is minted without
 # a cap (TS-0006 "Tokens"). These terms remain CCTS's until ii-namespace#27
-# settles them, and are the last of the former ccts:KsrRule modelling —
+# settles them — now that iiplat:ReputationDomain exists, the natural home
+# of such terms is the domain node itself — and are the last of the former
+# ccts:KsrRule modelling —
 # ccts:KsrRule, ccts:forAction, ccts:ksrRequired, ccts:ksrGainedOnAcceptance
 # and ccts:ksrLostOnRejection are retired in favour of the platform terms
 # above.
