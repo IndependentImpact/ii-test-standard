@@ -11,7 +11,7 @@
 
 ccts-rr: a owl:Ontology ;
     dcterms:title "Community Contribution Test Standard — KSR Ruleset"@en ;
-    dcterms:description "The Knowledge and Skills Reputation (KSR) ruleset of the Community Contribution Test Standard, expressed in the Independent Impact platform's reputation vocabulary (ii-namespace ns/vocab/vocab.ttl, ii-backend TS-0006): CCTS is the iiplat:ExpertiseStandard that carries the rules, and the skos:ConceptScheme of their domains, actions and events; each rule is an iiplat:ReputationRequirement (the KSR an agent must hold in a domain to perform an action) or an iiplat:ReputationAdjustmentRule (the signed KSR an event earns or costs in a domain). The bounds of each domain have no platform term yet and remain CCTS-minted (platform-assumptions entry 7)."@en ;
+    dcterms:description "The Knowledge and Skills Reputation (KSR) ruleset of the Community Contribution Test Standard, expressed in the Independent Impact platform's reputation vocabulary (ii-namespace ns/vocab/vocab.ttl, ii-backend TS-0006): CCTS is the iiplat:ExpertiseStandard that carries the rules, and the skos:ConceptScheme of their domains, actions and events; each rule is an iiplat:ReputationRequirement (the KSR an agent must hold in a domain to perform an action) or an iiplat:ReputationAdjustmentRule (the signed KSR an event earns or costs in a domain). The bounds of each domain are stated on the domain nodes themselves (iiplat:domainScoreLowerBound, iiplat:domainScoreUpperBound; knowledgeDomains/knowledge-domains.ttl)."@en ;
     dcterms:issued "2026-08-07"^^xsd:date ;
     dcterms:modified "2026-11-25"^^xsd:date ;
     owl:imports <https://independentimpact.org/standards/ccts/knowledgeDomains/> .
@@ -384,50 +384,13 @@ ccts-rr:adj-verification-review-rejected-local-area-knowledge a iiplat:Reputatio
     iiplat:reputationDelta -2 .
 
 # ---------------------------------------------------------------------------
-# Domain bounds (CCTS-minted; platform candidates)
+# Retired modelling
 #
-# The platform vocabulary has no term for the score bounds of a reputation
-# domain (nor for decay); on the platform a domain's token is minted without
-# a cap (TS-0006 "Tokens"). These terms remain CCTS's until ii-namespace#27
-# settles them — now that iiplat:ReputationDomain exists, the natural home
-# of such terms is the domain node itself — and are the last of the former
-# ccts:KsrRule modelling —
+# The former CCTS-minted KSR terms are retired in favour of the platform's:
 # ccts:KsrRule, ccts:forAction, ccts:ksrRequired, ccts:ksrGainedOnAcceptance
-# and ccts:ksrLostOnRejection are retired in favour of the platform terms
-# above.
+# and ccts:ksrLostOnRejection (2026-11-23) by the rules above, and
+# ccts:KsrDomainBounds, ccts:inKnowledgeDomain, ccts:ksrMinimum and
+# ccts:ksrMaximum (2026-11-25) by iiplat:domainScoreLowerBound and
+# iiplat:domainScoreUpperBound, stated on each domain's node in
+# knowledgeDomains/knowledge-domains.ttl.
 # ---------------------------------------------------------------------------
-
-ccts:KsrDomainBounds a owl:Class ;
-    rdfs:label "KSR domain bounds"@en ;
-    rdfs:comment "The score bounds of one knowledge domain under this standard. Platform candidate: no iiplat: term yet (ii-namespace#27)."@en .
-
-ccts:inKnowledgeDomain a owl:ObjectProperty ;
-    rdfs:label "in knowledge domain"@en ;
-    rdfs:comment "The knowledge domain whose bounds these are. For rules the platform's iiplat:reputationDomain is used instead."@en ;
-    rdfs:domain ccts:KsrDomainBounds ;
-    rdfs:range skos:Concept .
-
-ccts:ksrMinimum a owl:DatatypeProperty ;
-    rdfs:label "KSR minimum"@en ;
-    rdfs:domain ccts:KsrDomainBounds ;
-    rdfs:range xsd:integer .
-
-ccts:ksrMaximum a owl:DatatypeProperty ;
-    rdfs:label "KSR maximum"@en ;
-    rdfs:domain ccts:KsrDomainBounds ;
-    rdfs:range xsd:integer .
-
-ccts-rr:bounds-tree-planting-practice a ccts:KsrDomainBounds ;
-    ccts:inKnowledgeDomain ccts-kd:tree-planting-practice ;
-    ccts:ksrMinimum 0 ;
-    ccts:ksrMaximum 100 .
-
-ccts-rr:bounds-field-verification a ccts:KsrDomainBounds ;
-    ccts:inKnowledgeDomain ccts-kd:field-verification ;
-    ccts:ksrMinimum 0 ;
-    ccts:ksrMaximum 100 .
-
-ccts-rr:bounds-local-area-knowledge a ccts:KsrDomainBounds ;
-    ccts:inKnowledgeDomain ccts-kd:local-area-knowledge ;
-    ccts:ksrMinimum 0 ;
-    ccts:ksrMaximum 100 .

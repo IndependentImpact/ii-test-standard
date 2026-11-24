@@ -12,9 +12,9 @@
 
 ccts-kd: a owl:Ontology ;
     dcterms:title "Community Contribution Test Standard — Knowledge Domains"@en ;
-    dcterms:description "Knowledge domains in which reviewers must demonstrate competence (KSR) to take review seats under the Community Contribution Test Standard. All review seats are open to any reviewer meeting the KSR requirement; none are reserved for the standards body. Each domain is an iiplat:ReputationDomain (ii-namespace vocab.ttl, a subclass of skos:Concept) and is typed both ways explicitly, since the platform's validators apply no subclass entailment; the reputation rules that range over the domains are in reputationRequirements/ksr-rules.ttl."@en ;
+    dcterms:description "Knowledge domains in which reviewers must demonstrate competence (KSR) to take review seats under the Community Contribution Test Standard. All review seats are open to any reviewer meeting the KSR requirement; none are reserved for the standards body. Each domain is an iiplat:ReputationDomain (ii-namespace vocab.ttl, a subclass of skos:Concept) and is typed both ways explicitly, since the platform's validators apply no subclass entailment; each carries its score bounds (iiplat:domainScoreLowerBound, iiplat:domainScoreUpperBound: 0 to 100 under CCTS); the reputation rules that range over the domains are in reputationRequirements/ksr-rules.ttl."@en ;
     dcterms:issued "2026-08-07"^^xsd:date ;
-    dcterms:modified "2026-11-24"^^xsd:date .
+    dcterms:modified "2026-11-25"^^xsd:date .
 
 # ---------------------------------------------------------------------------
 # Knowledge-domain concept scheme
@@ -33,16 +33,22 @@ ccts-kd:tree-planting-practice a skos:Concept , iiplat:ReputationDomain ;
     skos:prefLabel "Tree Planting Practice"@en ;
     skos:definition "Knowledge of tree species selection, site preparation, planting technique, and the factors affecting seedling survival."@en ;
     skos:inScheme ccts-cs:KnowledgeDomains ;
-    skos:topConceptOf ccts-cs:KnowledgeDomains .
+    skos:topConceptOf ccts-cs:KnowledgeDomains ;
+    iiplat:domainScoreLowerBound 0 ;
+    iiplat:domainScoreUpperBound 100 .
 
 ccts-kd:field-verification a skos:Concept , iiplat:ReputationDomain ;
     skos:prefLabel "Field Verification"@en ;
     skos:definition "Knowledge of field counting methods, geotagged photographic evidence, and the assessment of monitoring reports against reported evidence."@en ;
     skos:inScheme ccts-cs:KnowledgeDomains ;
-    skos:topConceptOf ccts-cs:KnowledgeDomains .
+    skos:topConceptOf ccts-cs:KnowledgeDomains ;
+    iiplat:domainScoreLowerBound 0 ;
+    iiplat:domainScoreUpperBound 100 .
 
 ccts-kd:local-area-knowledge a skos:Concept , iiplat:ReputationDomain ;
     skos:prefLabel "Local Area Knowledge"@en ;
     skos:definition "Familiarity with the local area: its public spaces, waste accumulation patterns, and the recycling and landfill facilities serving it. Required for the validation and verification of community clean-up activities."@en ;
     skos:inScheme ccts-cs:KnowledgeDomains ;
-    skos:topConceptOf ccts-cs:KnowledgeDomains .
+    skos:topConceptOf ccts-cs:KnowledgeDomains ;
+    iiplat:domainScoreLowerBound 0 ;
+    iiplat:domainScoreUpperBound 100 .
