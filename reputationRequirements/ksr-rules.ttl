@@ -13,7 +13,7 @@ ccts-rr: a owl:Ontology ;
     dcterms:title "Community Contribution Test Standard — KSR Ruleset"@en ;
     dcterms:description "The Knowledge and Skills Reputation (KSR) ruleset of the Community Contribution Test Standard, expressed in the Independent Impact platform's reputation vocabulary (ii-namespace ns/vocab/vocab.ttl, ii-backend TS-0006): CCTS is the iiplat:ExpertiseStandard that carries the rules, and the skos:ConceptScheme of their domains, actions and events; each rule is an iiplat:ReputationRequirement (the KSR an agent must hold in a domain to perform an action) or an iiplat:ReputationAdjustmentRule (the signed KSR an event earns or costs in a domain). The bounds of each domain have no platform term yet and remain CCTS-minted (platform-assumptions entry 7)."@en ;
     dcterms:issued "2026-08-07"^^xsd:date ;
-    dcterms:modified "2026-11-23"^^xsd:date ;
+    dcterms:modified "2026-11-25"^^xsd:date ;
     owl:imports <https://independentimpact.org/standards/ccts/knowledgeDomains/> .
 
 # ---------------------------------------------------------------------------
@@ -83,36 +83,39 @@ ccts-kd:local-area-knowledge skos:inScheme ccts: .
 # review seats. The submit-* actions carry no requirement — submitting is
 # open to anyone, progressive trust starts at zero — and are listed so that
 # the events below have the action they follow. skos:notation carries the
-# action's former string identifier (ccts:forAction, retired).
+# action's former string identifier (ccts:forAction, retired). Each action is
+# typed iiplat:ReputationAction beside skos:Concept, each event below
+# iiplat:ReputationEvent — the platform's classes of trigger (vocab.ttl), typed
+# explicitly as the domains are.
 # ---------------------------------------------------------------------------
 
-ccts-rr:submit-project-design a skos:Concept ;
+ccts-rr:submit-project-design a skos:Concept , iiplat:ReputationAction ;
     skos:inScheme ccts: ;
     skos:prefLabel "Submit project design"@en ;
     skos:notation "submit-project-design" .
 
-ccts-rr:submit-monitoring-report a skos:Concept ;
+ccts-rr:submit-monitoring-report a skos:Concept , iiplat:ReputationAction ;
     skos:inScheme ccts: ;
     skos:prefLabel "Submit monitoring report"@en ;
     skos:notation "submit-monitoring-report" .
 
-ccts-rr:submit-clean-up-design a skos:Concept ;
+ccts-rr:submit-clean-up-design a skos:Concept , iiplat:ReputationAction ;
     skos:inScheme ccts: ;
     skos:prefLabel "Submit clean-up design"@en ;
     skos:notation "submit-clean-up-design" .
 
-ccts-rr:submit-clean-up-report a skos:Concept ;
+ccts-rr:submit-clean-up-report a skos:Concept , iiplat:ReputationAction ;
     skos:inScheme ccts: ;
     skos:prefLabel "Submit clean-up monitoring report"@en ;
     skos:notation "submit-clean-up-report" .
 
-ccts-rr:validation-review a skos:Concept ;
+ccts-rr:validation-review a skos:Concept , iiplat:ReputationAction ;
     skos:inScheme ccts: ;
     skos:prefLabel "Take a validation review seat"@en ;
     skos:definition "Claiming the seat of a validation review task on a bounty anchoring a CCTS validation review step; the deliverable is a ccts:ValidationReview (vvr/review-requirements.ttl)."@en ;
     skos:notation "validation-review" .
 
-ccts-rr:verification-review a skos:Concept ;
+ccts-rr:verification-review a skos:Concept , iiplat:ReputationAction ;
     skos:inScheme ccts: ;
     skos:prefLabel "Take a verification review seat"@en ;
     skos:definition "Claiming the seat of a verification review task on a bounty anchoring a CCTS verification review step; the deliverable is a ccts:VerificationReview (vvr/review-requirements.ttl)."@en ;
@@ -129,62 +132,62 @@ ccts-rr:verification-review a skos:Concept ;
 # action whose work the event judges.
 # ---------------------------------------------------------------------------
 
-ccts-rr:project-design-accepted a skos:Concept ;
+ccts-rr:project-design-accepted a skos:Concept , iiplat:ReputationEvent ;
     skos:inScheme ccts: ;
     skos:prefLabel "Project design accepted"@en ;
     skos:related ccts-rr:submit-project-design .
 
-ccts-rr:project-design-rejected a skos:Concept ;
+ccts-rr:project-design-rejected a skos:Concept , iiplat:ReputationEvent ;
     skos:inScheme ccts: ;
     skos:prefLabel "Project design rejected"@en ;
     skos:related ccts-rr:submit-project-design .
 
-ccts-rr:monitoring-report-accepted a skos:Concept ;
+ccts-rr:monitoring-report-accepted a skos:Concept , iiplat:ReputationEvent ;
     skos:inScheme ccts: ;
     skos:prefLabel "Monitoring report accepted"@en ;
     skos:related ccts-rr:submit-monitoring-report .
 
-ccts-rr:monitoring-report-rejected a skos:Concept ;
+ccts-rr:monitoring-report-rejected a skos:Concept , iiplat:ReputationEvent ;
     skos:inScheme ccts: ;
     skos:prefLabel "Monitoring report rejected"@en ;
     skos:related ccts-rr:submit-monitoring-report .
 
-ccts-rr:clean-up-design-accepted a skos:Concept ;
+ccts-rr:clean-up-design-accepted a skos:Concept , iiplat:ReputationEvent ;
     skos:inScheme ccts: ;
     skos:prefLabel "Clean-up design accepted"@en ;
     skos:related ccts-rr:submit-clean-up-design .
 
-ccts-rr:clean-up-design-rejected a skos:Concept ;
+ccts-rr:clean-up-design-rejected a skos:Concept , iiplat:ReputationEvent ;
     skos:inScheme ccts: ;
     skos:prefLabel "Clean-up design rejected"@en ;
     skos:related ccts-rr:submit-clean-up-design .
 
-ccts-rr:clean-up-report-accepted a skos:Concept ;
+ccts-rr:clean-up-report-accepted a skos:Concept , iiplat:ReputationEvent ;
     skos:inScheme ccts: ;
     skos:prefLabel "Clean-up monitoring report accepted"@en ;
     skos:related ccts-rr:submit-clean-up-report .
 
-ccts-rr:clean-up-report-rejected a skos:Concept ;
+ccts-rr:clean-up-report-rejected a skos:Concept , iiplat:ReputationEvent ;
     skos:inScheme ccts: ;
     skos:prefLabel "Clean-up monitoring report rejected"@en ;
     skos:related ccts-rr:submit-clean-up-report .
 
-ccts-rr:validation-review-accepted a skos:Concept ;
+ccts-rr:validation-review-accepted a skos:Concept , iiplat:ReputationEvent ;
     skos:inScheme ccts: ;
     skos:prefLabel "Validation review accepted"@en ;
     skos:related ccts-rr:validation-review .
 
-ccts-rr:validation-review-rejected a skos:Concept ;
+ccts-rr:validation-review-rejected a skos:Concept , iiplat:ReputationEvent ;
     skos:inScheme ccts: ;
     skos:prefLabel "Validation review rejected"@en ;
     skos:related ccts-rr:validation-review .
 
-ccts-rr:verification-review-accepted a skos:Concept ;
+ccts-rr:verification-review-accepted a skos:Concept , iiplat:ReputationEvent ;
     skos:inScheme ccts: ;
     skos:prefLabel "Verification review accepted"@en ;
     skos:related ccts-rr:verification-review .
 
-ccts-rr:verification-review-rejected a skos:Concept ;
+ccts-rr:verification-review-rejected a skos:Concept , iiplat:ReputationEvent ;
     skos:inScheme ccts: ;
     skos:prefLabel "Verification review rejected"@en ;
     skos:related ccts-rr:verification-review .
