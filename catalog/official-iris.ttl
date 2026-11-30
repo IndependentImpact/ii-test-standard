@@ -23,7 +23,7 @@
 # ii:00000000-0000-4000-8000-0000000000NN, which no platform issues. When CCTS
 # and its registers are published, replace each with the IRI the platform
 # returned — here and wherever it is used (dataRequirements/
-# contribution-design-shapes.ttl, dataRequirements/workflow-tests.ttl, the
+# contribution-design-shapes.ttl, workflows/applicability-tests.ttl, the
 # test fixtures; tests/test_official_iris.py finds every use) — before the
 # standard's shapes or a workflow's tests are loaded (docs/
 # platform-assumptions.md entry 18).

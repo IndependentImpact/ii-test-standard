@@ -139,7 +139,7 @@ ccts-cs:withdrawn a skos:Concept ;
 # ---------------------------------------------------------------------------
 # Certificate scheme — the credential types the standard's workflows issue
 # (iiplat:issuesCredentialType on each iiplat:Workflow in
-# dataRequirements/process-graphs/). ii-backend TS-0003 requires the type to
+# workflows/). ii-backend TS-0003 requires the type to
 # be a SKOS concept declared in the concept scheme of the standard that
 # defines the workflow; II issues the credential to the workflow subject on
 # the run's completion.

@@ -1,18 +1,18 @@
 #!/usr/bin/env python3
-"""Generate dataRequirements/corpus-shapes.ttl — the derived half of CCTS's
+"""Generate informationCorpora/corpus-shapes.ttl — the derived half of CCTS's
 data requirements — from the authored sources:
 
 - ontology/ccts-ontology.ttl            the properties (domains, ranges);
 - informationCorpora/information-corpora.ttl
                                         the corpora: members, subject class,
                                         answer form (iiplat:answerType);
-- dataRequirements/property-value-shapes.ttl
+- informationCorpora/property-value-shapes.ttl
                                         one value shape per member
                                         (<local>-value), the evidence shape a
                                         claim property needs (<local>-evidence),
                                         and cctsshp:judgement-value for every
                                         boolean review property;
-- dataRequirements/corpus-constraints.ttl
+- informationCorpora/corpus-constraints.ttl
                                         optional <Corpus>-constraints shapes.
 
 For every corpus member it emits, in the cctsshp: namespace:
@@ -64,9 +64,9 @@ from rdflib import Graph, Namespace, RDF, RDFS
 REPO_ROOT = Path(__file__).resolve().parent.parent
 ONTOLOGY = REPO_ROOT / "ontology" / "ccts-ontology.ttl"
 CORPORA = REPO_ROOT / "informationCorpora" / "information-corpora.ttl"
-VALUE_SHAPES = REPO_ROOT / "dataRequirements" / "property-value-shapes.ttl"
-CONSTRAINTS = REPO_ROOT / "dataRequirements" / "corpus-constraints.ttl"
-OUTPUT = REPO_ROOT / "dataRequirements" / "corpus-shapes.ttl"
+VALUE_SHAPES = REPO_ROOT / "informationCorpora" / "property-value-shapes.ttl"
+CONSTRAINTS = REPO_ROOT / "informationCorpora" / "corpus-constraints.ttl"
+OUTPUT = REPO_ROOT / "informationCorpora" / "corpus-shapes.ttl"
 
 CCTS = Namespace("https://independentimpact.org/standards/ccts/")
 CCTS_IC = Namespace("https://independentimpact.org/standards/ccts/informationCorpora/")

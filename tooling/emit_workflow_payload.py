@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Emit the publication payload of a CCTS workflow.
 
-The workflows in dataRequirements/process-graphs/ are authored under the
+The workflows in workflows/ are authored under the
 standard's own IRIs (ccts-wf:registration, ccts-wf:reg-s1-tree, ...). On the
 Independent Impact platform a workflow and its steps are entities identified
 by UUIDv4s that the Workflow Handler reserves when the workflow is first saved
@@ -42,7 +42,7 @@ member of a `POST /workflows/create` request:
   `cctsshp:` namespace, which the platform catalogues as ledger-authored
   under CCTS's authority (TS-0030 "Namespace Authority");
 - with `--definitions PATH`, the tests themselves — every node of
-  dataRequirements/workflow-tests.ttl, corpus-shapes.ttl,
+  workflows/applicability-tests.ttl, corpus-shapes.ttl,
   property-value-shapes.ttl and corpus-constraints.ttl but the ontology
   headers — are written to PATH as the envelope's `definitions` member
   (TS-0013 §4.8.8): a JSON-LD document of `data`'s form whose root nodes the
@@ -56,7 +56,7 @@ member of a `POST /workflows/create` request:
 Example:
 
     python3 tooling/emit_workflow_payload.py \\
-        dataRequirements/process-graphs/registration-process.ttl \\
+        workflows/registration/registration-process.ttl \\
         --standard ii:3f0c...-uuid \\
         --id ii:8a2f...-uuid --step-id reg-s1-tree=ii:... --step-id reg-s1-cleanup=ii:... \\
         --step-id reg-s2-m001=ii:... --step-id reg-s2-m002=ii:... \\
@@ -86,22 +86,22 @@ DCTERMS = Namespace("http://purl.org/dc/terms/")
 OWL = Namespace("http://www.w3.org/2002/07/owl#")
 CCTS_WF = "https://independentimpact.org/standards/ccts/workflows/"
 CCTS_RR = "https://independentimpact.org/standards/ccts/reputationRequirements/"
-PROCESS_DIR = Path(__file__).resolve().parent / ".." / "dataRequirements" / "process-graphs"
+PROCESS_DIR = Path(__file__).resolve().parent / ".." / "workflows"
 IIBOUNT = Namespace("https://independentimpact.org/ns/vocab/bounties/")
-_DATA = Path(__file__).resolve().parent.parent / "dataRequirements"
+_ROOT = Path(__file__).resolve().parent.parent
 # The definitions a workflow's publication carries: the authored applicability
 # tests and the generated corpus shapes, with the authored value shapes and
 # corpus constraints they reach through sh:node — all content of cctsshp:.
 TESTS_BUNDLE = (
-    _DATA / "workflow-tests.ttl",
-    _DATA / "corpus-shapes.ttl",
-    _DATA / "property-value-shapes.ttl",
-    _DATA / "corpus-constraints.ttl",
+    _ROOT / "workflows" / "applicability-tests.ttl",
+    _ROOT / "informationCorpora" / "corpus-shapes.ttl",
+    _ROOT / "informationCorpora" / "property-value-shapes.ttl",
+    _ROOT / "informationCorpora" / "corpus-constraints.ttl",
 )
 CCTSSHP = "https://independentimpact.org/ns/shapes/standards/ccts/"
 
 # The @context the definitions are compacted under: the vocabularies the
-# tests are written in (dataRequirements/workflow-tests.ttl's prefixes).
+# tests are written in (workflows/applicability-tests.ttl's prefixes).
 DEFINITIONS_CONTEXT = {
     "iiplat": "https://independentimpact.org/ns/vocab/",
     "dcterms": "http://purl.org/dc/terms/",
@@ -139,7 +139,7 @@ CONTEXT = {
 NESTED = {IIBOUNT.hasTask, IIBOUNT.hasSeat, IIPLAT.hasReputationRequirement, IIBOUNT.hasReward}
 
 # The steps whose work is done under a bounty instantiated from the step's
-# template (dataRequirements/process-graphs/*.ttl, the review steps).
+# template (workflows/*/*-process.ttl, the review steps).
 BOUNTY_ANCHORED_STEPS = {"reg-s2-m001", "reg-s2-m002", "impl-s2-m001", "impl-s2-m002", "mv-s2-m001", "mv-s2-m002"}
 
 
@@ -167,7 +167,7 @@ def literal(value):
 def templates_graph():
     """Every bounty template authored beside the process graphs, as one graph."""
     graph = Graph()
-    for path in sorted(PROCESS_DIR.glob("*-bounty-templates.jsonld")):
+    for path in sorted(PROCESS_DIR.glob("*/*-bounty-templates.jsonld")):
         graph.parse(path, format="json-ld")
     return graph
 
@@ -336,7 +336,7 @@ def emit_definitions(bundle_path=TESTS_BUNDLE):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("process_graph", type=Path, help="a workflow definition under dataRequirements/process-graphs/")
+    parser.add_argument("process_graph", type=Path, help="a workflow definition under workflows/")
     parser.add_argument("--standard", required=True, help="the standard's platform IRI (ii:<uuid>) for iiplat:workflowTarget")
     parser.add_argument("--rules", type=Path, metavar="PATH",
                         help="a JSON object mapping each KSR rule's CCTS IRI (ccts-rr:...) to its platform IRI (ii:<standard-uuid>/rules/<n>), for the rules the bounty templates name")

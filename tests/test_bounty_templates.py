@@ -24,7 +24,7 @@ from rdflib import BNode, Graph, Literal, Namespace, RDF, SKOS, URIRef, XSD
 from rdflib.collection import Collection
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-PROCESS_DIR = REPO_ROOT / "dataRequirements" / "process-graphs"
+PROCESS_DIR = REPO_ROOT / "workflows"
 
 IIPLAT = Namespace("https://independentimpact.org/ns/vocab/")
 IIBOUNT = Namespace("https://independentimpact.org/ns/vocab/bounties/")
@@ -74,14 +74,14 @@ PLACEHOLDERS = {"subject", "subjectTitle"}
 
 def process_graphs():
     graph = Graph()
-    for path in sorted(PROCESS_DIR.glob("*.ttl")):
+    for path in sorted(PROCESS_DIR.glob("*/*-process.ttl")):
         graph.parse(path, format="turtle")
     return graph
 
 
 def templates_graph():
     graph = Graph()
-    for path in sorted(PROCESS_DIR.glob("*-bounty-templates.jsonld")):
+    for path in sorted(PROCESS_DIR.glob("*/*-bounty-templates.jsonld")):
         graph.parse(path, format="json-ld")
     return graph
 

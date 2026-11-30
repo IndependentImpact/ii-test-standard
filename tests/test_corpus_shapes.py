@@ -17,9 +17,9 @@ from rdflib.namespace import XSD
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 SHAPE_FILES = [
-    REPO_ROOT / "dataRequirements" / "corpus-shapes.ttl",
-    REPO_ROOT / "dataRequirements" / "property-value-shapes.ttl",
-    REPO_ROOT / "dataRequirements" / "corpus-constraints.ttl",
+    REPO_ROOT / "informationCorpora" / "corpus-shapes.ttl",
+    REPO_ROOT / "informationCorpora" / "property-value-shapes.ttl",
+    REPO_ROOT / "informationCorpora" / "corpus-constraints.ttl",
     REPO_ROOT / "methodologies" / "applicability-shapes.ttl",
 ]
 DATA_FILES = [

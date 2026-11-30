@@ -39,8 +39,8 @@ ccts-wf:RegistrationProcess a owl:Ontology ;
 # catalogued on the platform as ledger-authored under CCTS's authority, and
 # travels with the workflow's publication as a member of the request's
 # definitions (TS-0013 §4.8.8, §18.1; decided 2026-11-23): the applicability
-# tests of dataRequirements/workflow-tests.ttl and the generated corpus
-# shapes of dataRequirements/corpus-shapes.ttl (with the property value shapes
+# tests of workflows/applicability-tests.ttl and the generated corpus
+# shapes of informationCorpora/corpus-shapes.ttl (with the property value shapes
 # and corpus constraints they reach), written by the Workflow Handler into
 # the cctsshp: graph and resolved by IRI when a run evaluates them.
 #
@@ -77,7 +77,7 @@ ccts-wf:registration a iiplat:Workflow ;
 
 ccts-wf:reg-s1-tree a iiplat:WorkflowStep ;
     dcterms:title "Compile tree planting design"@en ;
-    dcterms:description "Applies to a tree planting activity; the first step of a workflow that applies only to an activity governed by CCTS, it has no readiness test of its own. The owner answers the questions of ccts-ic:TreePlantingDesign (questionRegister/question-register.ttl); complete when the corpus is complete — every member present, well-formed and consistent (cctsshp:TreePlantingDesign-complete)."@en ;
+    dcterms:description "Applies to a tree planting activity; the first step of a workflow that applies only to an activity governed by CCTS, it has no readiness test of its own. The owner answers the questions of ccts-ic:TreePlantingDesign (instruments/instruments.ttl); complete when the corpus is complete — every member present, well-formed and consistent (cctsshp:TreePlantingDesign-complete)."@en ;
     iiplat:applicabilityTest cctsshp:check-is-tree-planting ;
     iiplat:producesCorpus ccts-ic:TreePlantingDesign ;
     iiplat:completionTest cctsshp:TreePlantingDesign-complete .
@@ -93,7 +93,7 @@ ccts-wf:reg-s2-m001 a iiplat:WorkflowStep ;
 
 ccts-wf:reg-s1-cleanup a iiplat:WorkflowStep ;
     dcterms:title "Compile community clean-up design"@en ;
-    dcterms:description "Applies to a community clean-up activity; the first step of a workflow that applies only to an activity governed by CCTS, it has no readiness test of its own. The owner answers the questions of ccts-ic:CleanUpDesign (questionRegister/question-register.ttl); complete when the corpus is complete — every member present, well-formed and consistent (cctsshp:CleanUpDesign-complete)."@en ;
+    dcterms:description "Applies to a community clean-up activity; the first step of a workflow that applies only to an activity governed by CCTS, it has no readiness test of its own. The owner answers the questions of ccts-ic:CleanUpDesign (instruments/instruments.ttl); complete when the corpus is complete — every member present, well-formed and consistent (cctsshp:CleanUpDesign-complete)."@en ;
     iiplat:applicabilityTest cctsshp:check-is-clean-up ;
     iiplat:producesCorpus ccts-ic:CleanUpDesign ;
     iiplat:completionTest cctsshp:CleanUpDesign-complete .

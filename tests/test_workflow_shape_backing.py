@@ -9,7 +9,7 @@ import yaml
 from rdflib import Graph, RDF, Namespace
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-WORKFLOW_DIR = REPO_ROOT / "dataRequirements" / "shape2form" / "workflows"
+WORKFLOW_DIR = REPO_ROOT / "ui" / "workflows"
 SH = Namespace("http://www.w3.org/ns/shacl#")
 CCTS_UI = "https://independentimpact.org/standards/ccts/shape2form/"
 

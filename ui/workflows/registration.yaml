@@ -14,23 +14,23 @@ canonical_shape_sources:
   - methodologies/methodologies.ttl
   - methodologies/applicability-shapes.ttl
   - informationCorpora/information-corpora.ttl
-  - dataRequirements/property-value-shapes.ttl
-  - dataRequirements/corpus-constraints.ttl
-  - dataRequirements/corpus-shapes.ttl
+  - informationCorpora/property-value-shapes.ttl
+  - informationCorpora/corpus-constraints.ttl
+  - informationCorpora/corpus-shapes.ttl
 steps:
   - id: ccts-wf:reg-s1
     label: Contribution Design
     form: ContributionDesignUiShape
-    bundle: dataRequirements/shape2form/contribution-design-ui-shapes.ttl
+    bundle: ui/contribution-design-ui-shapes.ttl
   - id: ccts-wf:reg-s2
     label: Activity Detail
     selected_by: https://independentimpact.org/standards/ccts/activityType
     forms:
       - form: TreePlantingDetailUiShape
-        bundle: dataRequirements/shape2form/tree-planting-detail-ui-shapes.ttl
+        bundle: ui/tree-planting-detail-ui-shapes.ttl
         when: https://independentimpact.org/standards/ccts/concepts/tree-planting
       - form: CleanUpDetailUiShape
-        bundle: dataRequirements/shape2form/clean-up-detail-ui-shapes.ttl
+        bundle: ui/clean-up-detail-ui-shapes.ttl
         when: https://independentimpact.org/standards/ccts/concepts/community-clean-up
 outputs:
   - contribution-design
@@ -40,4 +40,4 @@ artifact_identity_fields:
   - workflowSubject
   - submissionTopicId
   - submissionConsensusTimestamp
-process_graph: dataRequirements/process-graphs/registration-process.ttl
+process_graph: workflows/registration/registration-process.ttl

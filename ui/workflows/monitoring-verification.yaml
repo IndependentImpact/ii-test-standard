@@ -11,19 +11,19 @@ canonical_shape_sources:
   - ontology/ccts-ontology.ttl
   - methodologies/variable-registry.ttl
   - informationCorpora/information-corpora.ttl
-  - dataRequirements/property-value-shapes.ttl
-  - dataRequirements/corpus-constraints.ttl
-  - dataRequirements/corpus-shapes.ttl
+  - informationCorpora/property-value-shapes.ttl
+  - informationCorpora/corpus-constraints.ttl
+  - informationCorpora/corpus-shapes.ttl
 steps:
   - id: ccts-wf:mv-s1
     label: Monitoring Report
     selected_by: https://independentimpact.org/standards/ccts/activityType
     forms:
       - form: TreePlantingMonitoringUiShape
-        bundle: dataRequirements/shape2form/tree-planting-monitoring-ui-shapes.ttl
+        bundle: ui/tree-planting-monitoring-ui-shapes.ttl
         when: https://independentimpact.org/standards/ccts/concepts/tree-planting
       - form: CleanUpMonitoringUiShape
-        bundle: dataRequirements/shape2form/clean-up-monitoring-ui-shapes.ttl
+        bundle: ui/clean-up-monitoring-ui-shapes.ttl
         when: https://independentimpact.org/standards/ccts/concepts/community-clean-up
 outputs:
   - monitoring-report
@@ -33,4 +33,4 @@ artifact_identity_fields:
   - workflowSubject
   - submissionTopicId
   - submissionConsensusTimestamp
-process_graph: dataRequirements/process-graphs/monitoring-verification-process.ttl
+process_graph: workflows/monitoring-verification/monitoring-verification-process.ttl

@@ -32,8 +32,8 @@ shape2form lint; this doc runs it live.
    FLUREE_URL=http://localhost:8090 \
    shape2form serve-options --port 8095 \
      --ledger ccts/demo \
-     --options dataRequirements/shape2form/contribution-design.overlay.json \
-     dataRequirements/fluree/option-sources.ttl
+     --options ui/contribution-design.overlay.json \
+     ui/option-sources.ttl
    ```
 
 4. Render the contribution design form: shape2form's `examples/ccts-demo`

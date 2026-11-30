@@ -2,7 +2,7 @@
 @prefix ccts:    <https://independentimpact.org/standards/ccts/> .
 @prefix ccts-cs: <https://independentimpact.org/standards/ccts/concepts/> .
 @prefix ccts-ic: <https://independentimpact.org/standards/ccts/informationCorpora/> .
-@prefix ccts-qr: <https://independentimpact.org/standards/ccts/questionRegister/> .
+@prefix ccts-inst: <https://independentimpact.org/standards/ccts/instruments/> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix iiplat:  <https://independentimpact.org/ns/vocab/> .
 @prefix owl:     <http://www.w3.org/2002/07/owl#> .
@@ -14,9 +14,9 @@
 # Ontology header
 # ---------------------------------------------------------------------------
 
-ccts-qr: a owl:Ontology ;
+ccts-inst: a owl:Ontology ;
     dcterms:title "Community Contribution Test Standard — Question Register"@en ;
-    dcterms:description "The questions by which the values of CCTS's properties are obtained from an agent: one question per member of an information corpus (informationCorpora/information-corpora.ttl), the owner's questions and the reviewer's alike. Each question is an aiao:Instrument that is also a schema:Question: schema:name is its short title, schema:text the question put to the agent, iiplat:measurand the property the answer supplies, and skos:note optional guidance. A question carries nothing else — not the shape its answer must satisfy, which is the property shape whose sh:path is the measurand (dataRequirements/corpus-shapes.ttl), and not the corpus it belongs to, which is said by the corpus (dcterms:hasPart) — so a question that serves several corpora, as the common design questions do, is defined once. The register is authored, not generated: the question text is the standards body's own. The form in which an answer is submitted (a plain statement, a claim with evidence, a review statement with a motivation) is the corpus's iiplat:answerType, which is why an implementation question asks for evidence and a review question for a motivation."@en ;
+    dcterms:description "The questions by which the values of CCTS's properties are obtained from an agent: one question per member of an information corpus (informationCorpora/information-corpora.ttl), the owner's questions and the reviewer's alike. Each question is an aiao:Instrument that is also a schema:Question: schema:name is its short title, schema:text the question put to the agent, iiplat:measurand the property the answer supplies, and skos:note optional guidance. A question carries nothing else — not the shape its answer must satisfy, which is the property shape whose sh:path is the measurand (informationCorpora/corpus-shapes.ttl), and not the corpus it belongs to, which is said by the corpus (dcterms:hasPart) — so a question that serves several corpora, as the common design questions do, is defined once. The register is authored, not generated: the question text is the standards body's own. The form in which an answer is submitted (a plain statement, a claim with evidence, a review statement with a motivation) is the corpus's iiplat:answerType, which is why an implementation question asks for evidence and a review question for a motivation."@en ;
     dcterms:issued "2026-08-07"^^xsd:date ;
     dcterms:modified "2026-11-30"^^xsd:date ;
     owl:imports <https://independentimpact.org/standards/ccts/> .
@@ -27,49 +27,49 @@ ccts-qr: a owl:Ontology ;
 # as rdf:Statements; the site questions have the site as their subject.
 # ---------------------------------------------------------------------------
 
-ccts-qr:title a aiao:Instrument , schema:Question ;
+ccts-inst:title a aiao:Instrument , schema:Question ;
     schema:name "Project title"@en ;
     schema:text "What is the title of the community contribution project?"@en ;
     iiplat:measurand iiplat:title ;
     skos:note "A short name for the project, at least three characters."@en .
 
-ccts-qr:activityType a aiao:Instrument , schema:Question ;
+ccts-inst:activityType a aiao:Instrument , schema:Question ;
     schema:name "Activity type"@en ;
     schema:text "What type of community contribution activity is this?"@en ;
     iiplat:measurand ccts:activityType ;
     skos:note "Tree planting or community clean-up. Your choice filters the indicators and methodologies offered next and decides which further questions follow."@en .
 
-ccts-qr:targetsIndicator a aiao:Instrument , schema:Question ;
+ccts-inst:targetsIndicator a aiao:Instrument , schema:Question ;
     schema:name "Indicator"@en ;
     schema:text "Against which approved CCTS indicator will the activity report?"@en ;
     iiplat:measurand ccts:targetsIndicator ;
     skos:note "Approved indicators for the chosen activity type, from the CCTS indicator register."@en .
 
-ccts-qr:appliesMethodology a aiao:Instrument , schema:Question ;
+ccts-inst:appliesMethodology a aiao:Instrument , schema:Question ;
     schema:name "Methodology"@en ;
     schema:text "Which approved CCTS methodology will the activity apply?"@en ;
     iiplat:measurand iiplat:appliesMethodology ;
     skos:note "Approved methodologies serving the chosen indicator, from the CCTS methodology register. Name the specific methodology version."@en .
 
-ccts-qr:site a aiao:Instrument , schema:Question ;
+ccts-inst:site a aiao:Instrument , schema:Question ;
     schema:name "Site"@en ;
     schema:text "On which site will the activity take place?"@en ;
     iiplat:measurand ccts:site ;
     skos:note "The site is an entity of its own: create it (a planting site or a clean-up site) and answer the site questions on it."@en .
 
-ccts-qr:sitePhotoCid a aiao:Instrument , schema:Question ;
+ccts-inst:sitePhotoCid a aiao:Instrument , schema:Question ;
     schema:name "Site photograph"@en ;
     schema:text "Provide a geotagged photograph that identifies the site."@en ;
     iiplat:measurand ccts:sitePhotoCid ;
     skos:note "The content address of the photograph. Its geotag supplies the next two answers."@en .
 
-ccts-qr:photoLatitude a aiao:Instrument , schema:Question ;
+ccts-inst:photoLatitude a aiao:Instrument , schema:Question ;
     schema:name "Photo latitude"@en ;
     schema:text "What latitude does the site photograph's geotag record?"@en ;
     iiplat:measurand ccts:photoLatitude ;
     skos:note "Decimal degrees, WGS84."@en .
 
-ccts-qr:photoLongitude a aiao:Instrument , schema:Question ;
+ccts-inst:photoLongitude a aiao:Instrument , schema:Question ;
     schema:name "Photo longitude"@en ;
     schema:text "What longitude does the site photograph's geotag record?"@en ;
     iiplat:measurand ccts:photoLongitude ;
@@ -80,22 +80,22 @@ ccts-qr:photoLongitude a aiao:Instrument , schema:Question ;
 # Answered by the validator as rdf:Statements with a motivation.
 # ---------------------------------------------------------------------------
 
-ccts-qr:activityType-acceptable a aiao:Instrument , schema:Question ;
+ccts-inst:activityType-acceptable a aiao:Instrument , schema:Question ;
     schema:name "Activity type acceptable?"@en ;
     schema:text "Is the declared activity type acceptable: does it agree with the activity's class and with what the design describes? Motivate your answer."@en ;
     iiplat:measurand ccts:activityType-acceptable .
 
-ccts-qr:targetsIndicator-acceptable a aiao:Instrument , schema:Question ;
+ccts-inst:targetsIndicator-acceptable a aiao:Instrument , schema:Question ;
     schema:name "Indicator acceptable?"@en ;
     schema:text "Is the declared indicator acceptable for this activity under CCTS? Motivate your answer."@en ;
     iiplat:measurand ccts:targetsIndicator-acceptable .
 
-ccts-qr:appliesMethodology-acceptable a aiao:Instrument , schema:Question ;
+ccts-inst:appliesMethodology-acceptable a aiao:Instrument , schema:Question ;
     schema:name "Methodology acceptable?"@en ;
     schema:text "Is the applied methodology acceptable: approved under CCTS, serving the declared indicator and activity type, and applicable to the activity as designed? Motivate your answer."@en ;
     iiplat:measurand ccts:appliesMethodology-acceptable .
 
-ccts-qr:site-acceptable a aiao:Instrument , schema:Question ;
+ccts-inst:site-acceptable a aiao:Instrument , schema:Question ;
     schema:name "Site identification acceptable?"@en ;
     schema:text "Is the site, as identified by its geotagged photograph, acceptable: does the photograph show the site, and does its geotag place it where the design says? Motivate your answer."@en ;
     iiplat:measurand ccts:site-acceptable .
@@ -104,30 +104,30 @@ ccts-qr:site-acceptable a aiao:Instrument , schema:Question ;
 # Tree planting — design (ccts-ic:TreePlantingDesign)
 # ---------------------------------------------------------------------------
 
-ccts-qr:treeSpecies-proposed a aiao:Instrument , schema:Question ;
+ccts-inst:treeSpecies-proposed a aiao:Instrument , schema:Question ;
     schema:name "Proposed tree species"@en ;
     schema:text "What species of trees will the activity plant?"@en ;
     iiplat:measurand ccts:treeSpecies-proposed ;
     skos:note "Botanical or common name; one species per activity."@en .
 
-ccts-qr:treesPlanted-proposed a aiao:Instrument , schema:Question ;
+ccts-inst:treesPlanted-proposed a aiao:Instrument , schema:Question ;
     schema:name "Proposed number of trees"@en ;
     schema:text "How many trees will the activity plant?"@en ;
     iiplat:measurand ccts:treesPlanted-proposed ;
     skos:note "At least one."@en .
 
-ccts-qr:plantingDate-proposed a aiao:Instrument , schema:Question ;
+ccts-inst:plantingDate-proposed a aiao:Instrument , schema:Question ;
     schema:name "Proposed planting date"@en ;
     schema:text "By what date will planting be completed?"@en ;
     iiplat:measurand ccts:plantingDate-proposed .
 
-ccts-qr:siteAreaHectares a aiao:Instrument , schema:Question ;
+ccts-inst:siteAreaHectares a aiao:Instrument , schema:Question ;
     schema:name "Site area"@en ;
     schema:text "What is the area of the planting site, in hectares?"@en ;
     iiplat:measurand ccts:siteAreaHectares ;
     skos:note "Answered on the site. CCTS-M001 applies to sites of at most 100 hectares."@en .
 
-ccts-qr:priorLandCover a aiao:Instrument , schema:Question ;
+ccts-inst:priorLandCover a aiao:Instrument , schema:Question ;
     schema:name "Prior land cover"@en ;
     schema:text "What was the land cover of the planting site before planting?"@en ;
     iiplat:measurand ccts:priorLandCover ;
@@ -137,27 +137,27 @@ ccts-qr:priorLandCover a aiao:Instrument , schema:Question ;
 # Tree planting — design validation (ccts-ic:TreePlantingDesignValidation)
 # ---------------------------------------------------------------------------
 
-ccts-qr:treeSpecies-proposed-acceptable a aiao:Instrument , schema:Question ;
+ccts-inst:treeSpecies-proposed-acceptable a aiao:Instrument , schema:Question ;
     schema:name "Proposed tree species acceptable?"@en ;
     schema:text "Is the proposed species of trees acceptable under the standard for the project region? Motivate your answer."@en ;
     iiplat:measurand ccts:treeSpecies-proposed-acceptable .
 
-ccts-qr:treesPlanted-proposed-acceptable a aiao:Instrument , schema:Question ;
+ccts-inst:treesPlanted-proposed-acceptable a aiao:Instrument , schema:Question ;
     schema:name "Proposed number of trees acceptable?"@en ;
     schema:text "Is the proposed number of trees acceptable for the site's area and prior land cover? Motivate your answer."@en ;
     iiplat:measurand ccts:treesPlanted-proposed-acceptable .
 
-ccts-qr:plantingDate-proposed-acceptable a aiao:Instrument , schema:Question ;
+ccts-inst:plantingDate-proposed-acceptable a aiao:Instrument , schema:Question ;
     schema:name "Proposed planting date acceptable?"@en ;
     schema:text "Is the proposed planting date acceptable: still ahead, and in a planting season for the species and region? Motivate your answer."@en ;
     iiplat:measurand ccts:plantingDate-proposed-acceptable .
 
-ccts-qr:siteAreaHectares-acceptable a aiao:Instrument , schema:Question ;
+ccts-inst:siteAreaHectares-acceptable a aiao:Instrument , schema:Question ;
     schema:name "Site area acceptable?"@en ;
     schema:text "Is the stated site area acceptable: plausible for the site shown, and within CCTS-M001's limit? Motivate your answer."@en ;
     iiplat:measurand ccts:siteAreaHectares-acceptable .
 
-ccts-qr:priorLandCover-acceptable a aiao:Instrument , schema:Question ;
+ccts-inst:priorLandCover-acceptable a aiao:Instrument , schema:Question ;
     schema:name "Prior land cover acceptable?"@en ;
     schema:text "Is the stated prior land cover acceptable: consistent with the site photograph, and not forest, as CCTS-M001 requires? Motivate your answer."@en ;
     iiplat:measurand ccts:priorLandCover-acceptable .
@@ -167,19 +167,19 @@ ccts-qr:priorLandCover-acceptable a aiao:Instrument , schema:Question ;
 # Answered by the owner as claimont:Claims supported by evidence.
 # ---------------------------------------------------------------------------
 
-ccts-qr:treeSpecies-implemented a aiao:Instrument , schema:Question ;
+ccts-inst:treeSpecies-implemented a aiao:Instrument , schema:Question ;
     schema:name "Tree species planted"@en ;
     schema:text "What species of trees did the activity plant? Provide evidence to support your claim."@en ;
     iiplat:measurand ccts:treeSpecies-implemented ;
     skos:note "Evidence: a geotagged photograph in which the species can be recognised."@en .
 
-ccts-qr:treesPlanted-implemented a aiao:Instrument , schema:Question ;
+ccts-inst:treesPlanted-implemented a aiao:Instrument , schema:Question ;
     schema:name "Number of trees planted"@en ;
     schema:text "How many trees did the activity plant? Provide evidence to support your claim."@en ;
     iiplat:measurand ccts:treesPlanted-implemented ;
     skos:note "Evidence: geotagged photographs from which the planted trees can be counted."@en .
 
-ccts-qr:plantingDate-implemented a aiao:Instrument , schema:Question ;
+ccts-inst:plantingDate-implemented a aiao:Instrument , schema:Question ;
     schema:name "Planting date"@en ;
     schema:text "On what date was planting completed? Provide evidence to support your claim."@en ;
     iiplat:measurand ccts:plantingDate-implemented ;
@@ -190,17 +190,17 @@ ccts-qr:plantingDate-implemented a aiao:Instrument , schema:Question ;
 # (ccts-ic:TreePlantingImplementationVerification)
 # ---------------------------------------------------------------------------
 
-ccts-qr:treeSpecies-implemented-verified a aiao:Instrument , schema:Question ;
+ccts-inst:treeSpecies-implemented-verified a aiao:Instrument , schema:Question ;
     schema:name "Tree species verified?"@en ;
     schema:text "Were you able to verify that the activity planted the species of trees as claimed? Explain how you verified the claim."@en ;
     iiplat:measurand ccts:treeSpecies-implemented-verified .
 
-ccts-qr:treesPlanted-implemented-verified a aiao:Instrument , schema:Question ;
+ccts-inst:treesPlanted-implemented-verified a aiao:Instrument , schema:Question ;
     schema:name "Number of trees verified?"@en ;
     schema:text "Were you able to verify that the activity planted the number of trees as claimed? Explain how you verified the claim."@en ;
     iiplat:measurand ccts:treesPlanted-implemented-verified .
 
-ccts-qr:plantingDate-implemented-verified a aiao:Instrument , schema:Question ;
+ccts-inst:plantingDate-implemented-verified a aiao:Instrument , schema:Question ;
     schema:name "Planting date verified?"@en ;
     schema:text "Were you able to verify that planting was completed on the date claimed? Explain how you verified the claim."@en ;
     iiplat:measurand ccts:plantingDate-implemented-verified .
@@ -210,19 +210,19 @@ ccts-qr:plantingDate-implemented-verified a aiao:Instrument , schema:Question ;
 # The survival check; answered by the owner as claims supported by evidence.
 # ---------------------------------------------------------------------------
 
-ccts-qr:survivalCheckDate a aiao:Instrument , schema:Question ;
+ccts-inst:survivalCheckDate a aiao:Instrument , schema:Question ;
     schema:name "Survival check date"@en ;
     schema:text "On what date were the surviving trees counted? Provide evidence to support your claim."@en ;
     iiplat:measurand ccts:survivalCheckDate ;
     skos:note "At least twelve months after the planting date. Evidence: a geotagged photograph taken on the day of the count."@en .
 
-ccts-qr:treesSurviving a aiao:Instrument , schema:Question ;
+ccts-inst:treesSurviving a aiao:Instrument , schema:Question ;
     schema:name "Trees surviving"@en ;
     schema:text "How many of the planted trees were found alive at the survival check? Provide evidence to support your claim."@en ;
     iiplat:measurand ccts:treesSurviving ;
     skos:note "At most the number of trees planted. Evidence: geotagged photographs from which the surviving trees can be counted."@en .
 
-ccts-qr:survivalRate a aiao:Instrument , schema:Question ;
+ccts-inst:survivalRate a aiao:Instrument , schema:Question ;
     schema:name "Survival rate"@en ;
     schema:text "What is the survival rate: the number of trees surviving divided by the number planted? Provide evidence to support your claim."@en ;
     iiplat:measurand ccts:survivalRate ;
@@ -233,17 +233,17 @@ ccts-qr:survivalRate a aiao:Instrument , schema:Question ;
 # (ccts-ic:TreePlantingMonitoringVerification)
 # ---------------------------------------------------------------------------
 
-ccts-qr:survivalCheckDate-verified a aiao:Instrument , schema:Question ;
+ccts-inst:survivalCheckDate-verified a aiao:Instrument , schema:Question ;
     schema:name "Survival check date verified?"@en ;
     schema:text "Were you able to verify that the survival check took place on the date claimed, at least twelve months after planting? Explain how you verified the claim."@en ;
     iiplat:measurand ccts:survivalCheckDate-verified .
 
-ccts-qr:treesSurviving-verified a aiao:Instrument , schema:Question ;
+ccts-inst:treesSurviving-verified a aiao:Instrument , schema:Question ;
     schema:name "Trees surviving verified?"@en ;
     schema:text "Were you able to verify the number of surviving trees as claimed? Explain how you verified the claim."@en ;
     iiplat:measurand ccts:treesSurviving-verified .
 
-ccts-qr:survivalRate-verified a aiao:Instrument , schema:Question ;
+ccts-inst:survivalRate-verified a aiao:Instrument , schema:Question ;
     schema:name "Survival rate verified?"@en ;
     schema:text "Is the reported survival rate the verified number of surviving trees divided by the verified number planted? Explain your answer."@en ;
     iiplat:measurand ccts:survivalRate-verified .
@@ -252,18 +252,18 @@ ccts-qr:survivalRate-verified a aiao:Instrument , schema:Question ;
 # Community clean-up — design (ccts-ic:CleanUpDesign)
 # ---------------------------------------------------------------------------
 
-ccts-qr:wasteAreaSqm a aiao:Instrument , schema:Question ;
+ccts-inst:wasteAreaSqm a aiao:Instrument , schema:Question ;
     schema:name "Waste area"@en ;
     schema:text "What is the area identified as containing waste, in square metres?"@en ;
     iiplat:measurand ccts:wasteAreaSqm ;
     skos:note "Answered on the site. CCTS-M002's identification stage: the area the site photograph shows."@en .
 
-ccts-qr:cleanUpDate-proposed a aiao:Instrument , schema:Question ;
+ccts-inst:cleanUpDate-proposed a aiao:Instrument , schema:Question ;
     schema:name "Proposed clean-up date"@en ;
     schema:text "By what date will the collection and disposal of the waste be completed?"@en ;
     iiplat:measurand ccts:cleanUpDate-proposed .
 
-ccts-qr:disposalRoute-proposed a aiao:Instrument , schema:Question ;
+ccts-inst:disposalRoute-proposed a aiao:Instrument , schema:Question ;
     schema:name "Proposed disposal route"@en ;
     schema:text "How will the collected waste be disposed of?"@en ;
     iiplat:measurand ccts:disposalRoute-proposed ;
@@ -273,17 +273,17 @@ ccts-qr:disposalRoute-proposed a aiao:Instrument , schema:Question ;
 # Community clean-up — design validation (ccts-ic:CleanUpDesignValidation)
 # ---------------------------------------------------------------------------
 
-ccts-qr:wasteAreaSqm-acceptable a aiao:Instrument , schema:Question ;
+ccts-inst:wasteAreaSqm-acceptable a aiao:Instrument , schema:Question ;
     schema:name "Waste area acceptable?"@en ;
     schema:text "Is the stated waste area acceptable: plausible for the site shown in the photograph? Motivate your answer."@en ;
     iiplat:measurand ccts:wasteAreaSqm-acceptable .
 
-ccts-qr:cleanUpDate-proposed-acceptable a aiao:Instrument , schema:Question ;
+ccts-inst:cleanUpDate-proposed-acceptable a aiao:Instrument , schema:Question ;
     schema:name "Proposed clean-up date acceptable?"@en ;
     schema:text "Is the proposed clean-up date acceptable: still ahead, and feasible for the waste area? Motivate your answer."@en ;
     iiplat:measurand ccts:cleanUpDate-proposed-acceptable .
 
-ccts-qr:disposalRoute-proposed-acceptable a aiao:Instrument , schema:Question ;
+ccts-inst:disposalRoute-proposed-acceptable a aiao:Instrument , schema:Question ;
     schema:name "Proposed disposal route acceptable?"@en ;
     schema:text "Is the proposed disposal route acceptable: a route in the CCTS disposal route scheme that is available in the project region? Motivate your answer."@en ;
     iiplat:measurand ccts:disposalRoute-proposed-acceptable .
@@ -294,19 +294,19 @@ ccts-qr:disposalRoute-proposed-acceptable a aiao:Instrument , schema:Question ;
 # claims supported by evidence.
 # ---------------------------------------------------------------------------
 
-ccts-qr:cleanUpDate-implemented a aiao:Instrument , schema:Question ;
+ccts-inst:cleanUpDate-implemented a aiao:Instrument , schema:Question ;
     schema:name "Clean-up date"@en ;
     schema:text "On what date were the collection and disposal of the waste completed? Provide evidence to support your claim."@en ;
     iiplat:measurand ccts:cleanUpDate-implemented ;
     skos:note "Evidence: the disposal receipt, which is dated."@en .
 
-ccts-qr:bagsCollected a aiao:Instrument , schema:Question ;
+ccts-inst:bagsCollected a aiao:Instrument , schema:Question ;
     schema:name "Bags collected"@en ;
     schema:text "How many bags of waste did the activity collect? Provide evidence to support your claim."@en ;
     iiplat:measurand ccts:bagsCollected ;
     skos:note "Evidence: a geotagged photograph of the collected bags."@en .
 
-ccts-qr:disposalRoute-implemented a aiao:Instrument , schema:Question ;
+ccts-inst:disposalRoute-implemented a aiao:Instrument , schema:Question ;
     schema:name "Disposal route taken"@en ;
     schema:text "How was the collected waste disposed of? Provide evidence to support your claim."@en ;
     iiplat:measurand ccts:disposalRoute-implemented ;
@@ -317,17 +317,17 @@ ccts-qr:disposalRoute-implemented a aiao:Instrument , schema:Question ;
 # (ccts-ic:CleanUpImplementationVerification)
 # ---------------------------------------------------------------------------
 
-ccts-qr:cleanUpDate-implemented-verified a aiao:Instrument , schema:Question ;
+ccts-inst:cleanUpDate-implemented-verified a aiao:Instrument , schema:Question ;
     schema:name "Clean-up date verified?"@en ;
     schema:text "Were you able to verify that the collection and disposal were completed on the date claimed? Explain how you verified the claim."@en ;
     iiplat:measurand ccts:cleanUpDate-implemented-verified .
 
-ccts-qr:bagsCollected-verified a aiao:Instrument , schema:Question ;
+ccts-inst:bagsCollected-verified a aiao:Instrument , schema:Question ;
     schema:name "Bags collected verified?"@en ;
     schema:text "Were you able to verify the number of bags collected as claimed? Explain how you verified the claim."@en ;
     iiplat:measurand ccts:bagsCollected-verified .
 
-ccts-qr:disposalRoute-implemented-verified a aiao:Instrument , schema:Question ;
+ccts-inst:disposalRoute-implemented-verified a aiao:Instrument , schema:Question ;
     schema:name "Disposal route verified?"@en ;
     schema:text "Were you able to verify, from the receipt, that the waste was disposed of by the route claimed? Explain how you verified the claim."@en ;
     iiplat:measurand ccts:disposalRoute-implemented-verified .
@@ -336,7 +336,7 @@ ccts-qr:disposalRoute-implemented-verified a aiao:Instrument , schema:Question ;
 # Community clean-up — impact monitoring (ccts-ic:CleanUpMonitoring)
 # ---------------------------------------------------------------------------
 
-ccts-qr:areaCleanedSqm a aiao:Instrument , schema:Question ;
+ccts-inst:areaCleanedSqm a aiao:Instrument , schema:Question ;
     schema:name "Area cleaned"@en ;
     schema:text "What area did the activity clean, in square metres? Provide evidence to support your claim."@en ;
     iiplat:measurand ccts:areaCleanedSqm ;
@@ -347,7 +347,7 @@ ccts-qr:areaCleanedSqm a aiao:Instrument , schema:Question ;
 # (ccts-ic:CleanUpMonitoringVerification)
 # ---------------------------------------------------------------------------
 
-ccts-qr:areaCleanedSqm-verified a aiao:Instrument , schema:Question ;
+ccts-inst:areaCleanedSqm-verified a aiao:Instrument , schema:Question ;
     schema:name "Area cleaned verified?"@en ;
     schema:text "Were you able to verify the area cleaned as claimed? Explain how you verified the claim."@en ;
     iiplat:measurand ccts:areaCleanedSqm-verified .

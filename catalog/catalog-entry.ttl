@@ -23,9 +23,9 @@ ccts:catalog-entry a dcat:Dataset ;
     dcterms:issued "2026-08-07"^^xsd:date ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcterms:title "CCTS release 0.2.0"@en ;
-        dcterms:hasVersion "0.2.0" ;
+        dcterms:title "CCTS release 0.3.0"@en ;
+        dcterms:hasVersion "0.3.0" ;
         dcterms:format "application/ld+json" ;
-        dcat:downloadURL <https://github.com/IndependentImpact/ii-test-standard/blob/main/dataRequirements/releases/0.2.0/release-manifest.jsonld> ;
+        dcat:downloadURL <https://github.com/IndependentImpact/ii-test-standard/blob/main/releases/0.3.0/release-manifest.jsonld> ;
         dcterms:description "Release manifest enumerating every artifact of the standard with its role and load order. The downloadURL becomes an ipfs:// CID when the release is pinned; CIDs are authoritative, HTTPS URLs are human conveniences."@en
     ] .

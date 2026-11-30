@@ -25,15 +25,15 @@ from rdflib import Graph, Namespace, RDF, RDFS, SKOS, URIRef
 from rdflib.collection import Collection
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-PROCESS_DIR = REPO_ROOT / "dataRequirements" / "process-graphs"
+PROCESS_DIR = REPO_ROOT / "workflows"
 # The bundle a workflow's publication carries as its definitions: the authored
 # applicability tests and the generated corpus shapes, with the property value
 # shapes and corpus constraints they reach (tooling/emit_workflow_payload.py).
 TESTS_BUNDLE = [
-    REPO_ROOT / "dataRequirements" / "workflow-tests.ttl",
-    REPO_ROOT / "dataRequirements" / "corpus-shapes.ttl",
-    REPO_ROOT / "dataRequirements" / "property-value-shapes.ttl",
-    REPO_ROOT / "dataRequirements" / "corpus-constraints.ttl",
+    REPO_ROOT / "workflows" / "applicability-tests.ttl",
+    REPO_ROOT / "informationCorpora" / "corpus-shapes.ttl",
+    REPO_ROOT / "informationCorpora" / "property-value-shapes.ttl",
+    REPO_ROOT / "informationCorpora" / "corpus-constraints.ttl",
 ]
 
 SH = Namespace("http://www.w3.org/ns/shacl#")
@@ -64,7 +64,7 @@ def corpus_graph():
 
 def process_graphs():
     combined = Graph()
-    for path in sorted(PROCESS_DIR.glob("*.ttl")):
+    for path in sorted(PROCESS_DIR.glob("*/*-process.ttl")):
         combined.parse(path, format="turtle")
     return combined
 

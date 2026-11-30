@@ -39,8 +39,8 @@ ccts-wf:MonitoringVerificationProcess a owl:Ontology ;
 # catalogued on the platform as ledger-authored under CCTS's authority, and
 # travels with the workflow's publication as a member of the request's
 # definitions (TS-0013 §4.8.8, §18.1; decided 2026-11-23): the applicability
-# tests of dataRequirements/workflow-tests.ttl and the generated corpus
-# shapes of dataRequirements/corpus-shapes.ttl (with the property value shapes
+# tests of workflows/applicability-tests.ttl and the generated corpus
+# shapes of informationCorpora/corpus-shapes.ttl (with the property value shapes
 # and corpus constraints they reach), written by the Workflow Handler into
 # the cctsshp: graph and resolved by IRI when a run evaluates them.
 #
@@ -77,7 +77,7 @@ ccts-wf:monitoring-verification a iiplat:Workflow ;
 
 ccts-wf:mv-s1-tree a iiplat:WorkflowStep ;
     dcterms:title "Compile tree planting monitoring report"@en ;
-    dcterms:description "Applies to a tree planting activity; ready once the tree planting implementation is verified (the previous workflow's final completion test, cctsshp:TreePlantingImplementationVerification-approved). The owner answers the questions of ccts-ic:TreePlantingMonitoring (questionRegister/question-register.ttl); complete when the corpus is complete — every member present, well-formed and consistent (cctsshp:TreePlantingMonitoring-complete)."@en ;
+    dcterms:description "Applies to a tree planting activity; ready once the tree planting implementation is verified (the previous workflow's final completion test, cctsshp:TreePlantingImplementationVerification-approved). The owner answers the questions of ccts-ic:TreePlantingMonitoring (instruments/instruments.ttl); complete when the corpus is complete — every member present, well-formed and consistent (cctsshp:TreePlantingMonitoring-complete)."@en ;
     iiplat:applicabilityTest cctsshp:check-is-tree-planting ;
     iiplat:readinessTest cctsshp:TreePlantingImplementationVerification-approved ;
     iiplat:producesCorpus ccts-ic:TreePlantingMonitoring ;
@@ -94,7 +94,7 @@ ccts-wf:mv-s2-m001 a iiplat:WorkflowStep ;
 
 ccts-wf:mv-s1-cleanup a iiplat:WorkflowStep ;
     dcterms:title "Compile community clean-up monitoring report"@en ;
-    dcterms:description "Applies to a community clean-up activity; ready once the community clean-up implementation is verified (the previous workflow's final completion test, cctsshp:CleanUpImplementationVerification-approved). The owner answers the questions of ccts-ic:CleanUpMonitoring (questionRegister/question-register.ttl); complete when the corpus is complete — every member present, well-formed and consistent (cctsshp:CleanUpMonitoring-complete)."@en ;
+    dcterms:description "Applies to a community clean-up activity; ready once the community clean-up implementation is verified (the previous workflow's final completion test, cctsshp:CleanUpImplementationVerification-approved). The owner answers the questions of ccts-ic:CleanUpMonitoring (instruments/instruments.ttl); complete when the corpus is complete — every member present, well-formed and consistent (cctsshp:CleanUpMonitoring-complete)."@en ;
     iiplat:applicabilityTest cctsshp:check-is-clean-up ;
     iiplat:readinessTest cctsshp:CleanUpImplementationVerification-approved ;
     iiplat:producesCorpus ccts-ic:CleanUpMonitoring ;

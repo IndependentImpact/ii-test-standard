@@ -1,4 +1,4 @@
-"""The question register is complete and well-formed: exactly one question
+"""The instrument register is complete and well-formed: exactly one question
 per member of an information corpus, each typed aiao:Instrument and
 schema:Question, each carrying a schema:name, a schema:text and an
 iiplat:measurand that is a member of at least one corpus, and no question
@@ -12,7 +12,7 @@ from pathlib import Path
 from rdflib import Graph, RDF, Namespace
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-REGISTER = REPO_ROOT / "questionRegister" / "question-register.ttl"
+REGISTER = REPO_ROOT / "instruments" / "instruments.ttl"
 CORPORA = REPO_ROOT / "informationCorpora" / "information-corpora.ttl"
 
 AIAO = Namespace("https://w3id.org/aiao/")
