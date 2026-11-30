@@ -1,5 +1,6 @@
 @prefix ccts:    <https://independentimpact.org/standards/ccts/> .
 @prefix ccts-cs: <https://independentimpact.org/standards/ccts/concepts/> .
+@prefix ccts-ic: <https://independentimpact.org/standards/ccts/informationCorpora/> .
 @prefix ccts-wf: <https://independentimpact.org/standards/ccts/workflows/> .
 @prefix cctsshp: <https://independentimpact.org/ns/shapes/standards/ccts/> .
 @prefix aiao:    <https://w3id.org/aiao/> .
@@ -11,10 +12,11 @@
 
 ccts-wf:RegistrationProcess a owl:Ontology ;
     dcterms:title "Community Contribution Test Standard — Registration Workflow"@en ;
-    dcterms:description "The registration workflow of CCTS as an iiplat:Workflow (ii-backend TS-0003 \"Workflow Definition\"): an ordered list of iiplat:WorkflowStep nodes, each gated by readiness tests and decided by completion tests. The tests — SHACL node shapes and SPARQL ASK queries, carrying no class for what they decide: the naming predicate says that — are defined in dataRequirements/workflow-tests.ttl, the bundle the workflow's author loads into the workflow's own shapes graph once the workflow is published; this file only names them. Sequence is a property of the tests, not of a counter: each step's completion test is the next step's readiness test. Whether the workflow applies to an activity at all, and whether a step does, is a separate question from readiness, answered by applicability tests (iiplat:applicabilityTest): the workflow applies to an activity governed by CCTS; the validation review is a bounty-anchored step that branches on the applied methodology, because which knowledge domains the reviewer must hold reputation in is derived from that methodology and a bounty template is fixed per step — two review steps, each applicable only to an activity applying its methodology and naming the template whose reputation requirements are that methodology's domains. A step that does not apply is neither offered nor required. Completing the run — every applicable step's completion test passing — is the activity's registration under CCTS: the run's branch is merged, the contribution design on main becomes the official version, and the registration certificate is issued."@en ;
+    dcterms:description "The registration workflow of CCTS as an iiplat:Workflow (ii-backend TS-0003 \"Workflow Definition\"): an ordered list of iiplat:WorkflowStep nodes, each producing one information corpus, gated by readiness tests and decided by completion tests. One step per activity type to compile the stage's corpus — applicable by the activity's class — and one review step per methodology to review it — applicable by the methodology the activity applies, because which knowledge domains the reviewer must hold reputation in is derived from that methodology and a bounty template is fixed per step. A step that does not apply is neither offered nor required, so each activity sees exactly one compile step and one review step. Sequence is a property of the tests, not of a counter: each step's completion test is the next step's readiness test."@en ;
     dcterms:issued "2026-08-07"^^xsd:date ;
-    dcterms:modified "2026-11-11"^^xsd:date ;
-    owl:imports <https://independentimpact.org/standards/ccts/> .
+    dcterms:modified "2026-11-30"^^xsd:date ;
+    owl:imports <https://independentimpact.org/standards/ccts/> ;
+    owl:imports <https://independentimpact.org/standards/ccts/informationCorpora/> .
 
 # ---------------------------------------------------------------------------
 # Identity on the platform
@@ -24,43 +26,41 @@ ccts-wf:RegistrationProcess a owl:Ontology ;
 # (TS-0013 §18.1), so this repository carries none: the IRIs below are the
 # standard's own names for its workflows and steps, and the publication
 # payload (tooling/emit_workflow_payload.py) drops them, letting II assign the
-# platform identifiers. One reference is to a platform node and is
-# substituted at publication: the workflow's target (iiplat:workflowTarget,
-# here the standard's namespace IRI; on II the standard's official IRI,
-# catalog/official-iris.ttl, which the generator is given).
+# platform identifiers. The workflow's target (iiplat:workflowTarget) is the
+# standard's namespace IRI here and its official IRI on II
+# (catalog/official-iris.ttl), which the generator is given.
 #
 # The workflow says what it targets; the standard says what it prescribes.
-# The two edges have different authors on II — only an entity's author
-# writes edges whose subject it is — so the workflow's node carries
-# iiplat:workflowTarget and the STANDARD's node carries
-# iiplat:prescribesWorkflow (TS-0003 "Vocabulary"; decided 2026-11-08). Both
-# are CCTS's here, since CCTS authors its own workflows; on the platform the
-# prescription is written by the standard's author on the standard's node
-# (PUT /standards/{standardId}), and a run is started only for a prescribed
-# workflow. A methodology or an agent — a certification body, say — may
-# prescribe a workflow the same way, on its own node (since 2026-11-11);
-# CCTS's two workflows are prescribed by CCTS itself.
+# Only an entity's author writes edges whose subject it is, so the workflow's
+# node carries iiplat:workflowTarget and the STANDARD's node carries
+# iiplat:prescribesWorkflow (TS-0003 "Vocabulary"; decided 2026-11-08).
 #
-# Workflow tests are NOT UUID-identified (TS-0003 "Identity"): each test is a
-# node of the namespace that declares it — CCTS's shapes namespace, cctsshp:,
-# catalogued on the platform as ledger-authored under CCTS's authority — and
-# travels with the workflow's publication as a member of the request's `definitions` (TS-0013 §4.8.8,
-# §18.1; decided 2026-11-23): the one bundle dataRequirements/workflow-tests.ttl,
-# emitted by tooling/emit_workflow_payload.py --definitions, written by the
-# Workflow Handler into the cctsshp: graph, and resolved by IRI when a run
-# evaluates it (docs/platform-assumptions.md entry 12). A test that names the standard or a
-# methodology — the applicability tests — names it by its official IRI
-# (catalog/official-iris.ttl; entry 18): the workflow may target only a
-# published standard or methodology, so the IRIs are known when the tests are
-# written.
+# Every test a step names is a node of CCTS's shapes namespace, cctsshp:,
+# catalogued on the platform as ledger-authored under CCTS's authority, and
+# travels with the workflow's publication as a member of the request's
+# definitions (TS-0013 §4.8.8, §18.1; decided 2026-11-23): the applicability
+# tests of dataRequirements/workflow-tests.ttl and the generated corpus
+# shapes of dataRequirements/corpus-shapes.ttl (with the property value shapes
+# and corpus constraints they reach), written by the Workflow Handler into
+# the cctsshp: graph and resolved by IRI when a run evaluates them.
 #
-# The two review steps are bounty-anchored (TS-0003 "Bounty-anchored steps"):
-# each names, at publication, the ipfs://<CID> of the bounty template whose
-# task requires the reviewer to hold the KSR the applied methodology's
-# knowledge domains demand (reputationRequirements/ksr-rules.ttl,
-# vvr/review-requirements.ttl). The templates are pinned by the author and the
-# CIDs are supplied to the payload generator; a template is an IPFS object, so
-# its CID cannot be known from this repository.
+# Each step produces one information corpus (iiplat:producesCorpus,
+# informationCorpora/information-corpora.ttl). A step that compiles a corpus
+# names the corpus's completeness shape as its completion test; a review step
+# names the corpus's -approved query. The review steps are bounty-anchored
+# (TS-0003 "Bounty-anchored steps"): each carries, under iiplat:bountyTemplate,
+# the template whose task requires the reviewer to deliver the review corpus
+# and to hold the KSR the applied methodology's knowledge domains demand, and
+# whose seat excludes the activity's author. The templates are authored in
+# JSON-LD beside this file, *-bounty-templates.jsonld, under the steps' own
+# IRIs; the payload generator nests each in its step and rebases its IRIs
+# onto the step's platform IRI (TS-0001 "Bounty templates").
+#
+# A review step whose latest judgements are not all true stays open: the
+# owner addresses the reviewer's motivations, revises the corpus and
+# publishes a fresh bounty for a re-review, until the review corpus is all
+# green. Nothing is retracted; the -approved query reads the latest statement
+# per question.
 # ---------------------------------------------------------------------------
 
 # The standard prescribes the workflow — the standard's own edge.
@@ -68,34 +68,41 @@ ccts-wf:RegistrationProcess a owl:Ontology ;
 
 ccts-wf:registration a iiplat:Workflow ;
     dcterms:title "CCTS Registration Workflow"@en ;
-    dcterms:description "From contribution design to registered activity: the developer completes the common design form (activity type, cascaded indicator and methodology choices, site evidence), then the detail form of the chosen activity type; an open KSR-qualified reviewer — qualified in the applied methodology's knowledge domains, which the review step's bounty template requires — validates the design. An approving validation review completes the run: the design is merged to main, locked as the activity's registered design, and the registration certificate is issued."@en ;
+    dcterms:description "From contribution design to registered activity: the owner answers the design questions of the activity's type — the common contribution design (title, activity type, cascaded indicator and methodology choices, the site identified by its geotagged photograph) and the type's planting or clean-up plan — as plain statements, which the projector unwraps onto the activity and its site; a KSR-qualified validator, qualified in the applied methodology's knowledge domains, answers the design validation questions as motivated statements. The validation step completes when the latest judgement on every validation question is true; that completes the run, the design is merged to main as the activity's registered design, and the registration certificate is issued. A false judgement sends the owner back to the design and to a fresh review bounty."@en ;
     iiplat:workflowTarget <https://independentimpact.org/standards/ccts/> ;
     iiplat:subjectClass aiao:Activity ;
     iiplat:applicabilityTest cctsshp:check-governed-by-ccts ;
-    iiplat:hasWorkflowStep ( ccts-wf:reg-s1 ccts-wf:reg-s2 ccts-wf:reg-s3-m001 ccts-wf:reg-s3-m002 ) ;
+    iiplat:hasWorkflowStep ( ccts-wf:reg-s1-tree ccts-wf:reg-s2-m001 ccts-wf:reg-s1-cleanup ccts-wf:reg-s2-m002 ) ;
     iiplat:issuesCredentialType ccts-cs:registration-certificate .
 
-ccts-wf:reg-s1 a iiplat:WorkflowStep ;
-    dcterms:title "Compile contribution design"@en ;
-    dcterms:description "The developer supplies the common CCTS contribution design: activity type, the indicator and methodology the registers offer for it, and the site with its geotagged photograph. The first step of a workflow that applies only to an activity governed by CCTS, it has no readiness test of its own; complete when the design conforms to the common data requirement, consistency conditionals included."@en ;
-    iiplat:completionTest cctsshp:contribution-design-conforms .
+ccts-wf:reg-s1-tree a iiplat:WorkflowStep ;
+    dcterms:title "Compile tree planting design"@en ;
+    dcterms:description "Applies to a tree planting activity; the first step of a workflow that applies only to an activity governed by CCTS, it has no readiness test of its own. The owner answers the questions of ccts-ic:TreePlantingDesign (questionRegister/question-register.ttl); complete when the corpus is complete — every member present, well-formed and consistent (cctsshp:TreePlantingDesign-complete)."@en ;
+    iiplat:applicabilityTest cctsshp:check-is-tree-planting ;
+    iiplat:producesCorpus ccts-ic:TreePlantingDesign ;
+    iiplat:completionTest cctsshp:TreePlantingDesign-complete .
 
-ccts-wf:reg-s2 a iiplat:WorkflowStep ;
-    dcterms:title "Compile activity detail"@en ;
-    dcterms:description "The detail form is selected by the declared activity type. The completion test covers both types: it is satisfied by exactly one of its alternatives, the one whose class the activity carries, so the activity class does the branching and each activity is held only to the detail requirement and applicability conditions of its own type."@en ;
-    iiplat:readinessTest cctsshp:contribution-design-conforms ;
-    iiplat:completionTest cctsshp:activity-detail-conforms .
-
-ccts-wf:reg-s3-m001 a iiplat:WorkflowStep ;
+ccts-wf:reg-s2-m001 a iiplat:WorkflowStep ;
     dcterms:title "Validation review (CCTS-M001)"@en ;
-    dcterms:description "Bounty-anchored. Applies only to an activity applying CCTS-M001 (tree planting); ready once the activity detail conforms. Its bounty template's review task requires the reviewer to hold the KSR that ccts-rr:req-validation-review-tree-planting-practice and ccts-rr:req-validation-review-field-verification demand in tree planting practice and field verification — the methodology's knowledge domains. Seat policy: open to any reviewer meeting that requirement (vvr/review-requirements.ttl). Complete when the latest validation review registered on a bounty of this activity approved it."@en ;
+    dcterms:description "Bounty-anchored. Applies only to an activity applying CCTS-M001; ready once ccts-ic:TreePlantingDesign is complete. Its bounty template's task requires the reviewer to deliver ccts-ic:TreePlantingDesignValidation — one motivated judgement per question — and to hold the KSR that CCTS-M001's knowledge domains demand (tree planting practice and field verification); its seat excludes the activity's author. Complete when the latest judgement on every question is true (cctsshp:TreePlantingDesignValidation-approved)."@en ;
     iiplat:applicabilityTest cctsshp:check-applies-m001 ;
-    iiplat:readinessTest cctsshp:activity-detail-conforms ;
-    iiplat:completionTest cctsshp:check-latest-validation-review-approved .
+    iiplat:readinessTest cctsshp:TreePlantingDesign-complete ;
+    iiplat:producesCorpus ccts-ic:TreePlantingDesignValidation ;
+    iiplat:completionTest cctsshp:TreePlantingDesignValidation-approved ;
+    iiplat:bountyTemplate <https://independentimpact.org/standards/ccts/workflows/reg-s2-m001/bounty-template> .
 
-ccts-wf:reg-s3-m002 a iiplat:WorkflowStep ;
+ccts-wf:reg-s1-cleanup a iiplat:WorkflowStep ;
+    dcterms:title "Compile community clean-up design"@en ;
+    dcterms:description "Applies to a community clean-up activity; the first step of a workflow that applies only to an activity governed by CCTS, it has no readiness test of its own. The owner answers the questions of ccts-ic:CleanUpDesign (questionRegister/question-register.ttl); complete when the corpus is complete — every member present, well-formed and consistent (cctsshp:CleanUpDesign-complete)."@en ;
+    iiplat:applicabilityTest cctsshp:check-is-clean-up ;
+    iiplat:producesCorpus ccts-ic:CleanUpDesign ;
+    iiplat:completionTest cctsshp:CleanUpDesign-complete .
+
+ccts-wf:reg-s2-m002 a iiplat:WorkflowStep ;
     dcterms:title "Validation review (CCTS-M002)"@en ;
-    dcterms:description "Bounty-anchored. Applies only to an activity applying CCTS-M002 (community clean-up); ready once the activity detail conforms. Its bounty template's review task requires the reviewer to hold the KSR that ccts-rr:req-validation-review-local-area-knowledge and ccts-rr:req-validation-review-field-verification demand in local area knowledge and field verification — the methodology's knowledge domains. Seat policy: open to any reviewer meeting that requirement (vvr/review-requirements.ttl). Complete when the latest validation review registered on a bounty of this activity approved it."@en ;
+    dcterms:description "Bounty-anchored. Applies only to an activity applying CCTS-M002; ready once ccts-ic:CleanUpDesign is complete. Its bounty template's task requires the reviewer to deliver ccts-ic:CleanUpDesignValidation — one motivated judgement per question — and to hold the KSR that CCTS-M002's knowledge domains demand (local area knowledge and field verification); its seat excludes the activity's author. Complete when the latest judgement on every question is true (cctsshp:CleanUpDesignValidation-approved)."@en ;
     iiplat:applicabilityTest cctsshp:check-applies-m002 ;
-    iiplat:readinessTest cctsshp:activity-detail-conforms ;
-    iiplat:completionTest cctsshp:check-latest-validation-review-approved .
+    iiplat:readinessTest cctsshp:CleanUpDesign-complete ;
+    iiplat:producesCorpus ccts-ic:CleanUpDesignValidation ;
+    iiplat:completionTest cctsshp:CleanUpDesignValidation-approved ;
+    iiplat:bountyTemplate <https://independentimpact.org/standards/ccts/workflows/reg-s2-m002/bounty-template> .

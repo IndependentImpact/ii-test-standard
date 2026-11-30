@@ -40,8 +40,8 @@ ccts-ind:trees-surviving-12m a ind:IndicatorDefinition, skos:Concept ;
     ccts:approvalStatus ccts-cs:approved ;
     ccts:forActivityType ccts-cs:tree-planting ;
     dcterms:description "The tree planting indicator of the Community Contribution Test Standard. Reported per tree planting activity in the monitoring report as ccts:treesSurviving, with ccts:survivalRate as the derived companion value."@en ;
-    skos:inScheme ccts-cs:Indicators ;
-    skos:topConceptOf ccts-cs:Indicators .
+    skos:inScheme ccts-cs:Indicators ; # NOTE (Alex, review): Should not be here.
+    skos:topConceptOf ccts-cs:Indicators . # NOTE (Alex, review): Should not be here.
 
 ccts-ind:area-cleaned-sqm a ind:IndicatorDefinition, skos:Concept ;
     skos:prefLabel "Area cleaned (square metres)"@en ;

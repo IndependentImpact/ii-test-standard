@@ -7,7 +7,7 @@ import unittest
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-MANIFEST = REPO_ROOT / "dataRequirements" / "releases" / "0.2.0" / "release-manifest.jsonld"
+MANIFEST = REPO_ROOT / "dataRequirements" / "releases" / "0.3.0" / "release-manifest.jsonld"
 
 # Corpus files that are deliberately not release artifacts: the manifest
 # itself, and test fixtures
@@ -47,7 +47,7 @@ class ReleaseManifestTest(unittest.TestCase):
         corpus = {
             rel
             for pattern in ("*.ttl", "*.jsonld")
-            for path in REPO_ROOT.rglob(pattern)
+            for path in REPO_ROOT.rglob(pattern) if "_to_delete" not in path.parts
             if not (rel := path.relative_to(REPO_ROOT).as_posix()).startswith(
                 EXCLUDED_PREFIXES
             )

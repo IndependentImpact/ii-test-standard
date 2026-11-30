@@ -22,7 +22,9 @@ REGISTERS = (
 )
 # Where the platform evaluates the standard's names: its shapes, its workflows' tests, and the ledger-view fixtures.
 USES = (
-    REPO_ROOT / "dataRequirements" / "contribution-design-shapes.ttl",
+    REPO_ROOT / "dataRequirements" / "property-value-shapes.ttl",
+    REPO_ROOT / "dataRequirements" / "corpus-constraints.ttl",
+    REPO_ROOT / "dataRequirements" / "corpus-shapes.ttl",
     REPO_ROOT / "dataRequirements" / "workflow-tests.ttl",
     *sorted((REPO_ROOT / "tests" / "fixtures").glob("*.ttl")),
     *sorted((REPO_ROOT / "tests" / "fixtures").glob("*.jsonld")),

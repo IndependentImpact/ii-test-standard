@@ -8,9 +8,10 @@ two edges with their two authors kept apart; every step is listed by
 exactly one workflow and has a title and at least one completion test; every
 test a workflow or a step names — under iiplat:applicabilityTest,
 iiplat:readinessTest or iiplat:completionTest, which is all that says what a
-test decides — is defined in the workflow-tests bundle, the cctsshp:
-namespace's content, as exactly one of a SHACL node shape or
-a SPARQL ASK query;
+test decides — is defined in the definitions bundle (the authored applicability tests
+of workflow-tests.ttl and the generated corpus shapes of
+corpus-shapes.ttl), the cctsshp: namespace's content, as exactly one of a
+SHACL node shape or a SPARQL ASK query;
 a SHACL test carries no target; a SPARQL test's query is one ASK in which
 the subject is $this, with a comment; each workflow exercises both kinds;
 and every shape a SHACL test reaches through sh:node is a real sh:NodeShape
@@ -25,7 +26,15 @@ from rdflib.collection import Collection
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 PROCESS_DIR = REPO_ROOT / "dataRequirements" / "process-graphs"
-TESTS_BUNDLE = REPO_ROOT / "dataRequirements" / "workflow-tests.ttl"
+# The bundle a workflow's publication carries as its definitions: the authored
+# applicability tests and the generated corpus shapes, with the property value
+# shapes and corpus constraints they reach (tooling/emit_workflow_payload.py).
+TESTS_BUNDLE = [
+    REPO_ROOT / "dataRequirements" / "workflow-tests.ttl",
+    REPO_ROOT / "dataRequirements" / "corpus-shapes.ttl",
+    REPO_ROOT / "dataRequirements" / "property-value-shapes.ttl",
+    REPO_ROOT / "dataRequirements" / "corpus-constraints.ttl",
+]
 
 SH = Namespace("http://www.w3.org/ns/shacl#")
 IIPLAT = Namespace("https://independentimpact.org/ns/vocab/")
@@ -48,7 +57,7 @@ TARGETS = (SH.targetClass, SH.targetNode,
 
 def corpus_graph():
     graph = Graph()
-    for path in sorted(REPO_ROOT.rglob("*.ttl")):
+    for path in sorted(p for p in REPO_ROOT.rglob("*.ttl") if "_to_delete" not in p.parts):
         graph.parse(path, format="turtle")
     return graph
 
@@ -62,7 +71,8 @@ def process_graphs():
 
 def tests_graph():
     graph = Graph()
-    graph.parse(TESTS_BUNDLE, format="turtle")
+    for path in TESTS_BUNDLE:
+        graph.parse(path, format="turtle")
     return graph
 
 
@@ -91,7 +101,7 @@ class WorkflowDefinitionTest(unittest.TestCase):
     def test_workflows_carry_the_required_members(self):
         graph = process_graphs()
         workflows = list(graph.subjects(RDF.type, IIPLAT.Workflow))
-        self.assertEqual(len(workflows), 2, "expected exactly two workflows")
+        self.assertEqual(len(workflows), 3, "expected exactly three workflows: registration, implementation, monitoring and verification")
         corpus = corpus_graph()
         for workflow in workflows:
             with self.subTest(workflow=str(workflow)):

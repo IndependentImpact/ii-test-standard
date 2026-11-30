@@ -1,0 +1,203 @@
+{
+  "@context": {
+    "@version": 1.1,
+    "ccts": "https://independentimpact.org/standards/ccts/",
+    "ccts-cs": "https://independentimpact.org/standards/ccts/concepts/",
+    "ccts-ic": "https://independentimpact.org/standards/ccts/informationCorpora/",
+    "ccts-kd": "https://independentimpact.org/standards/ccts/knowledgeDomains/",
+    "ccts-wf": "https://independentimpact.org/standards/ccts/workflows/",
+    "dcterms": "http://purl.org/dc/terms/",
+    "hgo": "https://hashgraphontology.xyz/core/",
+    "iibount": "https://independentimpact.org/ns/vocab/bounties/",
+    "iiplat": "https://independentimpact.org/ns/vocab/",
+    "xsd": "http://www.w3.org/2001/XMLSchema#"
+  },
+  "@graph": [
+    {
+      "@id": "ccts-wf:reg-s2-m001/bounty-template",
+      "@type": "iibount:BountyTemplate",
+      "dcterms:title": {
+        "@value": "Validation review (CCTS-M001) of {{subjectTitle}}",
+        "@language": "en"
+      },
+      "dcterms:description": {
+        "@value": "The validation review that CCTS's registration workflow requires of {{subjectTitle}} ({{subject}}), a tree planting activity applying CCTS-M001. One expert seat, open to any reviewer holding the KSR that CCTS-M001's knowledge domains demand — tree planting practice and field verification — at CCTS's minimum, and closed to the activity's own author; the review corpus ccts-ic:TreePlantingDesignValidation is delivered on the run's branch as motivated statements, one per question, and the latest judgement per question decides the step.",
+        "@language": "en"
+      },
+      "iibount:bountyType": {
+        "@id": "https://independentimpact.org/ns/config/bounty-types#REVIEW"
+      },
+      "iibount:teamAssemblyPhaseOffset": {
+        "@value": "P1D",
+        "@type": "xsd:duration"
+      },
+      "iibount:missionPhaseOffset": {
+        "@value": "P8D",
+        "@type": "xsd:duration"
+      },
+      "iibount:disputeLodgingPhaseOffset": {
+        "@value": "P22D",
+        "@type": "xsd:duration"
+      },
+      "iibount:disputeResolutionPhaseOffset": {
+        "@value": "P29D",
+        "@type": "xsd:duration"
+      },
+      "iibount:hasTask": [
+        {
+          "@id": "ccts-wf:reg-s2-m001/bounty-template/tasks/1",
+          "@type": "iibount:BountyTask",
+          "dcterms:description": {
+            "@value": "Validate {{subjectTitle}} ({{subject}}): answer every question of ccts-ic:TreePlantingDesignValidation about the information recorded in ccts-ic:TreePlantingDesign, as an rdf:Statement whose subject is the activity, whose object is your judgement (true or false) and which carries your motivation (iiplat:motivation) — why a proposed value is or is not acceptable, how a claimed value was or was not verified. Deliver the statements together as one corpus deliverable (iibount:CorpusDeliverable, the statements under dcterms:hasPart) naming this task; a later delivery may carry only the statements you revise.",
+            "@language": "en"
+          },
+          "iibount:isAssignedToSeat": {
+            "@id": "ccts-wf:reg-s2-m001/bounty-template/seats/1"
+          },
+          "iibount:requiredDeliverableCorpus": {
+            "@id": "ccts-ic:TreePlantingDesignValidation"
+          },
+          "iiplat:hasReputationRequirement": [
+            {
+              "@type": "iiplat:ReputationRequirement",
+              "iiplat:reputationDomain": {
+                "@id": "ccts-kd:tree-planting-practice"
+              },
+              "iiplat:minimumReputationScore": {
+                "@value": "10",
+                "@type": "xsd:integer"
+              }
+            },
+            {
+              "@type": "iiplat:ReputationRequirement",
+              "iiplat:reputationDomain": {
+                "@id": "ccts-kd:field-verification"
+              },
+              "iiplat:minimumReputationScore": {
+                "@value": "10",
+                "@type": "xsd:integer"
+              }
+            }
+          ],
+          "iibount:hasReward": [
+            {
+              "@type": "iibount:BountyReward",
+              "iibount:rewardAsset": {
+                "@id": "hgo:HBAR"
+              },
+              "iibount:rewardAmount": {
+                "@value": "1000000000",
+                "@type": "xsd:integer"
+              }
+            }
+          ]
+        }
+      ],
+      "iibount:hasSeat": [
+        {
+          "@id": "ccts-wf:reg-s2-m001/bounty-template/seats/1",
+          "@type": "iibount:BountySeat",
+          "iibount:seatType": {
+            "@id": "https://independentimpact.org/ns/config/bounty-seat-types#EXPERT"
+          },
+          "iibount:seatExclusion": {
+            "@id": "https://independentimpact.org/ns/config/bounty-seat-exclusions#WORKFLOW_SUBJECT_AUTHOR"
+          }
+        }
+      ]
+    },
+    {
+      "@id": "ccts-wf:reg-s2-m002/bounty-template",
+      "@type": "iibount:BountyTemplate",
+      "dcterms:title": {
+        "@value": "Validation review (CCTS-M002) of {{subjectTitle}}",
+        "@language": "en"
+      },
+      "dcterms:description": {
+        "@value": "The validation review that CCTS's registration workflow requires of {{subjectTitle}} ({{subject}}), a community clean-up activity applying CCTS-M002. One expert seat, open to any reviewer holding the KSR that CCTS-M002's knowledge domains demand — local area knowledge and field verification — at CCTS's minimum, and closed to the activity's own author; the review corpus ccts-ic:CleanUpDesignValidation is delivered on the run's branch as motivated statements, one per question, and the latest judgement per question decides the step.",
+        "@language": "en"
+      },
+      "iibount:bountyType": {
+        "@id": "https://independentimpact.org/ns/config/bounty-types#REVIEW"
+      },
+      "iibount:teamAssemblyPhaseOffset": {
+        "@value": "P1D",
+        "@type": "xsd:duration"
+      },
+      "iibount:missionPhaseOffset": {
+        "@value": "P8D",
+        "@type": "xsd:duration"
+      },
+      "iibount:disputeLodgingPhaseOffset": {
+        "@value": "P22D",
+        "@type": "xsd:duration"
+      },
+      "iibount:disputeResolutionPhaseOffset": {
+        "@value": "P29D",
+        "@type": "xsd:duration"
+      },
+      "iibount:hasTask": [
+        {
+          "@id": "ccts-wf:reg-s2-m002/bounty-template/tasks/1",
+          "@type": "iibount:BountyTask",
+          "dcterms:description": {
+            "@value": "Validate {{subjectTitle}} ({{subject}}): answer every question of ccts-ic:CleanUpDesignValidation about the information recorded in ccts-ic:CleanUpDesign, as an rdf:Statement whose subject is the activity, whose object is your judgement (true or false) and which carries your motivation (iiplat:motivation) — why a proposed value is or is not acceptable, how a claimed value was or was not verified. Deliver the statements together as one corpus deliverable (iibount:CorpusDeliverable, the statements under dcterms:hasPart) naming this task; a later delivery may carry only the statements you revise.",
+            "@language": "en"
+          },
+          "iibount:isAssignedToSeat": {
+            "@id": "ccts-wf:reg-s2-m002/bounty-template/seats/1"
+          },
+          "iibount:requiredDeliverableCorpus": {
+            "@id": "ccts-ic:CleanUpDesignValidation"
+          },
+          "iiplat:hasReputationRequirement": [
+            {
+              "@type": "iiplat:ReputationRequirement",
+              "iiplat:reputationDomain": {
+                "@id": "ccts-kd:local-area-knowledge"
+              },
+              "iiplat:minimumReputationScore": {
+                "@value": "10",
+                "@type": "xsd:integer"
+              }
+            },
+            {
+              "@type": "iiplat:ReputationRequirement",
+              "iiplat:reputationDomain": {
+                "@id": "ccts-kd:field-verification"
+              },
+              "iiplat:minimumReputationScore": {
+                "@value": "10",
+                "@type": "xsd:integer"
+              }
+            }
+          ],
+          "iibount:hasReward": [
+            {
+              "@type": "iibount:BountyReward",
+              "iibount:rewardAsset": {
+                "@id": "hgo:HBAR"
+              },
+              "iibount:rewardAmount": {
+                "@value": "1000000000",
+                "@type": "xsd:integer"
+              }
+            }
+          ]
+        }
+      ],
+      "iibount:hasSeat": [
+        {
+          "@id": "ccts-wf:reg-s2-m002/bounty-template/seats/1",
+          "@type": "iibount:BountySeat",
+          "iibount:seatType": {
+            "@id": "https://independentimpact.org/ns/config/bounty-seat-types#EXPERT"
+          },
+          "iibount:seatExclusion": {
+            "@id": "https://independentimpact.org/ns/config/bounty-seat-exclusions#WORKFLOW_SUBJECT_AUTHOR"
+          }
+        }
+      ]
+    }
+  ]
+}

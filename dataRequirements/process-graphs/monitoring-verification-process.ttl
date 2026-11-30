@@ -1,5 +1,6 @@
 @prefix ccts:    <https://independentimpact.org/standards/ccts/> .
 @prefix ccts-cs: <https://independentimpact.org/standards/ccts/concepts/> .
+@prefix ccts-ic: <https://independentimpact.org/standards/ccts/informationCorpora/> .
 @prefix ccts-wf: <https://independentimpact.org/standards/ccts/workflows/> .
 @prefix cctsshp: <https://independentimpact.org/ns/shapes/standards/ccts/> .
 @prefix aiao:    <https://w3id.org/aiao/> .
@@ -11,40 +12,99 @@
 
 ccts-wf:MonitoringVerificationProcess a owl:Ontology ;
     dcterms:title "Community Contribution Test Standard — Monitoring and Verification Workflow"@en ;
-    dcterms:description "The monitoring and verification workflow of CCTS as an iiplat:Workflow (ii-backend TS-0003): the developer compiles the monitoring report of the activity's type (tree planting survival check, or staged clean-up evidence — the completion test is satisfied by exactly one of two class-conditioned alternatives, so the activity class makes the right one fire); an open KSR-qualified reviewer, qualified in the applied methodology's knowledge domains, verifies that claim under the bounty the methodology's review step anchors — one review step per methodology, each applicable only to an activity applying its methodology (iiplat:applicabilityTest), the workflow itself applicable only to an activity governed by CCTS; on an approving review the run completes and the standards body issues the project owner the impact verification certificate the workflow names. The tests are defined in dataRequirements/workflow-tests.ttl; the identity conventions are those of registration-process.ttl."@en ;
+    dcterms:description "The monitoring and verification workflow of CCTS as an iiplat:Workflow (ii-backend TS-0003 \"Workflow Definition\"): an ordered list of iiplat:WorkflowStep nodes, each producing one information corpus, gated by readiness tests and decided by completion tests. One step per activity type to compile the stage's corpus — applicable by the activity's class — and one review step per methodology to review it — applicable by the methodology the activity applies, because which knowledge domains the reviewer must hold reputation in is derived from that methodology and a bounty template is fixed per step. A step that does not apply is neither offered nor required, so each activity sees exactly one compile step and one review step. Sequence is a property of the tests, not of a counter: each step's completion test is the next step's readiness test."@en ;
     dcterms:issued "2026-08-07"^^xsd:date ;
-    dcterms:modified "2026-11-08"^^xsd:date ;
-    owl:imports ccts-wf:RegistrationProcess .
+    dcterms:modified "2026-11-30"^^xsd:date ;
+    owl:imports <https://independentimpact.org/standards/ccts/> ;
+    owl:imports <https://independentimpact.org/standards/ccts/informationCorpora/> .
 
-# The standard prescribes the workflow — the standard's own edge
-# (registration-process.ttl "Identity on the platform").
+# ---------------------------------------------------------------------------
+# Identity on the platform
+#
+# On II a workflow and its steps are entities identified by UUIDv4s that the
+# Workflow Handler reserves when the workflow is first saved as a draft
+# (TS-0013 §18.1), so this repository carries none: the IRIs below are the
+# standard's own names for its workflows and steps, and the publication
+# payload (tooling/emit_workflow_payload.py) drops them, letting II assign the
+# platform identifiers. The workflow's target (iiplat:workflowTarget) is the
+# standard's namespace IRI here and its official IRI on II
+# (catalog/official-iris.ttl), which the generator is given.
+#
+# The workflow says what it targets; the standard says what it prescribes.
+# Only an entity's author writes edges whose subject it is, so the workflow's
+# node carries iiplat:workflowTarget and the STANDARD's node carries
+# iiplat:prescribesWorkflow (TS-0003 "Vocabulary"; decided 2026-11-08).
+#
+# Every test a step names is a node of CCTS's shapes namespace, cctsshp:,
+# catalogued on the platform as ledger-authored under CCTS's authority, and
+# travels with the workflow's publication as a member of the request's
+# definitions (TS-0013 §4.8.8, §18.1; decided 2026-11-23): the applicability
+# tests of dataRequirements/workflow-tests.ttl and the generated corpus
+# shapes of dataRequirements/corpus-shapes.ttl (with the property value shapes
+# and corpus constraints they reach), written by the Workflow Handler into
+# the cctsshp: graph and resolved by IRI when a run evaluates them.
+#
+# Each step produces one information corpus (iiplat:producesCorpus,
+# informationCorpora/information-corpora.ttl). A step that compiles a corpus
+# names the corpus's completeness shape as its completion test; a review step
+# names the corpus's -approved query. The review steps are bounty-anchored
+# (TS-0003 "Bounty-anchored steps"): each carries, under iiplat:bountyTemplate,
+# the template whose task requires the reviewer to deliver the review corpus
+# and to hold the KSR the applied methodology's knowledge domains demand, and
+# whose seat excludes the activity's author. The templates are authored in
+# JSON-LD beside this file, *-bounty-templates.jsonld, under the steps' own
+# IRIs; the payload generator nests each in its step and rebases its IRIs
+# onto the step's platform IRI (TS-0001 "Bounty templates").
+#
+# A review step whose latest judgements are not all true stays open: the
+# owner addresses the reviewer's motivations, revises the corpus and
+# publishes a fresh bounty for a re-review, until the review corpus is all
+# green. Nothing is retracted; the -approved query reads the latest statement
+# per question.
+# ---------------------------------------------------------------------------
+
+# The standard prescribes the workflow — the standard's own edge.
 <https://independentimpact.org/standards/ccts/> iiplat:prescribesWorkflow ccts-wf:monitoring-verification .
 
 ccts-wf:monitoring-verification a iiplat:Workflow ;
     dcterms:title "CCTS Monitoring and Verification Workflow"@en ;
-    dcterms:description "From impact claim to issued certificate. The monitoring report is itself the project owner's impact claim: it says what impact the activity achieved over the monitoring period, and on what evidence. The verification review tests that claim; an approving review completes the run and earns the project owner a verifiable credential from the standards body — the impact verification certificate, attesting that they have sufficiently demonstrated the impact their monitoring report claimed: the magnitude and unit of the activity's declared indicator, over the monitoring period. Issuance is automatic on the run's completion; the certificate is the workflow's output, not a further claim. Prerequisite: the activity completed the registration workflow, which its first step's readiness test checks by the approving validation review now on main."@en ;
+    dcterms:description "From verified implementation to verified impact: once the implementation is verified, the owner answers the monitoring questions of the activity's type as claims supported by evidence — the survival check twelve months after planting, or the area cleaned — against the activity's declared indicator; a KSR-qualified verifier answers the monitoring verification questions as motivated statements. The verification step completes when the latest judgement on every question is true; that completes the run and the standards body issues the impact verification certificate."@en ;
     iiplat:workflowTarget <https://independentimpact.org/standards/ccts/> ;
     iiplat:subjectClass aiao:Activity ;
     iiplat:applicabilityTest cctsshp:check-governed-by-ccts ;
-    iiplat:hasWorkflowStep ( ccts-wf:mv-s1 ccts-wf:mv-s2-m001 ccts-wf:mv-s2-m002 ) ;
+    iiplat:hasWorkflowStep ( ccts-wf:mv-s1-tree ccts-wf:mv-s2-m001 ccts-wf:mv-s1-cleanup ccts-wf:mv-s2-m002 ) ;
     iiplat:issuesCredentialType ccts-cs:impact-verification-certificate .
 
-ccts-wf:mv-s1 a iiplat:WorkflowStep ;
-    dcterms:title "Compile monitoring report"@en ;
-    dcterms:description "The developer supplies the monitoring report of the activity's type: the survival check for tree planting, the staged collection and disposal evidence for a clean-up. Ready once the activity is registered — its latest validation review, merged to main by the registration workflow, approved it; complete when the report conforms to the monitoring data requirement of the activity's class."@en ;
-    iiplat:readinessTest cctsshp:check-latest-validation-review-approved ;
-    iiplat:completionTest cctsshp:monitoring-report-conforms .
+ccts-wf:mv-s1-tree a iiplat:WorkflowStep ;
+    dcterms:title "Compile tree planting monitoring report"@en ;
+    dcterms:description "Applies to a tree planting activity; ready once the tree planting implementation is verified (the previous workflow's final completion test, cctsshp:TreePlantingImplementationVerification-approved). The owner answers the questions of ccts-ic:TreePlantingMonitoring (questionRegister/question-register.ttl); complete when the corpus is complete — every member present, well-formed and consistent (cctsshp:TreePlantingMonitoring-complete)."@en ;
+    iiplat:applicabilityTest cctsshp:check-is-tree-planting ;
+    iiplat:readinessTest cctsshp:TreePlantingImplementationVerification-approved ;
+    iiplat:producesCorpus ccts-ic:TreePlantingMonitoring ;
+    iiplat:completionTest cctsshp:TreePlantingMonitoring-complete .
 
 ccts-wf:mv-s2-m001 a iiplat:WorkflowStep ;
     dcterms:title "Verification review (CCTS-M001)"@en ;
-    dcterms:description "Bounty-anchored. Applies only to an activity applying CCTS-M001 (tree planting); ready once the monitoring report conforms. Its bounty template's review task requires the reviewer to hold the KSR that ccts-rr:req-verification-review-tree-planting-practice and ccts-rr:req-verification-review-field-verification demand in tree planting practice and field verification — the methodology's knowledge domains. Seat policy: open to any reviewer meeting that requirement (vvr/review-requirements.ttl). Complete when the latest verification review registered on a bounty of this activity approved it."@en ;
+    dcterms:description "Bounty-anchored. Applies only to an activity applying CCTS-M001; ready once ccts-ic:TreePlantingMonitoring is complete. Its bounty template's task requires the reviewer to deliver ccts-ic:TreePlantingMonitoringVerification — one motivated judgement per question — and to hold the KSR that CCTS-M001's knowledge domains demand (tree planting practice and field verification); its seat excludes the activity's author. Complete when the latest judgement on every question is true (cctsshp:TreePlantingMonitoringVerification-approved)."@en ;
     iiplat:applicabilityTest cctsshp:check-applies-m001 ;
-    iiplat:readinessTest cctsshp:monitoring-report-conforms ;
-    iiplat:completionTest cctsshp:check-latest-verification-review-approved .
+    iiplat:readinessTest cctsshp:TreePlantingMonitoring-complete ;
+    iiplat:producesCorpus ccts-ic:TreePlantingMonitoringVerification ;
+    iiplat:completionTest cctsshp:TreePlantingMonitoringVerification-approved ;
+    iiplat:bountyTemplate <https://independentimpact.org/standards/ccts/workflows/mv-s2-m001/bounty-template> .
+
+ccts-wf:mv-s1-cleanup a iiplat:WorkflowStep ;
+    dcterms:title "Compile community clean-up monitoring report"@en ;
+    dcterms:description "Applies to a community clean-up activity; ready once the community clean-up implementation is verified (the previous workflow's final completion test, cctsshp:CleanUpImplementationVerification-approved). The owner answers the questions of ccts-ic:CleanUpMonitoring (questionRegister/question-register.ttl); complete when the corpus is complete — every member present, well-formed and consistent (cctsshp:CleanUpMonitoring-complete)."@en ;
+    iiplat:applicabilityTest cctsshp:check-is-clean-up ;
+    iiplat:readinessTest cctsshp:CleanUpImplementationVerification-approved ;
+    iiplat:producesCorpus ccts-ic:CleanUpMonitoring ;
+    iiplat:completionTest cctsshp:CleanUpMonitoring-complete .
 
 ccts-wf:mv-s2-m002 a iiplat:WorkflowStep ;
     dcterms:title "Verification review (CCTS-M002)"@en ;
-    dcterms:description "Bounty-anchored. Applies only to an activity applying CCTS-M002 (community clean-up); ready once the monitoring report conforms. Its bounty template's review task requires the reviewer to hold the KSR that ccts-rr:req-verification-review-local-area-knowledge and ccts-rr:req-verification-review-field-verification demand in local area knowledge and field verification — the methodology's knowledge domains. Seat policy: open to any reviewer meeting that requirement (vvr/review-requirements.ttl). Complete when the latest verification review registered on a bounty of this activity approved it."@en ;
+    dcterms:description "Bounty-anchored. Applies only to an activity applying CCTS-M002; ready once ccts-ic:CleanUpMonitoring is complete. Its bounty template's task requires the reviewer to deliver ccts-ic:CleanUpMonitoringVerification — one motivated judgement per question — and to hold the KSR that CCTS-M002's knowledge domains demand (local area knowledge and field verification); its seat excludes the activity's author. Complete when the latest judgement on every question is true (cctsshp:CleanUpMonitoringVerification-approved)."@en ;
     iiplat:applicabilityTest cctsshp:check-applies-m002 ;
-    iiplat:readinessTest cctsshp:monitoring-report-conforms ;
-    iiplat:completionTest cctsshp:check-latest-verification-review-approved .
+    iiplat:readinessTest cctsshp:CleanUpMonitoring-complete ;
+    iiplat:producesCorpus ccts-ic:CleanUpMonitoringVerification ;
+    iiplat:completionTest cctsshp:CleanUpMonitoringVerification-approved ;
+    iiplat:bountyTemplate <https://independentimpact.org/standards/ccts/workflows/mv-s2-m002/bounty-template> .

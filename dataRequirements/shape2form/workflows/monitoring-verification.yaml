@@ -1,3 +1,8 @@
+# STALE (2026-11-30): this UI workflow definition and the bundles it names
+# predate the information-corpus remodel (CCTS 0.3.0) — they still speak of
+# artifacts, the old step names and the retired properties. They are kept
+# until the UI bundles are re-derived from the corpora and the question
+# register; only the canonical source list has been updated.
 workflow_id: https://independentimpact.org/standards/ccts/workflows/monitoring-verification
 title: CCTS Monitoring and Verification Workflow
 artifact_type: monitoring-report
@@ -5,8 +10,10 @@ owner_role: project-developer
 canonical_shape_sources:
   - ontology/ccts-ontology.ttl
   - methodologies/variable-registry.ttl
-  - dataRequirements/monitoring-report-shapes.ttl
-  - dataRequirements/artifact-identity-contract-shapes.ttl
+  - informationCorpora/information-corpora.ttl
+  - dataRequirements/property-value-shapes.ttl
+  - dataRequirements/corpus-constraints.ttl
+  - dataRequirements/corpus-shapes.ttl
 steps:
   - id: ccts-wf:mv-s1
     label: Monitoring Report

@@ -6,11 +6,11 @@ ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 SHAPE2FORM_BIN="${SHAPE2FORM_BIN:-shape2form}"
 
 echo "== 1/4 riot --validate on every RDF artifact"
-find "$ROOT_DIR" -name '*.ttl' -not -path '*/.git/*' -print0 | xargs -0 riot --validate
-find "$ROOT_DIR" -name '*.jsonld' -not -path '*/.git/*' -print0 | xargs -0 riot --validate
+find "$ROOT_DIR" -name '*.ttl' -not -path '*/.git/*' -not -path '*/_to_delete/*' -print0 | xargs -0 riot --validate
+find "$ROOT_DIR" -name '*.jsonld' -not -path '*/.git/*' -not -path '*/_to_delete/*' -print0 | xargs -0 riot --validate
 
-echo "== 2/4 question register freshness"
-python3 "$ROOT_DIR/tooling/generate_question_register.py" --check
+echo "== 2/4 question register (one question per corpus member; tests/test_question_register.py)"
+python3 -m unittest "tests.test_question_register" -v
 
 echo "== 3/4 test suite"
 python3 -m unittest discover -s "$ROOT_DIR/tests" -v

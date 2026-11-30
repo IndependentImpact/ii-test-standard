@@ -39,10 +39,10 @@ ccts-m:ccts-m001 a meth:Methodology, skos:Concept ;
     meth:hasVersion "CCTS-2026-08-07" ;
     dcterms:description "The number of surviving trees is determined by a direct physical count at each planting site, conducted no earlier than twelve months after the planting date. Each site count is evidenced by at least one geotagged photograph whose coordinates fall on the site. The survival rate is the count of surviving trees divided by the count of trees planted."@en ;
     skos:definition "Direct count of surviving trees at least twelve months after planting, evidenced by geotagged photographs, reported per planting site."@en ;
-    ccts:approvalStatus ccts-cs:approved ;
-    meth:forIndicator ccts-ind:trees-surviving-12m ;
-    ccts:forActivityType ccts-cs:tree-planting ;
-    ccts:requiresKnowledgeDomain ccts-kd:tree-planting-practice , ccts-kd:field-verification ;
+    ccts:approvalStatus ccts-cs:approved ; # NOTE (Alex, review): Should be removed.
+    meth:forIndicator ccts-ind:trees-surviving-12m ; # NOTE (Alex, review): 
+    ccts:forActivityType ccts-cs:tree-planting ; # NOTE (Alex, review): Should really be part of the applicabilityTest for the meth's worfklow.
+    ccts:requiresKnowledgeDomain ccts-kd:tree-planting-practice , ccts-kd:field-verification ; # NOTE (Alex, review): Should not be specified here. Should be specified in the review steps of the meth, if there are such.
     skos:inScheme ccts-cs:Methodologies ;
     skos:topConceptOf ccts-cs:Methodologies .
 

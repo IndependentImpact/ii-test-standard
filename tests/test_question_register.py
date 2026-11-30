@@ -1,61 +1,66 @@
-"""The derived question register is fresh (regeneration is a no-op) and
-complete (exactly one aiao:Instrument per property shape in the UI bundles,
-each carrying a phrasing and its answer-shape link)."""
+"""The question register is complete and well-formed: exactly one question
+per member of an information corpus, each typed aiao:Instrument and
+schema:Question, each carrying a schema:name, a schema:text and an
+iiplat:measurand that is a member of at least one corpus, and no question
+carrying what a question must not carry (an answer shape, a corpus link, a
+dcterms:description) — the measurand's property shape and the corpus's
+dcterms:hasPart say those."""
 
-import json
-import subprocess
-import sys
 import unittest
 from pathlib import Path
 
 from rdflib import Graph, RDF, Namespace
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-SH = Namespace("http://www.w3.org/ns/shacl#")
-REGISTER = REPO_ROOT / "questionRegister" / "question-register.jsonld"
-BUNDLES = sorted(
-    (REPO_ROOT / "dataRequirements" / "shape2form").glob("*-ui-shapes.ttl")
-)
+REGISTER = REPO_ROOT / "questionRegister" / "question-register.ttl"
+CORPORA = REPO_ROOT / "informationCorpora" / "information-corpora.ttl"
+
+AIAO = Namespace("https://w3id.org/aiao/")
+SCHEMA = Namespace("https://schema.org/")
+IIPLAT = Namespace("https://independentimpact.org/ns/vocab/")
+DCTERMS = Namespace("http://purl.org/dc/terms/")
+CCTS = Namespace("https://independentimpact.org/standards/ccts/")
+
+FORBIDDEN = (CCTS.hasAnswerShape, CCTS.elicitsProperty, DCTERMS.isPartOf, DCTERMS.description)
 
 
 class QuestionRegisterTest(unittest.TestCase):
-    def load_register(self):
-        return json.loads(REGISTER.read_text(encoding="utf-8"))
-
-    def questions(self):
-        return [
-            node
-            for node in self.load_register()["@graph"]
-            if node.get("@type") == "aiao:Instrument"
-        ]
-
-    def test_register_is_fresh(self):
-        result = subprocess.run(
-            [sys.executable, str(REPO_ROOT / "tooling" / "generate_question_register.py"), "--check"],
-            capture_output=True,
-            text=True,
-        )
-        self.assertEqual(result.returncode, 0, result.stderr)
-
-    def test_one_question_per_property_shape(self):
-        property_shapes = set()
-        for bundle in BUNDLES:
-            graph = Graph()
-            graph.parse(bundle, format="turtle")
-            property_shapes |= {
-                str(s) for s in graph.subjects(RDF.type, SH.PropertyShape)
-            }
-        answer_shapes = {
-            question["ccts:hasAnswerShape"]["@id"] for question in self.questions()
+    @classmethod
+    def setUpClass(cls):
+        cls.register = Graph().parse(REGISTER, format="turtle")
+        cls.corpora = Graph().parse(CORPORA, format="turtle")
+        cls.questions = set(cls.register.subjects(RDF.type, AIAO.Instrument))
+        cls.members = {
+            prop
+            for corpus in cls.corpora.subjects(RDF.type, IIPLAT.InformationCorpus)
+            for prop in cls.corpora.objects(corpus, DCTERMS.hasPart)
         }
-        self.assertEqual(answer_shapes, property_shapes)
 
-    def test_every_question_has_phrasing_and_links(self):
-        for question in self.questions():
-            with self.subTest(question=question["@id"]):
-                self.assertIn("skos:prefLabel", question, "question has no phrasing")
-                self.assertIn("ccts:elicitsProperty", question)
-                self.assertIn("ccts:hasAnswerShape", question)
+    def test_exactly_one_question_per_corpus_member(self):
+        measurands = [
+            self.register.value(q, IIPLAT.measurand) for q in self.questions
+        ]
+        self.assertEqual(
+            sorted(map(str, measurands)), sorted(map(str, self.members)),
+            "the questions' measurands are not exactly the corpus members, one each",
+        )
+
+    def test_every_question_is_well_formed(self):
+        for q in self.questions:
+            with self.subTest(question=str(q)):
+                self.assertIn((q, RDF.type, SCHEMA.Question), self.register)
+                self.assertIsNotNone(self.register.value(q, SCHEMA.name))
+                self.assertIsNotNone(self.register.value(q, SCHEMA.text))
+                self.assertIsNotNone(self.register.value(q, IIPLAT.measurand))
+                for predicate in FORBIDDEN:
+                    self.assertIsNone(
+                        self.register.value(q, predicate),
+                        f"a question must not carry {predicate}",
+                    )
+
+    def test_every_schema_question_is_an_instrument(self):
+        schema_questions = set(self.register.subjects(RDF.type, SCHEMA.Question))
+        self.assertEqual(schema_questions, self.questions)
 
 
 if __name__ == "__main__":

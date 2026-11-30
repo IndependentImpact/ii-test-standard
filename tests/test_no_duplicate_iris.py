@@ -15,7 +15,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 class NoDuplicateIrisTest(unittest.TestCase):
     def test_each_iri_defined_in_one_file(self):
         definition_sites = defaultdict(set)
-        for path in sorted(REPO_ROOT.rglob("*.ttl")):
+        for path in sorted(p for p in REPO_ROOT.rglob("*.ttl") if "_to_delete" not in p.parts):
             rel = str(path.relative_to(REPO_ROOT))
             graph = Graph()
             graph.parse(path, format="turtle")

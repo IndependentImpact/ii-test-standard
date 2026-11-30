@@ -1,3 +1,8 @@
+# STALE (2026-11-30): this UI workflow definition and the bundles it names
+# predate the information-corpus remodel (CCTS 0.3.0) — they still speak of
+# artifacts, the old step names and the retired properties. They are kept
+# until the UI bundles are re-derived from the corpora and the question
+# register; only the canonical source list has been updated.
 workflow_id: https://independentimpact.org/standards/ccts/workflows/registration
 title: CCTS Registration Workflow
 artifact_type: contribution-design
@@ -8,8 +13,10 @@ canonical_shape_sources:
   - indicators/indicators.ttl
   - methodologies/methodologies.ttl
   - methodologies/applicability-shapes.ttl
-  - dataRequirements/contribution-design-shapes.ttl
-  - dataRequirements/artifact-identity-contract-shapes.ttl
+  - informationCorpora/information-corpora.ttl
+  - dataRequirements/property-value-shapes.ttl
+  - dataRequirements/corpus-constraints.ttl
+  - dataRequirements/corpus-shapes.ttl
 steps:
   - id: ccts-wf:reg-s1
     label: Contribution Design

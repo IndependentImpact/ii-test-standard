@@ -11,9 +11,9 @@
 
 ccts-cs: a owl:Ontology ;
     dcterms:title "Community Contribution Test Standard — Glossary and Concept Schemes"@en ;
-    dcterms:description "SKOS concept schemes of the Community Contribution Test Standard: the glossary of the standard's terms including its two covered activity types, the land cover vocabulary used by the tree planting methodology's applicability condition, the disposal route vocabulary used by the clean-up methodology, the approval status vocabulary for registers, and the certificate vocabulary naming the credential each workflow issues."@en ;
+    dcterms:description "SKOS concept schemes of the Community Contribution Test Standard: the glossary of the standard's terms including its two covered activity types, the land cover vocabulary used by the tree planting methodology's applicability condition, the disposal route vocabulary used by the clean-up methodology, the evidence kind vocabulary naming what an implementation or monitoring claim's evidence is, the approval status vocabulary for registers, and the certificate vocabulary naming the credential each workflow issues."@en ;
     dcterms:issued "2026-08-07"^^xsd:date ;
-    dcterms:modified "2026-10-31"^^xsd:date ;
+    dcterms:modified "2026-11-30"^^xsd:date ;
     owl:imports <https://independentimpact.org/standards/ccts/> .
 
 # ---------------------------------------------------------------------------
@@ -147,13 +147,20 @@ ccts-cs:withdrawn a skos:Concept ;
 
 ccts-cs:Certificates a skos:ConceptScheme ;
     skos:prefLabel "CCTS Certificates"@en ;
-    skos:definition "The verifiable credentials the standards body issues on completion of a CCTS workflow: registration of an activity, and verification of the impact its monitoring report claims. Deliberately minimal: one certificate per workflow."@en ;
-    skos:hasTopConcept ccts-cs:registration-certificate , ccts-cs:impact-verification-certificate .
+    skos:definition "The verifiable credentials the standards body issues on completion of a CCTS workflow: registration of an activity, verification of its implementation, and verification of the impact its monitoring report claims. Deliberately minimal: one certificate per workflow."@en ;
+    skos:hasTopConcept ccts-cs:registration-certificate , ccts-cs:implementation-verification-certificate , ccts-cs:impact-verification-certificate .
+
+ccts-cs:implementation-verification-certificate a skos:Concept ;
+    skos:prefLabel "CCTS implementation verification certificate"@en ;
+    skos:notation "CCTS_IMPLEMENTATION_VERIFICATION_CERT" ;
+    skos:definition "Issued to an activity on completion of the CCTS Implementation Workflow: the owner's implementation claims — what was planted or collected and disposed of, when, with what evidence — have been verified by a KSR-qualified reviewer in the applied methodology's knowledge domains."@en ;
+    skos:inScheme ccts-cs:Certificates ;
+    skos:topConceptOf ccts-cs:Certificates .
 
 ccts-cs:registration-certificate a skos:Concept ;
     skos:prefLabel "CCTS registration certificate"@en ;
     skos:notation "CCTS_REGISTRATION_CERT" ;
-    skos:definition "Issued to an activity on completion of the CCTS Registration Workflow: its contribution design, validated by a KSR-qualified reviewer in the applied methodology's knowledge domains, is the activity's registered design under CCTS."@en ;
+    skos:definition "Issued to an activity on completion of the CCTS Registration Workflow: its design corpus, validated question by question by a KSR-qualified reviewer in the applied methodology's knowledge domains, is the activity's registered design under CCTS."@en ;
     skos:inScheme ccts-cs:Certificates ;
     skos:topConceptOf ccts-cs:Certificates .
 
@@ -163,3 +170,26 @@ ccts-cs:impact-verification-certificate a skos:Concept ;
     skos:definition "Issued to an activity on completion of the CCTS Monitoring and Verification Workflow: the project owner has sufficiently demonstrated the impact their monitoring report claimed — the magnitude and unit of the activity's declared indicator over the monitoring period — as verified by a KSR-qualified reviewer in the applied methodology's knowledge domains."@en ;
     skos:inScheme ccts-cs:Certificates ;
     skos:topConceptOf ccts-cs:Certificates .
+
+# ---------------------------------------------------------------------------
+# Evidence kind scheme — what a piece of ccts:Evidence is
+# ---------------------------------------------------------------------------
+
+ccts-cs:EvidenceKinds a skos:ConceptScheme ;
+    skos:prefLabel "CCTS Evidence Kinds"@en ;
+    skos:definition "Controlled vocabulary of the kinds of evidence (ccts:Evidence, ccts:evidenceKind) by which an implementation or monitoring claim under CCTS is supported. The property shapes say which kind each claim needs: a geotagged photograph for planting, collection, survival and cleaned-area claims; a disposal receipt for the disposal route."@en ;
+    skos:hasTopConcept ccts-cs:geotagged-photograph , ccts-cs:disposal-receipt .
+
+ccts-cs:geotagged-photograph a skos:Concept ;
+    skos:prefLabel "Geotagged photograph"@en ;
+    skos:notation "GEOTAGGED_PHOTOGRAPH" ;
+    skos:definition "A photograph carrying a GPS geotag (ccts:photoLatitude, ccts:photoLongitude) that places it at the site."@en ;
+    skos:inScheme ccts-cs:EvidenceKinds ;
+    skos:topConceptOf ccts-cs:EvidenceKinds .
+
+ccts-cs:disposal-receipt a skos:Concept ;
+    skos:prefLabel "Disposal receipt"@en ;
+    skos:notation "DISPOSAL_RECEIPT" ;
+    skos:definition "A receipt from a recycling facility or registered landfill for the collected waste."@en ;
+    skos:inScheme ccts-cs:EvidenceKinds ;
+    skos:topConceptOf ccts-cs:EvidenceKinds .

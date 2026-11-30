@@ -1,0 +1,146 @@
+@prefix ccts:     <https://independentimpact.org/standards/ccts/> .
+@prefix ccts-cs:  <https://independentimpact.org/standards/ccts/concepts/> .
+@prefix ccts-m:   <https://independentimpact.org/standards/ccts/methodologies/> .
+@prefix cctsshp:  <https://independentimpact.org/ns/shapes/standards/ccts/> .
+@prefix dcterms:  <http://purl.org/dc/terms/> .
+@prefix owl:      <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:     <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh:       <http://www.w3.org/ns/shacl#> .
+@prefix xsd:      <http://www.w3.org/2001/XMLSchema#> .
+
+cctsshp:CorpusConstraints a owl:Ontology ;
+    dcterms:title "Community Contribution Test Standard — Corpus Constraints"@en ;
+    dcterms:description "The standards-body-authored constraints that hold between the members of an information corpus, or between a corpus and the registers, which no single property's value shape can express: the design consistency conditionals (the applied methodology serves the declared indicator and activity type; the activity's class agrees with its declared type), the applied methodology's applicability conditions on the design, and the cross-property rules of the monitoring corpora (the survival check no earlier than twelve months after planting; surviving trees at most those planted; the area cleaned at most the waste area identified on the site). One target-less sh:NodeShape per corpus that has such constraints, named <corpus local name>-constraints in the cctsshp: namespace; the generated corpus completeness shape (dataRequirements/corpus-shapes.ttl) reaches it through sh:node, so a corpus is complete only when its members are all present, well-formed and consistent. Evaluated against the dereified data on the run's branch; validation of the SPARQL conditionals requires the CCTS registers (methodologies, indicators) and ontology in the data graph, which the ledger holds. Every node carries an explicit IRI (no anonymous nodes in a named graph)."@en ;
+    dcterms:issued "2026-08-07"^^xsd:date ;
+    dcterms:modified "2026-11-30"^^xsd:date ;
+    owl:imports <https://independentimpact.org/standards/ccts/> ;
+    owl:imports <https://independentimpact.org/standards/ccts/concepts/> ;
+    owl:imports <https://independentimpact.org/standards/ccts/methodologies/> .
+
+# ---------------------------------------------------------------------------
+# Design consistency — shared by both design corpora
+# ---------------------------------------------------------------------------
+
+cctsshp:DesignConsistency a sh:NodeShape ;
+    rdfs:comment "The choice-wiring conditionals of a contribution design: methodology ↔ indicator ↔ activity type ↔ class."@en ;
+    sh:sparql cctsshp:DesignConsistency-methodology-serves-indicator ,
+        cctsshp:DesignConsistency-methodology-serves-activity-type ,
+        cctsshp:DesignConsistency-class-agrees-with-activity-type .
+
+cctsshp:DesignConsistency-methodology-serves-indicator a sh:SPARQLConstraint ;
+    sh:message "The applied methodology does not serve the declared indicator (meth:forIndicator mismatch)."@en ;
+    sh:select """
+        PREFIX ccts:   <https://independentimpact.org/standards/ccts/>
+        PREFIX iiplat: <https://independentimpact.org/ns/vocab/>
+        PREFIX meth:   <http://independentimpact.org/methodology/>
+        SELECT $this WHERE {
+            $this iiplat:appliesMethodology ?m ;
+                  ccts:targetsIndicator ?ind .
+            ?m meth:forIndicator ?mInd .
+            FILTER (?mInd != ?ind)
+        }
+    """ .
+
+cctsshp:DesignConsistency-methodology-serves-activity-type a sh:SPARQLConstraint ;
+    sh:message "The applied methodology does not serve the declared activity type (ccts:forActivityType mismatch)."@en ;
+    sh:select """
+        PREFIX ccts:   <https://independentimpact.org/standards/ccts/>
+        PREFIX iiplat: <https://independentimpact.org/ns/vocab/>
+        SELECT $this WHERE {
+            $this iiplat:appliesMethodology ?m ;
+                  ccts:activityType ?at .
+            ?m ccts:forActivityType ?mAt .
+            FILTER (?mAt != ?at)
+        }
+    """ .
+
+cctsshp:DesignConsistency-class-agrees-with-activity-type a sh:SPARQLConstraint ;
+    sh:message "The activity's class does not agree with its declared activity type."@en ;
+    sh:select """
+        PREFIX ccts: <https://independentimpact.org/standards/ccts/>
+        SELECT $this WHERE {
+            $this ccts:activityType ?at .
+            $this a ?cls .
+            ?cls ccts:correspondsToActivityType ?expected .
+            FILTER (?at != ?expected)
+        }
+    """ .
+
+# ---------------------------------------------------------------------------
+# Tree planting design — consistency plus CCTS-M001's applicability
+# conditions on the planting site (methodologies/applicability-shapes.ttl)
+# ---------------------------------------------------------------------------
+
+cctsshp:TreePlantingDesign-constraints a sh:NodeShape ;
+    rdfs:comment "A tree planting design is consistent and its site satisfies CCTS-M001's applicability conditions: non-forest prior land cover, at most 100 hectares."@en ;
+    sh:node cctsshp:DesignConsistency ;
+    sh:property cctsshp:TreePlantingDesign-constraints-site .
+
+cctsshp:TreePlantingDesign-constraints-site a sh:PropertyShape ;
+    sh:path ccts:site ;
+    sh:node ccts-m:M001SemanticApplicabilityShape , ccts-m:M001QuantitativeApplicabilityShape .
+
+# ---------------------------------------------------------------------------
+# Community clean-up design — consistency plus CCTS-M002's applicability
+# conditions (receipted disposal route on the activity; positive waste area
+# on the site)
+# ---------------------------------------------------------------------------
+
+cctsshp:CleanUpDesign-constraints a sh:NodeShape ;
+    rdfs:comment "A community clean-up design is consistent and satisfies CCTS-M002's applicability conditions: a receipted disposal route and a positive identified waste area."@en ;
+    sh:node cctsshp:DesignConsistency , ccts-m:M002SemanticApplicabilityShape ;
+    sh:property cctsshp:CleanUpDesign-constraints-site .
+
+cctsshp:CleanUpDesign-constraints-site a sh:PropertyShape ;
+    sh:path ccts:site ;
+    sh:node ccts-m:M002QuantitativeApplicabilityShape .
+
+# ---------------------------------------------------------------------------
+# Tree planting monitoring — the survival check's cross-property rules
+# ---------------------------------------------------------------------------
+
+cctsshp:TreePlantingMonitoring-constraints a sh:NodeShape ;
+    rdfs:comment "The survival check took place no earlier than twelve months after the implemented planting date, and found at most as many trees as were planted."@en ;
+    sh:property cctsshp:TreePlantingMonitoring-constraints-surviving-at-most-planted ;
+    sh:sparql cctsshp:TreePlantingMonitoring-constraints-twelve-months .
+
+cctsshp:TreePlantingMonitoring-constraints-surviving-at-most-planted a sh:PropertyShape ;
+    sh:path ccts:treesSurviving ;
+    sh:lessThanOrEquals ccts:treesPlanted-implemented ;
+    sh:message "The number of surviving trees cannot exceed the number of trees planted."@en .
+
+# SHACL core has no date arithmetic, so the twelve-month rule is a SPARQL
+# constraint.
+cctsshp:TreePlantingMonitoring-constraints-twelve-months a sh:SPARQLConstraint ;
+    sh:message "The survival check must take place no earlier than twelve months after the planting date."@en ;
+    sh:select """
+        PREFIX ccts: <https://independentimpact.org/standards/ccts/>
+        PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+        SELECT $this WHERE {
+            $this ccts:plantingDate-implemented ?planted ;
+                  ccts:survivalCheckDate ?checked .
+            FILTER (?checked < (?planted + "P12M"^^xsd:yearMonthDuration))
+        }
+    """ .
+
+# ---------------------------------------------------------------------------
+# Community clean-up monitoring — area cleaned within the identified waste area
+# ---------------------------------------------------------------------------
+
+cctsshp:CleanUpMonitoring-constraints a sh:NodeShape ;
+    rdfs:comment "The area cleaned cannot exceed the waste area identified on the site at design time."@en ;
+    sh:sparql cctsshp:CleanUpMonitoring-constraints-within-waste-area .
+
+# sh:lessThanOrEquals only compares values on the same focus node, and the
+# waste area is on the site, so this is a SPARQL constraint.
+cctsshp:CleanUpMonitoring-constraints-within-waste-area a sh:SPARQLConstraint ;
+    sh:message "The area cleaned cannot exceed the identified waste area of the site."@en ;
+    sh:select """
+        PREFIX ccts: <https://independentimpact.org/standards/ccts/>
+        SELECT $this WHERE {
+            $this ccts:areaCleanedSqm ?cleaned ;
+                  ccts:site ?s .
+            ?s ccts:wasteAreaSqm ?waste .
+            FILTER (?cleaned > ?waste)
+        }
+    """ .

@@ -2,7 +2,7 @@
 """Emit the publication payload of a CCTS workflow.
 
 The workflows in dataRequirements/process-graphs/ are authored under the
-standard's own IRIs (ccts-wf:registration, ccts-wf:reg-s1, ...). On the
+standard's own IRIs (ccts-wf:registration, ccts-wf:reg-s1-tree, ...). On the
 Independent Impact platform a workflow and its steps are entities identified
 by UUIDv4s that the Workflow Handler reserves when the workflow is first saved
 as a draft, and one of the workflow's references is to a platform node: its
@@ -22,9 +22,19 @@ member of a `POST /workflows/create` request:
   certification body's prescription is written on that entity's own node —
   and a run can be started only for a prescribed workflow (TS-0003
   "Vocabulary");
-- the bounty-anchored steps receive their `iiplat:bountyTemplate`, the
-  ipfs://<CID> of the template the author pinned (TS-0003 "Bounty-anchored
-  steps"); a publication without one is refused, a draft (`--draft`) is not;
+- the bounty-anchored steps receive their bounty template nested under
+  `iiplat:bountyTemplate` (TS-0003 "Bounty-anchored steps"; TS-0001 "Bounty
+  templates"): the iibount:BountyTemplate node authored beside the process
+  graph in `*-bounty-templates.jsonld` under the step's own IRI
+  (ccts-wf:reg-s2-m001/bounty-template), with every IRI beneath it rebased
+  onto the step's platform IRI (ii:<step-uuid>/bounty-template, its task
+  ii:<step-uuid>/bounty-template/tasks/1, and so on) and the KSR rules its
+  task names replaced by their platform IRIs, ii:<standard-uuid>/rules/<n>,
+  from the mapping `--rules` gives (the standard's publication assigned the
+  numbers). A template can be nested only once its step has an identifier,
+  so a publication needs `--step-id` for every bounty-anchored step and a
+  mapping for every rule; a draft (`--draft`) may leave a template out, and
+  carries an unmapped rule under its CCTS IRI;
 - the step list becomes a JSON-LD `@list` with the step nodes nested in it,
   as §18.1 asks, and the tests — the workflow's and the steps' applicability
   tests, the steps' readiness and completion tests — keep their IRIs, which
@@ -32,8 +42,9 @@ member of a `POST /workflows/create` request:
   `cctsshp:` namespace, which the platform catalogues as ledger-authored
   under CCTS's authority (TS-0030 "Namespace Authority");
 - with `--definitions PATH`, the tests themselves — every node of
-  dataRequirements/workflow-tests.ttl but the namespace's own ontology
-  header — are written to PATH as the envelope's `definitions` member
+  dataRequirements/workflow-tests.ttl, corpus-shapes.ttl,
+  property-value-shapes.ttl and corpus-constraints.ttl but the ontology
+  headers — are written to PATH as the envelope's `definitions` member
   (TS-0013 §4.8.8): a JSON-LD document of `data`'s form whose root nodes the
   Workflow Handler writes into the `cctsshp:` graph, under CCTS's DID as
   their `dcterms:creator`, before the workflow is published. The client signs
@@ -47,9 +58,15 @@ Example:
     python3 tooling/emit_workflow_payload.py \\
         dataRequirements/process-graphs/registration-process.ttl \\
         --standard ii:3f0c...-uuid \\
-        --bounty-template reg-s3-m001=ipfs://bafkrei... \\
-        --bounty-template reg-s3-m002=ipfs://bafkrei... \\
+        --id ii:8a2f...-uuid --step-id reg-s1-tree=ii:... --step-id reg-s1-cleanup=ii:... \\
+        --step-id reg-s2-m001=ii:... --step-id reg-s2-m002=ii:... \\
+        --rules ccts-rule-iris.json \\
         --definitions registration-definitions.json > registration.json
+
+where ccts-rule-iris.json maps each KSR rule's CCTS IRI, compact or
+absolute, to its platform IRI:
+
+    { "ccts-rr:adj-validation-review-accepted-field-verification": "ii:3f0c...-uuid/rules/17", ... }
 
 The output is the `data` member only; the client wraps it in the §4.8
 envelope (`b`, `data`, `sig`, `pubkey`, and `definitions` with
@@ -61,14 +78,26 @@ import json
 import sys
 from pathlib import Path
 
-from rdflib import Graph, Literal, Namespace, RDF, URIRef
+from rdflib import BNode, Graph, Literal, Namespace, RDF, URIRef
 from rdflib.collection import Collection
 
 IIPLAT = Namespace("https://independentimpact.org/ns/vocab/")
 DCTERMS = Namespace("http://purl.org/dc/terms/")
 OWL = Namespace("http://www.w3.org/2002/07/owl#")
 CCTS_WF = "https://independentimpact.org/standards/ccts/workflows/"
-TESTS_BUNDLE = Path(__file__).resolve().parent.parent / "dataRequirements" / "workflow-tests.ttl"
+CCTS_RR = "https://independentimpact.org/standards/ccts/reputationRequirements/"
+PROCESS_DIR = Path(__file__).resolve().parent / ".." / "dataRequirements" / "process-graphs"
+IIBOUNT = Namespace("https://independentimpact.org/ns/vocab/bounties/")
+_DATA = Path(__file__).resolve().parent.parent / "dataRequirements"
+# The definitions a workflow's publication carries: the authored applicability
+# tests and the generated corpus shapes, with the authored value shapes and
+# corpus constraints they reach through sh:node — all content of cctsshp:.
+TESTS_BUNDLE = (
+    _DATA / "workflow-tests.ttl",
+    _DATA / "corpus-shapes.ttl",
+    _DATA / "property-value-shapes.ttl",
+    _DATA / "corpus-constraints.ttl",
+)
 CCTSSHP = "https://independentimpact.org/ns/shapes/standards/ccts/"
 
 # The @context the definitions are compacted under: the vocabularies the
@@ -91,20 +120,33 @@ DEFINITIONS_CONTEXT = {
 CONTEXT = {
     "ii": "https://data.independentimpact.org/",
     "iiplat": "https://independentimpact.org/ns/vocab/",
+    "iibount": "https://independentimpact.org/ns/vocab/bounties/",
     "dcterms": "http://purl.org/dc/terms/",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
     "aiao": "https://w3id.org/aiao/",
+    "hgo": "https://hashgraphontology.xyz/core/",
+    "ccts": "https://independentimpact.org/standards/ccts/",
     "ccts-cs": "https://independentimpact.org/standards/ccts/concepts/",
+    "ccts-kd": "https://independentimpact.org/standards/ccts/knowledgeDomains/",
+    "ccts-rr": CCTS_RR,
+    "ccts-ic": "https://independentimpact.org/standards/ccts/informationCorpora/",
     "cctsshp": "https://independentimpact.org/ns/shapes/standards/ccts/",
 }
 
+# The template members whose objects travel nested, as TS-0001 nests a
+# bounty's tasks and seats and their requirements and rewards; every other
+# object is a reference by IRI.
+NESTED = {IIBOUNT.hasTask, IIBOUNT.hasSeat, IIPLAT.hasReputationRequirement, IIBOUNT.hasReward}
+
 # The steps whose work is done under a bounty instantiated from the step's
 # template (dataRequirements/process-graphs/*.ttl, the review steps).
-BOUNTY_ANCHORED_STEPS = {"reg-s3-m001", "reg-s3-m002", "mv-s2-m001", "mv-s2-m002"}
+BOUNTY_ANCHORED_STEPS = {"reg-s2-m001", "reg-s2-m002", "impl-s2-m001", "impl-s2-m002", "mv-s2-m001", "mv-s2-m002"}
 
 
 def compact(iri):
     iri = str(iri)
-    for prefix, ns in CONTEXT.items():
+    # The longest namespace wins: iibount: lies under iiplat:, ccts-kd: under ccts:.
+    for prefix, ns in sorted(CONTEXT.items(), key=lambda item: -len(item[1])):
         if iri.startswith(ns):
             return f"{prefix}:{iri[len(ns):]}"
     return iri
@@ -117,7 +159,80 @@ def ref(iri):
 def literal(value):
     if isinstance(value, Literal) and value.language:
         return {"@value": str(value), "@language": value.language}
+    if isinstance(value, Literal) and value.datatype:
+        return {"@value": str(value), "@type": compact(value.datatype)}
     return str(value)
+
+
+def templates_graph():
+    """Every bounty template authored beside the process graphs, as one graph."""
+    graph = Graph()
+    for path in sorted(PROCESS_DIR.glob("*-bounty-templates.jsonld")):
+        graph.parse(path, format="json-ld")
+    return graph
+
+
+def load_rules(path):
+    """The rule mapping `--rules` names: CCTS rule IRI (compact or absolute)
+    to platform IRI, normalised to absolute keys."""
+    if path is None:
+        return {}
+    mapping = json.loads(Path(path).read_text(encoding="utf-8"))
+    rules = {}
+    for key, value in mapping.items():
+        absolute = CCTS_RR + key[len("ccts-rr:"):] if key.startswith("ccts-rr:") else key
+        rules[absolute] = value
+    return rules
+
+
+def emit_template(graph, template, step_iri, rules, args):
+    """The step's template as a nested JSON-LD node under the step's platform
+    IRI (TS-0001 "Bounty templates"): the template's own IRIs rebased onto
+    `<step_iri>/bounty-template`, its rule references mapped to their platform
+    IRIs, everything else compacted."""
+    base = str(template)
+    target = f"{step_iri}/bounty-template"
+
+    def iri(node):
+        value = str(node)
+        if value == base or value.startswith(base + "/"):
+            return target + value[len(base):]
+        if value.startswith(CCTS_RR):
+            if value in rules:
+                return rules[value]
+            if not args.draft:
+                sys.exit(
+                    f"{compact(value)} is named by the template of step {step_name(step_iri_local(template))} "
+                    f"and has no platform IRI; add it to --rules, or pass --draft"
+                )
+        return compact(value)
+
+    def node_of(subject):
+        node = {}
+        if not isinstance(subject, BNode):
+            node["@id"] = iri(subject)
+        types = sorted(graph.objects(subject, RDF.type))
+        if types:
+            node["@type"] = compact(types[0]) if len(types) == 1 else [compact(t) for t in types]
+        for predicate in sorted(set(graph.predicates(subject, None)) - {RDF.type}, key=str):
+            values = []
+            for obj in sorted(graph.objects(subject, predicate), key=str):
+                if isinstance(obj, Literal):
+                    values.append(literal(obj))
+                elif predicate in NESTED:
+                    values.append(node_of(obj))
+                else:
+                    values.append({"@id": iri(obj)})
+            node[compact(predicate)] = values if len(values) > 1 or predicate in NESTED else values[0]
+        return node
+
+    return node_of(template)
+
+
+def step_iri_local(template):
+    """The step a template belongs to, from the template's own IRI."""
+    value = str(template)
+    return URIRef(value[: -len("/bounty-template")]) if value.endswith("/bounty-template") else URIRef(value)
 
 
 def step_name(step):
@@ -130,7 +245,8 @@ def emit(graph, args):
         sys.exit(f"expected exactly one iiplat:Workflow in {args.process_graph}, found {len(workflows)}")
     workflow = workflows[0]
 
-    templates = dict(item.split("=", 1) for item in args.bounty_template)
+    templates = templates_graph()
+    rules = load_rules(args.rules)
     step_ids = dict(item.split("=", 1) for item in args.step_id)
 
     steps = []
@@ -148,16 +264,26 @@ def emit(graph, args):
         if readiness := sorted(graph.objects(step, IIPLAT.readinessTest)):
             node["iiplat:readinessTest"] = [ref(t) for t in readiness]
         node["iiplat:completionTest"] = [ref(t) for t in sorted(graph.objects(step, IIPLAT.completionTest))]
-        if name in templates:
-            template = templates[name]
-            if not template.startswith("ipfs://"):
-                sys.exit(f"step {name}: a bounty template is named as ipfs://<CID>, not {template}")
-            node["iiplat:bountyTemplate"] = {"@id": template}
-        elif name in BOUNTY_ANCHORED_STEPS and not args.draft:
-            sys.exit(
-                f"step {name} is bounty-anchored and names no template; pass "
-                f"--bounty-template {name}=ipfs://<CID>, or --draft to save without one"
-            )
+        # The corpus the step produces is a node of the standard's own
+        # namespace (ccts-ic:), referenced by IRI like the tests.
+        corpus = graph.value(step, IIPLAT.producesCorpus)
+        if corpus is not None:
+            node["iiplat:producesCorpus"] = ref(corpus)
+        template = graph.value(step, IIPLAT.bountyTemplate)
+        if template is not None:
+            if (template, RDF.type, IIBOUNT.BountyTemplate) not in templates:
+                sys.exit(f"step {name} names the bounty template {template}, which no *-bounty-templates.jsonld defines")
+            if name in step_ids:
+                node["iiplat:bountyTemplate"] = emit_template(templates, template, step_ids[name], rules, args)
+            elif args.draft:
+                print(f"step {name}: no --step-id, so its bounty template is left out of this draft", file=sys.stderr)
+            else:
+                sys.exit(
+                    f"step {name} is bounty-anchored and has no platform identifier to nest its template under; "
+                    f"pass --step-id {name}=ii:<uuid>, or --draft to save without the template"
+                )
+        elif name in BOUNTY_ANCHORED_STEPS:
+            sys.exit(f"step {name} is bounty-anchored but names no iiplat:bountyTemplate in the process graph")
         steps.append(node)
 
     root = {"@type": "iiplat:Workflow"}
@@ -187,7 +313,8 @@ def emit_definitions(bundle_path=TESTS_BUNDLE):
     content and is left out; so is any node under another namespace, which
     this publication has no authority over."""
     graph = Graph()
-    graph.parse(bundle_path, format="turtle")
+    for path in (bundle_path if isinstance(bundle_path, (tuple, list)) else (bundle_path,)):
+        graph.parse(path, format="turtle")
     for header in list(graph.subjects(RDF.type, OWL.Ontology)):
         graph.remove((header, None, None))
     doc = json.loads(graph.serialize(format="json-ld", context=DEFINITIONS_CONTEXT, auto_compact=True))
@@ -211,12 +338,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("process_graph", type=Path, help="a workflow definition under dataRequirements/process-graphs/")
     parser.add_argument("--standard", required=True, help="the standard's platform IRI (ii:<uuid>) for iiplat:workflowTarget")
-    parser.add_argument("--bounty-template", action="append", default=[], metavar="STEP=ipfs://CID",
-                        help="the bounty template of a bounty-anchored step, by the step's local name (reg-s3-m001=ipfs://bafkrei...)")
+    parser.add_argument("--rules", type=Path, metavar="PATH",
+                        help="a JSON object mapping each KSR rule's CCTS IRI (ccts-rr:...) to its platform IRI (ii:<standard-uuid>/rules/<n>), for the rules the bounty templates name")
     parser.add_argument("--id", help="the workflow's reserved platform IRI (ii:<uuid>), on a later save or the publication")
     parser.add_argument("--step-id", action="append", default=[], metavar="STEP=ii:UUID",
                         help="a step's reserved platform IRI, by the step's local name (reg-s1=ii:<uuid>)")
-    parser.add_argument("--draft", action="store_true", help="emit a draft payload: bounty-anchored steps may lack their template")
+    parser.add_argument("--draft", action="store_true",
+                        help="emit a draft payload: a bounty-anchored step without a --step-id is saved without its template, and an unmapped rule keeps its CCTS IRI")
     parser.add_argument("--definitions", type=Path, metavar="PATH",
                         help="also write the envelope's definitions member — the workflow tests, as the Workflow Handler writes them into the cctsshp: graph — to PATH")
     args = parser.parse_args()
