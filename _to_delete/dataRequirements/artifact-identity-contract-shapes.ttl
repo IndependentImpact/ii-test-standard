@@ -1,0 +1,101 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix iiplat:  <https://independentimpact.org/ns/vocab/> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh:      <http://www.w3.org/ns/shacl#> .
+@prefix ccts:    <https://independentimpact.org/standards/ccts/> .
+@prefix ccts-cs: <https://independentimpact.org/standards/ccts/concepts/> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+
+ccts:ArtifactIdentityContractShapes a owl:Ontology ;
+    dcterms:title "Community Contribution Test Standard — Artifact Identity Contract SHACL Shapes"@en ;
+    dcterms:description "Infrastructure-neutral identity contract for submitted and reviewed artifacts: an artifact must be content-addressed and may carry an anchoring record, but the syntax of a ledger anchor is supplied by a platform binding profile under dataRequirements/bindings/. Validating the core together with a profile yields the platform's full enforcement; SHACL composes the two additively."@en ;
+    dcterms:issued "2026-08-07"^^xsd:date ;
+    owl:imports <https://independentimpact.org/standards/ccts/> .
+
+# ---------------------------------------------------------------------------
+# Identity predicates (platform candidates — every standard needs these; see
+# docs/platform-assumptions.md entry 3)
+# ---------------------------------------------------------------------------
+
+ccts:artifactContentCid a owl:DatatypeProperty ;
+    rdfs:label "artifact content CID"@en ;
+    rdfs:range xsd:string .
+
+ccts:artifactAuthor a owl:ObjectProperty ;
+    rdfs:label "artifact author"@en .
+
+ccts:submissionTopicId a owl:DatatypeProperty ;
+    rdfs:label "submission anchor topic ID"@en ;
+    rdfs:range xsd:string .
+
+ccts:submissionConsensusTimestamp a owl:DatatypeProperty ;
+    rdfs:label "submission consensus timestamp"@en ;
+    rdfs:range xsd:dateTimeStamp .
+
+ccts:reviewedArtifactContentCid a owl:DatatypeProperty ;
+    rdfs:label "reviewed artifact content CID"@en ;
+    rdfs:range xsd:string .
+
+ccts:reviewOutcome a owl:ObjectProperty ;
+    rdfs:label "review outcome"@en ;
+    rdfs:comment "The outcome of a review, from the CCTS review outcome scheme. Workflow completion checks match its notation."@en .
+
+# ---------------------------------------------------------------------------
+# Shapes
+# ---------------------------------------------------------------------------
+
+ccts:SubmittedArtifactIdentityShape a sh:NodeShape ;
+    sh:property [
+        sh:path ccts:artifactContentCid ;
+        sh:datatype xsd:string ;
+        sh:pattern "^\\S+$" ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "A submitted artifact version must identify exactly one content CID."@en
+    ] ;
+    sh:property [
+        sh:path ccts:artifactAuthor ;
+        sh:nodeKind sh:IRI ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "A submitted artifact version must identify exactly one artifact author."@en
+    ] ;
+    sh:property [
+        sh:path iiplat:workflowSubject ;
+        sh:nodeKind sh:IRI ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "A submitted artifact version must identify exactly one workflow subject."@en
+    ] ;
+    sh:property [
+        sh:path ccts:submissionTopicId ;
+        sh:datatype xsd:string ;
+        sh:pattern "^\\S+$" ;
+        sh:maxCount 1 ;
+        sh:message "A submitted artifact version identifies at most one submission anchor topic. Its syntax is fixed by the platform binding profile in force."@en
+    ] ;
+    sh:property [
+        sh:path ccts:submissionConsensusTimestamp ;
+        sh:datatype xsd:dateTimeStamp ;
+        sh:maxCount 1 ;
+        sh:message "A submitted artifact version identifies at most one submission consensus timestamp."@en
+    ] .
+
+ccts:ReviewedArtifactIdentityShape a sh:NodeShape ;
+    sh:node ccts:SubmittedArtifactIdentityShape ;
+    sh:property [
+        sh:path ccts:reviewedArtifactContentCid ;
+        sh:datatype xsd:string ;
+        sh:pattern "^\\S+$" ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "A review artifact must identify the exact reviewed artifact content CID."@en
+    ] ;
+    sh:property [
+        sh:path ccts:reviewOutcome ;
+        sh:in ( ccts-cs:review-approved ccts-cs:review-rejected ) ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "A review artifact must carry exactly one outcome from the CCTS review outcome scheme."@en
+    ] .

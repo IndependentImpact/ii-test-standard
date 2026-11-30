@@ -1,0 +1,194 @@
+@prefix dcterms:  <http://purl.org/dc/terms/> .
+@prefix owl:      <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:     <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos:     <http://www.w3.org/2004/02/skos/core#> .
+@prefix ccts:     <https://independentimpact.org/standards/ccts/> .
+@prefix ccts-cs:  <https://independentimpact.org/standards/ccts/concepts/> .
+@prefix ccts-kd:  <https://independentimpact.org/standards/ccts/knowledgeDomains/> .
+@prefix ccts-rr:  <https://independentimpact.org/standards/ccts/reputationRequirements/> .
+@prefix ccts-vvr: <https://independentimpact.org/standards/ccts/vvr/> .
+@prefix iiplat:   <https://independentimpact.org/ns/vocab/> .
+@prefix xsd:      <http://www.w3.org/2001/XMLSchema#> .
+
+ccts-vvr: a owl:Ontology ;
+    dcterms:title "Community Contribution Test Standard — Validation and Verification Requirements"@en ;
+    dcterms:description "The review requirements of the Community Contribution Test Standard: the review mandate vocabulary (validation of a project design; verification of a monitoring report), the outcome vocabulary that workflow completion tests match against, the seat policy, and the review deliverable classes — one per mandate — that a review step's bounty template names as its task's required deliverable type and that the workflow tests select reviews by. Every review seat is open to any reviewer meeting the KSR requirement; no seats are reserved for the standards body. Whether mandate and outcome vocabularies belong at platform level is a declared open question (docs/platform-assumptions.md entry 6)."@en ;
+    dcterms:issued "2026-08-07"^^xsd:date ;
+    dcterms:modified "2026-10-31"^^xsd:date ;
+    owl:imports <https://independentimpact.org/standards/ccts/knowledgeDomains/> ;
+    owl:imports <https://independentimpact.org/standards/ccts/reputationRequirements/> .
+
+# ---------------------------------------------------------------------------
+# Review mandate scheme
+# ---------------------------------------------------------------------------
+
+ccts-cs:ReviewMandates a skos:ConceptScheme ;
+    skos:prefLabel "CCTS Review Mandates"@en ;
+    skos:definition "The kinds of review conducted under CCTS. Validation judges the soundness of a project design before implementation; verification judges the veracity and evidential sufficiency of reported results."@en ;
+    skos:hasTopConcept ccts-cs:validation , ccts-cs:verification .
+
+ccts-cs:validation a skos:Concept ;
+    skos:prefLabel "Validation"@en ;
+    skos:notation "VALIDATION" ;
+    skos:definition "Review of a project design against the standard's data requirements and the approved methodology's applicability conditions, before implementation."@en ;
+    skos:inScheme ccts-cs:ReviewMandates ;
+    skos:topConceptOf ccts-cs:ReviewMandates .
+
+ccts-cs:verification a skos:Concept ;
+    skos:prefLabel "Verification"@en ;
+    skos:notation "VERIFICATION" ;
+    skos:definition "Review of a monitoring report against the approved project design, the methodology's monitoring requirement, and the submitted evidence."@en ;
+    skos:inScheme ccts-cs:ReviewMandates ;
+    skos:topConceptOf ccts-cs:ReviewMandates .
+
+# ---------------------------------------------------------------------------
+# Review outcome scheme
+#
+# The workflow tests (dataRequirements/workflow-tests.ttl) match a review's
+# ccts:reviewOutcome against these concepts by IRI. Retiring or renaming a
+# concept is a breaking change to the standard's workflows.
+# ---------------------------------------------------------------------------
+
+ccts-cs:ReviewOutcomes a skos:ConceptScheme ;
+    skos:prefLabel "CCTS Review Outcomes"@en ;
+    skos:definition "The possible outcomes of a CCTS review. Deliberately minimal: a review either approves or rejects."@en ;
+    skos:hasTopConcept ccts-cs:review-approved , ccts-cs:review-rejected .
+
+ccts-cs:review-approved a skos:Concept ;
+    skos:prefLabel "Approved"@en ;
+    skos:notation "APPROVED" ;
+    skos:definition "The reviewed artifact satisfies the requirements of its mandate."@en ;
+    skos:inScheme ccts-cs:ReviewOutcomes ;
+    skos:topConceptOf ccts-cs:ReviewOutcomes .
+
+ccts-cs:review-rejected a skos:Concept ;
+    skos:prefLabel "Rejected"@en ;
+    skos:notation "REJECTED" ;
+    skos:definition "The reviewed artifact does not satisfy the requirements of its mandate."@en ;
+    skos:inScheme ccts-cs:ReviewOutcomes ;
+    skos:topConceptOf ccts-cs:ReviewOutcomes .
+
+# ---------------------------------------------------------------------------
+# Seat policy scheme
+# ---------------------------------------------------------------------------
+
+ccts-cs:SeatPolicies a skos:ConceptScheme ;
+    skos:prefLabel "CCTS Review Seat Policies"@en ;
+    skos:definition "Who may take a review seat. CCTS uses a single policy: open to any KSR-qualified reviewer."@en ;
+    skos:hasTopConcept ccts-cs:open-ksr-qualified .
+
+ccts-cs:open-ksr-qualified a skos:Concept ;
+    skos:prefLabel "Open to any KSR-qualified reviewer"@en ;
+    skos:notation "OPEN_KSR_QUALIFIED" ;
+    skos:definition "Any platform agent whose KSR score in the required knowledge domain meets the linked reputation requirement (iiplat:ReputationRequirement) may take the seat. No seats are reserved for the standards body."@en ;
+    skos:inScheme ccts-cs:SeatPolicies ;
+    skos:topConceptOf ccts-cs:SeatPolicies .
+
+# ---------------------------------------------------------------------------
+# Modelling terms (platform candidates)
+# ---------------------------------------------------------------------------
+
+ccts:ReviewRequirement a owl:Class ;
+    rdfs:label "Review requirement"@en ;
+    rdfs:comment "A standard's requirement that a class of artifact be reviewed under a given mandate before its workflow may proceed. Platform candidate: Standard Ontology."@en .
+
+ccts:reviewMandate a owl:ObjectProperty ;
+    rdfs:label "review mandate"@en ;
+    rdfs:domain ccts:ReviewRequirement ;
+    rdfs:range skos:Concept .
+
+ccts:reviewedArtifactType a owl:DatatypeProperty ;
+    rdfs:label "reviewed artifact type"@en ;
+    rdfs:domain ccts:ReviewRequirement ;
+    rdfs:range xsd:string .
+
+ccts:seatPolicy a owl:ObjectProperty ;
+    rdfs:label "seat policy"@en ;
+    rdfs:domain ccts:ReviewRequirement ;
+    rdfs:range skos:Concept .
+
+ccts:minimumReviewers a owl:DatatypeProperty ;
+    rdfs:label "minimum reviewers"@en ;
+    rdfs:domain ccts:ReviewRequirement ;
+    rdfs:range xsd:integer .
+
+# The reputation requirements a review requirement's seat is subject to are
+# named with the platform's iiplat:hasReputationRequirement (ii-namespace
+# vocab.ttl: "relates an action, such as claiming a bounty seat, to a
+# reputation requirement that an agent must meet to perform it"); the
+# requirements are iiplat:ReputationRequirement nodes of
+# reputationRequirements/ksr-rules.ttl. ccts:governedByKsrRule (range
+# ccts:KsrRule) is retired with the ccts:KsrRule modelling (2026-11-23).
+
+ccts:knowledgeDomainsFromAppliedMethodology a owl:DatatypeProperty ;
+    rdfs:label "knowledge domains from applied methodology"@en ;
+    rdfs:comment "When true, the knowledge domains in which the reviewer must satisfy the linked reputation requirements are not fixed by this requirement but derived from the reviewed project's applied methodology (its ccts:requiresKnowledgeDomain values). This makes seat eligibility data-dependent: it is evaluated per project, not per standard. On the Independent Impact platform a review step's seat requirements are those of the step's bounty template, which is fixed per step, so the workflows realise this requirement as one bounty-anchored review step per methodology, each offered only to an activity applying that methodology and each naming the template whose reputation requirements are that methodology's domains (dataRequirements/process-graphs/). Platform candidate: Standard Ontology."@en ;
+    rdfs:domain ccts:ReviewRequirement ;
+    rdfs:range xsd:boolean .
+
+# ---------------------------------------------------------------------------
+# Review deliverable classes
+#
+# On the platform a review is the deliverable of a task of the bounty a
+# review step anchors (ii-backend TS-0003 "Bounty-anchored steps"). Its class
+# is the task's iibount:requiredDeliverableType, which the standard defines:
+# one class per mandate, so that the workflow tests can select the reviews of
+# a mandate by class. A review carries the identity contract of
+# dataRequirements/artifact-identity-contract-shapes.ttl
+# (ccts:ReviewedArtifactIdentityShape: the reviewed artifact's CID and the
+# outcome) and, once II has registered it on the bounty contract, the
+# iibount:submissionRecord that II asserts — the record whose consensus
+# timestamp orders the reviews of a mandate.
+# ---------------------------------------------------------------------------
+
+ccts:Review a owl:Class ;
+    rdfs:label "Review"@en ;
+    rdfs:comment "A review conducted under CCTS: the deliverable of a review bounty's task, carrying the reviewed artifact's content CID and an outcome from the CCTS review outcome scheme. Subclassed per mandate."@en .
+
+ccts:ValidationReview a owl:Class ;
+    rdfs:subClassOf ccts:Review ;
+    rdfs:label "Validation review"@en ;
+    rdfs:comment "A review under the validation mandate (ccts-cs:validation): the deliverable type the validation review steps' bounty templates require. The workflow tests take the latest registered validation review's outcome as the registration decision."@en .
+
+ccts:VerificationReview a owl:Class ;
+    rdfs:subClassOf ccts:Review ;
+    rdfs:label "Verification review"@en ;
+    rdfs:comment "A review under the verification mandate (ccts-cs:verification): the deliverable type the verification review steps' bounty templates require. The workflow tests take the latest registered verification review's outcome as the verification decision."@en .
+
+# ---------------------------------------------------------------------------
+# Review requirements
+#
+# Seat eligibility is CONDITIONAL on project data: which knowledge domains
+# apply is derived from the methodology the reviewed project applies
+# (CCTS-M001 -> tree planting practice + field verification;
+# CCTS-M002 -> local area knowledge + field verification). The linked
+# reputation requirements supply the thresholds per candidate domain; the
+# workflows realise the
+# conditional as one bounty-anchored review step per methodology, whose bounty
+# template requires exactly those domains (dataRequirements/process-graphs/),
+# and the platform enforces the requirement when a reviewer claims the seat.
+# ---------------------------------------------------------------------------
+
+ccts-vvr:validate-project-design a ccts:ReviewRequirement ;
+    rdfs:label "Validation of the project design"@en ;
+    dcterms:description "Every project design must be validated before the activity may be registered. The reviewer judges conformance to the project design data requirement and the applicability of CCTS-M001."@en ;
+    ccts:reviewMandate ccts-cs:validation ;
+    ccts:reviewedArtifactType "project-design" ;
+    ccts:seatPolicy ccts-cs:open-ksr-qualified ;
+    ccts:minimumReviewers 1 ;
+    ccts:knowledgeDomainsFromAppliedMethodology true ;
+    iiplat:hasReputationRequirement ccts-rr:req-validation-review-tree-planting-practice ,
+        ccts-rr:req-validation-review-local-area-knowledge ,
+        ccts-rr:req-validation-review-field-verification .
+
+ccts-vvr:verify-monitoring-report a ccts:ReviewRequirement ;
+    rdfs:label "Verification of the monitoring report"@en ;
+    dcterms:description "Every monitoring report must be verified before an impact claim may be issued. The reviewer judges conformance to the monitoring report data requirement, consistency with the validated project design, and the sufficiency of the geotagged photographic evidence."@en ;
+    ccts:reviewMandate ccts-cs:verification ;
+    ccts:reviewedArtifactType "monitoring-report" ;
+    ccts:seatPolicy ccts-cs:open-ksr-qualified ;
+    ccts:minimumReviewers 1 ;
+    ccts:knowledgeDomainsFromAppliedMethodology true ;
+    iiplat:hasReputationRequirement ccts-rr:req-verification-review-field-verification ,
+        ccts-rr:req-verification-review-local-area-knowledge ,
+        ccts-rr:req-verification-review-tree-planting-practice .

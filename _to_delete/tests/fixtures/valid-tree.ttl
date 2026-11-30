@@ -1,0 +1,29 @@
+@prefix ccts:     <https://independentimpact.org/standards/ccts/> .
+@prefix ccts-cs:  <https://independentimpact.org/standards/ccts/concepts/> .
+@prefix ccts-ind: <https://independentimpact.org/standards/ccts/indicators/> .
+@prefix ccts-m:   <https://independentimpact.org/standards/ccts/methodologies/> .
+@prefix ex:       <https://example.org/fixtures/> .
+@prefix iiplat:   <https://independentimpact.org/ns/vocab/> .
+@prefix xsd:      <http://www.w3.org/2001/XMLSchema#> .
+
+# Fully conformant tree planting activity: design + monitoring stages.
+
+ex:tree-activity-1 a ccts:TreePlantingActivity ;
+    iiplat:title "Willow planting at the school grounds" ;
+    ccts:activityType ccts-cs:tree-planting ;
+    ccts:targetsIndicator <https://data.independentimpact.org/00000000-0000-4000-8000-000000000021> ;
+    iiplat:appliesMethodology <https://data.independentimpact.org/00000000-0000-4000-8000-000000000011> ;
+    ccts:treeSpecies "Salix mucronata" ;
+    ccts:treesPlanted 100 ;
+    ccts:plantingDate "2025-01-15"^^xsd:date ;
+    ccts:survivalCheckDate "2026-02-01"^^xsd:date ;
+    ccts:treesSurviving 80 ;
+    ccts:survivalRate 0.8 ;
+    ccts:site ex:tree-site-1 .
+
+ex:tree-site-1 a ccts:PlantingSite ;
+    ccts:sitePhotoCid "bafy-tree-site-photo" ;
+    ccts:photoLatitude -25.7461 ;
+    ccts:photoLongitude 28.1881 ;
+    ccts:siteAreaHectares 2.5 ;
+    ccts:priorLandCover ccts-cs:grassland .

@@ -1,0 +1,791 @@
+{
+  "@context": {
+    "aiao": "https://w3id.org/aiao/",
+    "dcterms": "http://purl.org/dc/terms/",
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "ccts": "https://independentimpact.org/standards/ccts/",
+    "ccts-qr": "https://independentimpact.org/standards/ccts/questionRegister/"
+  },
+  "@graph": [
+    {
+      "@id": "ccts-qr:register",
+      "@type": "ccts:QuestionRegister",
+      "skos:prefLabel": {
+        "@value": "Community Contribution Test Standard — Derived Question Register",
+        "@language": "en"
+      },
+      "dcterms:description": {
+        "@value": "Generated from the UI shape bundles and their annotation siblings by tooling/generate_question_register.py. Do not hand-edit.",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "ccts-qr:contribution-design",
+      "@type": "ccts:QuestionRegisterSection",
+      "skos:prefLabel": {
+        "@value": "CCTS contribution-design questions",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "ccts-qr:tree-planting-detail",
+      "@type": "ccts:QuestionRegisterSection",
+      "skos:prefLabel": {
+        "@value": "CCTS tree-planting-detail questions",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "ccts-qr:clean-up-detail",
+      "@type": "ccts:QuestionRegisterSection",
+      "skos:prefLabel": {
+        "@value": "CCTS clean-up-detail questions",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "ccts-qr:tree-planting-monitoring",
+      "@type": "ccts:QuestionRegisterSection",
+      "skos:prefLabel": {
+        "@value": "CCTS tree-planting-monitoring questions",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "ccts-qr:clean-up-monitoring",
+      "@type": "ccts:QuestionRegisterSection",
+      "skos:prefLabel": {
+        "@value": "CCTS clean-up-monitoring questions",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "ccts-qr:q-ContributionDesignUiShape-activityType",
+      "@type": "aiao:Instrument",
+      "ccts:elicitsProperty": {
+        "@id": "https://independentimpact.org/standards/ccts/activityType"
+      },
+      "ccts:hasAnswerShape": {
+        "@id": "https://independentimpact.org/standards/ccts/shape2form/ContributionDesignUiShape-activityType"
+      },
+      "dcterms:isPartOf": {
+        "@id": "ccts-qr:contribution-design"
+      },
+      "skos:prefLabel": {
+        "@value": "Activity type",
+        "@language": "en"
+      },
+      "dcterms:description": {
+        "@value": "The type of contribution activity. Determines which indicators, methodologies, and detail forms apply.",
+        "@language": "en"
+      },
+      "skos:note": {
+        "@value": "Tree planting or community clean-up. Your choice filters the indicators and methodologies offered below and determines which detail form follows.",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "ccts-qr:q-ContributionDesignUiShape-appliesMethodology",
+      "@type": "aiao:Instrument",
+      "ccts:elicitsProperty": {
+        "@id": "https://independentimpact.org/ns/vocab/appliesMethodology"
+      },
+      "ccts:hasAnswerShape": {
+        "@id": "https://independentimpact.org/standards/ccts/shape2form/ContributionDesignUiShape-appliesMethodology"
+      },
+      "dcterms:isPartOf": {
+        "@id": "ccts-qr:contribution-design"
+      },
+      "skos:prefLabel": {
+        "@value": "Methodology",
+        "@language": "en"
+      },
+      "dcterms:description": {
+        "@value": "The approved methodology the project applies. Offered from the CCTS methodology register, filtered by the chosen indicator.",
+        "@language": "en"
+      },
+      "skos:note": {
+        "@value": "Approved methodologies serving the chosen indicator, from the CCTS methodology register.",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "ccts-qr:q-ContributionDesignUiShape-site",
+      "@type": "aiao:Instrument",
+      "ccts:elicitsProperty": {
+        "@id": "https://independentimpact.org/standards/ccts/site"
+      },
+      "ccts:hasAnswerShape": {
+        "@id": "https://independentimpact.org/standards/ccts/shape2form/ContributionDesignUiShape-site"
+      },
+      "dcterms:isPartOf": {
+        "@id": "ccts-qr:contribution-design"
+      },
+      "skos:prefLabel": {
+        "@value": "Site",
+        "@language": "en"
+      },
+      "dcterms:description": {
+        "@value": "The site of the activity: identification-stage photographic evidence with GPS coordinates.",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "ccts-qr:q-ContributionDesignUiShape-targetsIndicator",
+      "@type": "aiao:Instrument",
+      "ccts:elicitsProperty": {
+        "@id": "https://independentimpact.org/standards/ccts/targetsIndicator"
+      },
+      "ccts:hasAnswerShape": {
+        "@id": "https://independentimpact.org/standards/ccts/shape2form/ContributionDesignUiShape-targetsIndicator"
+      },
+      "dcterms:isPartOf": {
+        "@id": "ccts-qr:contribution-design"
+      },
+      "skos:prefLabel": {
+        "@value": "Indicator",
+        "@language": "en"
+      },
+      "dcterms:description": {
+        "@value": "The approved indicator the project will report against. Offered from the CCTS indicator register, filtered by the chosen activity type.",
+        "@language": "en"
+      },
+      "skos:note": {
+        "@value": "Approved indicators for the chosen activity type, from the CCTS indicator register.",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "ccts-qr:q-ContributionDesignUiShape-title",
+      "@type": "aiao:Instrument",
+      "ccts:elicitsProperty": {
+        "@id": "https://independentimpact.org/ns/vocab/title"
+      },
+      "ccts:hasAnswerShape": {
+        "@id": "https://independentimpact.org/standards/ccts/shape2form/ContributionDesignUiShape-title"
+      },
+      "dcterms:isPartOf": {
+        "@id": "ccts-qr:contribution-design"
+      },
+      "skos:prefLabel": {
+        "@value": "Project title",
+        "@language": "en"
+      },
+      "dcterms:description": {
+        "@value": "A short name for the community contribution project.",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "ccts-qr:q-SiteUiShape-photoLatitude",
+      "@type": "aiao:Instrument",
+      "ccts:elicitsProperty": {
+        "@id": "https://independentimpact.org/standards/ccts/photoLatitude"
+      },
+      "ccts:hasAnswerShape": {
+        "@id": "https://independentimpact.org/standards/ccts/shape2form/SiteUiShape-photoLatitude"
+      },
+      "dcterms:isPartOf": {
+        "@id": "ccts-qr:contribution-design"
+      },
+      "skos:prefLabel": {
+        "@value": "Photo latitude",
+        "@language": "en"
+      },
+      "dcterms:description": {
+        "@value": "Latitude of the photograph's geotag, decimal degrees (WGS84).",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "ccts-qr:q-SiteUiShape-photoLongitude",
+      "@type": "aiao:Instrument",
+      "ccts:elicitsProperty": {
+        "@id": "https://independentimpact.org/standards/ccts/photoLongitude"
+      },
+      "ccts:hasAnswerShape": {
+        "@id": "https://independentimpact.org/standards/ccts/shape2form/SiteUiShape-photoLongitude"
+      },
+      "dcterms:isPartOf": {
+        "@id": "ccts-qr:contribution-design"
+      },
+      "skos:prefLabel": {
+        "@value": "Photo longitude",
+        "@language": "en"
+      },
+      "dcterms:description": {
+        "@value": "Longitude of the photograph's geotag, decimal degrees (WGS84).",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "ccts-qr:q-SiteUiShape-sitePhotoCid",
+      "@type": "aiao:Instrument",
+      "ccts:elicitsProperty": {
+        "@id": "https://independentimpact.org/standards/ccts/sitePhotoCid"
+      },
+      "ccts:hasAnswerShape": {
+        "@id": "https://independentimpact.org/standards/ccts/shape2form/SiteUiShape-sitePhotoCid"
+      },
+      "dcterms:isPartOf": {
+        "@id": "ccts-qr:contribution-design"
+      },
+      "skos:prefLabel": {
+        "@value": "Site photo (content ID)",
+        "@language": "en"
+      },
+      "dcterms:description": {
+        "@value": "Content address (CID) of a geotagged photograph of the site.",
+        "@language": "en"
+      },
+      "skos:note": {
+        "@value": "Upload a geotagged photograph of the site; paste its content address (CID) here.",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "ccts-qr:q-PlantingSiteUiShape-priorLandCover",
+      "@type": "aiao:Instrument",
+      "ccts:elicitsProperty": {
+        "@id": "https://independentimpact.org/standards/ccts/priorLandCover"
+      },
+      "ccts:hasAnswerShape": {
+        "@id": "https://independentimpact.org/standards/ccts/shape2form/PlantingSiteUiShape-priorLandCover"
+      },
+      "dcterms:isPartOf": {
+        "@id": "ccts-qr:tree-planting-detail"
+      },
+      "skos:prefLabel": {
+        "@value": "Prior land cover",
+        "@language": "en"
+      },
+      "dcterms:description": {
+        "@value": "The land cover of the site before planting. CCTS-M001 applies only to non-forest land.",
+        "@language": "en"
+      },
+      "skos:note": {
+        "@value": "CCTS-M001 applies only to non-forest prior land cover (grassland, cropland, or degraded land).",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "ccts-qr:q-PlantingSiteUiShape-siteAreaHectares",
+      "@type": "aiao:Instrument",
+      "ccts:elicitsProperty": {
+        "@id": "https://independentimpact.org/standards/ccts/siteAreaHectares"
+      },
+      "ccts:hasAnswerShape": {
+        "@id": "https://independentimpact.org/standards/ccts/shape2form/PlantingSiteUiShape-siteAreaHectares"
+      },
+      "dcterms:isPartOf": {
+        "@id": "ccts-qr:tree-planting-detail"
+      },
+      "skos:prefLabel": {
+        "@value": "Site area (hectares)",
+        "@language": "en"
+      },
+      "dcterms:description": {
+        "@value": "The area of the planting site in hectares (at most 100 under CCTS-M001).",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "ccts-qr:q-TreePlantingDetailUiShape-plantingDate",
+      "@type": "aiao:Instrument",
+      "ccts:elicitsProperty": {
+        "@id": "https://independentimpact.org/standards/ccts/plantingDate"
+      },
+      "ccts:hasAnswerShape": {
+        "@id": "https://independentimpact.org/standards/ccts/shape2form/TreePlantingDetailUiShape-plantingDate"
+      },
+      "dcterms:isPartOf": {
+        "@id": "ccts-qr:tree-planting-detail"
+      },
+      "skos:prefLabel": {
+        "@value": "Planting date",
+        "@language": "en"
+      },
+      "dcterms:description": {
+        "@value": "The date on which planting will be (or was) completed.",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "ccts-qr:q-TreePlantingDetailUiShape-site",
+      "@type": "aiao:Instrument",
+      "ccts:elicitsProperty": {
+        "@id": "https://independentimpact.org/standards/ccts/site"
+      },
+      "ccts:hasAnswerShape": {
+        "@id": "https://independentimpact.org/standards/ccts/shape2form/TreePlantingDetailUiShape-site"
+      },
+      "dcterms:isPartOf": {
+        "@id": "ccts-qr:tree-planting-detail"
+      },
+      "skos:prefLabel": {
+        "@value": "Planting site details",
+        "@language": "en"
+      },
+      "dcterms:description": {
+        "@value": "Planting-specific site details: area and prior land cover.",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "ccts-qr:q-TreePlantingDetailUiShape-treeSpecies",
+      "@type": "aiao:Instrument",
+      "ccts:elicitsProperty": {
+        "@id": "https://independentimpact.org/standards/ccts/treeSpecies"
+      },
+      "ccts:hasAnswerShape": {
+        "@id": "https://independentimpact.org/standards/ccts/shape2form/TreePlantingDetailUiShape-treeSpecies"
+      },
+      "dcterms:isPartOf": {
+        "@id": "ccts-qr:tree-planting-detail"
+      },
+      "skos:prefLabel": {
+        "@value": "Tree species",
+        "@language": "en"
+      },
+      "dcterms:description": {
+        "@value": "The botanical or common name of the tree species to be planted.",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "ccts-qr:q-TreePlantingDetailUiShape-treesPlanted",
+      "@type": "aiao:Instrument",
+      "ccts:elicitsProperty": {
+        "@id": "https://independentimpact.org/standards/ccts/treesPlanted"
+      },
+      "ccts:hasAnswerShape": {
+        "@id": "https://independentimpact.org/standards/ccts/shape2form/TreePlantingDetailUiShape-treesPlanted"
+      },
+      "dcterms:isPartOf": {
+        "@id": "ccts-qr:tree-planting-detail"
+      },
+      "skos:prefLabel": {
+        "@value": "Number of trees to plant",
+        "@language": "en"
+      },
+      "dcterms:description": {
+        "@value": "The number of trees to be planted (at least 1).",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "ccts-qr:q-CleanUpDetailUiShape-site",
+      "@type": "aiao:Instrument",
+      "ccts:elicitsProperty": {
+        "@id": "https://independentimpact.org/standards/ccts/site"
+      },
+      "ccts:hasAnswerShape": {
+        "@id": "https://independentimpact.org/standards/ccts/shape2form/CleanUpDetailUiShape-site"
+      },
+      "dcterms:isPartOf": {
+        "@id": "ccts-qr:clean-up-detail"
+      },
+      "skos:prefLabel": {
+        "@value": "Clean-up site details",
+        "@language": "en"
+      },
+      "dcterms:description": {
+        "@value": "Clean-up-specific site details: the identified waste area.",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "ccts-qr:q-CleanUpSiteUiShape-wasteAreaSqm",
+      "@type": "aiao:Instrument",
+      "ccts:elicitsProperty": {
+        "@id": "https://independentimpact.org/standards/ccts/wasteAreaSqm"
+      },
+      "ccts:hasAnswerShape": {
+        "@id": "https://independentimpact.org/standards/ccts/shape2form/CleanUpSiteUiShape-wasteAreaSqm"
+      },
+      "dcterms:isPartOf": {
+        "@id": "ccts-qr:clean-up-detail"
+      },
+      "skos:prefLabel": {
+        "@value": "Identified waste area (m²)",
+        "@language": "en"
+      },
+      "dcterms:description": {
+        "@value": "The area identified as containing waste, in square metres.",
+        "@language": "en"
+      },
+      "skos:note": {
+        "@value": "The extent of the area containing waste, as identified in the geotagged site photograph.",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "ccts-qr:q-MonitoredPlantingSiteUiShape-photoLatitude",
+      "@type": "aiao:Instrument",
+      "ccts:elicitsProperty": {
+        "@id": "https://independentimpact.org/standards/ccts/photoLatitude"
+      },
+      "ccts:hasAnswerShape": {
+        "@id": "https://independentimpact.org/standards/ccts/shape2form/MonitoredPlantingSiteUiShape-photoLatitude"
+      },
+      "dcterms:isPartOf": {
+        "@id": "ccts-qr:tree-planting-monitoring"
+      },
+      "skos:prefLabel": {
+        "@value": "Photo latitude",
+        "@language": "en"
+      },
+      "dcterms:description": {
+        "@value": "Latitude of the photograph's geotag, decimal degrees (WGS84).",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "ccts-qr:q-MonitoredPlantingSiteUiShape-photoLongitude",
+      "@type": "aiao:Instrument",
+      "ccts:elicitsProperty": {
+        "@id": "https://independentimpact.org/standards/ccts/photoLongitude"
+      },
+      "ccts:hasAnswerShape": {
+        "@id": "https://independentimpact.org/standards/ccts/shape2form/MonitoredPlantingSiteUiShape-photoLongitude"
+      },
+      "dcterms:isPartOf": {
+        "@id": "ccts-qr:tree-planting-monitoring"
+      },
+      "skos:prefLabel": {
+        "@value": "Photo longitude",
+        "@language": "en"
+      },
+      "dcterms:description": {
+        "@value": "Longitude of the photograph's geotag, decimal degrees (WGS84).",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "ccts-qr:q-MonitoredPlantingSiteUiShape-sitePhotoCid",
+      "@type": "aiao:Instrument",
+      "ccts:elicitsProperty": {
+        "@id": "https://independentimpact.org/standards/ccts/sitePhotoCid"
+      },
+      "ccts:hasAnswerShape": {
+        "@id": "https://independentimpact.org/standards/ccts/shape2form/MonitoredPlantingSiteUiShape-sitePhotoCid"
+      },
+      "dcterms:isPartOf": {
+        "@id": "ccts-qr:tree-planting-monitoring"
+      },
+      "skos:prefLabel": {
+        "@value": "Survival check photo (content ID)",
+        "@language": "en"
+      },
+      "dcterms:description": {
+        "@value": "Content address (CID) of a geotagged photograph taken at the survival check.",
+        "@language": "en"
+      },
+      "skos:note": {
+        "@value": "Geotagged photograph taken at the survival check; paste its content address (CID).",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "ccts-qr:q-TreePlantingMonitoringUiShape-site",
+      "@type": "aiao:Instrument",
+      "ccts:elicitsProperty": {
+        "@id": "https://independentimpact.org/standards/ccts/site"
+      },
+      "ccts:hasAnswerShape": {
+        "@id": "https://independentimpact.org/standards/ccts/shape2form/TreePlantingMonitoringUiShape-site"
+      },
+      "dcterms:isPartOf": {
+        "@id": "ccts-qr:tree-planting-monitoring"
+      },
+      "skos:prefLabel": {
+        "@value": "Monitored site evidence",
+        "@language": "en"
+      },
+      "dcterms:description": {
+        "@value": "The monitored planting site with fresh photographic evidence from the survival check.",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "ccts-qr:q-TreePlantingMonitoringUiShape-survivalCheckDate",
+      "@type": "aiao:Instrument",
+      "ccts:elicitsProperty": {
+        "@id": "https://independentimpact.org/standards/ccts/survivalCheckDate"
+      },
+      "ccts:hasAnswerShape": {
+        "@id": "https://independentimpact.org/standards/ccts/shape2form/TreePlantingMonitoringUiShape-survivalCheckDate"
+      },
+      "dcterms:isPartOf": {
+        "@id": "ccts-qr:tree-planting-monitoring"
+      },
+      "skos:prefLabel": {
+        "@value": "Survival check date",
+        "@language": "en"
+      },
+      "dcterms:description": {
+        "@value": "The date of the survival check. Must be at least twelve months after the planting date.",
+        "@language": "en"
+      },
+      "skos:note": {
+        "@value": "Must be at least twelve months after the planting date.",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "ccts-qr:q-TreePlantingMonitoringUiShape-survivalRate",
+      "@type": "aiao:Instrument",
+      "ccts:elicitsProperty": {
+        "@id": "https://independentimpact.org/standards/ccts/survivalRate"
+      },
+      "ccts:hasAnswerShape": {
+        "@id": "https://independentimpact.org/standards/ccts/shape2form/TreePlantingMonitoringUiShape-survivalRate"
+      },
+      "dcterms:isPartOf": {
+        "@id": "ccts-qr:tree-planting-monitoring"
+      },
+      "skos:prefLabel": {
+        "@value": "Survival rate (0–1)",
+        "@language": "en"
+      },
+      "dcterms:description": {
+        "@value": "Surviving trees divided by planted trees, as a fraction between 0 and 1.",
+        "@language": "en"
+      },
+      "skos:note": {
+        "@value": "Surviving trees divided by planted trees.",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "ccts-qr:q-TreePlantingMonitoringUiShape-treesSurviving",
+      "@type": "aiao:Instrument",
+      "ccts:elicitsProperty": {
+        "@id": "https://independentimpact.org/standards/ccts/treesSurviving"
+      },
+      "ccts:hasAnswerShape": {
+        "@id": "https://independentimpact.org/standards/ccts/shape2form/TreePlantingMonitoringUiShape-treesSurviving"
+      },
+      "dcterms:isPartOf": {
+        "@id": "ccts-qr:tree-planting-monitoring"
+      },
+      "skos:prefLabel": {
+        "@value": "Trees surviving",
+        "@language": "en"
+      },
+      "dcterms:description": {
+        "@value": "The number of planted trees found alive at the survival check. Cannot exceed the number planted.",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "ccts-qr:q-CleanUpMonitoringUiShape-areaCleanedSqm",
+      "@type": "aiao:Instrument",
+      "ccts:elicitsProperty": {
+        "@id": "https://independentimpact.org/standards/ccts/areaCleanedSqm"
+      },
+      "ccts:hasAnswerShape": {
+        "@id": "https://independentimpact.org/standards/ccts/shape2form/CleanUpMonitoringUiShape-areaCleanedSqm"
+      },
+      "dcterms:isPartOf": {
+        "@id": "ccts-qr:clean-up-monitoring"
+      },
+      "skos:prefLabel": {
+        "@value": "Area cleaned (m²)",
+        "@language": "en"
+      },
+      "dcterms:description": {
+        "@value": "The area actually cleaned, in square metres. Cannot exceed the identified waste area of the site.",
+        "@language": "en"
+      },
+      "skos:note": {
+        "@value": "Cannot exceed the identified waste area from the project design.",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "ccts-qr:q-CleanUpMonitoringUiShape-bagsCollected",
+      "@type": "aiao:Instrument",
+      "ccts:elicitsProperty": {
+        "@id": "https://independentimpact.org/standards/ccts/bagsCollected"
+      },
+      "ccts:hasAnswerShape": {
+        "@id": "https://independentimpact.org/standards/ccts/shape2form/CleanUpMonitoringUiShape-bagsCollected"
+      },
+      "dcterms:isPartOf": {
+        "@id": "ccts-qr:clean-up-monitoring"
+      },
+      "skos:prefLabel": {
+        "@value": "Bags collected",
+        "@language": "en"
+      },
+      "dcterms:description": {
+        "@value": "The number of waste bags collected.",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "ccts-qr:q-CleanUpMonitoringUiShape-collectionPhotoCid",
+      "@type": "aiao:Instrument",
+      "ccts:elicitsProperty": {
+        "@id": "https://independentimpact.org/standards/ccts/collectionPhotoCid"
+      },
+      "ccts:hasAnswerShape": {
+        "@id": "https://independentimpact.org/standards/ccts/shape2form/CleanUpMonitoringUiShape-collectionPhotoCid"
+      },
+      "dcterms:isPartOf": {
+        "@id": "ccts-qr:clean-up-monitoring"
+      },
+      "skos:prefLabel": {
+        "@value": "Collection photo (content ID)",
+        "@language": "en"
+      },
+      "dcterms:description": {
+        "@value": "Content address (CID) of a photograph of the collected bags.",
+        "@language": "en"
+      },
+      "skos:note": {
+        "@value": "Photograph of the collected bags; paste its content address (CID).",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "ccts-qr:q-CleanUpMonitoringUiShape-disposalReceiptCid",
+      "@type": "aiao:Instrument",
+      "ccts:elicitsProperty": {
+        "@id": "https://independentimpact.org/standards/ccts/disposalReceiptCid"
+      },
+      "ccts:hasAnswerShape": {
+        "@id": "https://independentimpact.org/standards/ccts/shape2form/CleanUpMonitoringUiShape-disposalReceiptCid"
+      },
+      "dcterms:isPartOf": {
+        "@id": "ccts-qr:clean-up-monitoring"
+      },
+      "skos:prefLabel": {
+        "@value": "Disposal receipt (content ID)",
+        "@language": "en"
+      },
+      "dcterms:description": {
+        "@value": "Content address (CID) of the recycling or landfill receipt.",
+        "@language": "en"
+      },
+      "skos:note": {
+        "@value": "The recycling or landfill receipt; paste its content address (CID).",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "ccts-qr:q-CleanUpMonitoringUiShape-disposalRoute",
+      "@type": "aiao:Instrument",
+      "ccts:elicitsProperty": {
+        "@id": "https://independentimpact.org/standards/ccts/disposalRoute"
+      },
+      "ccts:hasAnswerShape": {
+        "@id": "https://independentimpact.org/standards/ccts/shape2form/CleanUpMonitoringUiShape-disposalRoute"
+      },
+      "dcterms:isPartOf": {
+        "@id": "ccts-qr:clean-up-monitoring"
+      },
+      "skos:prefLabel": {
+        "@value": "Disposal route",
+        "@language": "en"
+      },
+      "dcterms:description": {
+        "@value": "How the collected waste was disposed of. Each route requires the facility's receipt.",
+        "@language": "en"
+      },
+      "skos:note": {
+        "@value": "Recycling or landfill; the matching facility receipt is required either way.",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "ccts-qr:q-CleanUpMonitoringUiShape-site",
+      "@type": "aiao:Instrument",
+      "ccts:elicitsProperty": {
+        "@id": "https://independentimpact.org/standards/ccts/site"
+      },
+      "ccts:hasAnswerShape": {
+        "@id": "https://independentimpact.org/standards/ccts/shape2form/CleanUpMonitoringUiShape-site"
+      },
+      "dcterms:isPartOf": {
+        "@id": "ccts-qr:clean-up-monitoring"
+      },
+      "skos:prefLabel": {
+        "@value": "Monitored site evidence",
+        "@language": "en"
+      },
+      "dcterms:description": {
+        "@value": "The monitored clean-up site with fresh photographic evidence.",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "ccts-qr:q-MonitoredCleanUpSiteUiShape-photoLatitude",
+      "@type": "aiao:Instrument",
+      "ccts:elicitsProperty": {
+        "@id": "https://independentimpact.org/standards/ccts/photoLatitude"
+      },
+      "ccts:hasAnswerShape": {
+        "@id": "https://independentimpact.org/standards/ccts/shape2form/MonitoredCleanUpSiteUiShape-photoLatitude"
+      },
+      "dcterms:isPartOf": {
+        "@id": "ccts-qr:clean-up-monitoring"
+      },
+      "skos:prefLabel": {
+        "@value": "Photo latitude",
+        "@language": "en"
+      },
+      "dcterms:description": {
+        "@value": "Latitude of the photograph's geotag, decimal degrees (WGS84).",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "ccts-qr:q-MonitoredCleanUpSiteUiShape-photoLongitude",
+      "@type": "aiao:Instrument",
+      "ccts:elicitsProperty": {
+        "@id": "https://independentimpact.org/standards/ccts/photoLongitude"
+      },
+      "ccts:hasAnswerShape": {
+        "@id": "https://independentimpact.org/standards/ccts/shape2form/MonitoredCleanUpSiteUiShape-photoLongitude"
+      },
+      "dcterms:isPartOf": {
+        "@id": "ccts-qr:clean-up-monitoring"
+      },
+      "skos:prefLabel": {
+        "@value": "Photo longitude",
+        "@language": "en"
+      },
+      "dcterms:description": {
+        "@value": "Longitude of the photograph's geotag, decimal degrees (WGS84).",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "ccts-qr:q-MonitoredCleanUpSiteUiShape-sitePhotoCid",
+      "@type": "aiao:Instrument",
+      "ccts:elicitsProperty": {
+        "@id": "https://independentimpact.org/standards/ccts/sitePhotoCid"
+      },
+      "ccts:hasAnswerShape": {
+        "@id": "https://independentimpact.org/standards/ccts/shape2form/MonitoredCleanUpSiteUiShape-sitePhotoCid"
+      },
+      "dcterms:isPartOf": {
+        "@id": "ccts-qr:clean-up-monitoring"
+      },
+      "skos:prefLabel": {
+        "@value": "After-clean-up photo (content ID)",
+        "@language": "en"
+      },
+      "dcterms:description": {
+        "@value": "Content address (CID) of a geotagged photograph of the site after the clean-up.",
+        "@language": "en"
+      },
+      "skos:note": {
+        "@value": "Geotagged photograph of the site after the clean-up; paste its content address (CID).",
+        "@language": "en"
+      }
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+@prefix ccts:     <https://independentimpact.org/standards/ccts/> .
+@prefix ccts-cs:  <https://independentimpact.org/standards/ccts/concepts/> .
+@prefix ccts-ind: <https://independentimpact.org/standards/ccts/indicators/> .
+@prefix ccts-m:   <https://independentimpact.org/standards/ccts/methodologies/> .
+@prefix ex:       <https://example.org/fixtures/> .
+@prefix iiplat:   <https://independentimpact.org/ns/vocab/> .
+@prefix xsd:      <http://www.w3.org/2001/XMLSchema#> .
+
+# INVALID: applies CCTS-M001 (which serves trees-surviving-12m) while
+# declaring the area-cleaned indicator. Everything else conformant.
+# Expected violation: conditional 1 (meth:forIndicator mismatch).
+
+ex:tree-activity-bad-indicator a ccts:TreePlantingActivity ;
+    iiplat:title "Willow planting with the wrong indicator" ;
+    ccts:activityType ccts-cs:tree-planting ;
+    ccts:targetsIndicator <https://data.independentimpact.org/00000000-0000-4000-8000-000000000022> ;
+    iiplat:appliesMethodology <https://data.independentimpact.org/00000000-0000-4000-8000-000000000011> ;
+    ccts:treeSpecies "Salix mucronata" ;
+    ccts:treesPlanted 100 ;
+    ccts:plantingDate "2025-01-15"^^xsd:date ;
+    ccts:site ex:tree-site-bi ;
+    ccts:survivalCheckDate "2026-02-01"^^xsd:date ;
+    ccts:treesSurviving 80 ;
+    ccts:survivalRate 0.8 .
+
+ex:tree-site-bi a ccts:PlantingSite ;
+    ccts:sitePhotoCid "bafy-tree-site-photo" ;
+    ccts:photoLatitude -25.7461 ;
+    ccts:photoLongitude 28.1881 ;
+    ccts:siteAreaHectares 2.5 ;
+    ccts:priorLandCover ccts-cs:grassland .
