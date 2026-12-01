@@ -32,7 +32,7 @@ ccts-ic:TreePlantingDesign a iiplat:InformationCorpus ;
         iiplat:appliesMethodology ,
         ccts:site ,
         ccts:treeSpecies-proposed ,
-        ccts:treesPlanted-proposed ,
+        ccts:treesNumber-proposed ,
         ccts:plantingDate-proposed ,
         ccts:sitePhotoCid ,
         ccts:photoLatitude ,
@@ -49,7 +49,7 @@ ccts-ic:TreePlantingDesign a iiplat:InformationCorpus ;
         PREFIX ccts:     <https://independentimpact.org/standards/ccts/>
         SELECT ?subject ?predicate ?object WHERE {
           {
-            VALUES ?predicate { iiplat:title ccts:activityType ccts:targetsIndicator iiplat:appliesMethodology ccts:site ccts:treeSpecies-proposed ccts:treesPlanted-proposed ccts:plantingDate-proposed }
+            VALUES ?predicate { iiplat:title ccts:activityType ccts:targetsIndicator iiplat:appliesMethodology ccts:site ccts:treeSpecies-proposed ccts:treesNumber-proposed ccts:plantingDate-proposed }
             BIND ($this AS ?subject)
             ?subject ?predicate ?object .
           }
@@ -73,7 +73,7 @@ ccts-ic:TreePlantingDesignValidation a iiplat:InformationCorpus ;
         ccts:appliesMethodology-acceptable ,
         ccts:site-acceptable ,
         ccts:treeSpecies-proposed-acceptable ,
-        ccts:treesPlanted-proposed-acceptable ,
+        ccts:treesNumber-proposed-acceptable ,
         ccts:plantingDate-proposed-acceptable ,
         ccts:siteAreaHectares-acceptable ,
         ccts:priorLandCover-acceptable ;
@@ -87,7 +87,7 @@ ccts-ic:TreePlantingDesignValidation a iiplat:InformationCorpus ;
         PREFIX iibount:  <https://independentimpact.org/ns/vocab/bounties/>
         PREFIX ccts:     <https://independentimpact.org/standards/ccts/>
         SELECT ?statement ?predicate ?object ?motivation WHERE {
-          VALUES ?predicate { ccts:activityType-acceptable ccts:targetsIndicator-acceptable ccts:appliesMethodology-acceptable ccts:site-acceptable ccts:treeSpecies-proposed-acceptable ccts:treesPlanted-proposed-acceptable ccts:plantingDate-proposed-acceptable ccts:siteAreaHectares-acceptable ccts:priorLandCover-acceptable }
+          VALUES ?predicate { ccts:activityType-acceptable ccts:targetsIndicator-acceptable ccts:appliesMethodology-acceptable ccts:site-acceptable ccts:treeSpecies-proposed-acceptable ccts:treesNumber-proposed-acceptable ccts:plantingDate-proposed-acceptable ccts:siteAreaHectares-acceptable ccts:priorLandCover-acceptable }
           ?delivery a iibount:CorpusDeliverable ;
                     iibount:submissionRecord ?record ;
                     dcterms:hasPart ?statement .
@@ -117,7 +117,7 @@ ccts-ic:TreePlantingImplementation a iiplat:InformationCorpus ;
     iiplat:answerType claimont:Claim ;
     dcterms:hasPart
         ccts:treeSpecies-implemented ,
-        ccts:treesPlanted-implemented ,
+        ccts:treesNumber-implemented ,
         ccts:plantingDate-implemented ;
     iiplat:corpusShape cctsshp:TreePlantingImplementation-complete ;
     iiplat:sparqlQueryText """
@@ -129,7 +129,7 @@ ccts-ic:TreePlantingImplementation a iiplat:InformationCorpus ;
         PREFIX ccts:     <https://independentimpact.org/standards/ccts/>
         SELECT ?subject ?predicate ?object ?evidence WHERE {
           {
-            VALUES ?predicate { ccts:treeSpecies-implemented ccts:treesPlanted-implemented ccts:plantingDate-implemented }
+            VALUES ?predicate { ccts:treeSpecies-implemented ccts:treesNumber-implemented ccts:plantingDate-implemented }
             BIND ($this AS ?subject)
             ?subject ?predicate ?object .
             OPTIONAL {
@@ -150,7 +150,7 @@ ccts-ic:TreePlantingImplementationVerification a iiplat:InformationCorpus ;
     iiplat:answerType rdf:Statement ;
     dcterms:hasPart
         ccts:treeSpecies-implemented-verified ,
-        ccts:treesPlanted-implemented-verified ,
+        ccts:treesNumber-implemented-verified ,
         ccts:plantingDate-implemented-verified ;
     iiplat:corpusShape cctsshp:TreePlantingImplementationVerification-complete ;
     iiplat:sparqlQueryText """
@@ -162,7 +162,7 @@ ccts-ic:TreePlantingImplementationVerification a iiplat:InformationCorpus ;
         PREFIX iibount:  <https://independentimpact.org/ns/vocab/bounties/>
         PREFIX ccts:     <https://independentimpact.org/standards/ccts/>
         SELECT ?statement ?predicate ?object ?motivation WHERE {
-          VALUES ?predicate { ccts:treeSpecies-implemented-verified ccts:treesPlanted-implemented-verified ccts:plantingDate-implemented-verified }
+          VALUES ?predicate { ccts:treeSpecies-implemented-verified ccts:treesNumber-implemented-verified ccts:plantingDate-implemented-verified }
           ?delivery a iibount:CorpusDeliverable ;
                     iibount:submissionRecord ?record ;
                     dcterms:hasPart ?statement .

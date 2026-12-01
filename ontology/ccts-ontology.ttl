@@ -55,7 +55,7 @@ ccts: a owl:Ontology , iiplat:Standard , iiplat:ExpertiseStandard , skos:Concept
 # its implemented counterpart: corpus membership is the only structure
 # (Prototype simplification, decided 2026-11-29).
 #
-# Retired in 0.3.0 (do not reuse): ccts:treeSpecies, ccts:treesPlanted,
+# Retired in 0.3.0 (do not reuse): ccts:treeSpecies, ccts:treesNumber,
 # ccts:plantingDate (split into their -proposed / -implemented pairs);
 # ccts:collectionPhotoCid, ccts:disposalReceiptCid (evidence is now carried
 # by the claim, claimont:isSupportedBy -> ccts:Evidence); ccts:elicitsProperty,
@@ -212,7 +212,7 @@ ccts:treeSpecies-proposed a owl:DatatypeProperty ;
     rdfs:range xsd:string ;
     rdfs:isDefinedBy ccts: .
 
-ccts:treesPlanted-proposed a owl:DatatypeProperty ;
+ccts:treesNumber-proposed a owl:DatatypeProperty ;
     rdfs:label "trees planted (proposed)"@en ;
     rdfs:comment "The number of trees the activity proposes to plant."@en ;
     rdfs:domain ccts:TreePlantingActivity ;
@@ -253,7 +253,7 @@ ccts:treeSpecies-implemented a owl:DatatypeProperty ;
     rdfs:range xsd:string ;
     rdfs:isDefinedBy ccts: .
 
-ccts:treesPlanted-implemented a owl:DatatypeProperty ;
+ccts:treesNumber-implemented a owl:DatatypeProperty ;
     rdfs:label "trees planted (implemented)"@en ;
     rdfs:comment "The number of trees the activity in fact planted. Claimed with photographic evidence."@en ;
     rdfs:domain ccts:TreePlantingActivity ;
@@ -291,7 +291,7 @@ ccts:treesSurviving a owl:DatatypeProperty ;
 
 ccts:survivalRate a owl:DatatypeProperty ;
     rdfs:label "survival rate"@en ;
-    rdfs:comment "treesSurviving divided by treesPlanted-implemented, expressed as a fraction between 0 and 1. Derived, but reported by the owner and verified by the reviewer like any other monitored value."@en ;
+    rdfs:comment "treesSurviving divided by treesNumber-implemented, expressed as a fraction between 0 and 1. Derived, but reported by the owner and verified by the reviewer like any other monitored value."@en ;
     rdfs:domain ccts:TreePlantingActivity ;
     rdfs:range xsd:decimal ;
     rdfs:isDefinedBy ccts: .
@@ -412,7 +412,7 @@ ccts:treeSpecies-proposed-acceptable a owl:DatatypeProperty ;
     rdfs:range xsd:boolean ;
     rdfs:isDefinedBy ccts: .
 
-ccts:treesPlanted-proposed-acceptable a owl:DatatypeProperty ;
+ccts:treesNumber-proposed-acceptable a owl:DatatypeProperty ;
     rdfs:label "proposed number of trees acceptable"@en ;
     rdfs:comment "Whether the proposed number of trees is acceptable for the site's area and prior land cover."@en ;
     rdfs:domain ccts:TreePlantingActivity ;
@@ -473,7 +473,7 @@ ccts:treeSpecies-implemented-verified a owl:DatatypeProperty ;
     rdfs:range xsd:boolean ;
     rdfs:isDefinedBy ccts: .
 
-ccts:treesPlanted-implemented-verified a owl:DatatypeProperty ;
+ccts:treesNumber-implemented-verified a owl:DatatypeProperty ;
     rdfs:label "implemented number of trees verified"@en ;
     rdfs:comment "Whether the reviewer was able to verify that the activity planted the number of trees it claims."@en ;
     rdfs:domain ccts:TreePlantingActivity ;

@@ -152,7 +152,7 @@ cctsshp:treeSpecies-proposed-value a sh:NodeShape ;
     sh:minLength 1 ;
     sh:message "The proposed tree species is a non-empty name."@en .
 
-cctsshp:treesPlanted-proposed-value a sh:NodeShape ;
+cctsshp:treesNumber-proposed-value a sh:NodeShape ;
     sh:datatype xsd:integer ;
     sh:minInclusive 1 ;
     sh:message "The proposed number of trees is an integer of at least 1."@en .
@@ -183,10 +183,10 @@ cctsshp:treeSpecies-implemented-value a sh:NodeShape ;
 cctsshp:treeSpecies-implemented-evidence a sh:NodeShape ;
     sh:node cctsshp:PhotographicEvidence .
 
-cctsshp:treesPlanted-implemented-value a sh:NodeShape ;
+cctsshp:treesNumber-implemented-value a sh:NodeShape ;
     sh:datatype xsd:integer ;
     sh:minInclusive 1 .
-cctsshp:treesPlanted-implemented-evidence a sh:NodeShape ;
+cctsshp:treesNumber-implemented-evidence a sh:NodeShape ;
     sh:node cctsshp:PhotographicEvidence .
 
 cctsshp:plantingDate-implemented-value a sh:NodeShape ;

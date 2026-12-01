@@ -13,7 +13,7 @@ ccts-ui:TreePlantingDetailUiShapes a owl:Ontology ;
 ccts-ui:TreePlantingDetailUiShape a sh:NodeShape ;
     sh:targetClass ccts:TreePlantingActivity ;
     sh:property ccts-ui:TreePlantingDetailUiShape-treeSpecies ;
-    sh:property ccts-ui:TreePlantingDetailUiShape-treesPlanted ;
+    sh:property ccts-ui:TreePlantingDetailUiShape-treesNumber ;
     sh:property ccts-ui:TreePlantingDetailUiShape-plantingDate ;
     sh:property ccts-ui:TreePlantingDetailUiShape-site .
 
@@ -24,8 +24,8 @@ ccts-ui:TreePlantingDetailUiShape-treeSpecies a sh:PropertyShape ;
     sh:maxCount 1 ;
     sh:description "The botanical or common name of the tree species to be planted."@en .
 
-ccts-ui:TreePlantingDetailUiShape-treesPlanted a sh:PropertyShape ;
-    sh:path ccts:treesPlanted ;
+ccts-ui:TreePlantingDetailUiShape-treesNumber a sh:PropertyShape ;
+    sh:path ccts:treesNumber ;
     sh:datatype xsd:integer ;
     sh:minInclusive 1 ;
     sh:minCount 1 ;

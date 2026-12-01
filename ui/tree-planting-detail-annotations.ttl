@@ -28,7 +28,7 @@
   ui:label "Tree species" ;
   ui:order 1 .
 
-<https://independentimpact.org/standards/ccts/shape2form/TreePlantingDetailUiShape-treesPlanted>
+<https://independentimpact.org/standards/ccts/shape2form/TreePlantingDetailUiShape-treesNumber>
   ui:label "Number of trees to plant" ;
   ui:order 2 .
 

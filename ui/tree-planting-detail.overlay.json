@@ -3,7 +3,7 @@
     "label": "Tree species",
     "order": 1
   },
-  "https://independentimpact.org/standards/ccts/shape2form/TreePlantingDetailUiShape|https://independentimpact.org/standards/ccts/treesPlanted": {
+  "https://independentimpact.org/standards/ccts/shape2form/TreePlantingDetailUiShape|https://independentimpact.org/standards/ccts/treesNumber": {
     "label": "Number of trees to plant",
     "order": 2
   },

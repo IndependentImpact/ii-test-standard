@@ -106,7 +106,7 @@ cctsshp:TreePlantingMonitoring-constraints a sh:NodeShape ;
 
 cctsshp:TreePlantingMonitoring-constraints-surviving-at-most-planted a sh:PropertyShape ;
     sh:path ccts:treesSurviving ;
-    sh:lessThanOrEquals ccts:treesPlanted-implemented ;
+    sh:lessThanOrEquals ccts:treesNumber-implemented ;
     sh:message "The number of surviving trees cannot exceed the number of trees planted."@en .
 
 # SHACL core has no date arithmetic, so the twelve-month rule is a SPARQL

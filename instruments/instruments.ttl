@@ -110,10 +110,10 @@ ccts-inst:treeSpecies-proposed a aiao:Instrument , schema:Question ;
     iiplat:measurand ccts:treeSpecies-proposed ;
     skos:note "Botanical or common name; one species per activity."@en .
 
-ccts-inst:treesPlanted-proposed a aiao:Instrument , schema:Question ;
+ccts-inst:treesNumber-proposed a aiao:Instrument , schema:Question ;
     schema:name "Proposed number of trees"@en ;
     schema:text "How many trees will the activity plant?"@en ;
-    iiplat:measurand ccts:treesPlanted-proposed ;
+    iiplat:measurand ccts:treesNumber-proposed ;
     skos:note "At least one."@en .
 
 ccts-inst:plantingDate-proposed a aiao:Instrument , schema:Question ;
@@ -142,10 +142,10 @@ ccts-inst:treeSpecies-proposed-acceptable a aiao:Instrument , schema:Question ;
     schema:text "Is the proposed species of trees acceptable under the standard for the project region? Motivate your answer."@en ;
     iiplat:measurand ccts:treeSpecies-proposed-acceptable .
 
-ccts-inst:treesPlanted-proposed-acceptable a aiao:Instrument , schema:Question ;
+ccts-inst:treesNumber-proposed-acceptable a aiao:Instrument , schema:Question ;
     schema:name "Proposed number of trees acceptable?"@en ;
     schema:text "Is the proposed number of trees acceptable for the site's area and prior land cover? Motivate your answer."@en ;
-    iiplat:measurand ccts:treesPlanted-proposed-acceptable .
+    iiplat:measurand ccts:treesNumber-proposed-acceptable .
 
 ccts-inst:plantingDate-proposed-acceptable a aiao:Instrument , schema:Question ;
     schema:name "Proposed planting date acceptable?"@en ;
@@ -173,10 +173,10 @@ ccts-inst:treeSpecies-implemented a aiao:Instrument , schema:Question ;
     iiplat:measurand ccts:treeSpecies-implemented ;
     skos:note "Evidence: a geotagged photograph in which the species can be recognised."@en .
 
-ccts-inst:treesPlanted-implemented a aiao:Instrument , schema:Question ;
+ccts-inst:treesNumber-implemented a aiao:Instrument , schema:Question ;
     schema:name "Number of trees planted"@en ;
     schema:text "How many trees did the activity plant? Provide evidence to support your claim."@en ;
-    iiplat:measurand ccts:treesPlanted-implemented ;
+    iiplat:measurand ccts:treesNumber-implemented ;
     skos:note "Evidence: geotagged photographs from which the planted trees can be counted."@en .
 
 ccts-inst:plantingDate-implemented a aiao:Instrument , schema:Question ;
@@ -195,10 +195,10 @@ ccts-inst:treeSpecies-implemented-verified a aiao:Instrument , schema:Question ;
     schema:text "Were you able to verify that the activity planted the species of trees as claimed? Explain how you verified the claim."@en ;
     iiplat:measurand ccts:treeSpecies-implemented-verified .
 
-ccts-inst:treesPlanted-implemented-verified a aiao:Instrument , schema:Question ;
+ccts-inst:treesNumber-implemented-verified a aiao:Instrument , schema:Question ;
     schema:name "Number of trees verified?"@en ;
     schema:text "Were you able to verify that the activity planted the number of trees as claimed? Explain how you verified the claim."@en ;
-    iiplat:measurand ccts:treesPlanted-implemented-verified .
+    iiplat:measurand ccts:treesNumber-implemented-verified .
 
 ccts-inst:plantingDate-implemented-verified a aiao:Instrument , schema:Question ;
     schema:name "Planting date verified?"@en ;

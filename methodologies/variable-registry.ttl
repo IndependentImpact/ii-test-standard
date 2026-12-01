@@ -20,7 +20,7 @@ ccts-m:VariableRegistry a owl:Ontology ;
 ccts-m:var-trees-planted a meth:Variable ;
     rdfs:label "Trees planted (N_planted)"@en ;
     dcterms:description "Total number of trees planted, recorded in the project design and confirmed in the monitoring report."@en ;
-    meth:boundToProperty ccts:treesPlanted ;
+    meth:boundToProperty ccts:treesNumber ;
     meth:hasVariableRole meth:MeasuredInput ;
     meth:hasUnit unit:NUM ;
     meth:partOfMethodology ccts-m:ccts-m001 .
