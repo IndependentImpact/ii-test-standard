@@ -13,6 +13,8 @@
 # ---------------------------------------------------------------------------
 
 ccts-ind: a owl:Ontology ;
+    dcterms:license <https://www.apache.org/licenses/LICENSE-2.0> ;
+    owl:versionInfo "0.4.0" ;
     dcterms:title "Community Contribution Test Standard — Approved Indicators"@en ;
     dcterms:description "Approved indicator definitions of the Community Contribution Test Standard. Indicators are typed as ind:IndicatorDefinition (Indicator Ontology) and as skos:Concept for catalogue use. The Indicator Ontology namespace is a declared platform assumption (docs/platform-assumptions.md, entry 5)."@en ;
     dcterms:issued "2026-08-07"^^xsd:date ;

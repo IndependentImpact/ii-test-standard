@@ -34,16 +34,6 @@ platform-side definition is proposed.
 
 ## Standing risks
 
-- The `indimp:` vs `iiplat:` URI-continuity decision may relocate every
-  `iiplat:` term CCTS references (`iiplat:Workflow`, `iiplat:WorkflowStep`,
-  `iiplat:hasWorkflowStep`, `iiplat:applicabilityTest`, `iiplat:readinessTest`,
-  `iiplat:completionTest`, `iiplat:SparqlAskQuery`, `iiplat:askQuery`,
-  `iiplat:workflowTarget`, `iiplat:prescribesWorkflow`, `iiplat:subjectClass`,
-  `iiplat:issuesCredentialType`, `iiplat:bountyTemplate`,
-  `iiplat:workflowSubject`, `iiplat:hasNamespace`, `iiplat:title`,
-  `iiplat:appliesMethodology`,
-  `iiplat:locationShapefile`, `iiplat:monitoringPeriod`). CCTS references only terms present in
-  ii-namespace develop `ns/vocab/vocab.ttl` and accepts a mechanical rename.
 - Fluree accepts no anonymous node inside a named graph (ii-backend TS-0024
   Addendum A, finding 6a). `workflows/applicability-tests.ttl` is written
   with an explicit IRI on every intermediate node for that reason; the

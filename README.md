@@ -157,6 +157,14 @@ question-register completeness check, the Python test suite (including the
 pyshacl conditional-logic fixture matrix and the cascade wiring checks), and
 the shape2form lint/emit/build pipeline for all five UI bundles.
 
+## Conventions shared with ii-namespace
+
+CCTS is written to the conventions of the platform vocabulary it extends (ii-namespace `ns/vocab/README.md`, 2026-12-06): OWL + RDFS rather than OWL 2 DL; every class an `owl:Class`, every property an `owl:ObjectProperty` or `owl:DatatypeProperty` with XSD datatypes; `rdfs:label "…"@en` on every term; `rdfs:domain`/`rdfs:range` where a side is exactly one named class or datatype, `schema:domainIncludes`/`schema:rangeIncludes` where it is a union or open (`ccts:photoLatitude` serves sites and evidence alike); and on every artefact's `owl:Ontology` header `owl:versionInfo` (the release, `0.4.0`) and `dcterms:license`.
+
+## License
+
+Apache-2.0 ([`LICENSE`](LICENSE)), as the platform vocabulary and the Bhash Core Ontology are licensed (Nova Institute NPC) — decided 2026-11-15, file added 2026-12-06. Every artefact declares it with `dcterms:license <https://www.apache.org/licenses/LICENSE-2.0>`, the IRI ii-backend's bootstrap catalog uses.
+
 ## Provenance of the design
 
 The component list reconciles three sources: the Independent Impact Protocol

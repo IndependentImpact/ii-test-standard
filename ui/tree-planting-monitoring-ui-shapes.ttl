@@ -6,6 +6,8 @@
 @prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
 
 ccts-ui:TreePlantingMonitoringUiShapes a owl:Ontology ;
+    dcterms:license <https://www.apache.org/licenses/LICENSE-2.0> ;
+    owl:versionInfo "0.4.0" ;
     dcterms:title "CCTS tree planting monitoring shape2form UI shapes"@en ;
     dcterms:description "The tree planting monitoring report form. Canonical constraints (cross-property rules and the twelve-month SPARQL rule) remain in dataRequirements/monitoring-report-shapes.ttl (TreePlantingMonitoringShape)."@en .
 

@@ -12,6 +12,8 @@
 @prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
 
 ccts-wf:RegistrationProcess a owl:Ontology ;
+    dcterms:license <https://www.apache.org/licenses/LICENSE-2.0> ;
+    owl:versionInfo "0.4.0" ;
     dcterms:title "Community Contribution Test Standard — Registration Workflow"@en ;
     dcterms:description "The registration workflow of CCTS as an iiplat:Workflow (ii-backend TS-0003 \"Workflow Definition\"): an ordered list of iiplat:WorkflowStep nodes, each producing one information corpus, gated by readiness tests and decided by completion tests. One step per activity type to compile the stage's corpus — applicable by the activity's class — and one review step per methodology to review it — applicable by the methodology the activity applies, because which knowledge domains the reviewer must hold reputation in is derived from that methodology and a bounty template is fixed per step. A step that does not apply is neither offered nor required, so each activity sees exactly one compile step and one review step. Sequence is a property of the tests, not of a counter: each step's completion test is the next step's readiness test."@en ;
     dcterms:issued "2026-08-07"^^xsd:date ;

@@ -8,6 +8,8 @@
 @prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
 
 ccts-ui:ContributionDesignUiShapes a owl:Ontology ;
+    dcterms:license <https://www.apache.org/licenses/LICENSE-2.0> ;
+    owl:versionInfo "0.4.0" ;
     dcterms:title "CCTS contribution design shape2form UI shapes"@en ;
     dcterms:description "The common contribution design form for both CCTS activity types: the activity-type choice and the cascading indicator and methodology pickers. The indicator and methodology fields carry no static value list — their options come from the CCTS registers via the overlay's optionSource, constrained by the sibling picker (activity type -> indicator -> methodology). Canonical constraints, including the consistency conditionals, remain in dataRequirements/contribution-design-shapes.ttl."@en .
 

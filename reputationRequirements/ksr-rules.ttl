@@ -10,6 +10,8 @@
 @prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
 
 ccts-rr: a owl:Ontology ;
+    dcterms:license <https://www.apache.org/licenses/LICENSE-2.0> ;
+    owl:versionInfo "0.4.0" ;
     dcterms:title "Community Contribution Test Standard — KSR Ruleset"@en ;
     dcterms:description "The Knowledge and Skills Reputation (KSR) ruleset of the Community Contribution Test Standard, expressed in the Independent Impact platform's reputation vocabulary (ii-namespace ns/vocab/vocab.ttl, ii-backend TS-0006): CCTS is the iiplat:ExpertiseStandard that carries the rules, and the skos:ConceptScheme of their domains, actions and events; each rule is an iiplat:ReputationRequirement (the KSR an agent must hold in a domain to perform an action) or an iiplat:ReputationAdjustmentRule (the signed KSR an event earns or costs in a domain). The actions are the information actions of actions/actions.ttl (iiplat:ProvideValue, iiplat:ReviewValue; decided 2026-12-02/04): this file holds the requirement they carry — every review action requires KSR in field verification — and the events and adjustment rules kept as later-phase design. The bounds of each domain are stated on the domain nodes themselves (iiplat:domainScoreLowerBound, iiplat:domainScoreUpperBound; glossary/knowledge-domains.ttl)."@en ;
     dcterms:issued "2026-08-07"^^xsd:date ;

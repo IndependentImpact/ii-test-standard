@@ -14,6 +14,8 @@
 # ---------------------------------------------------------------------------
 
 ccts-m: a owl:Ontology ;
+    dcterms:license <https://www.apache.org/licenses/LICENSE-2.0> ;
+    owl:versionInfo "0.4.0" ;
     dcterms:title "Community Contribution Test Standard — Approved Methodologies"@en ;
     dcterms:description "Approved methodologies of the Community Contribution Test Standard. Each methodology is typed as meth:Methodology (Methodology Ontology — a declared platform assumption, docs/platform-assumptions.md entry 4) and as skos:Concept for catalogue use. Approval statuses use ccts-cs:ApprovalStatus, indicators reference ccts-cs:Indicators, and knowledge domains reference ccts-cs:KnowledgeDomains."@en ;
     dcterms:issued "2026-08-07"^^xsd:date ;

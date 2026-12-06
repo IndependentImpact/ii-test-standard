@@ -17,6 +17,7 @@ ccts:catalog-entry a dcat:Dataset ;
     dcterms:publisher <https://independentimpact.org/> ;
     dcterms:type "impact-accounting-standard" ;
     dcterms:accessRights "public" ;
+    dcterms:license <https://www.apache.org/licenses/LICENSE-2.0> ;
     schema:creativeWorkStatus "prototype" ;
     vann:preferredNamespacePrefix "ccts" ;
     vann:preferredNamespaceUri "https://independentimpact.org/standards/ccts/" ;

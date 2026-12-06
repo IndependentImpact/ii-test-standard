@@ -7,6 +7,8 @@
 @prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
 
 ccts-ui:CleanUpMonitoringUiShapes a owl:Ontology ;
+    dcterms:license <https://www.apache.org/licenses/LICENSE-2.0> ;
+    owl:versionInfo "0.4.0" ;
     dcterms:title "CCTS community clean-up monitoring shape2form UI shapes"@en ;
     dcterms:description "The clean-up monitoring report form: the collection and disposal evidence stages, plus fresh site photographic evidence. Canonical constraints (including the area-cleaned/waste-area SPARQL rule) remain in dataRequirements/monitoring-report-shapes.ttl (CleanUpMonitoringShape)."@en .
 

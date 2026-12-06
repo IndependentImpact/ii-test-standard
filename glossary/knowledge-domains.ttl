@@ -11,6 +11,8 @@
 # ---------------------------------------------------------------------------
 
 ccts-kd: a owl:Ontology ;
+    dcterms:license <https://www.apache.org/licenses/LICENSE-2.0> ;
+    owl:versionInfo "0.4.0" ;
     dcterms:title "Community Contribution Test Standard — Knowledge Domains"@en ;
     dcterms:description "Knowledge domains in which reviewers must demonstrate competence (KSR) to take review seats under the Community Contribution Test Standard. All review seats are open to any reviewer meeting the KSR requirement; none are reserved for the standards body. Each domain is an iiplat:ReputationDomain (ii-namespace vocab.ttl, a subclass of skos:Concept) and is typed both ways explicitly, since the platform's validators apply no subclass entailment; each carries its score bounds (iiplat:domainScoreLowerBound, iiplat:domainScoreUpperBound: 0 to 100 under CCTS); the reputation rules that range over the domains are in reputationRequirements/ksr-rules.ttl."@en ;
     dcterms:issued "2026-08-07"^^xsd:date ;

@@ -8,6 +8,7 @@
 @prefix owl:      <http://www.w3.org/2002/07/owl#> .
 @prefix rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs:     <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema:   <https://schema.org/> .
 @prefix skos:     <http://www.w3.org/2004/02/skos/core#> .
 @prefix vann:     <http://purl.org/vocab/vann/> .
 @prefix xsd:      <http://www.w3.org/2001/XMLSchema#> .
@@ -24,6 +25,7 @@
 # reputationRequirements/ksr-rules.ttl; the typing is here, the node's one
 # definition site.
 ccts: a owl:Ontology , iiplat:Standard , iiplat:ExpertiseStandard , skos:ConceptScheme ;
+    dcterms:license <https://www.apache.org/licenses/LICENSE-2.0> ;
     dcterms:title "Community Contribution Test Standard — Ontology"@en ;
     dcterms:description "The OWL extension of the Community Contribution Test Standard (CCTS). CCTS subscribes to the worldview of the AIA Ontology Suite — agents, activities, environments, methodologies, indicators, claims, statements — and this ontology defines only what that suite and the Independent Impact platform vocabulary do not: the subclasses CCTS governs (its two activity types and their sites) and one property for every piece of information CCTS wants about them at each point of their lifecycle. An activity under CCTS goes through design, implementation and impact monitoring; the information of each stage is grouped into an information corpus (informationCorpora/information-corpora.ttl), one per workflow step, and each corpus has a review counterpart: for every reviewed property the standard mints a review question — the reviewer's finding on the stated value — and declares the information actions (actions/actions.ttl) that say who provides a value, who reviews it under which review predicate, and which finding motivates the review. CCTS covers two activity types — tree planting and community clean-up — so that the platform's choice mechanisms (register cascades, per-type corpora, methodology-dependent reviewer eligibility) are exercised. CCTS is a development and demonstration fixture, not a real standard."@en ;
     dcterms:publisher <https://independentimpact.org/> ;
@@ -170,13 +172,15 @@ ccts:sitePhotoCid a owl:DatatypeProperty ;
 
 ccts:photoLatitude a owl:DatatypeProperty ;
     rdfs:label "photo latitude"@en ;
-    rdfs:comment "Latitude in decimal degrees (WGS84) recorded in the geotag of a photograph: of the site photograph on a ccts:Site, of a photographic ccts:Evidence on the evidence node. No rdfs:domain is declared because the property serves both."@en ;
+    rdfs:comment "Latitude in decimal degrees (WGS84) recorded in the geotag of a photograph: of the site photograph on a ccts:Site, of a photographic ccts:Evidence on the evidence node. Its domain is the union of the two, stated as schema:domainIncludes rather than rdfs:domain, whose two triples would mean the intersection (ii-namespace ns/vocab/README.md \"Domains and ranges\")."@en ;
+    schema:domainIncludes ccts:Site , ccts:Evidence ;
     rdfs:range xsd:decimal ;
     rdfs:isDefinedBy ccts: .
 
 ccts:photoLongitude a owl:DatatypeProperty ;
     rdfs:label "photo longitude"@en ;
-    rdfs:comment "Longitude in decimal degrees (WGS84) recorded in the geotag of a photograph: of the site photograph on a ccts:Site, of a photographic ccts:Evidence on the evidence node. No rdfs:domain is declared because the property serves both."@en ;
+    rdfs:comment "Longitude in decimal degrees (WGS84) recorded in the geotag of a photograph: of the site photograph on a ccts:Site, of a photographic ccts:Evidence on the evidence node. Its domain is the union of the two, stated as schema:domainIncludes rather than rdfs:domain, whose two triples would mean the intersection (ii-namespace ns/vocab/README.md \"Domains and ranges\")."@en ;
+    schema:domainIncludes ccts:Site , ccts:Evidence ;
     rdfs:range xsd:decimal ;
     rdfs:isDefinedBy ccts: .
 

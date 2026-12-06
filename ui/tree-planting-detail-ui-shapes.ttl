@@ -7,6 +7,8 @@
 @prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
 
 ccts-ui:TreePlantingDetailUiShapes a owl:Ontology ;
+    dcterms:license <https://www.apache.org/licenses/LICENSE-2.0> ;
+    owl:versionInfo "0.4.0" ;
     dcterms:title "CCTS tree planting detail shape2form UI shapes"@en ;
     dcterms:description "The tree-planting detail form, presented when the contribution design declares the tree-planting activity type. Canonical constraints remain in dataRequirements/contribution-design-shapes.ttl (TreePlantingDetailShape)."@en .
 

@@ -10,6 +10,8 @@
 # ---------------------------------------------------------------------------
 
 ccts-cs: a owl:Ontology ;
+    dcterms:license <https://www.apache.org/licenses/LICENSE-2.0> ;
+    owl:versionInfo "0.4.0" ;
     dcterms:title "Community Contribution Test Standard — Glossary and Concept Schemes"@en ;
     dcterms:description "SKOS concept schemes of the Community Contribution Test Standard: the glossary of the standard's terms including its two covered activity types, the land cover vocabulary used by the tree planting methodology's applicability condition, the disposal route vocabulary used by the clean-up methodology, the evidence kind vocabulary naming what an implementation or monitoring claim's evidence is, the approval status vocabulary for registers, the two review outcome vocabularies — what a validation review and a verification review may conclude (ccts:hasValidationReviewOutcome, ccts:hasVerificationReviewOutcome) — and the certificate vocabulary naming the credential each workflow issues."@en ;
     dcterms:issued "2026-08-07"^^xsd:date ;

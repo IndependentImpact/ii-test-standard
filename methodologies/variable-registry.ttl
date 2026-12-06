@@ -8,6 +8,8 @@
 @prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
 
 ccts-m:VariableRegistry a owl:Ontology ;
+    dcterms:license <https://www.apache.org/licenses/LICENSE-2.0> ;
+    owl:versionInfo "0.4.0" ;
     dcterms:title "Community Contribution Test Standard — Methodology Variable Registry"@en ;
     dcterms:description "The variable registries of methodologies CCTS-M001 and CCTS-M002: the contract between data collection (the monitoring report forms) and each methodology's calculation. Each variable carries the ontology property it is bound to, its role, and its QUDT unit — the GHG_methodologies variable-registry form. meth: terms are a declared platform assumption (docs/platform-assumptions.md entry 4)."@en ;
     dcterms:issued "2026-08-07"^^xsd:date ;

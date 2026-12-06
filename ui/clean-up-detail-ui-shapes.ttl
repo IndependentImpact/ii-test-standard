@@ -6,6 +6,8 @@
 @prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
 
 ccts-ui:CleanUpDetailUiShapes a owl:Ontology ;
+    dcterms:license <https://www.apache.org/licenses/LICENSE-2.0> ;
+    owl:versionInfo "0.4.0" ;
     dcterms:title "CCTS community clean-up detail shape2form UI shapes"@en ;
     dcterms:description "The clean-up detail form, presented when the contribution design declares the community-clean-up activity type: the identification-stage waste area. Canonical constraints remain in dataRequirements/contribution-design-shapes.ttl (CleanUpDetailShape)."@en .
 
