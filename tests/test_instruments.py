@@ -1,5 +1,5 @@
 """The instrument register is complete and well-formed: exactly one question
-per member of an information corpus, each typed aiao:Instrument and
+per member of an information corpus (its review predicates aside), each typed aiao:Instrument and
 schema:Question, each carrying a schema:name, a schema:text and an
 iiplat:measurand that is a member of at least one corpus, and no question
 carrying what a question must not carry (an answer shape, a corpus link, a
@@ -30,10 +30,15 @@ class QuestionRegisterTest(unittest.TestCase):
         cls.register = Graph().parse(REGISTER, format="turtle")
         cls.corpora = Graph().parse(CORPORA, format="turtle")
         cls.questions = set(cls.register.subjects(RDF.type, AIAO.Instrument))
+        # The members a question answers: every corpus member but the
+        # review predicates, which are carried by the reviews themselves
+        # (ccts:hasValidationReviewOutcome, ccts:hasVerificationReviewOutcome)
+        # and are no question's measurand.
         cls.members = {
             prop
             for corpus in cls.corpora.subjects(RDF.type, IIPLAT.InformationCorpus)
             for prop in cls.corpora.objects(corpus, DCTERMS.hasPart)
+            if not str(prop).endswith("ReviewOutcome")
         }
 
     def test_exactly_one_question_per_corpus_member(self):

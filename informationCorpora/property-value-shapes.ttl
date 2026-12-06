@@ -13,9 +13,9 @@
 
 cctsshp:PropertyValueShapes a owl:Ontology ;
     dcterms:title "Community Contribution Test Standard — Property Value Shapes"@en ;
-    dcterms:description "The standards-body-authored half of CCTS's data requirements: for every property that is a member of an information corpus (informationCorpora/information-corpora.ttl), one value shape — a target-less sh:NodeShape, named <property local name>-value in the cctsshp: namespace, that the property's value must conform to (datatype, bounds, pattern, allowed concepts, class). The value shape is written once and reused twice by the generated half (informationCorpora/corpus-shapes.ttl, from tooling/generate_shapes.py): in the dereified wrapper, the sh:PropertyShape whose sh:path is the property, which the corpus completeness shape applies to the activity once the Fluree projector has unwrapped the owner's statements; and in the reified wrapper, the shape of the rdf:Statement or claimont:Claim node as the agent submits it, whose rdf:object / claimont:hasObject must conform to the same value shape. A review property's value is a boolean judgement: every review property shares cctsshp:judgement-value, which the generator applies to any corpus member whose rdfs:range is xsd:boolean and which has no value shape of its own. A claim property also names the evidence its claim must carry: <property local name>-evidence, a node shape the generator attaches to claimont:isSupportedBy. Every node here carries an explicit IRI — property shapes, list cells included — because Fluree accepts no anonymous node inside a named graph (ii-backend TS-0024 Addendum A, finding 6a); the cctsshp: namespace is catalogued as ledger-authored under CCTS's authority and these shapes are written into its graph at the standard's publication."@en ;
+    dcterms:description "The standards-body-authored half of CCTS's data requirements: for every property that is a member of an information corpus (informationCorpora/information-corpora.ttl), one value shape — a target-less sh:NodeShape, named <property local name>-value in the cctsshp: namespace, that the property's value must conform to (datatype, bounds, pattern, allowed concepts, class). The value shape is written once and reused twice by the generated half (informationCorpora/corpus-shapes.ttl, from tooling/generate_shapes.py): in the dereified wrapper, the sh:PropertyShape whose sh:path is the property, which the corpus completeness shape applies to the activity once the Fluree projector has unwrapped the owner's statements; and in the reified wrapper, the shape of the rdf:Statement or claimont:Claim node as the agent submits it, whose rdf:object / claimont:hasObject must conform to the same value shape. A review question's value is the reviewer's finding, free text: every -reviewFinding property shares cctsshp:review-finding-value, which the generator applies to any such member that has no value shape of its own; a review predicate's value is an outcome concept of its scheme (cctsshp:hasValidationReviewOutcome-value, cctsshp:hasVerificationReviewOutcome-value), which the generator applies to the rdf:object of an iiplat:Review under it. A claim property also names the evidence its claim must carry: <property local name>-evidence, a node shape the generator attaches to claimont:isSupportedBy. Every node here carries an explicit IRI — property shapes, list cells included — because Fluree accepts no anonymous node inside a named graph (ii-backend TS-0024 Addendum A, finding 6a); the cctsshp: namespace is catalogued as ledger-authored under CCTS's authority and these shapes are written into its graph at the standard's publication."@en ;
     dcterms:issued "2026-11-30"^^xsd:date ;
-    dcterms:modified "2026-11-30"^^xsd:date ;
+    dcterms:modified "2026-12-04"^^xsd:date ;
     owl:imports <https://independentimpact.org/standards/ccts/> ;
     owl:imports <https://independentimpact.org/standards/ccts/concepts/> .
 
@@ -23,9 +23,25 @@ cctsshp:PropertyValueShapes a owl:Ontology ;
 # Shared value shapes
 # ---------------------------------------------------------------------------
 
-cctsshp:judgement-value a sh:NodeShape ;
-    rdfs:comment "A reviewer's judgement: true or false. The value shape of every review property."@en ;
-    sh:datatype xsd:boolean .
+cctsshp:review-finding-value a sh:NodeShape ;
+    rdfs:comment "A reviewer's finding: a non-empty string. The value shape of every review question's property (<core>-reviewFinding)."@en ;
+    sh:datatype xsd:string ;
+    sh:minLength 1 ;
+    sh:message "A review finding is a non-empty string."@en .
+
+cctsshp:hasValidationReviewOutcome-value a sh:NodeShape ;
+    rdfs:comment "The outcome of a validation review: a concept of ccts-cs:ValidationOutcomes. The value shape of the review predicate ccts:hasValidationReviewOutcome."@en ;
+    sh:in cctsshp:hasValidationReviewOutcome-value-in ;
+    sh:message "A validation review's outcome is valid or invalid."@en .
+cctsshp:hasValidationReviewOutcome-value-in rdf:first ccts-cs:valid ; rdf:rest cctsshp:hasValidationReviewOutcome-value-in-1 .
+cctsshp:hasValidationReviewOutcome-value-in-1 rdf:first ccts-cs:invalid ; rdf:rest rdf:nil .
+
+cctsshp:hasVerificationReviewOutcome-value a sh:NodeShape ;
+    rdfs:comment "The outcome of a verification review: a concept of ccts-cs:VerificationOutcomes. The value shape of the review predicate ccts:hasVerificationReviewOutcome."@en ;
+    sh:in cctsshp:hasVerificationReviewOutcome-value-in ;
+    sh:message "A verification review's outcome is verified or not verified."@en .
+cctsshp:hasVerificationReviewOutcome-value-in rdf:first ccts-cs:verified ; rdf:rest cctsshp:hasVerificationReviewOutcome-value-in-1 .
+cctsshp:hasVerificationReviewOutcome-value-in-1 rdf:first ccts-cs:not-verified ; rdf:rest rdf:nil .
 
 cctsshp:content-id-value a sh:NodeShape ;
     rdfs:comment "A content address (CID): a non-empty string without whitespace. The anchor syntax is fixed by the platform binding profile in force."@en ;

@@ -11,9 +11,9 @@
 
 ccts-cs: a owl:Ontology ;
     dcterms:title "Community Contribution Test Standard — Glossary and Concept Schemes"@en ;
-    dcterms:description "SKOS concept schemes of the Community Contribution Test Standard: the glossary of the standard's terms including its two covered activity types, the land cover vocabulary used by the tree planting methodology's applicability condition, the disposal route vocabulary used by the clean-up methodology, the evidence kind vocabulary naming what an implementation or monitoring claim's evidence is, the approval status vocabulary for registers, and the certificate vocabulary naming the credential each workflow issues."@en ;
+    dcterms:description "SKOS concept schemes of the Community Contribution Test Standard: the glossary of the standard's terms including its two covered activity types, the land cover vocabulary used by the tree planting methodology's applicability condition, the disposal route vocabulary used by the clean-up methodology, the evidence kind vocabulary naming what an implementation or monitoring claim's evidence is, the approval status vocabulary for registers, the two review outcome vocabularies — what a validation review and a verification review may conclude (ccts:hasValidationReviewOutcome, ccts:hasVerificationReviewOutcome) — and the certificate vocabulary naming the credential each workflow issues."@en ;
     dcterms:issued "2026-08-07"^^xsd:date ;
-    dcterms:modified "2026-11-30"^^xsd:date ;
+    dcterms:modified "2026-12-04"^^xsd:date ;
     owl:imports <https://independentimpact.org/standards/ccts/> .
 
 # ---------------------------------------------------------------------------
@@ -135,6 +135,54 @@ ccts-cs:withdrawn a skos:Concept ;
     skos:definition "The item is no longer approved for use under CCTS."@en ;
     skos:inScheme ccts-cs:ApprovalStatus ;
     skos:topConceptOf ccts-cs:ApprovalStatus .
+
+# ---------------------------------------------------------------------------
+# Review outcome schemes — the rdf:object of an iiplat:Review under CCTS's
+# two review predicates (ontology/ccts-ontology.ttl "Review properties").
+# One scheme per review objective: the validation of a design statement and
+# the verification of an implementation or monitoring claim. The review
+# steps of the workflows complete only when the latest review of every
+# reviewed statement carries the accepted outcome — valid, verified
+# (informationCorpora/corpus-shapes.ttl, the -approved tests).
+# ---------------------------------------------------------------------------
+
+ccts-cs:ValidationOutcomes a skos:ConceptScheme ;
+    skos:prefLabel "CCTS Validation Outcomes"@en ;
+    skos:definition "What a validator may conclude about one statement of an activity's design: that it is valid under CCTS, or that it is not. The outcome of a review under ccts:hasValidationReviewOutcome."@en ;
+    skos:hasTopConcept ccts-cs:valid , ccts-cs:invalid .
+
+ccts-cs:valid a skos:Concept ;
+    skos:prefLabel "Valid"@en ;
+    skos:notation "VALID" ;
+    skos:definition "The reviewed design statement is acceptable under CCTS; the accepted outcome of a validation review."@en ;
+    skos:inScheme ccts-cs:ValidationOutcomes ;
+    skos:topConceptOf ccts-cs:ValidationOutcomes .
+
+ccts-cs:invalid a skos:Concept ;
+    skos:prefLabel "Invalid"@en ;
+    skos:notation "INVALID" ;
+    skos:definition "The reviewed design statement is not acceptable under CCTS; the owner revises it and a fresh review follows."@en ;
+    skos:inScheme ccts-cs:ValidationOutcomes ;
+    skos:topConceptOf ccts-cs:ValidationOutcomes .
+
+ccts-cs:VerificationOutcomes a skos:ConceptScheme ;
+    skos:prefLabel "CCTS Verification Outcomes"@en ;
+    skos:definition "What a verifier may conclude about one implementation or monitoring claim: that it was verified from its evidence, or that it was not. The outcome of a review under ccts:hasVerificationReviewOutcome."@en ;
+    skos:hasTopConcept ccts-cs:verified , ccts-cs:not-verified .
+
+ccts-cs:verified a skos:Concept ;
+    skos:prefLabel "Verified"@en ;
+    skos:notation "VERIFIED" ;
+    skos:definition "The reviewed claim was verified from its evidence; the accepted outcome of a verification review."@en ;
+    skos:inScheme ccts-cs:VerificationOutcomes ;
+    skos:topConceptOf ccts-cs:VerificationOutcomes .
+
+ccts-cs:not-verified a skos:Concept ;
+    skos:prefLabel "Not verified"@en ;
+    skos:notation "NOT_VERIFIED" ;
+    skos:definition "The reviewed claim could not be verified from its evidence; the owner revises the claim or its evidence and a fresh review follows."@en ;
+    skos:inScheme ccts-cs:VerificationOutcomes ;
+    skos:topConceptOf ccts-cs:VerificationOutcomes .
 
 # ---------------------------------------------------------------------------
 # Certificate scheme — the credential types the standard's workflows issue

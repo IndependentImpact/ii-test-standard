@@ -11,9 +11,9 @@
 
 ccts-rr: a owl:Ontology ;
     dcterms:title "Community Contribution Test Standard — KSR Ruleset"@en ;
-    dcterms:description "The Knowledge and Skills Reputation (KSR) ruleset of the Community Contribution Test Standard, expressed in the Independent Impact platform's reputation vocabulary (ii-namespace ns/vocab/vocab.ttl, ii-backend TS-0006): CCTS is the iiplat:ExpertiseStandard that carries the rules, and the skos:ConceptScheme of their domains, actions and events; each rule is an iiplat:ReputationRequirement (the KSR an agent must hold in a domain to perform an action) or an iiplat:ReputationAdjustmentRule (the signed KSR an event earns or costs in a domain). The bounds of each domain are stated on the domain nodes themselves (iiplat:domainScoreLowerBound, iiplat:domainScoreUpperBound; glossary/knowledge-domains.ttl)."@en ;
+    dcterms:description "The Knowledge and Skills Reputation (KSR) ruleset of the Community Contribution Test Standard, expressed in the Independent Impact platform's reputation vocabulary (ii-namespace ns/vocab/vocab.ttl, ii-backend TS-0006): CCTS is the iiplat:ExpertiseStandard that carries the rules, and the skos:ConceptScheme of their domains, actions and events; each rule is an iiplat:ReputationRequirement (the KSR an agent must hold in a domain to perform an action) or an iiplat:ReputationAdjustmentRule (the signed KSR an event earns or costs in a domain). The actions are the information actions of actions/actions.ttl (iiplat:ProvideValue, iiplat:ReviewValue; decided 2026-12-02/04): this file holds the requirement they carry — every review action requires KSR in field verification — and the events and adjustment rules kept as later-phase design. The bounds of each domain are stated on the domain nodes themselves (iiplat:domainScoreLowerBound, iiplat:domainScoreUpperBound; glossary/knowledge-domains.ttl)."@en ;
     dcterms:issued "2026-08-07"^^xsd:date ;
-    dcterms:modified "2026-11-25"^^xsd:date ;
+    dcterms:modified "2026-12-06"^^xsd:date ;
     owl:imports <https://independentimpact.org/standards/ccts/knowledgeDomains/> .
 
 # ---------------------------------------------------------------------------
@@ -53,69 +53,24 @@ ccts-kd:local-area-knowledge skos:inScheme ccts: .
 # ---------------------------------------------------------------------------
 # Actions
 #
-# What an agent does under this standard (iiplat:Action), each carrying the
-# reputation rules it is about under iiplat:hasReputationRule: a requirement
-# an agent must meet to perform it, an adjustment it earns. Here the gated
-# actions are the submission of a review — on the platform, claiming the seat
-# of the review task whose deliverable the review is — and the other
-# submit-* actions carry no rule: submitting is open to anyone, progressive
-# trust starts at zero. They are listed so that the events below have the
-# action they follow, which each action names under
-# iiplat:triggersEventOnSuccess and iiplat:triggersEventOnFailure. skos:notation carries the action's string
-# identifier, equal to its
-# local name (the retired ccts:forAction values, renamed with the actions).
-# Each action is typed iiplat:Action beside skos:Concept, each event below
-# iiplat:Event — the platform's classes (vocab.ttl; an action is named with a
-# leading verb, as the platform asks), typed explicitly as the domains are.
+# What an agent does under this standard (iiplat:Action) are its information
+# actions, defined in actions/actions.ttl (decided 2026-12-02/04): providing
+# a value of a property (iiplat:ProvideValue) and reviewing a value of it
+# (iiplat:ReviewValue), each a concept of this scheme (skos:inScheme ccts:)
+# and each carrying the reputation rules it is about under
+# iiplat:hasReputationRule. An owner's actions and the stating of a finding
+# carry no rule — providing is open to anyone, progressive trust starts at
+# zero — and every review action carries the one requirement below. Until
+# 2026-12-04 this file defined six coarser actions (submit-project-design,
+# submit-monitoring-report, submit-clean-up-design, submit-clean-up-report,
+# submit-validation-review, submit-verification-review), retired with their
+# per-domain requirements: a bounty task is now one action for one reviewed
+# statement, and its requirements are derived from the action's rules and
+# the step's (TS-0001 "Instantiation"). The events below are not yet
+# re-linked to the information actions (iiplat:triggersEventOnSuccess /
+# iiplat:triggersEventOnFailure): they are later-phase design, to be
+# attached when the platform applies adjustment rules.
 # ---------------------------------------------------------------------------
-
-ccts-rr:submit-project-design a skos:Concept , iiplat:Action ;
-    skos:inScheme ccts: ;
-    skos:prefLabel "Submit project design"@en ;
-    skos:notation "submit-project-design" ;
-    iiplat:triggersEventOnSuccess ccts-rr:project-design-accepted ;
-    iiplat:triggersEventOnFailure ccts-rr:project-design-rejected .
-
-ccts-rr:submit-monitoring-report a skos:Concept , iiplat:Action ;
-    skos:inScheme ccts: ;
-    skos:prefLabel "Submit monitoring report"@en ;
-    skos:notation "submit-monitoring-report" ;
-    iiplat:triggersEventOnSuccess ccts-rr:monitoring-report-accepted ;
-    iiplat:triggersEventOnFailure ccts-rr:monitoring-report-rejected .
-
-ccts-rr:submit-clean-up-design a skos:Concept , iiplat:Action ;
-    skos:inScheme ccts: ;
-    skos:prefLabel "Submit clean-up design"@en ;
-    skos:notation "submit-clean-up-design" ;
-    iiplat:triggersEventOnSuccess ccts-rr:clean-up-design-accepted ;
-    iiplat:triggersEventOnFailure ccts-rr:clean-up-design-rejected .
-
-ccts-rr:submit-clean-up-report a skos:Concept , iiplat:Action ;
-    skos:inScheme ccts: ;
-    skos:prefLabel "Submit clean-up monitoring report"@en ;
-    skos:notation "submit-clean-up-report" ;
-    iiplat:triggersEventOnSuccess ccts-rr:clean-up-report-accepted ;
-    iiplat:triggersEventOnFailure ccts-rr:clean-up-report-rejected .
-
-ccts-rr:submit-validation-review a skos:Concept , iiplat:Action ;
-    skos:inScheme ccts: ;
-    skos:prefLabel "Submit a validation review"@en ;
-    skos:notation "submit-validation-review" ;
-    iiplat:triggersEventOnSuccess ccts-rr:validation-review-accepted ;
-    iiplat:triggersEventOnFailure ccts-rr:validation-review-rejected ;
-    iiplat:hasReputationRule ccts-rr:req-validation-review-tree-planting-practice ,
-        ccts-rr:req-validation-review-field-verification ,
-        ccts-rr:req-validation-review-local-area-knowledge .
-
-ccts-rr:submit-verification-review a skos:Concept , iiplat:Action ;
-    skos:inScheme ccts: ;
-    skos:prefLabel "Submit a verification review"@en ;
-    skos:notation "submit-verification-review" ;
-    iiplat:triggersEventOnSuccess ccts-rr:verification-review-accepted ;
-    iiplat:triggersEventOnFailure ccts-rr:verification-review-rejected ;
-    iiplat:hasReputationRule ccts-rr:req-verification-review-tree-planting-practice ,
-        ccts-rr:req-verification-review-field-verification ,
-        ccts-rr:req-verification-review-local-area-knowledge .
 
 # ---------------------------------------------------------------------------
 # Events
@@ -204,51 +159,52 @@ ccts-rr:verification-review-rejected a skos:Concept , iiplat:Event ;
 # Reputation requirements (iiplat:ReputationRequirement)
 #
 # The KSR an agent must hold in a domain to perform an action — carried by
-# the action, above, under iiplat:hasReputationRule; a requirement names its
-# domain and minimum only. Review seats
-# require demonstrated competence but are open to every KSR-qualified
-# reviewer; none are reserved for the standards body. A requirement exists
-# per knowledge domain; WHICH requirements govern a given seat depends on the
-# methodology the reviewed project applies (its ccts:requiresKnowledgeDomain
-# values) — the data-dependent eligibility conditional stated in
-# the review steps of the workflows (workflows/), which the review requirements realise by
-# naming these nodes with iiplat:hasReputationRequirement.
+# the action under iiplat:hasReputationRule; a requirement names its domain
+# and minimum only. One requirement serves every review action
+# (actions/actions.ttl, iiplat:ReviewValue): KSR in field verification, the
+# domain every CCTS review exercises whatever the activity type — a rule may
+# be carried by any number of actions (TS-0006 "The rule node"; decided
+# 2026-12-06). An action carries any number of rules: reviewing the tree
+# species or the prior land cover takes some tree planting practice besides,
+# and reviewing a disposal route some local area knowledge, whatever the
+# methodology — two requirements shared by the actions concerned, at a
+# minimum below what the methodologies' review steps add, so that a step's
+# rule still adds (raising the domain's minimum for those tasks, adding the
+# domain for the others). The further
+# domain a review demands depends on the methodology the reviewed activity
+# applies (its ccts:requiresKnowledgeDomain: tree planting practice under
+# CCTS-M001, local area knowledge under CCTS-M002), not on the property
+# reviewed, so it is stated not here but on the review step of each
+# workflow — one step per methodology, each carrying under
+# iiplat:hasReputationRule the requirement that adds that domain to the
+# actions' (TS-0003 "Bounty-anchored steps": a step's rule may add to its
+# actions' requirements, never relax them). A task's requirements are the
+# per-domain maximum over its action's rules, those of the actions under
+# iiplat:motivateWith and the step's, derived at the template's
+# instantiation.
 #
-# The submit-* actions have no requirement: an action with no requirement is
-# open to anyone (formerly ccts:ksrRequired 0). The platform shape
-# iishape:ReputationRequirement admits only a positive minimum, so "open" is
-# expressed by the absence of a requirement, not by a minimum of 0.
+# Review seats require demonstrated competence but are open to every
+# KSR-qualified reviewer; none are reserved for the standards body. An
+# action with no requirement is open to anyone (formerly ccts:ksrRequired 0).
+# The platform shape iishape:ReputationRequirement admits only a positive
+# minimum, so "open" is expressed by the absence of a requirement, not by a
+# minimum of 0.
 # ---------------------------------------------------------------------------
 
-ccts-rr:req-validation-review-tree-planting-practice a iiplat:ReputationRule , iiplat:ReputationRequirement ;
-    rdfs:label "Validation review seat requires KSR in tree planting practice"@en ;
-    iiplat:reputationDomain ccts-kd:tree-planting-practice ;
-    iiplat:minimumReputationScore 10 .
-
-ccts-rr:req-validation-review-field-verification a iiplat:ReputationRule , iiplat:ReputationRequirement ;
-    rdfs:label "Validation review seat requires KSR in field verification"@en ;
+ccts-rr:req-review-field-verification a iiplat:ReputationRule , iiplat:ReputationRequirement ;
+    rdfs:label "A review requires KSR in field verification"@en ;
     iiplat:reputationDomain ccts-kd:field-verification ;
     iiplat:minimumReputationScore 10 .
 
-ccts-rr:req-validation-review-local-area-knowledge a iiplat:ReputationRule , iiplat:ReputationRequirement ;
-    rdfs:label "Validation review seat requires KSR in local area knowledge"@en ;
-    iiplat:reputationDomain ccts-kd:local-area-knowledge ;
-    iiplat:minimumReputationScore 10 .
-
-ccts-rr:req-verification-review-tree-planting-practice a iiplat:ReputationRule , iiplat:ReputationRequirement ;
-    rdfs:label "Verification review seat requires KSR in tree planting practice"@en ;
+ccts-rr:req-review-tree-planting-practice a iiplat:ReputationRule , iiplat:ReputationRequirement ;
+    rdfs:label "Reviewing a species or land cover value requires some KSR in tree planting practice"@en ;
     iiplat:reputationDomain ccts-kd:tree-planting-practice ;
-    iiplat:minimumReputationScore 10 .
+    iiplat:minimumReputationScore 8 .
 
-ccts-rr:req-verification-review-field-verification a iiplat:ReputationRule , iiplat:ReputationRequirement ;
-    rdfs:label "Verification review seat requires KSR in field verification"@en ;
-    iiplat:reputationDomain ccts-kd:field-verification ;
-    iiplat:minimumReputationScore 10 .
-
-ccts-rr:req-verification-review-local-area-knowledge a iiplat:ReputationRule , iiplat:ReputationRequirement ;
-    rdfs:label "Verification review seat requires KSR in local area knowledge"@en ;
+ccts-rr:req-review-local-area-knowledge a iiplat:ReputationRule , iiplat:ReputationRequirement ;
+    rdfs:label "Reviewing a disposal route requires some KSR in local area knowledge"@en ;
     iiplat:reputationDomain ccts-kd:local-area-knowledge ;
-    iiplat:minimumReputationScore 10 .
+    iiplat:minimumReputationScore 8 .
 
 # ---------------------------------------------------------------------------
 # Reputation adjustment rules (iiplat:ReputationAdjustmentRule)

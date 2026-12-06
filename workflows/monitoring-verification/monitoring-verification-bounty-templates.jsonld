@@ -2,6 +2,7 @@
   "@context": {
     "@version": 1.1,
     "ccts": "https://independentimpact.org/standards/ccts/",
+    "ccts-act": "https://independentimpact.org/standards/ccts/actions/",
     "ccts-cs": "https://independentimpact.org/standards/ccts/concepts/",
     "ccts-ic": "https://independentimpact.org/standards/ccts/informationCorpora/",
     "ccts-kd": "https://independentimpact.org/standards/ccts/knowledgeDomains/",
@@ -17,11 +18,11 @@
       "@id": "ccts-wf:mv-s2-m001/bounty-template",
       "@type": "iibount:BountyTemplate",
       "dcterms:title": {
-        "@value": "Verification review (CCTS-M001) of {{subjectTitle}}",
+        "@value": "Monitoring verification review (CCTS-M001) of {{subjectTitle}}",
         "@language": "en"
       },
       "dcterms:description": {
-        "@value": "The verification review that CCTS's monitoring and verification workflow requires of {{subjectTitle}} ({{subject}}), a tree planting activity applying CCTS-M001. One expert seat, open to any reviewer holding the KSR that CCTS-M001's knowledge domains demand — tree planting practice and field verification — at CCTS's minimum, and closed to the activity's own author; the review corpus ccts-ic:TreePlantingMonitoringVerification is delivered on the run's branch as motivated statements, one per question, and the latest judgement per question decides the step.",
+        "@value": "The monitoring verification review that CCTS's monitoring and verification workflow requires of {{subjectTitle}} ({{subject}}), a tree planting activity applying CCTS-M001. One expert seat, closed to the activity's own author, holding one task per reviewed property of ccts-ic:TreePlantingMonitoring — each the review-value action for that property (iibount:taskAction), its subject the owner's latest statement of it and its reputation requirements derived at instantiation from the action's rule (KSR in field verification) and the step's (tree planting practice, which CCTS-M001 demands); the reviewer delivers one iiplat:Review per task, under ccts:hasVerificationReviewOutcome, motivated by a finding, and the step completes when the latest review of every reviewed statement is verified (cctsshp:TreePlantingMonitoringVerification-approved).",
         "@language": "en"
       },
       "iibount:bountyType": {
@@ -48,37 +49,15 @@
           "@id": "ccts-wf:mv-s2-m001/bounty-template/tasks/1",
           "@type": "iibount:BountyTask",
           "dcterms:description": {
-            "@value": "Verify the monitoring report of {{subjectTitle}} ({{subject}}): answer every question of ccts-ic:TreePlantingMonitoringVerification about the information recorded in ccts-ic:TreePlantingMonitoring, as an rdf:Statement whose subject is the activity, whose object is your judgement (true or false) and which carries your motivation (iiplat:motivation) — why a proposed value is or is not acceptable, how a claimed value was or was not verified. Deliver the statements together as one corpus deliverable (iibount:CorpusDeliverable, the statements under dcterms:hasPart) naming this task; a later delivery may carry only the statements you revise.",
+            "@value": "Verify the survival check date of {{subjectTitle}} ({{subject}}): the owner's latest claim of ccts:survivalCheckDate, filled in as this task's subject at instantiation. Deliver one iiplat:Review of that claim under ccts:hasVerificationReviewOutcome — verified, or not — naming this task (iibount:isDeliverableFor) and motivated by your finding (ccts:survivalCheckDate-reviewFinding), a statement about the reviewed claim carried in the same document; the review must conform to its action's output validity test.",
             "@language": "en"
           },
           "iibount:isAssignedToSeat": {
             "@id": "ccts-wf:mv-s2-m001/bounty-template/seats/1"
           },
-          "iibount:requiredDeliverableCorpus": {
-            "@id": "ccts-ic:TreePlantingMonitoringVerification"
+          "iibount:taskAction": {
+            "@id": "ccts-act:reviewValueFor-survivalCheckDate"
           },
-          "iiplat:hasReputationRequirement": [
-            {
-              "@type": "iiplat:ReputationRequirement",
-              "iiplat:reputationDomain": {
-                "@id": "ccts-kd:tree-planting-practice"
-              },
-              "iiplat:minimumReputationScore": {
-                "@value": "10",
-                "@type": "xsd:integer"
-              }
-            },
-            {
-              "@type": "iiplat:ReputationRequirement",
-              "iiplat:reputationDomain": {
-                "@id": "ccts-kd:field-verification"
-              },
-              "iiplat:minimumReputationScore": {
-                "@value": "10",
-                "@type": "xsd:integer"
-              }
-            }
-          ],
           "iibount:hasReward": [
             {
               "@type": "iibount:BountyReward",
@@ -86,7 +65,59 @@
                 "@id": "hgo:HBAR"
               },
               "iibount:rewardAmount": {
-                "@value": "1000000000",
+                "@value": "100000000",
+                "@type": "xsd:integer"
+              }
+            }
+          ]
+        },
+        {
+          "@id": "ccts-wf:mv-s2-m001/bounty-template/tasks/2",
+          "@type": "iibount:BountyTask",
+          "dcterms:description": {
+            "@value": "Verify the trees surviving of {{subjectTitle}} ({{subject}}): the owner's latest claim of ccts:treesSurviving, filled in as this task's subject at instantiation. Deliver one iiplat:Review of that claim under ccts:hasVerificationReviewOutcome — verified, or not — naming this task (iibount:isDeliverableFor) and motivated by your finding (ccts:treesSurviving-reviewFinding), a statement about the reviewed claim carried in the same document; the review must conform to its action's output validity test.",
+            "@language": "en"
+          },
+          "iibount:isAssignedToSeat": {
+            "@id": "ccts-wf:mv-s2-m001/bounty-template/seats/1"
+          },
+          "iibount:taskAction": {
+            "@id": "ccts-act:reviewValueFor-treesSurviving"
+          },
+          "iibount:hasReward": [
+            {
+              "@type": "iibount:BountyReward",
+              "iibount:rewardAsset": {
+                "@id": "hgo:HBAR"
+              },
+              "iibount:rewardAmount": {
+                "@value": "100000000",
+                "@type": "xsd:integer"
+              }
+            }
+          ]
+        },
+        {
+          "@id": "ccts-wf:mv-s2-m001/bounty-template/tasks/3",
+          "@type": "iibount:BountyTask",
+          "dcterms:description": {
+            "@value": "Verify the survival rate of {{subjectTitle}} ({{subject}}): the owner's latest claim of ccts:survivalRate, filled in as this task's subject at instantiation. Deliver one iiplat:Review of that claim under ccts:hasVerificationReviewOutcome — verified, or not — naming this task (iibount:isDeliverableFor) and motivated by your finding (ccts:survivalRate-reviewFinding), a statement about the reviewed claim carried in the same document; the review must conform to its action's output validity test.",
+            "@language": "en"
+          },
+          "iibount:isAssignedToSeat": {
+            "@id": "ccts-wf:mv-s2-m001/bounty-template/seats/1"
+          },
+          "iibount:taskAction": {
+            "@id": "ccts-act:reviewValueFor-survivalRate"
+          },
+          "iibount:hasReward": [
+            {
+              "@type": "iibount:BountyReward",
+              "iibount:rewardAsset": {
+                "@id": "hgo:HBAR"
+              },
+              "iibount:rewardAmount": {
+                "@value": "100000000",
                 "@type": "xsd:integer"
               }
             }
@@ -110,11 +141,11 @@
       "@id": "ccts-wf:mv-s2-m002/bounty-template",
       "@type": "iibount:BountyTemplate",
       "dcterms:title": {
-        "@value": "Verification review (CCTS-M002) of {{subjectTitle}}",
+        "@value": "Monitoring verification review (CCTS-M002) of {{subjectTitle}}",
         "@language": "en"
       },
       "dcterms:description": {
-        "@value": "The verification review that CCTS's monitoring and verification workflow requires of {{subjectTitle}} ({{subject}}), a community clean-up activity applying CCTS-M002. One expert seat, open to any reviewer holding the KSR that CCTS-M002's knowledge domains demand — local area knowledge and field verification — at CCTS's minimum, and closed to the activity's own author; the review corpus ccts-ic:CleanUpMonitoringVerification is delivered on the run's branch as motivated statements, one per question, and the latest judgement per question decides the step.",
+        "@value": "The monitoring verification review that CCTS's monitoring and verification workflow requires of {{subjectTitle}} ({{subject}}), a community clean-up activity applying CCTS-M002. One expert seat, closed to the activity's own author, holding one task per reviewed property of ccts-ic:CleanUpMonitoring — each the review-value action for that property (iibount:taskAction), its subject the owner's latest statement of it and its reputation requirements derived at instantiation from the action's rule (KSR in field verification) and the step's (local area knowledge, which CCTS-M002 demands); the reviewer delivers one iiplat:Review per task, under ccts:hasVerificationReviewOutcome, motivated by a finding, and the step completes when the latest review of every reviewed statement is verified (cctsshp:CleanUpMonitoringVerification-approved).",
         "@language": "en"
       },
       "iibount:bountyType": {
@@ -141,37 +172,15 @@
           "@id": "ccts-wf:mv-s2-m002/bounty-template/tasks/1",
           "@type": "iibount:BountyTask",
           "dcterms:description": {
-            "@value": "Verify the monitoring report of {{subjectTitle}} ({{subject}}): answer every question of ccts-ic:CleanUpMonitoringVerification about the information recorded in ccts-ic:CleanUpMonitoring, as an rdf:Statement whose subject is the activity, whose object is your judgement (true or false) and which carries your motivation (iiplat:motivation) — why a proposed value is or is not acceptable, how a claimed value was or was not verified. Deliver the statements together as one corpus deliverable (iibount:CorpusDeliverable, the statements under dcterms:hasPart) naming this task; a later delivery may carry only the statements you revise.",
+            "@value": "Verify the area cleaned of {{subjectTitle}} ({{subject}}): the owner's latest claim of ccts:areaCleanedSqm, filled in as this task's subject at instantiation. Deliver one iiplat:Review of that claim under ccts:hasVerificationReviewOutcome — verified, or not — naming this task (iibount:isDeliverableFor) and motivated by your finding (ccts:areaCleanedSqm-reviewFinding), a statement about the reviewed claim carried in the same document; the review must conform to its action's output validity test.",
             "@language": "en"
           },
           "iibount:isAssignedToSeat": {
             "@id": "ccts-wf:mv-s2-m002/bounty-template/seats/1"
           },
-          "iibount:requiredDeliverableCorpus": {
-            "@id": "ccts-ic:CleanUpMonitoringVerification"
+          "iibount:taskAction": {
+            "@id": "ccts-act:reviewValueFor-areaCleanedSqm"
           },
-          "iiplat:hasReputationRequirement": [
-            {
-              "@type": "iiplat:ReputationRequirement",
-              "iiplat:reputationDomain": {
-                "@id": "ccts-kd:local-area-knowledge"
-              },
-              "iiplat:minimumReputationScore": {
-                "@value": "10",
-                "@type": "xsd:integer"
-              }
-            },
-            {
-              "@type": "iiplat:ReputationRequirement",
-              "iiplat:reputationDomain": {
-                "@id": "ccts-kd:field-verification"
-              },
-              "iiplat:minimumReputationScore": {
-                "@value": "10",
-                "@type": "xsd:integer"
-              }
-            }
-          ],
           "iibount:hasReward": [
             {
               "@type": "iibount:BountyReward",
@@ -179,7 +188,7 @@
                 "@id": "hgo:HBAR"
               },
               "iibount:rewardAmount": {
-                "@value": "1000000000",
+                "@value": "100000000",
                 "@type": "xsd:integer"
               }
             }

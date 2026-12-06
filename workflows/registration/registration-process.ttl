@@ -1,6 +1,7 @@
 @prefix ccts:    <https://independentimpact.org/standards/ccts/> .
 @prefix ccts-cs: <https://independentimpact.org/standards/ccts/concepts/> .
 @prefix ccts-ic: <https://independentimpact.org/standards/ccts/informationCorpora/> .
+@prefix ccts-kd: <https://independentimpact.org/standards/ccts/knowledgeDomains/> .
 @prefix ccts-wf: <https://independentimpact.org/standards/ccts/workflows/> .
 @prefix cctsshp: <https://independentimpact.org/ns/shapes/standards/ccts/> .
 @prefix aiao:    <https://w3id.org/aiao/> .
@@ -14,7 +15,7 @@ ccts-wf:RegistrationProcess a owl:Ontology ;
     dcterms:title "Community Contribution Test Standard — Registration Workflow"@en ;
     dcterms:description "The registration workflow of CCTS as an iiplat:Workflow (ii-backend TS-0003 \"Workflow Definition\"): an ordered list of iiplat:WorkflowStep nodes, each producing one information corpus, gated by readiness tests and decided by completion tests. One step per activity type to compile the stage's corpus — applicable by the activity's class — and one review step per methodology to review it — applicable by the methodology the activity applies, because which knowledge domains the reviewer must hold reputation in is derived from that methodology and a bounty template is fixed per step. A step that does not apply is neither offered nor required, so each activity sees exactly one compile step and one review step. Sequence is a property of the tests, not of a counter: each step's completion test is the next step's readiness test."@en ;
     dcterms:issued "2026-08-07"^^xsd:date ;
-    dcterms:modified "2026-11-30"^^xsd:date ;
+    dcterms:modified "2026-12-04"^^xsd:date ;
     owl:imports <https://independentimpact.org/standards/ccts/> ;
     owl:imports <https://independentimpact.org/standards/ccts/informationCorpora/> .
 
@@ -45,22 +46,35 @@ ccts-wf:RegistrationProcess a owl:Ontology ;
 # the cctsshp: graph and resolved by IRI when a run evaluates them.
 #
 # Each step produces one information corpus (iiplat:producesCorpus,
-# informationCorpora/information-corpora.ttl). A step that compiles a corpus
-# names the corpus's completeness shape as its completion test; a review step
-# names the corpus's -approved query. The review steps are bounty-anchored
-# (TS-0003 "Bounty-anchored steps"): each carries, under iiplat:bountyTemplate,
-# the template whose task requires the reviewer to deliver the review corpus
-# and to hold the KSR the applied methodology's knowledge domains demand, and
-# whose seat excludes the activity's author. The templates are authored in
-# JSON-LD beside this file, *-bounty-templates.jsonld, under the steps' own
-# IRIs; the payload generator nests each in its step and rebases its IRIs
-# onto the step's platform IRI (TS-0001 "Bounty templates").
+# informationCorpora/information-corpora.ttl), from which the actions it
+# requires are derived (TS-0003 "Information actions"; actions/actions.ttl):
+# for an owner's corpus the provide-value actions of its members, for a
+# review corpus the review-value actions whose review predicate it carries
+# and the finding actions that motivate them. A step that compiles a corpus
+# names the corpus's completeness shape as its completion test; a review
+# step names the corpus's -approved query. The review steps are
+# bounty-anchored (TS-0003 "Bounty-anchored steps"): each carries, under
+# iiplat:bountyTemplate, the template whose tasks are the review-value
+# actions of the corpus, one task per reviewed property (iibount:taskAction;
+# TS-0001 "Bounty templates"), filled at instantiation with the owner's
+# latest statement of that property as the task's subject and with the
+# requirements derived from the action's rule, its motivating action's and
+# the step's own; and whose seat excludes the activity's author. Every
+# review action requires KSR in field verification (reputationRequirements/
+# ksr-rules.ttl); the further domain the applied methodology demands is the
+# review step's own rule, nested under the step as <step>/rules/1
+# (iiplat:hasReputationRule — a step's rule may add to its actions'
+# requirements, never relax them; decided 2026-12-04). The templates are
+# authored in JSON-LD beside this file, *-bounty-templates.jsonld, under the
+# steps' own IRIs; the payload generator nests each in its step and rebases
+# its IRIs, and the step's rule, onto the step's platform IRI.
 #
-# A review step whose latest judgements are not all true stays open: the
-# owner addresses the reviewer's motivations, revises the corpus and
-# publishes a fresh bounty for a re-review, until the review corpus is all
-# green. Nothing is retracted; the -approved query reads the latest statement
-# per question.
+# A review step whose latest reviews are not all accepted stays open: the
+# owner addresses the reviewer's findings, revises the corpus and publishes
+# a fresh bounty for a re-review, until the review corpus is all green.
+# Nothing is retracted; a review is pinned to the statement it reviews, so
+# only what the owner restated is re-reviewed, and the -approved query reads
+# the latest review of the latest statement of every reviewed property.
 # ---------------------------------------------------------------------------
 
 # The standard prescribes the workflow — the standard's own edge.
@@ -68,9 +82,9 @@ ccts-wf:RegistrationProcess a owl:Ontology ;
 
 ccts-wf:registration a iiplat:Workflow ;
     dcterms:title "CCTS Registration Workflow"@en ;
-    dcterms:description "From contribution design to registered activity: the owner answers the design questions of the activity's type — the common contribution design (title, activity type, cascaded indicator and methodology choices, the site identified by its geotagged photograph) and the type's planting or clean-up plan — as plain statements, which the projector unwraps onto the activity and its site; a KSR-qualified validator, qualified in the applied methodology's knowledge domains, answers the design validation questions as motivated statements. The validation step completes when the latest judgement on every validation question is true; that completes the run, the design is merged to main as the activity's registered design, and the registration certificate is issued. A false judgement sends the owner back to the design and to a fresh review bounty."@en ;
+    dcterms:description "From contribution design to registered activity: the owner answers the design questions of the activity's type — the common contribution design (title, activity type, cascaded indicator and methodology choices, the site identified by its geotagged photograph) and the type's planting or clean-up plan — as plain statements, which the projector unwraps onto the activity and its site; a KSR-qualified validator, qualified in field verification and in the knowledge domain the applied methodology demands, reviews each design statement — one iiplat:Review under ccts:hasValidationReviewOutcome, motivated by a finding. The validation step completes when the latest review of every design statement is valid; that completes the run, the design is merged to main as the activity's registered design, and the registration certificate is issued. An invalid outcome sends the owner back to the design and to a fresh review bounty, for the statements that changed."@en ;
     iiplat:workflowTarget <https://independentimpact.org/standards/ccts/> ;
-    iiplat:subjectClass aiao:Activity ;
+    iiplat:forSubjectClass aiao:Activity ;
     iiplat:applicabilityTest cctsshp:check-governed-by-ccts ;
     iiplat:hasWorkflowStep ( ccts-wf:reg-s1-tree ccts-wf:reg-s2-m001 ccts-wf:reg-s1-cleanup ccts-wf:reg-s2-m002 ) ;
     iiplat:issuesCredentialType ccts-cs:registration-certificate .
@@ -84,12 +98,20 @@ ccts-wf:reg-s1-tree a iiplat:WorkflowStep ;
 
 ccts-wf:reg-s2-m001 a iiplat:WorkflowStep ;
     dcterms:title "Validation review (CCTS-M001)"@en ;
-    dcterms:description "Bounty-anchored. Applies only to an activity applying CCTS-M001; ready once ccts-ic:TreePlantingDesign is complete. Its bounty template's task requires the reviewer to deliver ccts-ic:TreePlantingDesignValidation — one motivated judgement per question — and to hold the KSR that CCTS-M001's knowledge domains demand (tree planting practice and field verification); its seat excludes the activity's author. Complete when the latest judgement on every question is true (cctsshp:TreePlantingDesignValidation-approved)."@en ;
+    dcterms:description "Bounty-anchored. Applies only to an activity applying CCTS-M001; ready once ccts-ic:TreePlantingDesign is complete. Its bounty template holds one task per reviewed property of the design — the review-value action for it — so the reviewer delivers one iiplat:Review under ccts:hasValidationReviewOutcome per design statement, each motivated by a finding, into ccts-ic:TreePlantingDesignValidation; every review action requires KSR in field verification, and this step adds the tree planting practice CCTS-M001 demands; its seat excludes the activity's author. Complete when the latest review of every reviewed statement is valid (cctsshp:TreePlantingDesignValidation-approved)."@en ;
     iiplat:applicabilityTest cctsshp:check-applies-m001 ;
     iiplat:readinessTest cctsshp:TreePlantingDesign-complete ;
     iiplat:producesCorpus ccts-ic:TreePlantingDesignValidation ;
     iiplat:completionTest cctsshp:TreePlantingDesignValidation-approved ;
+    iiplat:hasReputationRule <https://independentimpact.org/standards/ccts/workflows/reg-s2-m001/rules/1> ;
     iiplat:bountyTemplate <https://independentimpact.org/standards/ccts/workflows/reg-s2-m001/bounty-template> .
+
+# The step's own requirement: the knowledge domain CCTS-M001 demands of its
+# reviewers besides field verification, added to the review actions'.
+<https://independentimpact.org/standards/ccts/workflows/reg-s2-m001/rules/1> a iiplat:ReputationRule , iiplat:ReputationRequirement ;
+    rdfs:label "CCTS-M001's reviewers hold KSR in tree planting practice"@en ;
+    iiplat:reputationDomain ccts-kd:tree-planting-practice ;
+    iiplat:minimumReputationScore 10 .
 
 ccts-wf:reg-s1-cleanup a iiplat:WorkflowStep ;
     dcterms:title "Compile community clean-up design"@en ;
@@ -100,9 +122,17 @@ ccts-wf:reg-s1-cleanup a iiplat:WorkflowStep ;
 
 ccts-wf:reg-s2-m002 a iiplat:WorkflowStep ;
     dcterms:title "Validation review (CCTS-M002)"@en ;
-    dcterms:description "Bounty-anchored. Applies only to an activity applying CCTS-M002; ready once ccts-ic:CleanUpDesign is complete. Its bounty template's task requires the reviewer to deliver ccts-ic:CleanUpDesignValidation — one motivated judgement per question — and to hold the KSR that CCTS-M002's knowledge domains demand (local area knowledge and field verification); its seat excludes the activity's author. Complete when the latest judgement on every question is true (cctsshp:CleanUpDesignValidation-approved)."@en ;
+    dcterms:description "Bounty-anchored. Applies only to an activity applying CCTS-M002; ready once ccts-ic:CleanUpDesign is complete. Its bounty template holds one task per reviewed property of the design — the review-value action for it — so the reviewer delivers one iiplat:Review under ccts:hasValidationReviewOutcome per design statement, each motivated by a finding, into ccts-ic:CleanUpDesignValidation; every review action requires KSR in field verification, and this step adds the local area knowledge CCTS-M002 demands; its seat excludes the activity's author. Complete when the latest review of every reviewed statement is valid (cctsshp:CleanUpDesignValidation-approved)."@en ;
     iiplat:applicabilityTest cctsshp:check-applies-m002 ;
     iiplat:readinessTest cctsshp:CleanUpDesign-complete ;
     iiplat:producesCorpus ccts-ic:CleanUpDesignValidation ;
     iiplat:completionTest cctsshp:CleanUpDesignValidation-approved ;
+    iiplat:hasReputationRule <https://independentimpact.org/standards/ccts/workflows/reg-s2-m002/rules/1> ;
     iiplat:bountyTemplate <https://independentimpact.org/standards/ccts/workflows/reg-s2-m002/bounty-template> .
+
+# The step's own requirement: the knowledge domain CCTS-M002 demands of its
+# reviewers besides field verification, added to the review actions'.
+<https://independentimpact.org/standards/ccts/workflows/reg-s2-m002/rules/1> a iiplat:ReputationRule , iiplat:ReputationRequirement ;
+    rdfs:label "CCTS-M002's reviewers hold KSR in local area knowledge"@en ;
+    iiplat:reputationDomain ccts-kd:local-area-knowledge ;
+    iiplat:minimumReputationScore 10 .

@@ -69,7 +69,7 @@ def process_graphs():
     return combined
 
 
-def tests_graph():
+def bundle_graph():
     graph = Graph()
     for path in TESTS_BUNDLE:
         graph.parse(path, format="turtle")
@@ -93,7 +93,7 @@ def applicability_tests_named(graph):
     return set(graph.objects(None, IIPLAT.applicabilityTest))
 
 
-def tests_named(graph):
+def named_tests(graph):
     return workflow_tests_named(graph) | applicability_tests_named(graph)
 
 
@@ -107,7 +107,7 @@ class WorkflowDefinitionTest(unittest.TestCase):
             with self.subTest(workflow=str(workflow)):
                 for predicate in (
                     IIPLAT.workflowTarget,
-                    IIPLAT.subjectClass,
+                    IIPLAT.forSubjectClass,
                     IIPLAT.issuesCredentialType,
                 ):
                     self.assertEqual(
@@ -178,11 +178,11 @@ class WorkflowDefinitionTest(unittest.TestCase):
 
     def test_every_named_test_is_defined_in_the_bundle_as_one_kind_in_the_namespace(self):
         graph = process_graphs()
-        bundle = tests_graph()
+        bundle = bundle_graph()
         shapes = set(bundle.subjects(RDF.type, SH.NodeShape))
         queries = set(bundle.subjects(RDF.type, IIPLAT.SparqlAskQuery))
         self.assertTrue(queries, "the bundle defines no SPARQL ASK query")
-        named = tests_named(graph)
+        named = named_tests(graph)
         for test in named:
             with self.subTest(test=str(test)):
                 self.assertTrue(TEST_IRI_PATTERN.match(
@@ -224,7 +224,7 @@ class WorkflowDefinitionTest(unittest.TestCase):
     def test_sparql_tests_carry_a_comment(self):
         """iishape:SparqlAskQuery: a query's rdfs:comment is its one message,
         reported to the user when it fails."""
-        bundle = tests_graph()
+        bundle = bundle_graph()
         for query in bundle.subjects(RDF.type, IIPLAT.SparqlAskQuery):
             with self.subTest(test=str(query)):
                 self.assertNotIn((query, RDF.type, SH.NodeShape),
@@ -239,8 +239,8 @@ class WorkflowDefinitionTest(unittest.TestCase):
         """A shape named as a test is applied to one subject by the workflow
         machinery and declares no target (the Workflow Handler refuses one
         that does, test_invalid)."""
-        bundle = tests_graph()
-        for test in tests_named(process_graphs()):
+        bundle = bundle_graph()
+        for test in named_tests(process_graphs()):
             if (test, RDF.type, SH.NodeShape) not in bundle:
                 continue
             with self.subTest(test=str(test)):
@@ -251,7 +251,7 @@ class WorkflowDefinitionTest(unittest.TestCase):
                     )
 
     def test_sparql_tests_are_ask_queries_over_this(self):
-        bundle = tests_graph()
+        bundle = bundle_graph()
         for query in bundle.subjects(RDF.type, IIPLAT.SparqlAskQuery):
             with self.subTest(test=str(query)):
                 texts = list(bundle.objects(query, IIPLAT.askQuery))
@@ -267,7 +267,7 @@ class WorkflowDefinitionTest(unittest.TestCase):
 
     def test_each_workflow_exercises_both_kinds(self):
         graph = process_graphs()
-        bundle = tests_graph()
+        bundle = bundle_graph()
         shapes = set(bundle.subjects(RDF.type, SH.NodeShape))
         queries = set(bundle.subjects(RDF.type, IIPLAT.SparqlAskQuery))
         for workflow in graph.subjects(RDF.type, IIPLAT.Workflow):
@@ -282,7 +282,7 @@ class WorkflowDefinitionTest(unittest.TestCase):
                                 f"{workflow} exercises no SPARQL test")
 
     def test_shapes_reached_by_sh_node_exist_in_corpus(self):
-        bundle = tests_graph()
+        bundle = bundle_graph()
         corpus = corpus_graph()
         node_shapes = set(corpus.subjects(RDF.type, SH.NodeShape))
         for shape in bundle.objects(None, SH.node):
@@ -297,7 +297,7 @@ class WorkflowDefinitionTest(unittest.TestCase):
         predecessor never retracted (TS-0030 "Open Items")."""
         from rdflib import BNode
 
-        bundle = tests_graph()
+        bundle = bundle_graph()
         anonymous = {s for s, _, _ in bundle if isinstance(s, BNode)} | {
             o for _, _, o in bundle if isinstance(o, BNode)
         }
