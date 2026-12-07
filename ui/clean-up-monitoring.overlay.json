@@ -1,48 +1,35 @@
 {
-  "https://independentimpact.org/standards/ccts/shape2form/CleanUpMonitoringUiShape|https://independentimpact.org/standards/ccts/bagsCollected": {
-    "label": "Bags collected",
+  "https://independentimpact.org/standards/ccts/shape2form/CleanUpMonitoring-areaCleanedSqm-claim-form|https://w3id.org/claimont/hasObject": {
+    "label": "Area cleaned",
+    "help": "What area did the activity clean, in square metres? Provide evidence to support your claim. At most the waste area identified on the site. Evidence: a geotagged photograph of the cleaned area.",
     "order": 1
   },
-  "https://independentimpact.org/standards/ccts/shape2form/CleanUpMonitoringUiShape|https://independentimpact.org/standards/ccts/collectionPhotoCid": {
-    "widget": "https://shape2form.dev/vocab/ui#imageCapture",
-    "label": "Collection photo",
-    "help": "Take or choose a photograph of the collected bags.",
-    "order": 2
-  },
-  "https://independentimpact.org/standards/ccts/shape2form/CleanUpMonitoringUiShape|https://independentimpact.org/standards/ccts/disposalRoute": {
-    "label": "Disposal route",
-    "help": "Recycling or landfill; the matching facility receipt is required either way.",
-    "order": 3,
-    "widget": "https://shape2form.dev/vocab/ui#radio"
-  },
-  "https://independentimpact.org/standards/ccts/shape2form/CleanUpMonitoringUiShape|https://independentimpact.org/standards/ccts/disposalReceiptCid": {
-    "widget": "https://shape2form.dev/vocab/ui#imageCapture",
-    "label": "Disposal receipt",
-    "help": "Take or choose a photograph of the recycling or landfill receipt.",
-    "order": 4
-  },
-  "https://independentimpact.org/standards/ccts/shape2form/CleanUpMonitoringUiShape|https://independentimpact.org/standards/ccts/areaCleanedSqm": {
-    "label": "Area cleaned (m²)",
-    "help": "Cannot exceed the identified waste area from the project design.",
-    "order": 5
-  },
-  "https://independentimpact.org/standards/ccts/shape2form/CleanUpMonitoringUiShape|https://independentimpact.org/standards/ccts/site": {
-    "label": "Monitored site evidence",
-    "order": 6,
+  "https://independentimpact.org/standards/ccts/shape2form/CleanUpMonitoring-areaCleanedSqm-claim-form|https://w3id.org/claimont/isSupportedBy": {
+    "label": "Evidence",
+    "help": "A geotagged photograph as evidence: a ccts:Evidence of kind ccts-cs:geotagged-photograph with a content ID and the geotag's coordinates.",
+    "order": 2,
     "widget": "https://shape2form.dev/vocab/ui#subform"
   },
-  "https://independentimpact.org/standards/ccts/shape2form/MonitoredCleanUpSiteUiShape|https://independentimpact.org/standards/ccts/sitePhotoCid": {
-    "widget": "https://shape2form.dev/vocab/ui#imageCapture",
-    "label": "After-clean-up photo",
-    "help": "Take or choose a geotagged photograph of the site after the clean-up.",
-    "order": 1
+  "https://independentimpact.org/standards/ccts/shape2form/CleanUpMonitoring-photographic-evidence-form|https://independentimpact.org/standards/ccts/evidenceKind": {
+    "label": "Evidence kind",
+    "help": "What the evidence artefact is, from the CCTS evidence kind scheme (geotagged photograph, disposal receipt). Fixed by the standard for this claim: Geotagged photograph.",
+    "order": 1,
+    "widget": "https://shape2form.dev/vocab/ui#radio"
   },
-  "https://independentimpact.org/standards/ccts/shape2form/MonitoredCleanUpSiteUiShape|https://independentimpact.org/standards/ccts/photoLatitude": {
+  "https://independentimpact.org/standards/ccts/shape2form/CleanUpMonitoring-photographic-evidence-form|https://independentimpact.org/standards/ccts/evidenceContentCid": {
+    "label": "Evidence content ID",
+    "help": "Content address (CID) of the evidence artefact.",
+    "order": 2,
+    "widget": "https://shape2form.dev/vocab/ui#imageCapture"
+  },
+  "https://independentimpact.org/standards/ccts/shape2form/CleanUpMonitoring-photographic-evidence-form|https://independentimpact.org/standards/ccts/photoLatitude": {
     "label": "Photo latitude",
-    "order": 2
-  },
-  "https://independentimpact.org/standards/ccts/shape2form/MonitoredCleanUpSiteUiShape|https://independentimpact.org/standards/ccts/photoLongitude": {
-    "label": "Photo longitude",
+    "help": "Latitude in decimal degrees (WGS84) recorded in the geotag of a photograph.",
     "order": 3
+  },
+  "https://independentimpact.org/standards/ccts/shape2form/CleanUpMonitoring-photographic-evidence-form|https://independentimpact.org/standards/ccts/photoLongitude": {
+    "label": "Photo longitude",
+    "help": "Longitude in decimal degrees (WGS84) recorded in the geotag of a photograph.",
+    "order": 4
   }
 }

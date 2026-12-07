@@ -15,9 +15,11 @@
 # --fluree-endpoint / FLUREE_URL per serve-options' precedence. See
 # serve-options-demo.md.
 #
-# The $activityType and $indicator placeholders are the cascade: the form
-# binds them to sibling fields (see contribution-design.overlay.json), and
-# serve-options refuses searches that do not fill them.
+# The $activityType and $indicator placeholders are the cascade: each
+# ui:constraint names the sibling field of the design form that fills its
+# placeholder, which tooling/generate_ui.py copies into the design forms'
+# overlays (ui:optionSource constraints), and serve-options refuses searches
+# that do not fill them.
 
 @prefix ccts:    <https://independentimpact.org/standards/ccts/> .
 @prefix iiplat:  <https://independentimpact.org/ns/vocab/> .
@@ -38,6 +40,7 @@ ccts-sr:RegistersShape-targetsIndicator a sh:PropertyShape ;
     ui:sourceType "fluree" ;
     ui:valuePath "@id" ;
     ui:labelPath "skos:prefLabel" ;
+    ui:constraint [ ui:parameter "activityType" ; ui:boundTo ccts:activityType ] ;
     ui:query "{ \"from\": \"$FLUREE_LEDGER\", \"@context\": {\"skos\": \"http://www.w3.org/2004/02/skos/core#\", \"ccts\": \"https://independentimpact.org/standards/ccts/\"}, \"where\": {\"@id\": \"?i\", \"skos:inScheme\": {\"@id\": \"https://independentimpact.org/standards/ccts/concepts/Indicators\"}, \"ccts:forActivityType\": {\"@id\": \"$activityType\"}}, \"select\": {\"?i\": [\"@id\", \"skos:prefLabel\"]} }" ;
   ] .
 
@@ -48,5 +51,6 @@ ccts-sr:RegistersShape-appliesMethodology a sh:PropertyShape ;
     ui:sourceType "fluree" ;
     ui:valuePath "@id" ;
     ui:labelPath "skos:prefLabel" ;
+    ui:constraint [ ui:parameter "indicator" ; ui:boundTo ccts:targetsIndicator ] ;
     ui:query "{ \"from\": \"$FLUREE_LEDGER\", \"@context\": {\"skos\": \"http://www.w3.org/2004/02/skos/core#\", \"meth\": \"http://independentimpact.org/methodology/\"}, \"where\": {\"@id\": \"?m\", \"skos:inScheme\": {\"@id\": \"https://independentimpact.org/standards/ccts/concepts/Methodologies\"}, \"meth:forIndicator\": {\"@id\": \"$indicator\"}}, \"select\": {\"?m\": [\"@id\", \"skos:prefLabel\"]} }" ;
   ] .

@@ -1,35 +1,57 @@
 {
-  "https://independentimpact.org/standards/ccts/shape2form/TreePlantingMonitoringUiShape|https://independentimpact.org/standards/ccts/survivalCheckDate": {
+  "https://independentimpact.org/standards/ccts/shape2form/TreePlantingMonitoring-survivalCheckDate-claim-form|https://w3id.org/claimont/hasObject": {
     "label": "Survival check date",
-    "help": "Must be at least twelve months after the planting date.",
+    "help": "On what date were the surviving trees counted? Provide evidence to support your claim. At least twelve months after the planting date. Evidence: a geotagged photograph taken on the day of the count.",
     "order": 1
   },
-  "https://independentimpact.org/standards/ccts/shape2form/TreePlantingMonitoringUiShape|https://independentimpact.org/standards/ccts/treesSurviving": {
-    "label": "Trees surviving",
-    "order": 2
-  },
-  "https://independentimpact.org/standards/ccts/shape2form/TreePlantingMonitoringUiShape|https://independentimpact.org/standards/ccts/survivalRate": {
-    "label": "Survival rate (0–1)",
-    "help": "Surviving trees divided by planted trees.",
-    "order": 3
-  },
-  "https://independentimpact.org/standards/ccts/shape2form/TreePlantingMonitoringUiShape|https://independentimpact.org/standards/ccts/site": {
-    "label": "Monitored site evidence",
-    "order": 4,
+  "https://independentimpact.org/standards/ccts/shape2form/TreePlantingMonitoring-survivalCheckDate-claim-form|https://w3id.org/claimont/isSupportedBy": {
+    "label": "Evidence",
+    "help": "A geotagged photograph as evidence: a ccts:Evidence of kind ccts-cs:geotagged-photograph with a content ID and the geotag's coordinates.",
+    "order": 2,
     "widget": "https://shape2form.dev/vocab/ui#subform"
   },
-  "https://independentimpact.org/standards/ccts/shape2form/MonitoredPlantingSiteUiShape|https://independentimpact.org/standards/ccts/sitePhotoCid": {
-    "widget": "https://shape2form.dev/vocab/ui#imageCapture",
-    "label": "Survival check photo",
-    "help": "Take or choose a geotagged photograph at the survival check.",
+  "https://independentimpact.org/standards/ccts/shape2form/TreePlantingMonitoring-treesSurviving-claim-form|https://w3id.org/claimont/hasObject": {
+    "label": "Trees surviving",
+    "help": "How many of the planted trees were found alive at the survival check? Provide evidence to support your claim. At most the number of trees planted. Evidence: geotagged photographs from which the surviving trees can be counted.",
     "order": 1
   },
-  "https://independentimpact.org/standards/ccts/shape2form/MonitoredPlantingSiteUiShape|https://independentimpact.org/standards/ccts/photoLatitude": {
-    "label": "Photo latitude",
-    "order": 2
+  "https://independentimpact.org/standards/ccts/shape2form/TreePlantingMonitoring-treesSurviving-claim-form|https://w3id.org/claimont/isSupportedBy": {
+    "label": "Evidence",
+    "help": "A geotagged photograph as evidence: a ccts:Evidence of kind ccts-cs:geotagged-photograph with a content ID and the geotag's coordinates.",
+    "order": 2,
+    "widget": "https://shape2form.dev/vocab/ui#subform"
   },
-  "https://independentimpact.org/standards/ccts/shape2form/MonitoredPlantingSiteUiShape|https://independentimpact.org/standards/ccts/photoLongitude": {
-    "label": "Photo longitude",
+  "https://independentimpact.org/standards/ccts/shape2form/TreePlantingMonitoring-survivalRate-claim-form|https://w3id.org/claimont/hasObject": {
+    "label": "Survival rate",
+    "help": "What is the survival rate: the number of trees surviving divided by the number planted? Provide evidence to support your claim. A fraction between 0 and 1. The evidence is that of the two counts it is derived from.",
+    "order": 1
+  },
+  "https://independentimpact.org/standards/ccts/shape2form/TreePlantingMonitoring-survivalRate-claim-form|https://w3id.org/claimont/isSupportedBy": {
+    "label": "Evidence",
+    "help": "A geotagged photograph as evidence: a ccts:Evidence of kind ccts-cs:geotagged-photograph with a content ID and the geotag's coordinates.",
+    "order": 2,
+    "widget": "https://shape2form.dev/vocab/ui#subform"
+  },
+  "https://independentimpact.org/standards/ccts/shape2form/TreePlantingMonitoring-photographic-evidence-form|https://independentimpact.org/standards/ccts/evidenceKind": {
+    "label": "Evidence kind",
+    "help": "What the evidence artefact is, from the CCTS evidence kind scheme (geotagged photograph, disposal receipt). Fixed by the standard for this claim: Geotagged photograph.",
+    "order": 1,
+    "widget": "https://shape2form.dev/vocab/ui#radio"
+  },
+  "https://independentimpact.org/standards/ccts/shape2form/TreePlantingMonitoring-photographic-evidence-form|https://independentimpact.org/standards/ccts/evidenceContentCid": {
+    "label": "Evidence content ID",
+    "help": "Content address (CID) of the evidence artefact.",
+    "order": 2,
+    "widget": "https://shape2form.dev/vocab/ui#imageCapture"
+  },
+  "https://independentimpact.org/standards/ccts/shape2form/TreePlantingMonitoring-photographic-evidence-form|https://independentimpact.org/standards/ccts/photoLatitude": {
+    "label": "Photo latitude",
+    "help": "Latitude in decimal degrees (WGS84) recorded in the geotag of a photograph.",
     "order": 3
+  },
+  "https://independentimpact.org/standards/ccts/shape2form/TreePlantingMonitoring-photographic-evidence-form|https://independentimpact.org/standards/ccts/photoLongitude": {
+    "label": "Photo longitude",
+    "help": "Longitude in decimal degrees (WGS84) recorded in the geotag of a photograph.",
+    "order": 4
   }
 }

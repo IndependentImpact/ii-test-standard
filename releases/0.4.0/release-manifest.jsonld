@@ -29,8 +29,8 @@
       "dcterms:title": "Community Contribution Test Standard — semantic release 0.4.0",
       "dcterms:hasVersion": "0.4.0",
       "dcterms:issued": "2026-08-07",
-      "dcterms:modified": "2026-12-04",
-      "dcterms:description": "Fourth release — the information-action remodel of review (ii-backend TS-0003 \"Information actions\"; decided 2026-12-01/04): a review is an iiplat:Review, a reified triple whose subject is the owner's statement or claim reviewed, whose predicate is one of CCTS's two review predicates (ccts:hasValidationReviewOutcome, ccts:hasVerificationReviewOutcome) and whose object is an outcome of the predicate's scheme, motivated by the reviewer's finding — a free-text statement about the reviewed statement under the review question's property (<core>-reviewFinding, replacing the boolean <core>-acceptable / <core>-verified judgements about the activity). The standard now declares its information actions (actions/actions.ttl): an iiplat:ProvideValue per corpus member and an iiplat:ReviewValue per reviewed property, the explicit link from a core property to its review, carrying the reputation requirements (every review action requires KSR in field verification; each review step adds the knowledge domain its methodology demands). The review corpora list the findings and the review predicate as members and return the latest review of every latest statement with its finding; the generated shapes add a review shape per reviewed property (the review-value action's output validity test) and derive the review steps' completion tests from the actions; the bounty templates hold one task per review-value action (iibount:taskAction), with no authored deliverable type, subject or requirements — the instantiation fills them. Retired: the six submit-* actions of the KSR ruleset and their per-domain requirements (the events and adjustment rules remain later-phase design); iiplat:subjectClass is iiplat:forSubjectClass. The shape2form UI bundles remain stale against the remodelled ontology.",
+      "dcterms:modified": "2026-12-07",
+      "dcterms:description": "Fourth release — the information-action remodel of review (ii-backend TS-0003 \"Information actions\"; decided 2026-12-01/04): a review is an iiplat:Review, a reified triple whose subject is the owner's statement or claim reviewed, whose predicate is one of CCTS's two review predicates (ccts:hasValidationReviewOutcome, ccts:hasVerificationReviewOutcome) and whose object is an outcome of the predicate's scheme, motivated by the reviewer's finding — a free-text statement about the reviewed statement under the review question's property (<core>-reviewFinding, replacing the boolean <core>-acceptable / <core>-verified judgements about the activity). The standard now declares its information actions (actions/actions.ttl): an iiplat:ProvideValue per corpus member and an iiplat:ReviewValue per reviewed property, the explicit link from a core property to its review, carrying the reputation requirements (every review action requires KSR in field verification; each review step adds the knowledge domain its methodology demands). The review corpora list the findings and the review predicate as members and return the latest review of every latest statement with its finding; the generated shapes add a review shape per reviewed property (the review-value action's output validity test) and derive the review steps' completion tests from the actions; the bounty templates hold one task per review-value action (iibount:taskAction), with no authored deliverable type, subject or requirements — the instantiation fills them. Retired: the six submit-* actions of the KSR ruleset and their per-domain requirements (the events and adjustment rules remain later-phase design); iiplat:subjectClass is iiplat:forSubjectClass. The shape2form UI projection is re-derived from the remodelled standard (2026-12-07): tooling/generate_ui.py generates one bundle per information corpus — a design form on the activity, a form per claim, a form per review — and one workflow YAML per process graph, from the corpora, the instruments, the actions and the value shapes.",
       "ccts:hasArtifact": [
         "ccts:release-0.4.0-catalog",
         "ccts:release-0.4.0-ontology",
@@ -47,16 +47,6 @@
         "ccts:release-0.4.0-corpus-constraints",
         "ccts:release-0.4.0-corpus-shapes",
         "ccts:release-0.4.0-workflow-tests",
-        "ccts:release-0.4.0-contribution-design-ui-shapes",
-        "ccts:release-0.4.0-contribution-design-annotations",
-        "ccts:release-0.4.0-tree-planting-detail-ui-shapes",
-        "ccts:release-0.4.0-tree-planting-detail-annotations",
-        "ccts:release-0.4.0-clean-up-detail-ui-shapes",
-        "ccts:release-0.4.0-clean-up-detail-annotations",
-        "ccts:release-0.4.0-tree-planting-monitoring-ui-shapes",
-        "ccts:release-0.4.0-tree-planting-monitoring-annotations",
-        "ccts:release-0.4.0-clean-up-monitoring-ui-shapes",
-        "ccts:release-0.4.0-clean-up-monitoring-annotations",
         "ccts:release-0.4.0-registration-process",
         "ccts:release-0.4.0-monitoring-verification-process",
         "ccts:release-0.4.0-implementation-process",
@@ -65,14 +55,46 @@
         "ccts:release-0.4.0-monitoring-verification-bounty-templates",
         "ccts:release-0.4.0-option-sources",
         "ccts:release-0.4.0-question-register",
+        "ccts:release-0.4.0-tree-planting-design-ui-shapes",
+        "ccts:release-0.4.0-tree-planting-design-annotations",
+        "ccts:release-0.4.0-tree-planting-design-validation-ui-shapes",
+        "ccts:release-0.4.0-tree-planting-design-validation-annotations",
+        "ccts:release-0.4.0-tree-planting-implementation-ui-shapes",
+        "ccts:release-0.4.0-tree-planting-implementation-annotations",
+        "ccts:release-0.4.0-tree-planting-implementation-verification-ui-shapes",
+        "ccts:release-0.4.0-tree-planting-implementation-verification-annotations",
+        "ccts:release-0.4.0-tree-planting-monitoring-ui-shapes",
+        "ccts:release-0.4.0-tree-planting-monitoring-annotations",
+        "ccts:release-0.4.0-tree-planting-monitoring-verification-ui-shapes",
+        "ccts:release-0.4.0-tree-planting-monitoring-verification-annotations",
+        "ccts:release-0.4.0-clean-up-design-ui-shapes",
+        "ccts:release-0.4.0-clean-up-design-annotations",
+        "ccts:release-0.4.0-clean-up-design-validation-ui-shapes",
+        "ccts:release-0.4.0-clean-up-design-validation-annotations",
+        "ccts:release-0.4.0-clean-up-implementation-ui-shapes",
+        "ccts:release-0.4.0-clean-up-implementation-annotations",
+        "ccts:release-0.4.0-clean-up-implementation-verification-ui-shapes",
+        "ccts:release-0.4.0-clean-up-implementation-verification-annotations",
+        "ccts:release-0.4.0-clean-up-monitoring-ui-shapes",
+        "ccts:release-0.4.0-clean-up-monitoring-annotations",
+        "ccts:release-0.4.0-clean-up-monitoring-verification-ui-shapes",
+        "ccts:release-0.4.0-clean-up-monitoring-verification-annotations",
         "ccts:release-0.4.0-official-iris",
-        "ccts:release-0.4.0-clean-up-detail-overlay",
-        "ccts:release-0.4.0-clean-up-monitoring-overlay",
-        "ccts:release-0.4.0-contribution-design-overlay",
-        "ccts:release-0.4.0-tree-planting-detail-overlay",
+        "ccts:release-0.4.0-tree-planting-design-overlay",
+        "ccts:release-0.4.0-tree-planting-design-validation-overlay",
+        "ccts:release-0.4.0-tree-planting-implementation-overlay",
+        "ccts:release-0.4.0-tree-planting-implementation-verification-overlay",
         "ccts:release-0.4.0-tree-planting-monitoring-overlay",
-        "ccts:release-0.4.0-monitoring-verification-workflow",
-        "ccts:release-0.4.0-registration-workflow"
+        "ccts:release-0.4.0-tree-planting-monitoring-verification-overlay",
+        "ccts:release-0.4.0-clean-up-design-overlay",
+        "ccts:release-0.4.0-clean-up-design-validation-overlay",
+        "ccts:release-0.4.0-clean-up-implementation-overlay",
+        "ccts:release-0.4.0-clean-up-implementation-verification-overlay",
+        "ccts:release-0.4.0-clean-up-monitoring-overlay",
+        "ccts:release-0.4.0-clean-up-monitoring-verification-overlay",
+        "ccts:release-0.4.0-registration-workflow",
+        "ccts:release-0.4.0-implementation-workflow",
+        "ccts:release-0.4.0-monitoring-verification-workflow"
       ]
     },
     {
@@ -211,96 +233,6 @@
       "ccts:dependencyOrder": 94
     },
     {
-      "@id": "ccts:release-0.4.0-contribution-design-ui-shapes",
-      "@type": "ccts:ReleaseArtifact",
-      "ccts:relativePath": "ui/contribution-design-ui-shapes.ttl",
-      "ccts:artifactRole": "ui-adapter-shapes",
-      "ccts:parseFormat": "text/turtle",
-      "ccts:sourceStatus": "authored",
-      "ccts:dependencyOrder": 100
-    },
-    {
-      "@id": "ccts:release-0.4.0-contribution-design-annotations",
-      "@type": "ccts:ReleaseArtifact",
-      "ccts:relativePath": "ui/contribution-design-annotations.ttl",
-      "ccts:artifactRole": "ui-annotations",
-      "ccts:parseFormat": "text/turtle",
-      "ccts:sourceStatus": "generated",
-      "ccts:dependencyOrder": 101
-    },
-    {
-      "@id": "ccts:release-0.4.0-tree-planting-detail-ui-shapes",
-      "@type": "ccts:ReleaseArtifact",
-      "ccts:relativePath": "ui/tree-planting-detail-ui-shapes.ttl",
-      "ccts:artifactRole": "ui-adapter-shapes",
-      "ccts:parseFormat": "text/turtle",
-      "ccts:sourceStatus": "authored",
-      "ccts:dependencyOrder": 102
-    },
-    {
-      "@id": "ccts:release-0.4.0-tree-planting-detail-annotations",
-      "@type": "ccts:ReleaseArtifact",
-      "ccts:relativePath": "ui/tree-planting-detail-annotations.ttl",
-      "ccts:artifactRole": "ui-annotations",
-      "ccts:parseFormat": "text/turtle",
-      "ccts:sourceStatus": "generated",
-      "ccts:dependencyOrder": 103
-    },
-    {
-      "@id": "ccts:release-0.4.0-clean-up-detail-ui-shapes",
-      "@type": "ccts:ReleaseArtifact",
-      "ccts:relativePath": "ui/clean-up-detail-ui-shapes.ttl",
-      "ccts:artifactRole": "ui-adapter-shapes",
-      "ccts:parseFormat": "text/turtle",
-      "ccts:sourceStatus": "authored",
-      "ccts:dependencyOrder": 104
-    },
-    {
-      "@id": "ccts:release-0.4.0-clean-up-detail-annotations",
-      "@type": "ccts:ReleaseArtifact",
-      "ccts:relativePath": "ui/clean-up-detail-annotations.ttl",
-      "ccts:artifactRole": "ui-annotations",
-      "ccts:parseFormat": "text/turtle",
-      "ccts:sourceStatus": "generated",
-      "ccts:dependencyOrder": 105
-    },
-    {
-      "@id": "ccts:release-0.4.0-tree-planting-monitoring-ui-shapes",
-      "@type": "ccts:ReleaseArtifact",
-      "ccts:relativePath": "ui/tree-planting-monitoring-ui-shapes.ttl",
-      "ccts:artifactRole": "ui-adapter-shapes",
-      "ccts:parseFormat": "text/turtle",
-      "ccts:sourceStatus": "authored",
-      "ccts:dependencyOrder": 106
-    },
-    {
-      "@id": "ccts:release-0.4.0-tree-planting-monitoring-annotations",
-      "@type": "ccts:ReleaseArtifact",
-      "ccts:relativePath": "ui/tree-planting-monitoring-annotations.ttl",
-      "ccts:artifactRole": "ui-annotations",
-      "ccts:parseFormat": "text/turtle",
-      "ccts:sourceStatus": "generated",
-      "ccts:dependencyOrder": 107
-    },
-    {
-      "@id": "ccts:release-0.4.0-clean-up-monitoring-ui-shapes",
-      "@type": "ccts:ReleaseArtifact",
-      "ccts:relativePath": "ui/clean-up-monitoring-ui-shapes.ttl",
-      "ccts:artifactRole": "ui-adapter-shapes",
-      "ccts:parseFormat": "text/turtle",
-      "ccts:sourceStatus": "authored",
-      "ccts:dependencyOrder": 108
-    },
-    {
-      "@id": "ccts:release-0.4.0-clean-up-monitoring-annotations",
-      "@type": "ccts:ReleaseArtifact",
-      "ccts:relativePath": "ui/clean-up-monitoring-annotations.ttl",
-      "ccts:artifactRole": "ui-annotations",
-      "ccts:parseFormat": "text/turtle",
-      "ccts:sourceStatus": "generated",
-      "ccts:dependencyOrder": 109
-    },
-    {
       "@id": "ccts:release-0.4.0-registration-process",
       "@type": "ccts:ReleaseArtifact",
       "ccts:relativePath": "workflows/registration/registration-process.ttl",
@@ -373,6 +305,222 @@
       "ccts:dependencyOrder": 120
     },
     {
+      "@id": "ccts:release-0.4.0-tree-planting-design-ui-shapes",
+      "@type": "ccts:ReleaseArtifact",
+      "ccts:relativePath": "ui/tree-planting-design-ui-shapes.ttl",
+      "ccts:artifactRole": "ui-adapter-shapes",
+      "ccts:parseFormat": "text/turtle",
+      "ccts:sourceStatus": "generated",
+      "ccts:dependencyOrder": 130
+    },
+    {
+      "@id": "ccts:release-0.4.0-tree-planting-design-annotations",
+      "@type": "ccts:ReleaseArtifact",
+      "ccts:relativePath": "ui/tree-planting-design-annotations.ttl",
+      "ccts:artifactRole": "ui-annotations",
+      "ccts:parseFormat": "text/turtle",
+      "ccts:sourceStatus": "generated",
+      "ccts:dependencyOrder": 131
+    },
+    {
+      "@id": "ccts:release-0.4.0-tree-planting-design-validation-ui-shapes",
+      "@type": "ccts:ReleaseArtifact",
+      "ccts:relativePath": "ui/tree-planting-design-validation-ui-shapes.ttl",
+      "ccts:artifactRole": "ui-adapter-shapes",
+      "ccts:parseFormat": "text/turtle",
+      "ccts:sourceStatus": "generated",
+      "ccts:dependencyOrder": 132
+    },
+    {
+      "@id": "ccts:release-0.4.0-tree-planting-design-validation-annotations",
+      "@type": "ccts:ReleaseArtifact",
+      "ccts:relativePath": "ui/tree-planting-design-validation-annotations.ttl",
+      "ccts:artifactRole": "ui-annotations",
+      "ccts:parseFormat": "text/turtle",
+      "ccts:sourceStatus": "generated",
+      "ccts:dependencyOrder": 133
+    },
+    {
+      "@id": "ccts:release-0.4.0-tree-planting-implementation-ui-shapes",
+      "@type": "ccts:ReleaseArtifact",
+      "ccts:relativePath": "ui/tree-planting-implementation-ui-shapes.ttl",
+      "ccts:artifactRole": "ui-adapter-shapes",
+      "ccts:parseFormat": "text/turtle",
+      "ccts:sourceStatus": "generated",
+      "ccts:dependencyOrder": 134
+    },
+    {
+      "@id": "ccts:release-0.4.0-tree-planting-implementation-annotations",
+      "@type": "ccts:ReleaseArtifact",
+      "ccts:relativePath": "ui/tree-planting-implementation-annotations.ttl",
+      "ccts:artifactRole": "ui-annotations",
+      "ccts:parseFormat": "text/turtle",
+      "ccts:sourceStatus": "generated",
+      "ccts:dependencyOrder": 135
+    },
+    {
+      "@id": "ccts:release-0.4.0-tree-planting-implementation-verification-ui-shapes",
+      "@type": "ccts:ReleaseArtifact",
+      "ccts:relativePath": "ui/tree-planting-implementation-verification-ui-shapes.ttl",
+      "ccts:artifactRole": "ui-adapter-shapes",
+      "ccts:parseFormat": "text/turtle",
+      "ccts:sourceStatus": "generated",
+      "ccts:dependencyOrder": 136
+    },
+    {
+      "@id": "ccts:release-0.4.0-tree-planting-implementation-verification-annotations",
+      "@type": "ccts:ReleaseArtifact",
+      "ccts:relativePath": "ui/tree-planting-implementation-verification-annotations.ttl",
+      "ccts:artifactRole": "ui-annotations",
+      "ccts:parseFormat": "text/turtle",
+      "ccts:sourceStatus": "generated",
+      "ccts:dependencyOrder": 137
+    },
+    {
+      "@id": "ccts:release-0.4.0-tree-planting-monitoring-ui-shapes",
+      "@type": "ccts:ReleaseArtifact",
+      "ccts:relativePath": "ui/tree-planting-monitoring-ui-shapes.ttl",
+      "ccts:artifactRole": "ui-adapter-shapes",
+      "ccts:parseFormat": "text/turtle",
+      "ccts:sourceStatus": "generated",
+      "ccts:dependencyOrder": 138
+    },
+    {
+      "@id": "ccts:release-0.4.0-tree-planting-monitoring-annotations",
+      "@type": "ccts:ReleaseArtifact",
+      "ccts:relativePath": "ui/tree-planting-monitoring-annotations.ttl",
+      "ccts:artifactRole": "ui-annotations",
+      "ccts:parseFormat": "text/turtle",
+      "ccts:sourceStatus": "generated",
+      "ccts:dependencyOrder": 139
+    },
+    {
+      "@id": "ccts:release-0.4.0-tree-planting-monitoring-verification-ui-shapes",
+      "@type": "ccts:ReleaseArtifact",
+      "ccts:relativePath": "ui/tree-planting-monitoring-verification-ui-shapes.ttl",
+      "ccts:artifactRole": "ui-adapter-shapes",
+      "ccts:parseFormat": "text/turtle",
+      "ccts:sourceStatus": "generated",
+      "ccts:dependencyOrder": 140
+    },
+    {
+      "@id": "ccts:release-0.4.0-tree-planting-monitoring-verification-annotations",
+      "@type": "ccts:ReleaseArtifact",
+      "ccts:relativePath": "ui/tree-planting-monitoring-verification-annotations.ttl",
+      "ccts:artifactRole": "ui-annotations",
+      "ccts:parseFormat": "text/turtle",
+      "ccts:sourceStatus": "generated",
+      "ccts:dependencyOrder": 141
+    },
+    {
+      "@id": "ccts:release-0.4.0-clean-up-design-ui-shapes",
+      "@type": "ccts:ReleaseArtifact",
+      "ccts:relativePath": "ui/clean-up-design-ui-shapes.ttl",
+      "ccts:artifactRole": "ui-adapter-shapes",
+      "ccts:parseFormat": "text/turtle",
+      "ccts:sourceStatus": "generated",
+      "ccts:dependencyOrder": 142
+    },
+    {
+      "@id": "ccts:release-0.4.0-clean-up-design-annotations",
+      "@type": "ccts:ReleaseArtifact",
+      "ccts:relativePath": "ui/clean-up-design-annotations.ttl",
+      "ccts:artifactRole": "ui-annotations",
+      "ccts:parseFormat": "text/turtle",
+      "ccts:sourceStatus": "generated",
+      "ccts:dependencyOrder": 143
+    },
+    {
+      "@id": "ccts:release-0.4.0-clean-up-design-validation-ui-shapes",
+      "@type": "ccts:ReleaseArtifact",
+      "ccts:relativePath": "ui/clean-up-design-validation-ui-shapes.ttl",
+      "ccts:artifactRole": "ui-adapter-shapes",
+      "ccts:parseFormat": "text/turtle",
+      "ccts:sourceStatus": "generated",
+      "ccts:dependencyOrder": 144
+    },
+    {
+      "@id": "ccts:release-0.4.0-clean-up-design-validation-annotations",
+      "@type": "ccts:ReleaseArtifact",
+      "ccts:relativePath": "ui/clean-up-design-validation-annotations.ttl",
+      "ccts:artifactRole": "ui-annotations",
+      "ccts:parseFormat": "text/turtle",
+      "ccts:sourceStatus": "generated",
+      "ccts:dependencyOrder": 145
+    },
+    {
+      "@id": "ccts:release-0.4.0-clean-up-implementation-ui-shapes",
+      "@type": "ccts:ReleaseArtifact",
+      "ccts:relativePath": "ui/clean-up-implementation-ui-shapes.ttl",
+      "ccts:artifactRole": "ui-adapter-shapes",
+      "ccts:parseFormat": "text/turtle",
+      "ccts:sourceStatus": "generated",
+      "ccts:dependencyOrder": 146
+    },
+    {
+      "@id": "ccts:release-0.4.0-clean-up-implementation-annotations",
+      "@type": "ccts:ReleaseArtifact",
+      "ccts:relativePath": "ui/clean-up-implementation-annotations.ttl",
+      "ccts:artifactRole": "ui-annotations",
+      "ccts:parseFormat": "text/turtle",
+      "ccts:sourceStatus": "generated",
+      "ccts:dependencyOrder": 147
+    },
+    {
+      "@id": "ccts:release-0.4.0-clean-up-implementation-verification-ui-shapes",
+      "@type": "ccts:ReleaseArtifact",
+      "ccts:relativePath": "ui/clean-up-implementation-verification-ui-shapes.ttl",
+      "ccts:artifactRole": "ui-adapter-shapes",
+      "ccts:parseFormat": "text/turtle",
+      "ccts:sourceStatus": "generated",
+      "ccts:dependencyOrder": 148
+    },
+    {
+      "@id": "ccts:release-0.4.0-clean-up-implementation-verification-annotations",
+      "@type": "ccts:ReleaseArtifact",
+      "ccts:relativePath": "ui/clean-up-implementation-verification-annotations.ttl",
+      "ccts:artifactRole": "ui-annotations",
+      "ccts:parseFormat": "text/turtle",
+      "ccts:sourceStatus": "generated",
+      "ccts:dependencyOrder": 149
+    },
+    {
+      "@id": "ccts:release-0.4.0-clean-up-monitoring-ui-shapes",
+      "@type": "ccts:ReleaseArtifact",
+      "ccts:relativePath": "ui/clean-up-monitoring-ui-shapes.ttl",
+      "ccts:artifactRole": "ui-adapter-shapes",
+      "ccts:parseFormat": "text/turtle",
+      "ccts:sourceStatus": "generated",
+      "ccts:dependencyOrder": 150
+    },
+    {
+      "@id": "ccts:release-0.4.0-clean-up-monitoring-annotations",
+      "@type": "ccts:ReleaseArtifact",
+      "ccts:relativePath": "ui/clean-up-monitoring-annotations.ttl",
+      "ccts:artifactRole": "ui-annotations",
+      "ccts:parseFormat": "text/turtle",
+      "ccts:sourceStatus": "generated",
+      "ccts:dependencyOrder": 151
+    },
+    {
+      "@id": "ccts:release-0.4.0-clean-up-monitoring-verification-ui-shapes",
+      "@type": "ccts:ReleaseArtifact",
+      "ccts:relativePath": "ui/clean-up-monitoring-verification-ui-shapes.ttl",
+      "ccts:artifactRole": "ui-adapter-shapes",
+      "ccts:parseFormat": "text/turtle",
+      "ccts:sourceStatus": "generated",
+      "ccts:dependencyOrder": 152
+    },
+    {
+      "@id": "ccts:release-0.4.0-clean-up-monitoring-verification-annotations",
+      "@type": "ccts:ReleaseArtifact",
+      "ccts:relativePath": "ui/clean-up-monitoring-verification-annotations.ttl",
+      "ccts:artifactRole": "ui-annotations",
+      "ccts:parseFormat": "text/turtle",
+      "ccts:sourceStatus": "generated",
+      "ccts:dependencyOrder": 153
+    },
+    {
       "@id": "ccts:release-0.4.0-official-iris",
       "@type": "ccts:ReleaseArtifact",
       "ccts:relativePath": "catalog/official-iris.ttl",
@@ -381,36 +529,36 @@
       "ccts:sourceStatus": "authored"
     },
     {
-      "@id": "ccts:release-0.4.0-clean-up-detail-overlay",
+      "@id": "ccts:release-0.4.0-tree-planting-design-overlay",
       "@type": "ccts:ReleaseArtifact",
-      "ccts:relativePath": "ui/clean-up-detail.overlay.json",
+      "ccts:relativePath": "ui/tree-planting-design.overlay.json",
       "ccts:artifactRole": "ui-overlay",
       "ccts:parseFormat": "application/json",
-      "ccts:sourceStatus": "authored"
+      "ccts:sourceStatus": "generated"
     },
     {
-      "@id": "ccts:release-0.4.0-clean-up-monitoring-overlay",
+      "@id": "ccts:release-0.4.0-tree-planting-design-validation-overlay",
       "@type": "ccts:ReleaseArtifact",
-      "ccts:relativePath": "ui/clean-up-monitoring.overlay.json",
+      "ccts:relativePath": "ui/tree-planting-design-validation.overlay.json",
       "ccts:artifactRole": "ui-overlay",
       "ccts:parseFormat": "application/json",
-      "ccts:sourceStatus": "authored"
+      "ccts:sourceStatus": "generated"
     },
     {
-      "@id": "ccts:release-0.4.0-contribution-design-overlay",
+      "@id": "ccts:release-0.4.0-tree-planting-implementation-overlay",
       "@type": "ccts:ReleaseArtifact",
-      "ccts:relativePath": "ui/contribution-design.overlay.json",
+      "ccts:relativePath": "ui/tree-planting-implementation.overlay.json",
       "ccts:artifactRole": "ui-overlay",
       "ccts:parseFormat": "application/json",
-      "ccts:sourceStatus": "authored"
+      "ccts:sourceStatus": "generated"
     },
     {
-      "@id": "ccts:release-0.4.0-tree-planting-detail-overlay",
+      "@id": "ccts:release-0.4.0-tree-planting-implementation-verification-overlay",
       "@type": "ccts:ReleaseArtifact",
-      "ccts:relativePath": "ui/tree-planting-detail.overlay.json",
+      "ccts:relativePath": "ui/tree-planting-implementation-verification.overlay.json",
       "ccts:artifactRole": "ui-overlay",
       "ccts:parseFormat": "application/json",
-      "ccts:sourceStatus": "authored"
+      "ccts:sourceStatus": "generated"
     },
     {
       "@id": "ccts:release-0.4.0-tree-planting-monitoring-overlay",
@@ -418,15 +566,63 @@
       "ccts:relativePath": "ui/tree-planting-monitoring.overlay.json",
       "ccts:artifactRole": "ui-overlay",
       "ccts:parseFormat": "application/json",
-      "ccts:sourceStatus": "authored"
+      "ccts:sourceStatus": "generated"
     },
     {
-      "@id": "ccts:release-0.4.0-monitoring-verification-workflow",
+      "@id": "ccts:release-0.4.0-tree-planting-monitoring-verification-overlay",
       "@type": "ccts:ReleaseArtifact",
-      "ccts:relativePath": "ui/workflows/monitoring-verification.yaml",
-      "ccts:artifactRole": "workflow-definition",
-      "ccts:parseFormat": "application/yaml",
-      "ccts:sourceStatus": "authored"
+      "ccts:relativePath": "ui/tree-planting-monitoring-verification.overlay.json",
+      "ccts:artifactRole": "ui-overlay",
+      "ccts:parseFormat": "application/json",
+      "ccts:sourceStatus": "generated"
+    },
+    {
+      "@id": "ccts:release-0.4.0-clean-up-design-overlay",
+      "@type": "ccts:ReleaseArtifact",
+      "ccts:relativePath": "ui/clean-up-design.overlay.json",
+      "ccts:artifactRole": "ui-overlay",
+      "ccts:parseFormat": "application/json",
+      "ccts:sourceStatus": "generated"
+    },
+    {
+      "@id": "ccts:release-0.4.0-clean-up-design-validation-overlay",
+      "@type": "ccts:ReleaseArtifact",
+      "ccts:relativePath": "ui/clean-up-design-validation.overlay.json",
+      "ccts:artifactRole": "ui-overlay",
+      "ccts:parseFormat": "application/json",
+      "ccts:sourceStatus": "generated"
+    },
+    {
+      "@id": "ccts:release-0.4.0-clean-up-implementation-overlay",
+      "@type": "ccts:ReleaseArtifact",
+      "ccts:relativePath": "ui/clean-up-implementation.overlay.json",
+      "ccts:artifactRole": "ui-overlay",
+      "ccts:parseFormat": "application/json",
+      "ccts:sourceStatus": "generated"
+    },
+    {
+      "@id": "ccts:release-0.4.0-clean-up-implementation-verification-overlay",
+      "@type": "ccts:ReleaseArtifact",
+      "ccts:relativePath": "ui/clean-up-implementation-verification.overlay.json",
+      "ccts:artifactRole": "ui-overlay",
+      "ccts:parseFormat": "application/json",
+      "ccts:sourceStatus": "generated"
+    },
+    {
+      "@id": "ccts:release-0.4.0-clean-up-monitoring-overlay",
+      "@type": "ccts:ReleaseArtifact",
+      "ccts:relativePath": "ui/clean-up-monitoring.overlay.json",
+      "ccts:artifactRole": "ui-overlay",
+      "ccts:parseFormat": "application/json",
+      "ccts:sourceStatus": "generated"
+    },
+    {
+      "@id": "ccts:release-0.4.0-clean-up-monitoring-verification-overlay",
+      "@type": "ccts:ReleaseArtifact",
+      "ccts:relativePath": "ui/clean-up-monitoring-verification.overlay.json",
+      "ccts:artifactRole": "ui-overlay",
+      "ccts:parseFormat": "application/json",
+      "ccts:sourceStatus": "generated"
     },
     {
       "@id": "ccts:release-0.4.0-registration-workflow",
@@ -434,7 +630,23 @@
       "ccts:relativePath": "ui/workflows/registration.yaml",
       "ccts:artifactRole": "workflow-definition",
       "ccts:parseFormat": "application/yaml",
-      "ccts:sourceStatus": "authored"
+      "ccts:sourceStatus": "generated"
+    },
+    {
+      "@id": "ccts:release-0.4.0-implementation-workflow",
+      "@type": "ccts:ReleaseArtifact",
+      "ccts:relativePath": "ui/workflows/implementation.yaml",
+      "ccts:artifactRole": "workflow-definition",
+      "ccts:parseFormat": "application/yaml",
+      "ccts:sourceStatus": "generated"
+    },
+    {
+      "@id": "ccts:release-0.4.0-monitoring-verification-workflow",
+      "@type": "ccts:ReleaseArtifact",
+      "ccts:relativePath": "ui/workflows/monitoring-verification.yaml",
+      "ccts:artifactRole": "workflow-definition",
+      "ccts:parseFormat": "application/yaml",
+      "ccts:sourceStatus": "generated"
     }
   ]
 }
