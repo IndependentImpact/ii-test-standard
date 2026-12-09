@@ -131,9 +131,9 @@ cctsshp:activityType-value a sh:NodeShape ;
 cctsshp:activityType-value-in rdf:first ccts-cs:tree-planting ; rdf:rest cctsshp:activityType-value-in-1 .
 cctsshp:activityType-value-in-1 rdf:first ccts-cs:community-clean-up ; rdf:rest rdf:nil .
 
-# The indicators and methodologies by their official IRIs
-# (catalog/official-iris.ttl): CCTS-I trees surviving, CCTS-I area cleaned;
-# CCTS-M001, CCTS-M002.
+# The indicators and methodologies by their official IRIs — placeholders
+# until CCTS is published (docs/platform-assumptions.md entry 18): CCTS-I trees
+# surviving, CCTS-I area cleaned; CCTS-M001, CCTS-M002.
 cctsshp:targetsIndicator-value a sh:NodeShape ;
     sh:in cctsshp:targetsIndicator-value-in ;
     sh:message "The indicator must be an approved CCTS indicator."@en .

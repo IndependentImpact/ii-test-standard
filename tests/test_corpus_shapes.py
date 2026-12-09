@@ -19,6 +19,8 @@ from pyshacl import validate
 from rdflib import BNode, Graph, Literal, Namespace, RDF, URIRef
 from rdflib.namespace import XSD
 
+from ledger import OFFICIAL
+
 REPO_ROOT = Path(__file__).resolve().parent.parent
 SHAPE_FILES = [
     REPO_ROOT / "informationCorpora" / "corpus-shapes.ttl",
@@ -31,7 +33,6 @@ DATA_FILES = [
     REPO_ROOT / "glossary" / "ccts-glossary.ttl",
     REPO_ROOT / "methodologies" / "methodologies.ttl",
     REPO_ROOT / "indicators" / "indicators.ttl",
-    REPO_ROOT / "catalog" / "official-iris.ttl",
 ]
 
 CCTS = Namespace("https://independentimpact.org/standards/ccts/")
@@ -81,12 +82,10 @@ def registers():
     for path in DATA_FILES:
         g.parse(path, format="turtle")
     # The registers name the methodology and indicator by their CCTS IRIs; on
-    # the ledger the official IRIs carry the same edges (official-iris.ttl).
-    same = dict(g.subject_objects(
-        URIRef("http://www.w3.org/2002/07/owl#sameAs")))
-    for ccts_iri, official in same.items():
+    # the ledger the official IRIs carry the same edges (tests/ledger.py).
+    for ccts_iri, official in OFFICIAL.items():
         for p, o in list(g.predicate_objects(ccts_iri)):
-            g.add((official, p, same.get(o, o)))
+            g.add((official, p, OFFICIAL.get(o, o)))
     return g
 
 
@@ -134,7 +133,8 @@ def review(g, reviewed, member, outcome, finding, stamp, motivated=True, predica
     predicate, naming its finding — a statement about the reviewed statement
     under the review question's property — delivered on a review task and
     registered on the bounty's contract at the timestamp."""
-    r = URIRef(f"{EX}review/{member}/{stamp}")
+    # The outcome in the IRI keeps two reviews registered at one timestamp apart (the tie case).
+    r = URIRef(f"{EX}review/{member}/{stamp}/{str(outcome).rsplit('/', 1)[-1]}")
     g.add((r, RDF.type, IIPLAT.Review))
     g.add((r, RDF.type, RDF.Statement))
     g.add((r, RDF.subject, reviewed))
@@ -347,6 +347,22 @@ class CorpusShapesTest(unittest.TestCase):
         self.assertFalse(self.ask(data, test), "a restated value without a review should not approve")
         review(data, fresh, "treesNumber-proposed", CCTS_CS.valid, "Fits the area.", "1700000004.000000000")
         self.assertTrue(self.ask(data, test), "the fresh statement's review should approve again")
+
+    def test_tied_reviews_do_not_approve(self):
+        """Two reviews of one statement registered at the same timestamp
+        are neither the latest: a contradiction cannot pass on the strength
+        of the one that says valid, and a later review settles it."""
+        test = CCTSSHP["TreePlantingDesignValidation-approved"]
+        data = design_data()
+        statements, _ = reviewed_design(data)
+        review(data, statements["treeSpecies-proposed"], "treeSpecies-proposed", CCTS_CS.invalid,
+               "Not endemic.", "1700000001.000000000")
+        review(data, statements["treeSpecies-proposed"], "treeSpecies-proposed", CCTS_CS.valid,
+               "Endemic.", "1700000001.000000000")
+        self.assertFalse(self.ask(data, test), "a tie should not approve")
+        review(data, statements["treeSpecies-proposed"], "treeSpecies-proposed", CCTS_CS.valid,
+               "Endemic, confirmed.", "1700000002.000000000")
+        self.assertTrue(self.ask(data, test), "a later valid review should settle the tie")
 
     def test_not_approved_while_a_statement_is_unreviewed(self):
         test = CCTSSHP["TreePlantingDesignValidation-approved"]

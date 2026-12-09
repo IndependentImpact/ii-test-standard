@@ -79,7 +79,6 @@
         "ccts:release-0.4.0-clean-up-monitoring-annotations",
         "ccts:release-0.4.0-clean-up-monitoring-verification-ui-shapes",
         "ccts:release-0.4.0-clean-up-monitoring-verification-annotations",
-        "ccts:release-0.4.0-official-iris",
         "ccts:release-0.4.0-tree-planting-design-overlay",
         "ccts:release-0.4.0-tree-planting-design-validation-overlay",
         "ccts:release-0.4.0-tree-planting-implementation-overlay",
@@ -519,14 +518,6 @@
       "ccts:parseFormat": "text/turtle",
       "ccts:sourceStatus": "generated",
       "ccts:dependencyOrder": 153
-    },
-    {
-      "@id": "ccts:release-0.4.0-official-iris",
-      "@type": "ccts:ReleaseArtifact",
-      "ccts:relativePath": "catalog/official-iris.ttl",
-      "ccts:artifactRole": "official-iri-map",
-      "ccts:parseFormat": "text/turtle",
-      "ccts:sourceStatus": "authored"
     },
     {
       "@id": "ccts:release-0.4.0-tree-planting-design-overlay",

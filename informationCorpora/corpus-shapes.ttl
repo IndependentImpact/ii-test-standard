@@ -2674,7 +2674,7 @@ cctsshp:TreePlantingMonitoringVerification-complete a sh:NodeShape ;
 # ---------------------------------------------------------------------------
 
 cctsshp:CleanUpDesignValidation-approved a iiplat:SparqlAskQuery ;
-    rdfs:comment "The review step producing ccts-ic:CleanUpDesignValidation is complete: for every reviewed property, the owner's latest statement for the subject has a latest registered review — the deliverable of a review task, registered on its bounty's contract (iibount:submissionRecord) and ordered by the registration's consensus timestamp — under ccts:hasValidationReviewOutcome whose outcome is ccts-cs:valid and which names a finding. Any other outcome, or a reviewed statement without a review, leaves the step open until the owner has addressed it and a fresh review accepts every statement."@en ;
+    rdfs:comment "The review step producing ccts-ic:CleanUpDesignValidation is complete: for every reviewed property, the owner's latest statement for the subject has a latest registered review — the deliverable of a review task, registered on its bounty's contract (iibount:submissionRecord) and ordered by the registration's consensus timestamp — under ccts:hasValidationReviewOutcome whose outcome is ccts-cs:valid and which names a finding. Any other outcome, a reviewed statement without a review, or two reviews of one statement registered at the same timestamp (a tie is no latest), leaves the step open until the owner has addressed it and a fresh review accepts every statement."@en ;
     iiplat:askQuery """
         PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
         PREFIX dcterms:  <http://purl.org/dc/terms/>
@@ -2708,7 +2708,7 @@ cctsshp:CleanUpDesignValidation-approved a iiplat:SparqlAskQuery ;
                                rdf:predicate ccts:hasValidationReviewOutcome ;
                                iibount:submissionRecord ?laterRecord .
                   ?laterRecord hgo:hasConsensusTimestamp ?laterRegistered .
-                  FILTER (STR(?laterRegistered) > STR(?registered))
+                  FILTER (?laterReview != ?review && STR(?laterRegistered) >= STR(?registered))
                 }
                 ?review iiplat:motivation ?finding .
                 ?finding rdf:subject ?reviewed ;
@@ -2739,7 +2739,7 @@ cctsshp:CleanUpDesignValidation-approved a iiplat:SparqlAskQuery ;
                                rdf:predicate ccts:hasValidationReviewOutcome ;
                                iibount:submissionRecord ?laterRecord .
                   ?laterRecord hgo:hasConsensusTimestamp ?laterRegistered .
-                  FILTER (STR(?laterRegistered) > STR(?registered))
+                  FILTER (?laterReview != ?review && STR(?laterRegistered) >= STR(?registered))
                 }
                 ?review iiplat:motivation ?finding .
                 ?finding rdf:subject ?reviewed ;
@@ -2770,7 +2770,7 @@ cctsshp:CleanUpDesignValidation-approved a iiplat:SparqlAskQuery ;
                                rdf:predicate ccts:hasValidationReviewOutcome ;
                                iibount:submissionRecord ?laterRecord .
                   ?laterRecord hgo:hasConsensusTimestamp ?laterRegistered .
-                  FILTER (STR(?laterRegistered) > STR(?registered))
+                  FILTER (?laterReview != ?review && STR(?laterRegistered) >= STR(?registered))
                 }
                 ?review iiplat:motivation ?finding .
                 ?finding rdf:subject ?reviewed ;
@@ -2801,7 +2801,7 @@ cctsshp:CleanUpDesignValidation-approved a iiplat:SparqlAskQuery ;
                                rdf:predicate ccts:hasValidationReviewOutcome ;
                                iibount:submissionRecord ?laterRecord .
                   ?laterRecord hgo:hasConsensusTimestamp ?laterRegistered .
-                  FILTER (STR(?laterRegistered) > STR(?registered))
+                  FILTER (?laterReview != ?review && STR(?laterRegistered) >= STR(?registered))
                 }
                 ?review iiplat:motivation ?finding .
                 ?finding rdf:subject ?reviewed ;
@@ -2832,7 +2832,7 @@ cctsshp:CleanUpDesignValidation-approved a iiplat:SparqlAskQuery ;
                                rdf:predicate ccts:hasValidationReviewOutcome ;
                                iibount:submissionRecord ?laterRecord .
                   ?laterRecord hgo:hasConsensusTimestamp ?laterRegistered .
-                  FILTER (STR(?laterRegistered) > STR(?registered))
+                  FILTER (?laterReview != ?review && STR(?laterRegistered) >= STR(?registered))
                 }
                 ?review iiplat:motivation ?finding .
                 ?finding rdf:subject ?reviewed ;
@@ -2863,7 +2863,7 @@ cctsshp:CleanUpDesignValidation-approved a iiplat:SparqlAskQuery ;
                                rdf:predicate ccts:hasValidationReviewOutcome ;
                                iibount:submissionRecord ?laterRecord .
                   ?laterRecord hgo:hasConsensusTimestamp ?laterRegistered .
-                  FILTER (STR(?laterRegistered) > STR(?registered))
+                  FILTER (?laterReview != ?review && STR(?laterRegistered) >= STR(?registered))
                 }
                 ?review iiplat:motivation ?finding .
                 ?finding rdf:subject ?reviewed ;
@@ -2894,7 +2894,7 @@ cctsshp:CleanUpDesignValidation-approved a iiplat:SparqlAskQuery ;
                                rdf:predicate ccts:hasValidationReviewOutcome ;
                                iibount:submissionRecord ?laterRecord .
                   ?laterRecord hgo:hasConsensusTimestamp ?laterRegistered .
-                  FILTER (STR(?laterRegistered) > STR(?registered))
+                  FILTER (?laterReview != ?review && STR(?laterRegistered) >= STR(?registered))
                 }
                 ?review iiplat:motivation ?finding .
                 ?finding rdf:subject ?reviewed ;
@@ -2907,7 +2907,7 @@ cctsshp:CleanUpDesignValidation-approved a iiplat:SparqlAskQuery ;
     """ .
 
 cctsshp:CleanUpImplementationVerification-approved a iiplat:SparqlAskQuery ;
-    rdfs:comment "The review step producing ccts-ic:CleanUpImplementationVerification is complete: for every reviewed property, the owner's latest statement for the subject has a latest registered review — the deliverable of a review task, registered on its bounty's contract (iibount:submissionRecord) and ordered by the registration's consensus timestamp — under ccts:hasVerificationReviewOutcome whose outcome is ccts-cs:verified and which names a finding. Any other outcome, or a reviewed statement without a review, leaves the step open until the owner has addressed it and a fresh review accepts every statement."@en ;
+    rdfs:comment "The review step producing ccts-ic:CleanUpImplementationVerification is complete: for every reviewed property, the owner's latest statement for the subject has a latest registered review — the deliverable of a review task, registered on its bounty's contract (iibount:submissionRecord) and ordered by the registration's consensus timestamp — under ccts:hasVerificationReviewOutcome whose outcome is ccts-cs:verified and which names a finding. Any other outcome, a reviewed statement without a review, or two reviews of one statement registered at the same timestamp (a tie is no latest), leaves the step open until the owner has addressed it and a fresh review accepts every statement."@en ;
     iiplat:askQuery """
         PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
         PREFIX dcterms:  <http://purl.org/dc/terms/>
@@ -2941,7 +2941,7 @@ cctsshp:CleanUpImplementationVerification-approved a iiplat:SparqlAskQuery ;
                                rdf:predicate ccts:hasVerificationReviewOutcome ;
                                iibount:submissionRecord ?laterRecord .
                   ?laterRecord hgo:hasConsensusTimestamp ?laterRegistered .
-                  FILTER (STR(?laterRegistered) > STR(?registered))
+                  FILTER (?laterReview != ?review && STR(?laterRegistered) >= STR(?registered))
                 }
                 ?review iiplat:motivation ?finding .
                 ?finding rdf:subject ?reviewed ;
@@ -2972,7 +2972,7 @@ cctsshp:CleanUpImplementationVerification-approved a iiplat:SparqlAskQuery ;
                                rdf:predicate ccts:hasVerificationReviewOutcome ;
                                iibount:submissionRecord ?laterRecord .
                   ?laterRecord hgo:hasConsensusTimestamp ?laterRegistered .
-                  FILTER (STR(?laterRegistered) > STR(?registered))
+                  FILTER (?laterReview != ?review && STR(?laterRegistered) >= STR(?registered))
                 }
                 ?review iiplat:motivation ?finding .
                 ?finding rdf:subject ?reviewed ;
@@ -3003,7 +3003,7 @@ cctsshp:CleanUpImplementationVerification-approved a iiplat:SparqlAskQuery ;
                                rdf:predicate ccts:hasVerificationReviewOutcome ;
                                iibount:submissionRecord ?laterRecord .
                   ?laterRecord hgo:hasConsensusTimestamp ?laterRegistered .
-                  FILTER (STR(?laterRegistered) > STR(?registered))
+                  FILTER (?laterReview != ?review && STR(?laterRegistered) >= STR(?registered))
                 }
                 ?review iiplat:motivation ?finding .
                 ?finding rdf:subject ?reviewed ;
@@ -3016,7 +3016,7 @@ cctsshp:CleanUpImplementationVerification-approved a iiplat:SparqlAskQuery ;
     """ .
 
 cctsshp:CleanUpMonitoringVerification-approved a iiplat:SparqlAskQuery ;
-    rdfs:comment "The review step producing ccts-ic:CleanUpMonitoringVerification is complete: for every reviewed property, the owner's latest statement for the subject has a latest registered review — the deliverable of a review task, registered on its bounty's contract (iibount:submissionRecord) and ordered by the registration's consensus timestamp — under ccts:hasVerificationReviewOutcome whose outcome is ccts-cs:verified and which names a finding. Any other outcome, or a reviewed statement without a review, leaves the step open until the owner has addressed it and a fresh review accepts every statement."@en ;
+    rdfs:comment "The review step producing ccts-ic:CleanUpMonitoringVerification is complete: for every reviewed property, the owner's latest statement for the subject has a latest registered review — the deliverable of a review task, registered on its bounty's contract (iibount:submissionRecord) and ordered by the registration's consensus timestamp — under ccts:hasVerificationReviewOutcome whose outcome is ccts-cs:verified and which names a finding. Any other outcome, a reviewed statement without a review, or two reviews of one statement registered at the same timestamp (a tie is no latest), leaves the step open until the owner has addressed it and a fresh review accepts every statement."@en ;
     iiplat:askQuery """
         PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
         PREFIX dcterms:  <http://purl.org/dc/terms/>
@@ -3050,7 +3050,7 @@ cctsshp:CleanUpMonitoringVerification-approved a iiplat:SparqlAskQuery ;
                                rdf:predicate ccts:hasVerificationReviewOutcome ;
                                iibount:submissionRecord ?laterRecord .
                   ?laterRecord hgo:hasConsensusTimestamp ?laterRegistered .
-                  FILTER (STR(?laterRegistered) > STR(?registered))
+                  FILTER (?laterReview != ?review && STR(?laterRegistered) >= STR(?registered))
                 }
                 ?review iiplat:motivation ?finding .
                 ?finding rdf:subject ?reviewed ;
@@ -3063,7 +3063,7 @@ cctsshp:CleanUpMonitoringVerification-approved a iiplat:SparqlAskQuery ;
     """ .
 
 cctsshp:TreePlantingDesignValidation-approved a iiplat:SparqlAskQuery ;
-    rdfs:comment "The review step producing ccts-ic:TreePlantingDesignValidation is complete: for every reviewed property, the owner's latest statement for the subject has a latest registered review — the deliverable of a review task, registered on its bounty's contract (iibount:submissionRecord) and ordered by the registration's consensus timestamp — under ccts:hasValidationReviewOutcome whose outcome is ccts-cs:valid and which names a finding. Any other outcome, or a reviewed statement without a review, leaves the step open until the owner has addressed it and a fresh review accepts every statement."@en ;
+    rdfs:comment "The review step producing ccts-ic:TreePlantingDesignValidation is complete: for every reviewed property, the owner's latest statement for the subject has a latest registered review — the deliverable of a review task, registered on its bounty's contract (iibount:submissionRecord) and ordered by the registration's consensus timestamp — under ccts:hasValidationReviewOutcome whose outcome is ccts-cs:valid and which names a finding. Any other outcome, a reviewed statement without a review, or two reviews of one statement registered at the same timestamp (a tie is no latest), leaves the step open until the owner has addressed it and a fresh review accepts every statement."@en ;
     iiplat:askQuery """
         PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
         PREFIX dcterms:  <http://purl.org/dc/terms/>
@@ -3097,7 +3097,7 @@ cctsshp:TreePlantingDesignValidation-approved a iiplat:SparqlAskQuery ;
                                rdf:predicate ccts:hasValidationReviewOutcome ;
                                iibount:submissionRecord ?laterRecord .
                   ?laterRecord hgo:hasConsensusTimestamp ?laterRegistered .
-                  FILTER (STR(?laterRegistered) > STR(?registered))
+                  FILTER (?laterReview != ?review && STR(?laterRegistered) >= STR(?registered))
                 }
                 ?review iiplat:motivation ?finding .
                 ?finding rdf:subject ?reviewed ;
@@ -3128,7 +3128,7 @@ cctsshp:TreePlantingDesignValidation-approved a iiplat:SparqlAskQuery ;
                                rdf:predicate ccts:hasValidationReviewOutcome ;
                                iibount:submissionRecord ?laterRecord .
                   ?laterRecord hgo:hasConsensusTimestamp ?laterRegistered .
-                  FILTER (STR(?laterRegistered) > STR(?registered))
+                  FILTER (?laterReview != ?review && STR(?laterRegistered) >= STR(?registered))
                 }
                 ?review iiplat:motivation ?finding .
                 ?finding rdf:subject ?reviewed ;
@@ -3159,7 +3159,7 @@ cctsshp:TreePlantingDesignValidation-approved a iiplat:SparqlAskQuery ;
                                rdf:predicate ccts:hasValidationReviewOutcome ;
                                iibount:submissionRecord ?laterRecord .
                   ?laterRecord hgo:hasConsensusTimestamp ?laterRegistered .
-                  FILTER (STR(?laterRegistered) > STR(?registered))
+                  FILTER (?laterReview != ?review && STR(?laterRegistered) >= STR(?registered))
                 }
                 ?review iiplat:motivation ?finding .
                 ?finding rdf:subject ?reviewed ;
@@ -3190,7 +3190,7 @@ cctsshp:TreePlantingDesignValidation-approved a iiplat:SparqlAskQuery ;
                                rdf:predicate ccts:hasValidationReviewOutcome ;
                                iibount:submissionRecord ?laterRecord .
                   ?laterRecord hgo:hasConsensusTimestamp ?laterRegistered .
-                  FILTER (STR(?laterRegistered) > STR(?registered))
+                  FILTER (?laterReview != ?review && STR(?laterRegistered) >= STR(?registered))
                 }
                 ?review iiplat:motivation ?finding .
                 ?finding rdf:subject ?reviewed ;
@@ -3221,7 +3221,7 @@ cctsshp:TreePlantingDesignValidation-approved a iiplat:SparqlAskQuery ;
                                rdf:predicate ccts:hasValidationReviewOutcome ;
                                iibount:submissionRecord ?laterRecord .
                   ?laterRecord hgo:hasConsensusTimestamp ?laterRegistered .
-                  FILTER (STR(?laterRegistered) > STR(?registered))
+                  FILTER (?laterReview != ?review && STR(?laterRegistered) >= STR(?registered))
                 }
                 ?review iiplat:motivation ?finding .
                 ?finding rdf:subject ?reviewed ;
@@ -3252,7 +3252,7 @@ cctsshp:TreePlantingDesignValidation-approved a iiplat:SparqlAskQuery ;
                                rdf:predicate ccts:hasValidationReviewOutcome ;
                                iibount:submissionRecord ?laterRecord .
                   ?laterRecord hgo:hasConsensusTimestamp ?laterRegistered .
-                  FILTER (STR(?laterRegistered) > STR(?registered))
+                  FILTER (?laterReview != ?review && STR(?laterRegistered) >= STR(?registered))
                 }
                 ?review iiplat:motivation ?finding .
                 ?finding rdf:subject ?reviewed ;
@@ -3283,7 +3283,7 @@ cctsshp:TreePlantingDesignValidation-approved a iiplat:SparqlAskQuery ;
                                rdf:predicate ccts:hasValidationReviewOutcome ;
                                iibount:submissionRecord ?laterRecord .
                   ?laterRecord hgo:hasConsensusTimestamp ?laterRegistered .
-                  FILTER (STR(?laterRegistered) > STR(?registered))
+                  FILTER (?laterReview != ?review && STR(?laterRegistered) >= STR(?registered))
                 }
                 ?review iiplat:motivation ?finding .
                 ?finding rdf:subject ?reviewed ;
@@ -3314,7 +3314,7 @@ cctsshp:TreePlantingDesignValidation-approved a iiplat:SparqlAskQuery ;
                                rdf:predicate ccts:hasValidationReviewOutcome ;
                                iibount:submissionRecord ?laterRecord .
                   ?laterRecord hgo:hasConsensusTimestamp ?laterRegistered .
-                  FILTER (STR(?laterRegistered) > STR(?registered))
+                  FILTER (?laterReview != ?review && STR(?laterRegistered) >= STR(?registered))
                 }
                 ?review iiplat:motivation ?finding .
                 ?finding rdf:subject ?reviewed ;
@@ -3345,7 +3345,7 @@ cctsshp:TreePlantingDesignValidation-approved a iiplat:SparqlAskQuery ;
                                rdf:predicate ccts:hasValidationReviewOutcome ;
                                iibount:submissionRecord ?laterRecord .
                   ?laterRecord hgo:hasConsensusTimestamp ?laterRegistered .
-                  FILTER (STR(?laterRegistered) > STR(?registered))
+                  FILTER (?laterReview != ?review && STR(?laterRegistered) >= STR(?registered))
                 }
                 ?review iiplat:motivation ?finding .
                 ?finding rdf:subject ?reviewed ;
@@ -3358,7 +3358,7 @@ cctsshp:TreePlantingDesignValidation-approved a iiplat:SparqlAskQuery ;
     """ .
 
 cctsshp:TreePlantingImplementationVerification-approved a iiplat:SparqlAskQuery ;
-    rdfs:comment "The review step producing ccts-ic:TreePlantingImplementationVerification is complete: for every reviewed property, the owner's latest statement for the subject has a latest registered review — the deliverable of a review task, registered on its bounty's contract (iibount:submissionRecord) and ordered by the registration's consensus timestamp — under ccts:hasVerificationReviewOutcome whose outcome is ccts-cs:verified and which names a finding. Any other outcome, or a reviewed statement without a review, leaves the step open until the owner has addressed it and a fresh review accepts every statement."@en ;
+    rdfs:comment "The review step producing ccts-ic:TreePlantingImplementationVerification is complete: for every reviewed property, the owner's latest statement for the subject has a latest registered review — the deliverable of a review task, registered on its bounty's contract (iibount:submissionRecord) and ordered by the registration's consensus timestamp — under ccts:hasVerificationReviewOutcome whose outcome is ccts-cs:verified and which names a finding. Any other outcome, a reviewed statement without a review, or two reviews of one statement registered at the same timestamp (a tie is no latest), leaves the step open until the owner has addressed it and a fresh review accepts every statement."@en ;
     iiplat:askQuery """
         PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
         PREFIX dcterms:  <http://purl.org/dc/terms/>
@@ -3392,7 +3392,7 @@ cctsshp:TreePlantingImplementationVerification-approved a iiplat:SparqlAskQuery 
                                rdf:predicate ccts:hasVerificationReviewOutcome ;
                                iibount:submissionRecord ?laterRecord .
                   ?laterRecord hgo:hasConsensusTimestamp ?laterRegistered .
-                  FILTER (STR(?laterRegistered) > STR(?registered))
+                  FILTER (?laterReview != ?review && STR(?laterRegistered) >= STR(?registered))
                 }
                 ?review iiplat:motivation ?finding .
                 ?finding rdf:subject ?reviewed ;
@@ -3423,7 +3423,7 @@ cctsshp:TreePlantingImplementationVerification-approved a iiplat:SparqlAskQuery 
                                rdf:predicate ccts:hasVerificationReviewOutcome ;
                                iibount:submissionRecord ?laterRecord .
                   ?laterRecord hgo:hasConsensusTimestamp ?laterRegistered .
-                  FILTER (STR(?laterRegistered) > STR(?registered))
+                  FILTER (?laterReview != ?review && STR(?laterRegistered) >= STR(?registered))
                 }
                 ?review iiplat:motivation ?finding .
                 ?finding rdf:subject ?reviewed ;
@@ -3454,7 +3454,7 @@ cctsshp:TreePlantingImplementationVerification-approved a iiplat:SparqlAskQuery 
                                rdf:predicate ccts:hasVerificationReviewOutcome ;
                                iibount:submissionRecord ?laterRecord .
                   ?laterRecord hgo:hasConsensusTimestamp ?laterRegistered .
-                  FILTER (STR(?laterRegistered) > STR(?registered))
+                  FILTER (?laterReview != ?review && STR(?laterRegistered) >= STR(?registered))
                 }
                 ?review iiplat:motivation ?finding .
                 ?finding rdf:subject ?reviewed ;
@@ -3467,7 +3467,7 @@ cctsshp:TreePlantingImplementationVerification-approved a iiplat:SparqlAskQuery 
     """ .
 
 cctsshp:TreePlantingMonitoringVerification-approved a iiplat:SparqlAskQuery ;
-    rdfs:comment "The review step producing ccts-ic:TreePlantingMonitoringVerification is complete: for every reviewed property, the owner's latest statement for the subject has a latest registered review — the deliverable of a review task, registered on its bounty's contract (iibount:submissionRecord) and ordered by the registration's consensus timestamp — under ccts:hasVerificationReviewOutcome whose outcome is ccts-cs:verified and which names a finding. Any other outcome, or a reviewed statement without a review, leaves the step open until the owner has addressed it and a fresh review accepts every statement."@en ;
+    rdfs:comment "The review step producing ccts-ic:TreePlantingMonitoringVerification is complete: for every reviewed property, the owner's latest statement for the subject has a latest registered review — the deliverable of a review task, registered on its bounty's contract (iibount:submissionRecord) and ordered by the registration's consensus timestamp — under ccts:hasVerificationReviewOutcome whose outcome is ccts-cs:verified and which names a finding. Any other outcome, a reviewed statement without a review, or two reviews of one statement registered at the same timestamp (a tie is no latest), leaves the step open until the owner has addressed it and a fresh review accepts every statement."@en ;
     iiplat:askQuery """
         PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
         PREFIX dcterms:  <http://purl.org/dc/terms/>
@@ -3501,7 +3501,7 @@ cctsshp:TreePlantingMonitoringVerification-approved a iiplat:SparqlAskQuery ;
                                rdf:predicate ccts:hasVerificationReviewOutcome ;
                                iibount:submissionRecord ?laterRecord .
                   ?laterRecord hgo:hasConsensusTimestamp ?laterRegistered .
-                  FILTER (STR(?laterRegistered) > STR(?registered))
+                  FILTER (?laterReview != ?review && STR(?laterRegistered) >= STR(?registered))
                 }
                 ?review iiplat:motivation ?finding .
                 ?finding rdf:subject ?reviewed ;
@@ -3532,7 +3532,7 @@ cctsshp:TreePlantingMonitoringVerification-approved a iiplat:SparqlAskQuery ;
                                rdf:predicate ccts:hasVerificationReviewOutcome ;
                                iibount:submissionRecord ?laterRecord .
                   ?laterRecord hgo:hasConsensusTimestamp ?laterRegistered .
-                  FILTER (STR(?laterRegistered) > STR(?registered))
+                  FILTER (?laterReview != ?review && STR(?laterRegistered) >= STR(?registered))
                 }
                 ?review iiplat:motivation ?finding .
                 ?finding rdf:subject ?reviewed ;
@@ -3563,7 +3563,7 @@ cctsshp:TreePlantingMonitoringVerification-approved a iiplat:SparqlAskQuery ;
                                rdf:predicate ccts:hasVerificationReviewOutcome ;
                                iibount:submissionRecord ?laterRecord .
                   ?laterRecord hgo:hasConsensusTimestamp ?laterRegistered .
-                  FILTER (STR(?laterRegistered) > STR(?registered))
+                  FILTER (?laterReview != ?review && STR(?laterRegistered) >= STR(?registered))
                 }
                 ?review iiplat:motivation ?finding .
                 ?finding rdf:subject ?reviewed ;

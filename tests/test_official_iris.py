@@ -1,10 +1,12 @@
-"""The official IRIs (catalog/official-iris.ttl): what the platform evaluates
-names the standard and its register entries by the IRIs they are published
-under, and every such IRI this repository uses is one the map declares.
+"""The official IRIs (the map in tests/ledger.py): what the platform
+evaluates names the standard and its register entries by the IRIs they are
+published under, and every such IRI this repository uses is one the map
+declares.
 
 While CCTS is unpublished the official IRIs are placeholders
 (ii:00000000-0000-4000-8000-0000000000NN); when it is published, each is
-replaced by the IRI the platform returned, and this test finds every use."""
+replaced by the IRI the platform returned — in the map and at every use,
+which this test finds."""
 
 import re
 import unittest
@@ -20,14 +22,12 @@ REGISTERS = (
     REPO_ROOT / "indicators" / "indicators.ttl",
     REPO_ROOT / "methodologies" / "methodologies.ttl",
 )
-# Where the platform evaluates the standard's names: its shapes, its workflows' tests, and the ledger-view fixtures.
+# Where the platform evaluates the standard's names: its shapes and its workflows' tests.
 USES = (
     REPO_ROOT / "informationCorpora" / "property-value-shapes.ttl",
     REPO_ROOT / "informationCorpora" / "corpus-constraints.ttl",
     REPO_ROOT / "informationCorpora" / "corpus-shapes.ttl",
     REPO_ROOT / "workflows" / "applicability-tests.ttl",
-    *sorted((REPO_ROOT / "tests" / "fixtures").glob("*.ttl")),
-    *sorted((REPO_ROOT / "tests" / "fixtures").glob("*.jsonld")),
 )
 
 
@@ -55,7 +55,7 @@ class OfficialIrisTest(unittest.TestCase):
                     self.assertIn(iri, declared, "a platform IRI the map does not declare")
 
     def test_the_platform_evaluates_no_register_iri(self):
-        """Shapes, tests and ledger-view fixtures name no mapped register IRI by its register name."""
+        """Shapes and tests name no mapped register IRI by its register name."""
         names = {str(r) for r in OFFICIAL if str(r) != "https://independentimpact.org/standards/ccts/"}
         for path in USES:
             graph = Graph()

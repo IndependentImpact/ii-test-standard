@@ -57,7 +57,7 @@ TARGETS = (SH.targetClass, SH.targetNode,
 
 def corpus_graph():
     graph = Graph()
-    for path in sorted(p for p in REPO_ROOT.rglob("*.ttl") if "_to_delete" not in p.parts):
+    for path in sorted(REPO_ROOT.rglob("*.ttl")):
         graph.parse(path, format="turtle")
     return graph
 

@@ -93,7 +93,7 @@ def templates_graph():
 
 def corpus_graph():
     graph = Graph()
-    for path in sorted(p for p in REPO_ROOT.rglob("*.ttl") if "_to_delete" not in p.parts):
+    for path in sorted(REPO_ROOT.rglob("*.ttl")):
         if "tests" in path.parts:
             continue
         graph.parse(path, format="turtle")

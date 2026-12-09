@@ -11,8 +11,8 @@ if [ -z "${PYTHON:-}" ]; then
 fi
 
 echo "== 1/4 riot --validate on every RDF artifact"
-find "$ROOT_DIR" -name '*.ttl' -not -path '*/.git/*' -not -path '*/_to_delete/*' -print0 | xargs -0 riot --validate
-find "$ROOT_DIR" -name '*.jsonld' -not -path '*/.git/*' -not -path '*/_to_delete/*' -print0 | xargs -0 riot --validate
+find "$ROOT_DIR" -name '*.ttl' -not -path '*/.git/*' -print0 | xargs -0 riot --validate
+find "$ROOT_DIR" -name '*.jsonld' -not -path '*/.git/*' -print0 | xargs -0 riot --validate
 
 echo "== 2/4 instrument register (one question per corpus member; tests/test_instruments.py)"
 "$PYTHON" -m unittest "tests.test_instruments" -v

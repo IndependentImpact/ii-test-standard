@@ -47,7 +47,7 @@ class ReleaseManifestTest(unittest.TestCase):
         corpus = {
             rel
             for pattern in ("*.ttl", "*.jsonld")
-            for path in REPO_ROOT.rglob(pattern) if "_to_delete" not in path.parts
+            for path in REPO_ROOT.rglob(pattern)
             if not (rel := path.relative_to(REPO_ROOT).as_posix()).startswith(
                 EXCLUDED_PREFIXES
             )

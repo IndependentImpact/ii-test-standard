@@ -385,7 +385,11 @@ def about_pattern(src, prop):
 def latest_reviewed_pattern(r):
     """The owner's latest statement or claim of the reviewed property about
     ?about, as ?reviewed — latest by the consensus timestamp of the message
-    that wrote it (its node-level dcterms:source, TS-0005 step 3)."""
+    that wrote it (its node-level dcterms:source, TS-0005 step 3). The
+    timestamps are compared as strings, never as numbers: the platform
+    writes them with nine zero-padded digits of nanoseconds, which makes
+    string order chronological and keeps the precision a numeric cast
+    would lose (ii-backend TS-0001 "Registration time")."""
     if r.claim:
         head = f"a claimont:Claim ; claimont:hasSubject ?about ; claimont:hasPredicate {qname(r.core)}"
     else:
@@ -402,7 +406,11 @@ def latest_reviewed_pattern(r):
 def latest_review_pattern(r, indent):
     """The latest registered review of ?reviewed under the predicate, as
     ?review with its ?outcome — latest by its submission record's consensus
-    timestamp."""
+    timestamp, compared as a string (ii-backend TS-0001 "Registration
+    time"). A tie is no latest: where another review of the statement is
+    registered at the same timestamp, neither is the latest and the
+    statement stays unapproved, so two reviews that contradict each other
+    can never pass on the strength of the one that says valid."""
     pad = " " * indent
     return (f'''?review a iiplat:Review ;
 {pad}        rdf:subject ?reviewed ;
@@ -416,7 +424,7 @@ def latest_review_pattern(r, indent):
 {pad}               rdf:predicate {qname(r.predicate)} ;
 {pad}               iibount:submissionRecord ?laterRecord .
 {pad}  ?laterRecord hgo:hasConsensusTimestamp ?laterRegistered .
-{pad}  FILTER (STR(?laterRegistered) > STR(?registered))
+{pad}  FILTER (?laterReview != ?review && STR(?laterRegistered) >= STR(?registered))
 {pad}}}''')
 
 
@@ -509,7 +517,7 @@ def approved_query(src, corpus):
     body = "\n            UNION\n".join(groups)
     return f'''
 cctsshp:{name}-approved a iiplat:SparqlAskQuery ;
-    rdfs:comment "The review step producing ccts-ic:{name} is complete: for every reviewed property, the owner's latest statement for the subject has a latest registered review — the deliverable of a review task, registered on its bounty's contract (iibount:submissionRecord) and ordered by the registration's consensus timestamp — under {" / ".join(predicates)} whose outcome is {" / ".join(accepted)} and which names a finding. Any other outcome, or a reviewed statement without a review, leaves the step open until the owner has addressed it and a fresh review accepts every statement."@en ;
+    rdfs:comment "The review step producing ccts-ic:{name} is complete: for every reviewed property, the owner's latest statement for the subject has a latest registered review — the deliverable of a review task, registered on its bounty's contract (iibount:submissionRecord) and ordered by the registration's consensus timestamp — under {" / ".join(predicates)} whose outcome is {" / ".join(accepted)} and which names a finding. Any other outcome, a reviewed statement without a review, or two reviews of one statement registered at the same timestamp (a tie is no latest), leaves the step open until the owner has addressed it and a fresh review accepts every statement."@en ;
     iiplat:askQuery """
 {SPARQL_PREFIXES}
         ASK {{

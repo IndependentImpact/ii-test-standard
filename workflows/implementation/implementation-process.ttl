@@ -30,8 +30,8 @@ ccts-wf:ImplementationProcess a owl:Ontology ;
 # standard's own names for its workflows and steps, and the publication
 # payload (tooling/emit_workflow_payload.py) drops them, letting II assign the
 # platform identifiers. The workflow's target (iiplat:workflowTarget) is the
-# standard's namespace IRI here and its official IRI on II
-# (catalog/official-iris.ttl), which the generator is given.
+# standard's namespace IRI here and its official IRI on II, which the
+# generator is given (--standard).
 #
 # The workflow says what it targets; the standard says what it prescribes.
 # Only an entity's author writes edges whose subject it is, so the workflow's
