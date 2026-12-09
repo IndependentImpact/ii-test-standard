@@ -1,0 +1,588 @@
+#!/usr/bin/env python3
+"""Generate informationCorpora/corpus-shapes.ttl — the derived half of CCTS's
+data requirements — from the authored sources:
+
+- ontology/ccts-ontology.ttl            the properties (domains, ranges);
+- informationCorpora/information-corpora.ttl
+                                        the corpora: members, subject class,
+                                        answer form (iiplat:answerType);
+- actions/actions.ttl                   the information actions: which
+                                        review-value action reviews which
+                                        property under which review
+                                        predicate, motivated by which finding
+                                        (iiplat:ReviewValue, iiplat:forProperty,
+                                        iiplat:reviewPredicate,
+                                        iiplat:motivateWith);
+- informationCorpora/property-value-shapes.ttl
+                                        one value shape per member
+                                        (<local>-value), the evidence shape a
+                                        claim property needs (<local>-evidence),
+                                        cctsshp:review-finding-value for every
+                                        -reviewFinding property and the
+                                        outcome value shape of each review
+                                        predicate;
+- informationCorpora/corpus-constraints.ttl
+                                        optional <Corpus>-constraints shapes.
+
+For every corpus member it emits, in the cctsshp: namespace:
+
+  <local>              the dereified wrapper: a sh:PropertyShape whose sh:path
+                       is the property and whose value must conform to the
+                       value shape — exactly one value. Applied to the subject
+                       (or its site) once the projector has unwrapped the
+                       owner's statements. Core members only.
+  <local>-statement    the reified wrapper of an rdf:Statement answer: the node
+                       the agent submits — rdf:subject an IRI, rdf:predicate the
+                       property, rdf:object conforming to the value shape. For
+                       a design value, and for a reviewer's finding (whose
+                       rdf:subject is the statement reviewed).
+  <local>-claim        the reified wrapper of a claimont:Claim answer: as above
+                       with claimont:hasSubject / hasPredicate / hasObject, and
+                       claimont:isSupportedBy conforming to <local>-evidence.
+
+and for every reviewed property (every iiplat:ReviewValue action):
+
+  <core>-review        the shape of a review of the property's value, the
+                       iiplat:outputValidityTest of the review-value action
+                       (actions/actions.ttl): an iiplat:Review whose
+                       rdf:subject is an IRI (the statement reviewed), whose
+                       rdf:predicate is the action's review predicate, whose
+                       rdf:object conforms to that predicate's outcome value
+                       shape, and whose one iiplat:motivation conforms to the
+                       finding's -statement wrapper.
+  <core>-reviewed      a sh:SPARQLConstraint on the activity: the owner's
+                       latest statement (or claim) of the property for the
+                       activity — or its site — has a registered review under
+                       the predicate that names a finding. (A SHACL property
+                       path can only be anonymous when it is not a plain
+                       predicate, and an anonymous node cannot live in a named
+                       graph, so what reaches through the reviewed statement is
+                       written as SPARQL.)
+
+and for every corpus:
+
+  <Corpus>-complete    the corpus completeness shape (iiplat:corpusShape): the
+                       subject is of the corpus's class and every member is
+                       answered — through the dereified wrappers for a core
+                       corpus (site members through <Corpus>-site), through
+                       the -reviewed constraints for a review corpus — and,
+                       where authored, <Corpus>-constraints hold.
+  <Corpus>-approved    for a review corpus: the SPARQL ASK test a review step
+                       names as its completion test — for every reviewed
+                       property, the owner's latest statement has a latest
+                       registered review (by the submission record's consensus
+                       timestamp, TS-0003 "What the completion test reads")
+                       whose outcome is the accepted one and which names a
+                       finding.
+
+Every node carries an explicit IRI: Fluree accepts no anonymous node in a
+named graph (ii-backend TS-0024 Addendum A, finding 6a). The output must
+never be hand-edited; rerunning the generator on a clean tree is a no-op
+(asserted by tests/test_corpus_shapes.py, --check)."""
+
+import sys
+from pathlib import Path
+
+from rdflib import Graph, Namespace, RDF, RDFS
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+ONTOLOGY = REPO_ROOT / "ontology" / "ccts-ontology.ttl"
+CORPORA = REPO_ROOT / "informationCorpora" / "information-corpora.ttl"
+ACTIONS = REPO_ROOT / "actions" / "actions.ttl"
+VALUE_SHAPES = REPO_ROOT / "informationCorpora" / "property-value-shapes.ttl"
+CONSTRAINTS = REPO_ROOT / "informationCorpora" / "corpus-constraints.ttl"
+OUTPUT = REPO_ROOT / "informationCorpora" / "corpus-shapes.ttl"
+
+CCTS = Namespace("https://independentimpact.org/standards/ccts/")
+CCTS_CS = Namespace("https://independentimpact.org/standards/ccts/concepts/")
+CCTS_IC = Namespace("https://independentimpact.org/standards/ccts/informationCorpora/")
+CCTS_ACT = Namespace("https://independentimpact.org/standards/ccts/actions/")
+CCTSSHP = Namespace("https://independentimpact.org/ns/shapes/standards/ccts/")
+IIPLAT = Namespace("https://independentimpact.org/ns/vocab/")
+IIBOUNT = Namespace("https://independentimpact.org/ns/vocab/bounties/")
+CLAIMONT = Namespace("https://w3id.org/claimont/")
+DCTERMS = Namespace("http://purl.org/dc/terms/")
+SH = Namespace("http://www.w3.org/ns/shacl#")
+XSD = Namespace("http://www.w3.org/2001/XMLSchema#")
+
+PREFIXES = {
+    "ccts": str(CCTS), "ccts-cs": str(CCTS_CS), "ccts-ic": str(CCTS_IC), "ccts-act": str(CCTS_ACT),
+    "cctsshp": str(CCTSSHP), "claimont": str(CLAIMONT), "dcterms": str(DCTERMS),
+    "hgo": "https://hashgraphontology.xyz/core/", "iibount": str(IIBOUNT),
+    "iiplat": str(IIPLAT), "owl": "http://www.w3.org/2002/07/owl#", "rdf": str(RDF),
+    "rdfs": str(RDFS), "sh": str(SH), "xsd": str(XSD),
+}
+SITE_CLASSES = {CCTS.Site, CCTS.PlantingSite, CCTS.CleanUpSite}
+# Properties with no rdfs:domain (they serve both the site and evidence
+# nodes) that are site members when a corpus lists them.
+UNDOMAINED_SITE_MEMBERS = {CCTS.photoLatitude, CCTS.photoLongitude}
+# The accepted outcome of each review predicate: what a review step's
+# completion test asks of every latest review (glossary/ccts-glossary.ttl).
+ACCEPTED = {
+    CCTS.hasValidationReviewOutcome: CCTS_CS.valid,
+    CCTS.hasVerificationReviewOutcome: CCTS_CS.verified,
+}
+
+SPARQL_PREFIXES = """        PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+        PREFIX dcterms:  <http://purl.org/dc/terms/>
+        PREFIX hgo:      <https://hashgraphontology.xyz/core/>
+        PREFIX claimont: <https://w3id.org/claimont/>
+        PREFIX iiplat:   <https://independentimpact.org/ns/vocab/>
+        PREFIX iibount:  <https://independentimpact.org/ns/vocab/bounties/>
+        PREFIX ccts:     <https://independentimpact.org/standards/ccts/>
+        PREFIX ccts-cs:  <https://independentimpact.org/standards/ccts/concepts/>"""
+
+
+def qname(iri):
+    s = str(iri)
+    for prefix, ns in sorted(PREFIXES.items(), key=lambda kv: -len(kv[1])):
+        if s.startswith(ns):
+            return f"{prefix}:{s[len(ns):]}"
+    return f"<{s}>"
+
+
+def local(iri):
+    return str(iri).rsplit("/", 1)[-1]
+
+
+class Review:
+    """One reviewed property, as its review-value action says: the core
+    property, the review predicate, the finding property that motivates the
+    review, and whether the reviewed value is a statement or a claim."""
+
+    def __init__(self, action, core, predicate, finding, claim):
+        self.action, self.core, self.predicate, self.finding, self.claim = action, core, predicate, finding, claim
+
+
+class Sources:
+    def __init__(self):
+        self.ont = Graph().parse(ONTOLOGY, format="turtle")
+        self.cor = Graph().parse(CORPORA, format="turtle")
+        self.act = Graph().parse(ACTIONS, format="turtle")
+        self.val = Graph().parse(VALUE_SHAPES, format="turtle")
+        self.con = Graph().parse(CONSTRAINTS, format="turtle")
+
+    def corpora(self):
+        return sorted(self.cor.subjects(RDF.type, IIPLAT.InformationCorpus), key=local)
+
+    def members(self, corpus):
+        return list(self.cor.objects(corpus, DCTERMS.hasPart))
+
+    def answer_type(self, corpus):
+        return self.cor.value(corpus, IIPLAT.answerType)
+
+    def subject_class(self, corpus):
+        return self.cor.value(corpus, IIPLAT.forSubjectClass)
+
+    def is_review(self, corpus):
+        return self.answer_type(corpus) == IIPLAT.Review
+
+    def is_review_predicate(self, prop):
+        return prop in ACCEPTED
+
+    def is_site_member(self, prop):
+        domain = self.ont.value(prop, RDFS.domain)
+        return domain in SITE_CLASSES or prop in UNDOMAINED_SITE_MEMBERS
+
+    def claimed(self, prop):
+        """Whether the property's values are claimed (a claimont:Claim) rather
+        than stated, by the core corpus the property is a member of."""
+        for corpus in self.cor.subjects(DCTERMS.hasPart, prop):
+            if not self.is_review(corpus):
+                return self.answer_type(corpus) == CLAIMONT.Claim
+        raise SystemExit(f"{qname(prop)} is a member of no core corpus")
+
+    def reviews(self, corpus):
+        """The reviews a review corpus is made of: one per review-value
+        action whose review predicate is a member of the corpus and whose
+        reviewed property is a member of the corpus the review corpus reviews
+        — the actions' finding property being a member of this corpus."""
+        members = set(self.members(corpus))
+        out = []
+        for action in self.act.subjects(RDF.type, IIPLAT.ReviewValue):
+            predicate = self.act.value(action, IIPLAT.reviewPredicate)
+            motivating = list(self.act.objects(action, IIPLAT.motivateWith))
+            if predicate not in members or len(motivating) != 1:
+                continue
+            finding = self.act.value(motivating[0], IIPLAT.forProperty)
+            if finding not in members:
+                continue
+            core = self.act.value(action, IIPLAT.forProperty)
+            if predicate not in ACCEPTED:
+                raise SystemExit(f"{qname(action)}: no accepted outcome is known for {qname(predicate)}")
+            out.append(Review(action, core, predicate, finding, self.claimed(core)))
+        out.sort(key=lambda r: local(r.core))
+        if not out:
+            raise SystemExit(f"{qname(corpus)}: no review-value action reviews into it (actions/actions.ttl)")
+        return out
+
+    def all_reviews(self):
+        seen, out = set(), []
+        for corpus in self.corpora():
+            if self.is_review(corpus):
+                for r in self.reviews(corpus):
+                    if r.core not in seen:
+                        seen.add(r.core)
+                        out.append(r)
+        out.sort(key=lambda r: local(r.core))
+        return out
+
+    def value_shape(self, prop):
+        candidate = CCTSSHP[f"{local(prop)}-value"]
+        if (candidate, RDF.type, SH.NodeShape) in self.val:
+            return candidate
+        if local(prop).endswith("-reviewFinding"):
+            return CCTSSHP["review-finding-value"]
+        raise SystemExit(f"no value shape for {prop}: define {qname(candidate)} in {VALUE_SHAPES.name}")
+
+    def evidence_shape(self, prop):
+        candidate = CCTSSHP[f"{local(prop)}-evidence"]
+        if (candidate, RDF.type, SH.NodeShape) in self.val:
+            return candidate
+        raise SystemExit(f"no evidence shape for claim property {prop}: define {qname(candidate)} in {VALUE_SHAPES.name}")
+
+    def constraints_shape(self, corpus):
+        candidate = CCTSSHP[f"{local(corpus)}-constraints"]
+        return candidate if (candidate, RDF.type, SH.NodeShape) in self.con else None
+
+    def label(self, iri):
+        value = self.ont.value(iri, RDFS.label) or self.cor.value(iri, RDFS.label)
+        return str(value) if value is not None else local(iri)
+
+
+def header():
+    lines = [f"@prefix {p + ':':<9} <{ns}> ." for p, ns in PREFIXES.items()]
+    lines.append("")
+    lines.append('''cctsshp:CorpusShapes a owl:Ontology ;
+    dcterms:license <https://www.apache.org/licenses/LICENSE-2.0> ;
+    owl:versionInfo "0.4.0" ;
+    dcterms:title "Community Contribution Test Standard — Corpus Shapes (generated)"@en ;
+    dcterms:description "The derived half of CCTS's data requirements, generated by tooling/generate_shapes.py from the ontology, the information corpora, the information actions, the property value shapes and the corpus constraints. Do not hand-edit. For every corpus member: the dereified wrapper (<local>, a sh:PropertyShape whose sh:path is the property) and the reified wrapper of the answer as submitted (<local>-statement or <local>-claim); for every reviewed property: the shape of a review of it (<core>-review, the review-value action's iiplat:outputValidityTest) and the -reviewed constraint; for every corpus: the completeness shape named by the corpus's iiplat:corpusShape (<Corpus>-complete) and, for a review corpus, the SPARQL ASK test its review step names as its completion test (<Corpus>-approved). Every node carries an explicit IRI."@en ;
+    owl:imports <https://independentimpact.org/standards/ccts/> ,
+        <https://independentimpact.org/standards/ccts/informationCorpora/> ,
+        <https://independentimpact.org/standards/ccts/actions/> ,
+        cctsshp:PropertyValueShapes , cctsshp:CorpusConstraints .
+''')
+    return "\n".join(lines)
+
+
+def section(title):
+    rule = "# " + "-" * 75
+    return f"\n{rule}\n# {title}\n{rule}\n"
+
+
+def dereified_wrapper(src, prop):
+    l = local(prop)
+    return f'''
+cctsshp:{l} a sh:PropertyShape ;
+    sh:path {qname(prop)} ;
+    sh:node cctsshp:{local(src.value_shape(prop))} ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:message "Exactly one {src.label(prop)} must be stated and conform to its value shape."@en .
+'''
+
+
+def statement_wrapper(src, prop, finding):
+    l = local(prop)
+    comment = (f"An rdf:Statement stating the reviewer's {src.label(prop)}, about the statement reviewed."
+               if finding else f"An rdf:Statement answering the {src.label(prop)} question.")
+    return f'''
+cctsshp:{l}-statement a sh:NodeShape ;
+    rdfs:comment "{comment}"@en ;
+    sh:class rdf:Statement ;
+    sh:property cctsshp:{l}-statement-subject , cctsshp:{l}-statement-predicate , cctsshp:{l}-statement-object .
+
+cctsshp:{l}-statement-subject a sh:PropertyShape ;
+    sh:path rdf:subject ;
+    sh:nodeKind sh:IRI ;
+    sh:minCount 1 ; sh:maxCount 1 .
+
+cctsshp:{l}-statement-predicate a sh:PropertyShape ;
+    sh:path rdf:predicate ;
+    sh:hasValue {qname(prop)} ;
+    sh:minCount 1 ; sh:maxCount 1 .
+
+cctsshp:{l}-statement-object a sh:PropertyShape ;
+    sh:path rdf:object ;
+    sh:node cctsshp:{local(src.value_shape(prop))} ;
+    sh:minCount 1 ; sh:maxCount 1 .
+'''
+
+
+def claim_wrapper(src, prop):
+    l = local(prop)
+    return f'''
+cctsshp:{l}-claim a sh:NodeShape ;
+    rdfs:comment "A claimont:Claim answering the {src.label(prop)} question, supported by evidence."@en ;
+    sh:class claimont:Claim ;
+    sh:property cctsshp:{l}-claim-subject , cctsshp:{l}-claim-predicate , cctsshp:{l}-claim-object , cctsshp:{l}-claim-evidence .
+
+cctsshp:{l}-claim-subject a sh:PropertyShape ;
+    sh:path claimont:hasSubject ;
+    sh:nodeKind sh:IRI ;
+    sh:minCount 1 ; sh:maxCount 1 .
+
+cctsshp:{l}-claim-predicate a sh:PropertyShape ;
+    sh:path claimont:hasPredicate ;
+    sh:hasValue {qname(prop)} ;
+    sh:minCount 1 ; sh:maxCount 1 .
+
+cctsshp:{l}-claim-object a sh:PropertyShape ;
+    sh:path claimont:hasObject ;
+    sh:node cctsshp:{local(src.value_shape(prop))} ;
+    sh:minCount 1 ; sh:maxCount 1 .
+
+cctsshp:{l}-claim-evidence a sh:PropertyShape ;
+    sh:path claimont:isSupportedBy ;
+    sh:node cctsshp:{local(src.evidence_shape(prop))} ;
+    sh:minCount 1 ;
+    sh:message "The claim must be supported by at least one piece of evidence of the required kind."@en .
+'''
+
+
+def review_shape(src, r):
+    c = local(r.core)
+    reviewed = "claim" if r.claim else "statement"
+    return f'''
+cctsshp:{c}-review a sh:NodeShape ;
+    rdfs:comment "A review of the {src.label(r.core)}: an iiplat:Review of the owner's {reviewed} under {qname(r.predicate)}, motivated by the reviewer's {src.label(r.finding)}. The iiplat:outputValidityTest of {qname(r.action)}."@en ;
+    sh:class iiplat:Review ;
+    sh:property cctsshp:{c}-review-subject , cctsshp:{c}-review-predicate , cctsshp:{c}-review-object , cctsshp:{c}-review-motivation .
+
+cctsshp:{c}-review-subject a sh:PropertyShape ;
+    sh:path rdf:subject ;
+    sh:nodeKind sh:IRI ;
+    sh:minCount 1 ; sh:maxCount 1 ;
+    sh:message "A review names the one {reviewed} it reviews."@en .
+
+cctsshp:{c}-review-predicate a sh:PropertyShape ;
+    sh:path rdf:predicate ;
+    sh:hasValue {qname(r.predicate)} ;
+    sh:minCount 1 ; sh:maxCount 1 .
+
+cctsshp:{c}-review-object a sh:PropertyShape ;
+    sh:path rdf:object ;
+    sh:node cctsshp:{local(r.predicate)}-value ;
+    sh:minCount 1 ; sh:maxCount 1 .
+
+cctsshp:{c}-review-motivation a sh:PropertyShape ;
+    sh:path iiplat:motivation ;
+    sh:node cctsshp:{local(r.finding)}-statement ;
+    sh:minCount 1 ; sh:maxCount 1 ;
+    sh:message "A review of the {src.label(r.core)} is motivated by exactly one {src.label(r.finding)}."@en .
+'''
+
+
+def about_pattern(src, prop):
+    """The pattern binding ?about to the node the property's value is stated
+    on: the activity itself, or its site for a site member."""
+    if src.is_site_member(prop):
+        return "$this ccts:site ?about ."
+    return "BIND ($this AS ?about)"
+
+
+def latest_reviewed_pattern(r):
+    """The owner's latest statement or claim of the reviewed property about
+    ?about, as ?reviewed — latest by the consensus timestamp of the message
+    that wrote it (its node-level dcterms:source, TS-0005 step 3). The
+    timestamps are compared as strings, never as numbers: the platform
+    writes them with nine zero-padded digits of nanoseconds, which makes
+    string order chronological and keeps the precision a numeric cast
+    would lose (ii-backend TS-0001 "Registration time")."""
+    if r.claim:
+        head = f"a claimont:Claim ; claimont:hasSubject ?about ; claimont:hasPredicate {qname(r.core)}"
+    else:
+        head = f"a rdf:Statement ; rdf:subject ?about ; rdf:predicate {qname(r.core)}"
+    return f'''?reviewed {head} ;
+                      dcterms:source/hgo:hasConsensusTimestamp ?stated .
+            FILTER NOT EXISTS {{
+              ?laterStated {head} ;
+                           dcterms:source/hgo:hasConsensusTimestamp ?later .
+              FILTER (STR(?later) > STR(?stated))
+            }}'''
+
+
+def latest_review_pattern(r, indent):
+    """The latest registered review of ?reviewed under the predicate, as
+    ?review with its ?outcome — latest by its submission record's consensus
+    timestamp, compared as a string (ii-backend TS-0001 "Registration
+    time"). A tie is no latest: where another review of the statement is
+    registered at the same timestamp, neither is the latest and the
+    statement stays unapproved, so two reviews that contradict each other
+    can never pass on the strength of the one that says valid."""
+    pad = " " * indent
+    return (f'''?review a iiplat:Review ;
+{pad}        rdf:subject ?reviewed ;
+{pad}        rdf:predicate {qname(r.predicate)} ;
+{pad}        rdf:object ?outcome ;
+{pad}        iibount:submissionRecord ?record .
+{pad}?record hgo:hasConsensusTimestamp ?registered .
+{pad}FILTER NOT EXISTS {{
+{pad}  ?laterReview a iiplat:Review ;
+{pad}               rdf:subject ?reviewed ;
+{pad}               rdf:predicate {qname(r.predicate)} ;
+{pad}               iibount:submissionRecord ?laterRecord .
+{pad}  ?laterRecord hgo:hasConsensusTimestamp ?laterRegistered .
+{pad}  FILTER (?laterReview != ?review && STR(?laterRegistered) >= STR(?registered))
+{pad}}}''')
+
+
+def reviewed_constraint(src, r):
+    c = local(r.core)
+    return f'''
+cctsshp:{c}-reviewed a sh:SPARQLConstraint ;
+    sh:message "The owner's latest {src.label(r.core)} has no registered review under {qname(r.predicate)} naming a finding."@en ;
+    sh:select """
+{SPARQL_PREFIXES}
+        SELECT $this WHERE {{
+          {about_pattern(src, r.core)}
+          {latest_reviewed_pattern(r)}
+          FILTER NOT EXISTS {{
+            ?review a iiplat:Review ;
+                    rdf:subject ?reviewed ;
+                    rdf:predicate {qname(r.predicate)} ;
+                    iibount:submissionRecord ?record ;
+                    iiplat:motivation ?finding .
+            ?finding rdf:subject ?reviewed ;
+                     rdf:predicate {qname(r.finding)} .
+          }}
+        }}
+    """ .
+'''
+
+
+def complete_shape(src, corpus):
+    name = local(corpus)
+    cls = src.subject_class(corpus)
+    review = src.is_review(corpus)
+    members = src.members(corpus)
+    constraints = src.constraints_shape(corpus)
+    tail = " and the corpus's constraints hold" if constraints else ""
+    what = ("every statement of the corpus it reviews has a registered review naming a finding"
+            if review else f"every member of ccts-ic:{name} is answered")
+    out = f'''
+cctsshp:{name}-complete a sh:NodeShape ;
+    rdfs:comment "{src.label(corpus)} is complete for the subject: {what}{tail}."@en ;
+    sh:class {qname(cls)} ;
+'''
+    if review:
+        refs = [f"cctsshp:{local(r.core)}-reviewed" for r in src.reviews(corpus)]
+        out += "    sh:sparql " + " ,\n        ".join(refs) + " "
+    else:
+        act = [p for p in members if not src.is_site_member(p)]
+        site = [p for p in members if src.is_site_member(p)]
+        refs = [f"cctsshp:{local(p)}" for p in act]
+        if site:
+            refs.append(f"cctsshp:{name}-site")
+        out += "    sh:property " + " ,\n        ".join(refs) + " "
+    if constraints:
+        out += f";\n    sh:node cctsshp:{name}-constraints "
+    out += ".\n"
+    if not review:
+        site = [p for p in members if src.is_site_member(p)]
+        if site:
+            out += f'''
+cctsshp:{name}-site a sh:PropertyShape ;
+    sh:path ccts:site ;
+    sh:node cctsshp:{name}-site-complete ;
+    sh:minCount 1 ; sh:maxCount 1 ;
+    sh:message "The site must carry every site member of ccts-ic:{name}."@en .
+
+cctsshp:{name}-site-complete a sh:NodeShape ;
+    rdfs:comment "The site members of ccts-ic:{name}, on the site's node."@en ;
+    sh:property {" , ".join(f"cctsshp:{local(p)}" for p in site)} .
+'''
+    return out
+
+
+def approved_query(src, corpus):
+    name = local(corpus)
+    reviews = src.reviews(corpus)
+    predicates = sorted({qname(r.predicate) for r in reviews})
+    accepted = sorted({qname(ACCEPTED[r.predicate]) for r in reviews})
+    groups = []
+    for r in reviews:
+        groups.append(f'''            {{
+              {about_pattern(src, r.core)}
+              {latest_reviewed_pattern(r).replace(chr(10), chr(10) + "  ")}
+              FILTER NOT EXISTS {{
+                {latest_review_pattern(r, 16)}
+                ?review iiplat:motivation ?finding .
+                ?finding rdf:subject ?reviewed ;
+                         rdf:predicate {qname(r.finding)} .
+                FILTER (?outcome = {qname(ACCEPTED[r.predicate])})
+              }}
+            }}''')
+    body = "\n            UNION\n".join(groups)
+    return f'''
+cctsshp:{name}-approved a iiplat:SparqlAskQuery ;
+    rdfs:comment "The review step producing ccts-ic:{name} is complete: for every reviewed property, the owner's latest statement for the subject has a latest registered review — the deliverable of a review task, registered on its bounty's contract (iibount:submissionRecord) and ordered by the registration's consensus timestamp — under {" / ".join(predicates)} whose outcome is {" / ".join(accepted)} and which names a finding. Any other outcome, a reviewed statement without a review, or two reviews of one statement registered at the same timestamp (a tie is no latest), leaves the step open until the owner has addressed it and a fresh review accepts every statement."@en ;
+    iiplat:askQuery """
+{SPARQL_PREFIXES}
+        ASK {{
+          FILTER NOT EXISTS {{
+{body}
+          }}
+        }}
+    """ .
+'''
+
+
+def generate():
+    src = Sources()
+    out = [header()]
+    core_members, finding_members, claim_members = [], [], []
+    seen = set()
+    for corpus in src.corpora():
+        review = src.is_review(corpus)
+        claim = src.answer_type(corpus) == CLAIMONT.Claim
+        for p in src.members(corpus):
+            if p in seen or src.is_review_predicate(p):
+                continue
+            seen.add(p)
+            (finding_members if review else core_members).append(p)
+            if claim:
+                claim_members.append(p)
+    core_members.sort(key=local)
+    finding_members.sort(key=local)
+    reviews = src.all_reviews()
+
+    out.append(section("Dereified wrappers — core members, one sh:PropertyShape per property"))
+    for p in core_members:
+        out.append(dereified_wrapper(src, p))
+    out.append(section("Reified wrappers — the answer as submitted: an rdf:Statement (a design value, a reviewer's finding) or a claimont:Claim (implementation, monitoring)"))
+    for p in core_members:
+        out.append(claim_wrapper(src, p) if p in claim_members else statement_wrapper(src, p, finding=False))
+    for p in finding_members:
+        out.append(statement_wrapper(src, p, finding=True))
+    out.append(section("Review shapes — one per reviewed property: the review-value action's iiplat:outputValidityTest"))
+    for r in reviews:
+        out.append(review_shape(src, r))
+    out.append(section("Reviewed constraints — one per reviewed property: the owner's latest statement has a registered review naming a finding"))
+    for r in reviews:
+        out.append(reviewed_constraint(src, r))
+    out.append(section("Corpus completeness shapes — iiplat:corpusShape of each corpus"))
+    for corpus in src.corpora():
+        out.append(complete_shape(src, corpus))
+    out.append(section("Review step completion tests — the latest review of every reviewed statement carries the accepted outcome"))
+    for corpus in src.corpora():
+        if src.is_review(corpus):
+            out.append(approved_query(src, corpus))
+    return "".join(out)
+
+
+def main():
+    rendered = generate()
+    if "--check" in sys.argv[1:]:
+        current = OUTPUT.read_text(encoding="utf-8") if OUTPUT.exists() else ""
+        if current != rendered:
+            sys.stderr.write(f"{OUTPUT.relative_to(REPO_ROOT)} is stale; rerun tooling/generate_shapes.py\n")
+            sys.exit(1)
+        return
+    OUTPUT.write_text(rendered, encoding="utf-8", newline="\n")
+    print(f"wrote {OUTPUT.relative_to(REPO_ROOT)}")
+
+
+if __name__ == "__main__":
+    main()

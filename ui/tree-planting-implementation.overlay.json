@@ -1,0 +1,57 @@
+{
+  "https://independentimpact.org/standards/ccts/shape2form/TreePlantingImplementation-treeSpecies-implemented-claim-form|https://w3id.org/claimont/hasObject": {
+    "label": "Tree species planted",
+    "help": "What species of trees did the activity plant? Provide evidence to support your claim. Evidence: a geotagged photograph in which the species can be recognised.",
+    "order": 1
+  },
+  "https://independentimpact.org/standards/ccts/shape2form/TreePlantingImplementation-treeSpecies-implemented-claim-form|https://w3id.org/claimont/isSupportedBy": {
+    "label": "Evidence",
+    "help": "A geotagged photograph as evidence: a ccts:Evidence of kind ccts-cs:geotagged-photograph with a content ID and the geotag's coordinates.",
+    "order": 2,
+    "widget": "https://shape2form.dev/vocab/ui#subform"
+  },
+  "https://independentimpact.org/standards/ccts/shape2form/TreePlantingImplementation-treesNumber-implemented-claim-form|https://w3id.org/claimont/hasObject": {
+    "label": "Number of trees planted",
+    "help": "How many trees did the activity plant? Provide evidence to support your claim. Evidence: geotagged photographs from which the planted trees can be counted.",
+    "order": 1
+  },
+  "https://independentimpact.org/standards/ccts/shape2form/TreePlantingImplementation-treesNumber-implemented-claim-form|https://w3id.org/claimont/isSupportedBy": {
+    "label": "Evidence",
+    "help": "A geotagged photograph as evidence: a ccts:Evidence of kind ccts-cs:geotagged-photograph with a content ID and the geotag's coordinates.",
+    "order": 2,
+    "widget": "https://shape2form.dev/vocab/ui#subform"
+  },
+  "https://independentimpact.org/standards/ccts/shape2form/TreePlantingImplementation-plantingDate-implemented-claim-form|https://w3id.org/claimont/hasObject": {
+    "label": "Planting date",
+    "help": "On what date was planting completed? Provide evidence to support your claim. Evidence: a geotagged photograph taken on the day planting was completed.",
+    "order": 1
+  },
+  "https://independentimpact.org/standards/ccts/shape2form/TreePlantingImplementation-plantingDate-implemented-claim-form|https://w3id.org/claimont/isSupportedBy": {
+    "label": "Evidence",
+    "help": "A geotagged photograph as evidence: a ccts:Evidence of kind ccts-cs:geotagged-photograph with a content ID and the geotag's coordinates.",
+    "order": 2,
+    "widget": "https://shape2form.dev/vocab/ui#subform"
+  },
+  "https://independentimpact.org/standards/ccts/shape2form/TreePlantingImplementation-photographic-evidence-form|https://independentimpact.org/standards/ccts/evidenceKind": {
+    "label": "Evidence kind",
+    "help": "What the evidence artefact is, from the CCTS evidence kind scheme (geotagged photograph, disposal receipt). Fixed by the standard for this claim: Geotagged photograph.",
+    "order": 1,
+    "widget": "https://shape2form.dev/vocab/ui#radio"
+  },
+  "https://independentimpact.org/standards/ccts/shape2form/TreePlantingImplementation-photographic-evidence-form|https://independentimpact.org/standards/ccts/evidenceContentCid": {
+    "label": "Evidence content ID",
+    "help": "Content address (CID) of the evidence artefact.",
+    "order": 2,
+    "widget": "https://shape2form.dev/vocab/ui#imageCapture"
+  },
+  "https://independentimpact.org/standards/ccts/shape2form/TreePlantingImplementation-photographic-evidence-form|https://independentimpact.org/standards/ccts/photoLatitude": {
+    "label": "Photo latitude",
+    "help": "Latitude in decimal degrees (WGS84) recorded in the geotag of a photograph.",
+    "order": 3
+  },
+  "https://independentimpact.org/standards/ccts/shape2form/TreePlantingImplementation-photographic-evidence-form|https://independentimpact.org/standards/ccts/photoLongitude": {
+    "label": "Photo longitude",
+    "help": "Longitude in decimal degrees (WGS84) recorded in the geotag of a photograph.",
+    "order": 4
+  }
+}

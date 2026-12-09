@@ -1,0 +1,70 @@
+{
+  "https://independentimpact.org/standards/ccts/shape2form/CleanUpImplementation-cleanUpDate-implemented-claim-form|https://w3id.org/claimont/hasObject": {
+    "label": "Clean-up date",
+    "help": "On what date were the collection and disposal of the waste completed? Provide evidence to support your claim. Evidence: the disposal receipt, which is dated.",
+    "order": 1
+  },
+  "https://independentimpact.org/standards/ccts/shape2form/CleanUpImplementation-cleanUpDate-implemented-claim-form|https://w3id.org/claimont/isSupportedBy": {
+    "label": "Evidence",
+    "help": "A disposal receipt as evidence: a ccts:Evidence of kind ccts-cs:disposal-receipt with a content ID.",
+    "order": 2,
+    "widget": "https://shape2form.dev/vocab/ui#subform"
+  },
+  "https://independentimpact.org/standards/ccts/shape2form/CleanUpImplementation-bagsCollected-claim-form|https://w3id.org/claimont/hasObject": {
+    "label": "Bags collected",
+    "help": "How many bags of waste did the activity collect? Provide evidence to support your claim. Evidence: a geotagged photograph of the collected bags.",
+    "order": 1
+  },
+  "https://independentimpact.org/standards/ccts/shape2form/CleanUpImplementation-bagsCollected-claim-form|https://w3id.org/claimont/isSupportedBy": {
+    "label": "Evidence",
+    "help": "A geotagged photograph as evidence: a ccts:Evidence of kind ccts-cs:geotagged-photograph with a content ID and the geotag's coordinates.",
+    "order": 2,
+    "widget": "https://shape2form.dev/vocab/ui#subform"
+  },
+  "https://independentimpact.org/standards/ccts/shape2form/CleanUpImplementation-disposalRoute-implemented-claim-form|https://w3id.org/claimont/hasObject": {
+    "label": "Disposal route taken",
+    "help": "How was the collected waste disposed of? Provide evidence to support your claim. Evidence: the recycling or landfill receipt.",
+    "order": 1,
+    "widget": "https://shape2form.dev/vocab/ui#radio"
+  },
+  "https://independentimpact.org/standards/ccts/shape2form/CleanUpImplementation-disposalRoute-implemented-claim-form|https://w3id.org/claimont/isSupportedBy": {
+    "label": "Evidence",
+    "help": "A disposal receipt as evidence: a ccts:Evidence of kind ccts-cs:disposal-receipt with a content ID.",
+    "order": 2,
+    "widget": "https://shape2form.dev/vocab/ui#subform"
+  },
+  "https://independentimpact.org/standards/ccts/shape2form/CleanUpImplementation-receipt-evidence-form|https://independentimpact.org/standards/ccts/evidenceKind": {
+    "label": "Evidence kind",
+    "help": "What the evidence artefact is, from the CCTS evidence kind scheme (geotagged photograph, disposal receipt). Fixed by the standard for this claim: Disposal receipt.",
+    "order": 1,
+    "widget": "https://shape2form.dev/vocab/ui#radio"
+  },
+  "https://independentimpact.org/standards/ccts/shape2form/CleanUpImplementation-receipt-evidence-form|https://independentimpact.org/standards/ccts/evidenceContentCid": {
+    "label": "Evidence content ID",
+    "help": "Content address (CID) of the evidence artefact.",
+    "order": 2,
+    "widget": "https://shape2form.dev/vocab/ui#imageCapture"
+  },
+  "https://independentimpact.org/standards/ccts/shape2form/CleanUpImplementation-photographic-evidence-form|https://independentimpact.org/standards/ccts/evidenceKind": {
+    "label": "Evidence kind",
+    "help": "What the evidence artefact is, from the CCTS evidence kind scheme (geotagged photograph, disposal receipt). Fixed by the standard for this claim: Geotagged photograph.",
+    "order": 1,
+    "widget": "https://shape2form.dev/vocab/ui#radio"
+  },
+  "https://independentimpact.org/standards/ccts/shape2form/CleanUpImplementation-photographic-evidence-form|https://independentimpact.org/standards/ccts/evidenceContentCid": {
+    "label": "Evidence content ID",
+    "help": "Content address (CID) of the evidence artefact.",
+    "order": 2,
+    "widget": "https://shape2form.dev/vocab/ui#imageCapture"
+  },
+  "https://independentimpact.org/standards/ccts/shape2form/CleanUpImplementation-photographic-evidence-form|https://independentimpact.org/standards/ccts/photoLatitude": {
+    "label": "Photo latitude",
+    "help": "Latitude in decimal degrees (WGS84) recorded in the geotag of a photograph.",
+    "order": 3
+  },
+  "https://independentimpact.org/standards/ccts/shape2form/CleanUpImplementation-photographic-evidence-form|https://independentimpact.org/standards/ccts/photoLongitude": {
+    "label": "Photo longitude",
+    "help": "Longitude in decimal degrees (WGS84) recorded in the geotag of a photograph.",
+    "order": 4
+  }
+}

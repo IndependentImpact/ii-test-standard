@@ -1,0 +1,75 @@
+{
+  "https://independentimpact.org/standards/ccts/shape2form/CleanUpDesign-form|https://independentimpact.org/ns/vocab/title": {
+    "label": "Project title",
+    "help": "What is the title of the community contribution project? A short name for the project, at least three characters.",
+    "order": 1
+  },
+  "https://independentimpact.org/standards/ccts/shape2form/CleanUpDesign-form|https://independentimpact.org/standards/ccts/activityType": {
+    "label": "Activity type",
+    "help": "What type of community contribution activity is this? Tree planting or community clean-up. Your choice filters the indicators and methodologies offered next and decides which further questions follow.",
+    "order": 2,
+    "widget": "https://shape2form.dev/vocab/ui#radio"
+  },
+  "https://independentimpact.org/standards/ccts/shape2form/CleanUpDesign-form|https://independentimpact.org/standards/ccts/targetsIndicator": {
+    "label": "Indicator",
+    "help": "Against which approved CCTS indicator will the activity report? Approved indicators for the chosen activity type, from the CCTS indicator register.",
+    "order": 3,
+    "widget": "https://shape2form.dev/vocab/ui#select",
+    "optionSource": {
+      "sourceType": "fluree",
+      "constraints": {
+        "activityType": "https://independentimpact.org/standards/ccts/activityType"
+      }
+    }
+  },
+  "https://independentimpact.org/standards/ccts/shape2form/CleanUpDesign-form|https://independentimpact.org/ns/vocab/appliesMethodology": {
+    "label": "Methodology",
+    "help": "Which approved CCTS methodology will the activity apply? Approved methodologies serving the chosen indicator, from the CCTS methodology register. Name the specific methodology version.",
+    "order": 4,
+    "widget": "https://shape2form.dev/vocab/ui#select",
+    "optionSource": {
+      "sourceType": "fluree",
+      "constraints": {
+        "indicator": "https://independentimpact.org/standards/ccts/targetsIndicator"
+      }
+    }
+  },
+  "https://independentimpact.org/standards/ccts/shape2form/CleanUpDesign-form|https://independentimpact.org/standards/ccts/site": {
+    "label": "Site",
+    "help": "On which site will the activity take place? The site is an entity of its own: create it (a planting site or a clean-up site) and answer the site questions on it.",
+    "order": 5,
+    "widget": "https://shape2form.dev/vocab/ui#subform"
+  },
+  "https://independentimpact.org/standards/ccts/shape2form/CleanUpDesign-form|https://independentimpact.org/standards/ccts/cleanUpDate-proposed": {
+    "label": "Proposed clean-up date",
+    "help": "By what date will the collection and disposal of the waste be completed?",
+    "order": 6
+  },
+  "https://independentimpact.org/standards/ccts/shape2form/CleanUpDesign-form|https://independentimpact.org/standards/ccts/disposalRoute-proposed": {
+    "label": "Proposed disposal route",
+    "help": "How will the collected waste be disposed of? Recycled or landfilled, from the CCTS disposal route scheme. Each route requires a receipt as evidence at implementation.",
+    "order": 7,
+    "widget": "https://shape2form.dev/vocab/ui#radio"
+  },
+  "https://independentimpact.org/standards/ccts/shape2form/CleanUpDesign-site-form|https://independentimpact.org/standards/ccts/sitePhotoCid": {
+    "label": "Site photograph",
+    "help": "Provide a geotagged photograph that identifies the site. The content address of the photograph. Its geotag supplies the next two answers.",
+    "order": 1,
+    "widget": "https://shape2form.dev/vocab/ui#imageCapture"
+  },
+  "https://independentimpact.org/standards/ccts/shape2form/CleanUpDesign-site-form|https://independentimpact.org/standards/ccts/photoLatitude": {
+    "label": "Photo latitude",
+    "help": "What latitude does the site photograph's geotag record? Decimal degrees, WGS84.",
+    "order": 2
+  },
+  "https://independentimpact.org/standards/ccts/shape2form/CleanUpDesign-site-form|https://independentimpact.org/standards/ccts/photoLongitude": {
+    "label": "Photo longitude",
+    "help": "What longitude does the site photograph's geotag record? Decimal degrees, WGS84.",
+    "order": 3
+  },
+  "https://independentimpact.org/standards/ccts/shape2form/CleanUpDesign-site-form|https://independentimpact.org/standards/ccts/wasteAreaSqm": {
+    "label": "Waste area",
+    "help": "What is the area identified as containing waste, in square metres? Answered on the site. CCTS-M002's identification stage: the area the site photograph shows.",
+    "order": 4
+  }
+}

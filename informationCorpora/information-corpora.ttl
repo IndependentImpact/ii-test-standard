@@ -1,0 +1,653 @@
+@prefix ccts:     <https://independentimpact.org/standards/ccts/> .
+@prefix ccts-ic:  <https://independentimpact.org/standards/ccts/informationCorpora/> .
+@prefix cctsshp:  <https://independentimpact.org/ns/shapes/standards/ccts/> .
+@prefix claimont: <https://w3id.org/claimont/> .
+@prefix dcterms:  <http://purl.org/dc/terms/> .
+@prefix iiplat:   <https://independentimpact.org/ns/vocab/> .
+@prefix owl:      <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:     <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:      <http://www.w3.org/2001/XMLSchema#> .
+
+ccts-ic: a owl:Ontology ;
+    dcterms:license <https://www.apache.org/licenses/LICENSE-2.0> ;
+    owl:versionInfo "0.4.0" ;
+    dcterms:title "Community Contribution Test Standard — Information Corpora"@en ;
+    dcterms:description "The information corpora of the Community Contribution Test Standard (iiplat:InformationCorpus): the named bodies of information CCTS wants about an activity at each point of its lifecycle, and the review counterparts a reviewer compiles. There is one corpus per workflow step and per activity type — the design, implementation and impact monitoring stages each have a core corpus answered by the activity's owner and a review corpus compiled by a validator or verifier — so that each activity is held only to the requirements of its own type, without branching inside a corpus. A corpus names its members (dcterms:hasPart: the properties whose values make it up, defined in ontology/ccts-ontology.ttl), the class of entity it is compiled for (iiplat:forSubjectClass), the form in which an answer is submitted (iiplat:answerType: a plain rdf:Statement for a design value, a claimont:Claim supported by ccts:Evidence for an implementation or a monitoring value, an iiplat:Review for a review), the query that selects its information for one activity from the ledger (iiplat:sparqlQueryText, the activity being $this) and the shape that says when it is complete (iiplat:corpusShape, defined in informationCorpora/corpus-shapes.ttl). The values of a core corpus are unwrapped onto the activity — or its site, for the site's members — by the Fluree projector (ii-backend TS-0005 step 4), so a core corpus's query reads them as plain triples, reaching a claim's evidence through the claim node that still carries it. A review corpus's members are of two kinds (ii-backend TS-0003 \"Information corpora\"; decided 2026-12-01/04): the review questions' properties — the reviewer's findings, one per reviewed property, each a statement about the owner's statement or claim reviewed — and the stage's review predicate, carried by the reviews themselves: an iiplat:Review is a reified triple whose rdf:subject is the reviewed statement, whose rdf:predicate is the review predicate and whose rdf:object is the outcome, naming its finding under iiplat:motivation. Every statement of the reviewed corpus is reviewed individually, so a review corpus's information is identified per (reviewed statement, member property). A reviewer is not the activity's author, so reviews and findings stay reified (the author gate of TS-0005 step 4); each review reaches the ledger as the one deliverable of a task of the review step's bounty (iibount:isDeliverableFor), registered on the bounty's contract (iibount:submissionRecord), its finding carried in the same document, and the corpus's query selects, for every latest statement of the reviewed corpus, the latest registered review and its finding, unwrapped. Which finding motivates which review, and who may make it, is said by the information actions of actions/actions.ttl, which link a core property to its review explicitly. Corpus completeness — every reviewed statement reviewed and every finding present — is distinct from the completion of the step that produces the corpus: a review step completes only when the latest review of every reviewed statement carries the accepted outcome (informationCorpora/corpus-shapes.ttl, the -approved tests)."@en ;
+    dcterms:issued "2026-11-30"^^xsd:date ;
+    dcterms:modified "2026-12-04"^^xsd:date ;
+    owl:imports <https://independentimpact.org/standards/ccts/> .
+
+# ---------------------------------------------------------------------------
+# Tree planting
+# ---------------------------------------------------------------------------
+
+ccts-ic:TreePlantingDesign a iiplat:InformationCorpus ;
+    rdfs:label "Tree planting design"@en ;
+    dcterms:title "Tree planting design"@en ;
+    dcterms:description "What the owner of a tree planting activity states about it at design time: the common contribution design (title, activity type, indicator, methodology, the site identified by its geotagged photograph) and the planting plan (species, number of trees, planting date) together with the site's area and prior land cover. Produced by the registration workflow's design step. Review counterpart: ccts-ic:TreePlantingDesignValidation."@en ;
+    iiplat:forSubjectClass ccts:TreePlantingActivity ;
+    iiplat:answerType rdf:Statement ;
+    dcterms:hasPart
+        iiplat:title ,
+        ccts:activityType ,
+        ccts:targetsIndicator ,
+        iiplat:appliesMethodology ,
+        ccts:site ,
+        ccts:treeSpecies-proposed ,
+        ccts:treesNumber-proposed ,
+        ccts:plantingDate-proposed ,
+        ccts:sitePhotoCid ,
+        ccts:photoLatitude ,
+        ccts:photoLongitude ,
+        ccts:siteAreaHectares ,
+        ccts:priorLandCover ;
+    iiplat:corpusShape cctsshp:TreePlantingDesign-complete ;
+    iiplat:sparqlQueryText """
+        PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+        PREFIX dcterms:  <http://purl.org/dc/terms/>
+        PREFIX hgo:      <https://hashgraphontology.xyz/core/>
+        PREFIX claimont: <https://w3id.org/claimont/>
+        PREFIX iiplat:   <https://independentimpact.org/ns/vocab/>
+        PREFIX ccts:     <https://independentimpact.org/standards/ccts/>
+        SELECT ?subject ?predicate ?object WHERE {
+          {
+            VALUES ?predicate { iiplat:title ccts:activityType ccts:targetsIndicator iiplat:appliesMethodology ccts:site ccts:treeSpecies-proposed ccts:treesNumber-proposed ccts:plantingDate-proposed }
+            BIND ($this AS ?subject)
+            ?subject ?predicate ?object .
+          }
+          UNION
+          {
+            VALUES ?predicate { ccts:sitePhotoCid ccts:photoLatitude ccts:photoLongitude ccts:siteAreaHectares ccts:priorLandCover }
+            $this ccts:site ?subject .
+            ?subject ?predicate ?object .
+          }
+        }
+    """ .
+
+ccts-ic:TreePlantingDesignValidation a iiplat:InformationCorpus ;
+    rdfs:label "Tree planting design validation"@en ;
+    dcterms:title "Tree planting design validation"@en ;
+    dcterms:description "A validator's review of each substantive member of ccts-ic:TreePlantingDesign: for the owner's latest statement of each reviewed property, one iiplat:Review under ccts:hasValidationReviewOutcome — valid or invalid — motivated by the validator's finding on that statement (the -reviewFinding members). Produced by the registration workflow's validation review step for CCTS-M001, which completes only when every latest review is valid."@en ;
+    iiplat:forSubjectClass ccts:TreePlantingActivity ;
+    iiplat:answerType iiplat:Review ;
+    dcterms:hasPart
+        ccts:activityType-reviewFinding ,
+        ccts:targetsIndicator-reviewFinding ,
+        ccts:appliesMethodology-reviewFinding ,
+        ccts:site-reviewFinding ,
+        ccts:treeSpecies-proposed-reviewFinding ,
+        ccts:treesNumber-proposed-reviewFinding ,
+        ccts:plantingDate-proposed-reviewFinding ,
+        ccts:siteAreaHectares-reviewFinding ,
+        ccts:priorLandCover-reviewFinding ,
+        ccts:hasValidationReviewOutcome ;
+    iiplat:corpusShape cctsshp:TreePlantingDesignValidation-complete ;
+    iiplat:sparqlQueryText """
+        PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+        PREFIX dcterms:  <http://purl.org/dc/terms/>
+        PREFIX hgo:      <https://hashgraphontology.xyz/core/>
+        PREFIX claimont: <https://w3id.org/claimont/>
+        PREFIX iiplat:   <https://independentimpact.org/ns/vocab/>
+        PREFIX iibount:  <https://independentimpact.org/ns/vocab/bounties/>
+        PREFIX ccts:     <https://independentimpact.org/standards/ccts/>
+        SELECT ?subject ?predicate ?object ?review WHERE {
+          {
+            VALUES ?core { ccts:activityType ccts:targetsIndicator iiplat:appliesMethodology ccts:site ccts:treeSpecies-proposed ccts:treesNumber-proposed ccts:plantingDate-proposed }
+            BIND ($this AS ?about)
+          }
+          UNION
+          {
+            VALUES ?core { ccts:siteAreaHectares ccts:priorLandCover }
+            $this ccts:site ?about .
+          }
+          ?reviewed a rdf:Statement ;
+                    rdf:subject ?about ;
+                    rdf:predicate ?core ;
+                    dcterms:source/hgo:hasConsensusTimestamp ?stated .
+          FILTER NOT EXISTS {
+            ?laterStated a rdf:Statement ;
+                         rdf:subject ?about ;
+                         rdf:predicate ?core ;
+                         dcterms:source/hgo:hasConsensusTimestamp ?later .
+            FILTER (STR(?later) > STR(?stated))
+          }
+          ?review a iiplat:Review ;
+                  rdf:subject ?reviewed ;
+                  rdf:predicate ccts:hasValidationReviewOutcome ;
+                  rdf:object ?outcome ;
+                  iibount:submissionRecord ?record .
+          ?record hgo:hasConsensusTimestamp ?registered .
+          FILTER NOT EXISTS {
+            ?laterReview a iiplat:Review ;
+                         rdf:subject ?reviewed ;
+                         rdf:predicate ccts:hasValidationReviewOutcome ;
+                         iibount:submissionRecord ?laterRecord .
+            ?laterRecord hgo:hasConsensusTimestamp ?laterRegistered .
+            FILTER (STR(?laterRegistered) > STR(?registered))
+          }
+          {
+            ?review rdf:subject ?subject ;
+                    rdf:predicate ?predicate ;
+                    rdf:object ?object .
+          }
+          UNION
+          {
+            ?review iiplat:motivation ?finding .
+            ?finding rdf:subject ?subject ;
+                     rdf:predicate ?predicate ;
+                     rdf:object ?object .
+          }
+        }
+    """ .
+
+ccts-ic:TreePlantingImplementation a iiplat:InformationCorpus ;
+    rdfs:label "Tree planting implementation"@en ;
+    dcterms:title "Tree planting implementation"@en ;
+    dcterms:description "What the owner claims the activity in fact did: the species planted, the number of trees planted and the date planting was completed, each claim supported by a geotagged photograph. Produced by the implementation workflow's implementation step; verified through ccts-ic:TreePlantingImplementationVerification."@en ;
+    iiplat:forSubjectClass ccts:TreePlantingActivity ;
+    iiplat:answerType claimont:Claim ;
+    dcterms:hasPart
+        ccts:treeSpecies-implemented ,
+        ccts:treesNumber-implemented ,
+        ccts:plantingDate-implemented ;
+    iiplat:corpusShape cctsshp:TreePlantingImplementation-complete ;
+    iiplat:sparqlQueryText """
+        PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+        PREFIX dcterms:  <http://purl.org/dc/terms/>
+        PREFIX hgo:      <https://hashgraphontology.xyz/core/>
+        PREFIX claimont: <https://w3id.org/claimont/>
+        PREFIX iiplat:   <https://independentimpact.org/ns/vocab/>
+        PREFIX ccts:     <https://independentimpact.org/standards/ccts/>
+        SELECT ?subject ?predicate ?object ?evidence WHERE {
+          {
+            VALUES ?predicate { ccts:treeSpecies-implemented ccts:treesNumber-implemented ccts:plantingDate-implemented }
+            BIND ($this AS ?subject)
+            ?subject ?predicate ?object .
+            OPTIONAL {
+              ?claim a claimont:Claim ;
+                     claimont:hasSubject ?subject ;
+                     claimont:hasPredicate ?predicate ;
+                     claimont:hasObject ?object ;
+                     claimont:isSupportedBy ?evidence .
+            }
+          }
+        }
+    """ .
+
+ccts-ic:TreePlantingImplementationVerification a iiplat:InformationCorpus ;
+    rdfs:label "Tree planting implementation verification"@en ;
+    dcterms:title "Tree planting implementation verification"@en ;
+    dcterms:description "A verifier's review of each member of ccts-ic:TreePlantingImplementation: for the owner's latest claim of each reviewed property, one iiplat:Review under ccts:hasVerificationReviewOutcome — verified or not verified — motivated by the verifier's finding on that claim (the -reviewFinding members). Produced by the implementation workflow's verification review step for CCTS-M001, which completes only when every latest review is verified."@en ;
+    iiplat:forSubjectClass ccts:TreePlantingActivity ;
+    iiplat:answerType iiplat:Review ;
+    dcterms:hasPart
+        ccts:treeSpecies-implemented-reviewFinding ,
+        ccts:treesNumber-implemented-reviewFinding ,
+        ccts:plantingDate-implemented-reviewFinding ,
+        ccts:hasVerificationReviewOutcome ;
+    iiplat:corpusShape cctsshp:TreePlantingImplementationVerification-complete ;
+    iiplat:sparqlQueryText """
+        PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+        PREFIX dcterms:  <http://purl.org/dc/terms/>
+        PREFIX hgo:      <https://hashgraphontology.xyz/core/>
+        PREFIX claimont: <https://w3id.org/claimont/>
+        PREFIX iiplat:   <https://independentimpact.org/ns/vocab/>
+        PREFIX iibount:  <https://independentimpact.org/ns/vocab/bounties/>
+        PREFIX ccts:     <https://independentimpact.org/standards/ccts/>
+        SELECT ?subject ?predicate ?object ?review WHERE {
+          {
+            VALUES ?core { ccts:treeSpecies-implemented ccts:treesNumber-implemented ccts:plantingDate-implemented }
+            BIND ($this AS ?about)
+          }
+          ?reviewed a claimont:Claim ;
+                    claimont:hasSubject ?about ;
+                    claimont:hasPredicate ?core ;
+                    dcterms:source/hgo:hasConsensusTimestamp ?stated .
+          FILTER NOT EXISTS {
+            ?laterStated a claimont:Claim ;
+                         claimont:hasSubject ?about ;
+                         claimont:hasPredicate ?core ;
+                         dcterms:source/hgo:hasConsensusTimestamp ?later .
+            FILTER (STR(?later) > STR(?stated))
+          }
+          ?review a iiplat:Review ;
+                  rdf:subject ?reviewed ;
+                  rdf:predicate ccts:hasVerificationReviewOutcome ;
+                  rdf:object ?outcome ;
+                  iibount:submissionRecord ?record .
+          ?record hgo:hasConsensusTimestamp ?registered .
+          FILTER NOT EXISTS {
+            ?laterReview a iiplat:Review ;
+                         rdf:subject ?reviewed ;
+                         rdf:predicate ccts:hasVerificationReviewOutcome ;
+                         iibount:submissionRecord ?laterRecord .
+            ?laterRecord hgo:hasConsensusTimestamp ?laterRegistered .
+            FILTER (STR(?laterRegistered) > STR(?registered))
+          }
+          {
+            ?review rdf:subject ?subject ;
+                    rdf:predicate ?predicate ;
+                    rdf:object ?object .
+          }
+          UNION
+          {
+            ?review iiplat:motivation ?finding .
+            ?finding rdf:subject ?subject ;
+                     rdf:predicate ?predicate ;
+                     rdf:object ?object .
+          }
+        }
+    """ .
+
+ccts-ic:TreePlantingMonitoring a iiplat:InformationCorpus ;
+    rdfs:label "Tree planting monitoring"@en ;
+    dcterms:title "Tree planting monitoring"@en ;
+    dcterms:description "The survival check CCTS-M001 requires: when the surviving trees were counted, how many survived and the resulting survival rate, each claim supported by a geotagged photograph. Produced by the monitoring and verification workflow's monitoring step; verified through ccts-ic:TreePlantingMonitoringVerification."@en ;
+    iiplat:forSubjectClass ccts:TreePlantingActivity ;
+    iiplat:answerType claimont:Claim ;
+    dcterms:hasPart
+        ccts:survivalCheckDate ,
+        ccts:treesSurviving ,
+        ccts:survivalRate ;
+    iiplat:corpusShape cctsshp:TreePlantingMonitoring-complete ;
+    iiplat:sparqlQueryText """
+        PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+        PREFIX dcterms:  <http://purl.org/dc/terms/>
+        PREFIX hgo:      <https://hashgraphontology.xyz/core/>
+        PREFIX claimont: <https://w3id.org/claimont/>
+        PREFIX iiplat:   <https://independentimpact.org/ns/vocab/>
+        PREFIX ccts:     <https://independentimpact.org/standards/ccts/>
+        SELECT ?subject ?predicate ?object ?evidence WHERE {
+          {
+            VALUES ?predicate { ccts:survivalCheckDate ccts:treesSurviving ccts:survivalRate }
+            BIND ($this AS ?subject)
+            ?subject ?predicate ?object .
+            OPTIONAL {
+              ?claim a claimont:Claim ;
+                     claimont:hasSubject ?subject ;
+                     claimont:hasPredicate ?predicate ;
+                     claimont:hasObject ?object ;
+                     claimont:isSupportedBy ?evidence .
+            }
+          }
+        }
+    """ .
+
+ccts-ic:TreePlantingMonitoringVerification a iiplat:InformationCorpus ;
+    rdfs:label "Tree planting monitoring verification"@en ;
+    dcterms:title "Tree planting monitoring verification"@en ;
+    dcterms:description "A verifier's review of each member of ccts-ic:TreePlantingMonitoring: for the owner's latest claim of each reviewed property, one iiplat:Review under ccts:hasVerificationReviewOutcome — verified or not verified — motivated by the verifier's finding on that claim (the -reviewFinding members). Produced by the monitoring and verification workflow's verification review step for CCTS-M001, which completes only when every latest review is verified."@en ;
+    iiplat:forSubjectClass ccts:TreePlantingActivity ;
+    iiplat:answerType iiplat:Review ;
+    dcterms:hasPart
+        ccts:survivalCheckDate-reviewFinding ,
+        ccts:treesSurviving-reviewFinding ,
+        ccts:survivalRate-reviewFinding ,
+        ccts:hasVerificationReviewOutcome ;
+    iiplat:corpusShape cctsshp:TreePlantingMonitoringVerification-complete ;
+    iiplat:sparqlQueryText """
+        PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+        PREFIX dcterms:  <http://purl.org/dc/terms/>
+        PREFIX hgo:      <https://hashgraphontology.xyz/core/>
+        PREFIX claimont: <https://w3id.org/claimont/>
+        PREFIX iiplat:   <https://independentimpact.org/ns/vocab/>
+        PREFIX iibount:  <https://independentimpact.org/ns/vocab/bounties/>
+        PREFIX ccts:     <https://independentimpact.org/standards/ccts/>
+        SELECT ?subject ?predicate ?object ?review WHERE {
+          {
+            VALUES ?core { ccts:survivalCheckDate ccts:treesSurviving ccts:survivalRate }
+            BIND ($this AS ?about)
+          }
+          ?reviewed a claimont:Claim ;
+                    claimont:hasSubject ?about ;
+                    claimont:hasPredicate ?core ;
+                    dcterms:source/hgo:hasConsensusTimestamp ?stated .
+          FILTER NOT EXISTS {
+            ?laterStated a claimont:Claim ;
+                         claimont:hasSubject ?about ;
+                         claimont:hasPredicate ?core ;
+                         dcterms:source/hgo:hasConsensusTimestamp ?later .
+            FILTER (STR(?later) > STR(?stated))
+          }
+          ?review a iiplat:Review ;
+                  rdf:subject ?reviewed ;
+                  rdf:predicate ccts:hasVerificationReviewOutcome ;
+                  rdf:object ?outcome ;
+                  iibount:submissionRecord ?record .
+          ?record hgo:hasConsensusTimestamp ?registered .
+          FILTER NOT EXISTS {
+            ?laterReview a iiplat:Review ;
+                         rdf:subject ?reviewed ;
+                         rdf:predicate ccts:hasVerificationReviewOutcome ;
+                         iibount:submissionRecord ?laterRecord .
+            ?laterRecord hgo:hasConsensusTimestamp ?laterRegistered .
+            FILTER (STR(?laterRegistered) > STR(?registered))
+          }
+          {
+            ?review rdf:subject ?subject ;
+                    rdf:predicate ?predicate ;
+                    rdf:object ?object .
+          }
+          UNION
+          {
+            ?review iiplat:motivation ?finding .
+            ?finding rdf:subject ?subject ;
+                     rdf:predicate ?predicate ;
+                     rdf:object ?object .
+          }
+        }
+    """ .
+
+# ---------------------------------------------------------------------------
+# Community clean-up
+# ---------------------------------------------------------------------------
+
+ccts-ic:CleanUpDesign a iiplat:InformationCorpus ;
+    rdfs:label "Community clean-up design"@en ;
+    dcterms:title "Community clean-up design"@en ;
+    dcterms:description "What the owner of a community clean-up activity states about it at design time: the common contribution design and the clean-up plan (clean-up date, disposal route) together with the waste area identified on the site — CCTS-M002's identification stage. Produced by the registration workflow's design step; validated through ccts-ic:CleanUpDesignValidation."@en ;
+    iiplat:forSubjectClass ccts:CommunityCleanUpActivity ;
+    iiplat:answerType rdf:Statement ;
+    dcterms:hasPart
+        iiplat:title ,
+        ccts:activityType ,
+        ccts:targetsIndicator ,
+        iiplat:appliesMethodology ,
+        ccts:site ,
+        ccts:cleanUpDate-proposed ,
+        ccts:disposalRoute-proposed ,
+        ccts:sitePhotoCid ,
+        ccts:photoLatitude ,
+        ccts:photoLongitude ,
+        ccts:wasteAreaSqm ;
+    iiplat:corpusShape cctsshp:CleanUpDesign-complete ;
+    iiplat:sparqlQueryText """
+        PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+        PREFIX dcterms:  <http://purl.org/dc/terms/>
+        PREFIX hgo:      <https://hashgraphontology.xyz/core/>
+        PREFIX claimont: <https://w3id.org/claimont/>
+        PREFIX iiplat:   <https://independentimpact.org/ns/vocab/>
+        PREFIX ccts:     <https://independentimpact.org/standards/ccts/>
+        SELECT ?subject ?predicate ?object WHERE {
+          {
+            VALUES ?predicate { iiplat:title ccts:activityType ccts:targetsIndicator iiplat:appliesMethodology ccts:site ccts:cleanUpDate-proposed ccts:disposalRoute-proposed }
+            BIND ($this AS ?subject)
+            ?subject ?predicate ?object .
+          }
+          UNION
+          {
+            VALUES ?predicate { ccts:sitePhotoCid ccts:photoLatitude ccts:photoLongitude ccts:wasteAreaSqm }
+            $this ccts:site ?subject .
+            ?subject ?predicate ?object .
+          }
+        }
+    """ .
+
+ccts-ic:CleanUpDesignValidation a iiplat:InformationCorpus ;
+    rdfs:label "Community clean-up design validation"@en ;
+    dcterms:title "Community clean-up design validation"@en ;
+    dcterms:description "A validator's review of each substantive member of ccts-ic:CleanUpDesign: for the owner's latest statement of each reviewed property, one iiplat:Review under ccts:hasValidationReviewOutcome — valid or invalid — motivated by the validator's finding on that statement (the -reviewFinding members). Produced by the registration workflow's validation review step for CCTS-M002, which completes only when every latest review is valid."@en ;
+    iiplat:forSubjectClass ccts:CommunityCleanUpActivity ;
+    iiplat:answerType iiplat:Review ;
+    dcterms:hasPart
+        ccts:activityType-reviewFinding ,
+        ccts:targetsIndicator-reviewFinding ,
+        ccts:appliesMethodology-reviewFinding ,
+        ccts:site-reviewFinding ,
+        ccts:wasteAreaSqm-reviewFinding ,
+        ccts:cleanUpDate-proposed-reviewFinding ,
+        ccts:disposalRoute-proposed-reviewFinding ,
+        ccts:hasValidationReviewOutcome ;
+    iiplat:corpusShape cctsshp:CleanUpDesignValidation-complete ;
+    iiplat:sparqlQueryText """
+        PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+        PREFIX dcterms:  <http://purl.org/dc/terms/>
+        PREFIX hgo:      <https://hashgraphontology.xyz/core/>
+        PREFIX claimont: <https://w3id.org/claimont/>
+        PREFIX iiplat:   <https://independentimpact.org/ns/vocab/>
+        PREFIX iibount:  <https://independentimpact.org/ns/vocab/bounties/>
+        PREFIX ccts:     <https://independentimpact.org/standards/ccts/>
+        SELECT ?subject ?predicate ?object ?review WHERE {
+          {
+            VALUES ?core { ccts:activityType ccts:targetsIndicator iiplat:appliesMethodology ccts:site ccts:cleanUpDate-proposed ccts:disposalRoute-proposed }
+            BIND ($this AS ?about)
+          }
+          UNION
+          {
+            VALUES ?core { ccts:wasteAreaSqm }
+            $this ccts:site ?about .
+          }
+          ?reviewed a rdf:Statement ;
+                    rdf:subject ?about ;
+                    rdf:predicate ?core ;
+                    dcterms:source/hgo:hasConsensusTimestamp ?stated .
+          FILTER NOT EXISTS {
+            ?laterStated a rdf:Statement ;
+                         rdf:subject ?about ;
+                         rdf:predicate ?core ;
+                         dcterms:source/hgo:hasConsensusTimestamp ?later .
+            FILTER (STR(?later) > STR(?stated))
+          }
+          ?review a iiplat:Review ;
+                  rdf:subject ?reviewed ;
+                  rdf:predicate ccts:hasValidationReviewOutcome ;
+                  rdf:object ?outcome ;
+                  iibount:submissionRecord ?record .
+          ?record hgo:hasConsensusTimestamp ?registered .
+          FILTER NOT EXISTS {
+            ?laterReview a iiplat:Review ;
+                         rdf:subject ?reviewed ;
+                         rdf:predicate ccts:hasValidationReviewOutcome ;
+                         iibount:submissionRecord ?laterRecord .
+            ?laterRecord hgo:hasConsensusTimestamp ?laterRegistered .
+            FILTER (STR(?laterRegistered) > STR(?registered))
+          }
+          {
+            ?review rdf:subject ?subject ;
+                    rdf:predicate ?predicate ;
+                    rdf:object ?object .
+          }
+          UNION
+          {
+            ?review iiplat:motivation ?finding .
+            ?finding rdf:subject ?subject ;
+                     rdf:predicate ?predicate ;
+                     rdf:object ?object .
+          }
+        }
+    """ .
+
+ccts-ic:CleanUpImplementation a iiplat:InformationCorpus ;
+    rdfs:label "Community clean-up implementation"@en ;
+    dcterms:title "Community clean-up implementation"@en ;
+    dcterms:description "CCTS-M002's collection and disposal stages as the owner claims them: the date the work was completed, the bags collected (supported by a photograph of the bags) and the disposal route taken (supported by the recycling or landfill receipt). Produced by the implementation workflow's implementation step; verified through ccts-ic:CleanUpImplementationVerification."@en ;
+    iiplat:forSubjectClass ccts:CommunityCleanUpActivity ;
+    iiplat:answerType claimont:Claim ;
+    dcterms:hasPart
+        ccts:cleanUpDate-implemented ,
+        ccts:bagsCollected ,
+        ccts:disposalRoute-implemented ;
+    iiplat:corpusShape cctsshp:CleanUpImplementation-complete ;
+    iiplat:sparqlQueryText """
+        PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+        PREFIX dcterms:  <http://purl.org/dc/terms/>
+        PREFIX hgo:      <https://hashgraphontology.xyz/core/>
+        PREFIX claimont: <https://w3id.org/claimont/>
+        PREFIX iiplat:   <https://independentimpact.org/ns/vocab/>
+        PREFIX ccts:     <https://independentimpact.org/standards/ccts/>
+        SELECT ?subject ?predicate ?object ?evidence WHERE {
+          {
+            VALUES ?predicate { ccts:cleanUpDate-implemented ccts:bagsCollected ccts:disposalRoute-implemented }
+            BIND ($this AS ?subject)
+            ?subject ?predicate ?object .
+            OPTIONAL {
+              ?claim a claimont:Claim ;
+                     claimont:hasSubject ?subject ;
+                     claimont:hasPredicate ?predicate ;
+                     claimont:hasObject ?object ;
+                     claimont:isSupportedBy ?evidence .
+            }
+          }
+        }
+    """ .
+
+ccts-ic:CleanUpImplementationVerification a iiplat:InformationCorpus ;
+    rdfs:label "Community clean-up implementation verification"@en ;
+    dcterms:title "Community clean-up implementation verification"@en ;
+    dcterms:description "A verifier's review of each member of ccts-ic:CleanUpImplementation: for the owner's latest claim of each reviewed property, one iiplat:Review under ccts:hasVerificationReviewOutcome — verified or not verified — motivated by the verifier's finding on that claim (the -reviewFinding members). Produced by the implementation workflow's verification review step for CCTS-M002, which completes only when every latest review is verified."@en ;
+    iiplat:forSubjectClass ccts:CommunityCleanUpActivity ;
+    iiplat:answerType iiplat:Review ;
+    dcterms:hasPart
+        ccts:cleanUpDate-implemented-reviewFinding ,
+        ccts:bagsCollected-reviewFinding ,
+        ccts:disposalRoute-implemented-reviewFinding ,
+        ccts:hasVerificationReviewOutcome ;
+    iiplat:corpusShape cctsshp:CleanUpImplementationVerification-complete ;
+    iiplat:sparqlQueryText """
+        PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+        PREFIX dcterms:  <http://purl.org/dc/terms/>
+        PREFIX hgo:      <https://hashgraphontology.xyz/core/>
+        PREFIX claimont: <https://w3id.org/claimont/>
+        PREFIX iiplat:   <https://independentimpact.org/ns/vocab/>
+        PREFIX iibount:  <https://independentimpact.org/ns/vocab/bounties/>
+        PREFIX ccts:     <https://independentimpact.org/standards/ccts/>
+        SELECT ?subject ?predicate ?object ?review WHERE {
+          {
+            VALUES ?core { ccts:cleanUpDate-implemented ccts:bagsCollected ccts:disposalRoute-implemented }
+            BIND ($this AS ?about)
+          }
+          ?reviewed a claimont:Claim ;
+                    claimont:hasSubject ?about ;
+                    claimont:hasPredicate ?core ;
+                    dcterms:source/hgo:hasConsensusTimestamp ?stated .
+          FILTER NOT EXISTS {
+            ?laterStated a claimont:Claim ;
+                         claimont:hasSubject ?about ;
+                         claimont:hasPredicate ?core ;
+                         dcterms:source/hgo:hasConsensusTimestamp ?later .
+            FILTER (STR(?later) > STR(?stated))
+          }
+          ?review a iiplat:Review ;
+                  rdf:subject ?reviewed ;
+                  rdf:predicate ccts:hasVerificationReviewOutcome ;
+                  rdf:object ?outcome ;
+                  iibount:submissionRecord ?record .
+          ?record hgo:hasConsensusTimestamp ?registered .
+          FILTER NOT EXISTS {
+            ?laterReview a iiplat:Review ;
+                         rdf:subject ?reviewed ;
+                         rdf:predicate ccts:hasVerificationReviewOutcome ;
+                         iibount:submissionRecord ?laterRecord .
+            ?laterRecord hgo:hasConsensusTimestamp ?laterRegistered .
+            FILTER (STR(?laterRegistered) > STR(?registered))
+          }
+          {
+            ?review rdf:subject ?subject ;
+                    rdf:predicate ?predicate ;
+                    rdf:object ?object .
+          }
+          UNION
+          {
+            ?review iiplat:motivation ?finding .
+            ?finding rdf:subject ?subject ;
+                     rdf:predicate ?predicate ;
+                     rdf:object ?object .
+          }
+        }
+    """ .
+
+ccts-ic:CleanUpMonitoring a iiplat:InformationCorpus ;
+    rdfs:label "Community clean-up monitoring"@en ;
+    dcterms:title "Community clean-up monitoring"@en ;
+    dcterms:description "The area cleaned, against the area-cleaned indicator, as the owner claims it, supported by a geotagged photograph of the cleaned area. Produced by the monitoring and verification workflow's monitoring step; verified through ccts-ic:CleanUpMonitoringVerification."@en ;
+    iiplat:forSubjectClass ccts:CommunityCleanUpActivity ;
+    iiplat:answerType claimont:Claim ;
+    dcterms:hasPart
+        ccts:areaCleanedSqm ;
+    iiplat:corpusShape cctsshp:CleanUpMonitoring-complete ;
+    iiplat:sparqlQueryText """
+        PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+        PREFIX dcterms:  <http://purl.org/dc/terms/>
+        PREFIX hgo:      <https://hashgraphontology.xyz/core/>
+        PREFIX claimont: <https://w3id.org/claimont/>
+        PREFIX iiplat:   <https://independentimpact.org/ns/vocab/>
+        PREFIX ccts:     <https://independentimpact.org/standards/ccts/>
+        SELECT ?subject ?predicate ?object ?evidence WHERE {
+          {
+            VALUES ?predicate { ccts:areaCleanedSqm }
+            BIND ($this AS ?subject)
+            ?subject ?predicate ?object .
+            OPTIONAL {
+              ?claim a claimont:Claim ;
+                     claimont:hasSubject ?subject ;
+                     claimont:hasPredicate ?predicate ;
+                     claimont:hasObject ?object ;
+                     claimont:isSupportedBy ?evidence .
+            }
+          }
+        }
+    """ .
+
+ccts-ic:CleanUpMonitoringVerification a iiplat:InformationCorpus ;
+    rdfs:label "Community clean-up monitoring verification"@en ;
+    dcterms:title "Community clean-up monitoring verification"@en ;
+    dcterms:description "A verifier's review of each member of ccts-ic:CleanUpMonitoring: for the owner's latest claim of each reviewed property, one iiplat:Review under ccts:hasVerificationReviewOutcome — verified or not verified — motivated by the verifier's finding on that claim (the -reviewFinding members). Produced by the monitoring and verification workflow's verification review step for CCTS-M002, which completes only when every latest review is verified."@en ;
+    iiplat:forSubjectClass ccts:CommunityCleanUpActivity ;
+    iiplat:answerType iiplat:Review ;
+    dcterms:hasPart
+        ccts:areaCleanedSqm-reviewFinding ,
+        ccts:hasVerificationReviewOutcome ;
+    iiplat:corpusShape cctsshp:CleanUpMonitoringVerification-complete ;
+    iiplat:sparqlQueryText """
+        PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+        PREFIX dcterms:  <http://purl.org/dc/terms/>
+        PREFIX hgo:      <https://hashgraphontology.xyz/core/>
+        PREFIX claimont: <https://w3id.org/claimont/>
+        PREFIX iiplat:   <https://independentimpact.org/ns/vocab/>
+        PREFIX iibount:  <https://independentimpact.org/ns/vocab/bounties/>
+        PREFIX ccts:     <https://independentimpact.org/standards/ccts/>
+        SELECT ?subject ?predicate ?object ?review WHERE {
+          {
+            VALUES ?core { ccts:areaCleanedSqm }
+            BIND ($this AS ?about)
+          }
+          ?reviewed a claimont:Claim ;
+                    claimont:hasSubject ?about ;
+                    claimont:hasPredicate ?core ;
+                    dcterms:source/hgo:hasConsensusTimestamp ?stated .
+          FILTER NOT EXISTS {
+            ?laterStated a claimont:Claim ;
+                         claimont:hasSubject ?about ;
+                         claimont:hasPredicate ?core ;
+                         dcterms:source/hgo:hasConsensusTimestamp ?later .
+            FILTER (STR(?later) > STR(?stated))
+          }
+          ?review a iiplat:Review ;
+                  rdf:subject ?reviewed ;
+                  rdf:predicate ccts:hasVerificationReviewOutcome ;
+                  rdf:object ?outcome ;
+                  iibount:submissionRecord ?record .
+          ?record hgo:hasConsensusTimestamp ?registered .
+          FILTER NOT EXISTS {
+            ?laterReview a iiplat:Review ;
+                         rdf:subject ?reviewed ;
+                         rdf:predicate ccts:hasVerificationReviewOutcome ;
+                         iibount:submissionRecord ?laterRecord .
+            ?laterRecord hgo:hasConsensusTimestamp ?laterRegistered .
+            FILTER (STR(?laterRegistered) > STR(?registered))
+          }
+          {
+            ?review rdf:subject ?subject ;
+                    rdf:predicate ?predicate ;
+                    rdf:object ?object .
+          }
+          UNION
+          {
+            ?review iiplat:motivation ?finding .
+            ?finding rdf:subject ?subject ;
+                     rdf:predicate ?predicate ;
+                     rdf:object ?object .
+          }
+        }
+    """ .

@@ -1,0 +1,386 @@
+"""The generated corpus shapes are fresh (regeneration is a no-op) and do
+what the corpora say: for a tree planting activity whose design the projector
+has unwrapped, the design corpus is complete; drop a member and it is not;
+a review of the owner's latest statement of every reviewed property — an
+iiplat:Review under ccts:hasValidationReviewOutcome naming a finding —
+completes the validation corpus, a review without a finding does not; a
+claim with photographic evidence conforms to its claim wrapper, one without
+evidence does not; a review conforms to its review shape (the review-value
+action's output validity test) only with the predicate, an outcome of the
+scheme and a finding; and the review step's ASK test is true only when the
+latest registered review of every latest statement is valid."""
+
+import subprocess
+import sys
+import unittest
+from pathlib import Path
+
+from pyshacl import validate
+from rdflib import BNode, Graph, Literal, Namespace, RDF, URIRef
+from rdflib.namespace import XSD
+
+from ledger import OFFICIAL
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+SHAPE_FILES = [
+    REPO_ROOT / "informationCorpora" / "corpus-shapes.ttl",
+    REPO_ROOT / "informationCorpora" / "property-value-shapes.ttl",
+    REPO_ROOT / "informationCorpora" / "corpus-constraints.ttl",
+    REPO_ROOT / "methodologies" / "applicability-shapes.ttl",
+]
+DATA_FILES = [
+    REPO_ROOT / "ontology" / "ccts-ontology.ttl",
+    REPO_ROOT / "glossary" / "ccts-glossary.ttl",
+    REPO_ROOT / "methodologies" / "methodologies.ttl",
+    REPO_ROOT / "indicators" / "indicators.ttl",
+]
+
+CCTS = Namespace("https://independentimpact.org/standards/ccts/")
+CCTS_CS = Namespace("https://independentimpact.org/standards/ccts/concepts/")
+CCTSSHP = Namespace("https://independentimpact.org/ns/shapes/standards/ccts/")
+IIPLAT = Namespace("https://independentimpact.org/ns/vocab/")
+CLAIMONT = Namespace("https://w3id.org/claimont/")
+DCTERMS = Namespace("http://purl.org/dc/terms/")
+IIBOUNT = Namespace("https://independentimpact.org/ns/vocab/bounties/")
+HGO = Namespace("https://hashgraphontology.xyz/core/")
+SH = Namespace("http://www.w3.org/ns/shacl#")
+II = Namespace("https://data.independentimpact.org/")
+METH = Namespace("http://independentimpact.org/methodology/")
+EX = Namespace("https://example.org/run/")
+
+ACTIVITY, SITE = EX.activity, EX.site
+M001 = II["00000000-0000-4000-8000-000000000011"]
+IND_TREES = II["00000000-0000-4000-8000-000000000021"]
+CCTS_INST = Namespace("https://independentimpact.org/standards/ccts/instruments/")
+VALIDATION = CCTS.hasValidationReviewOutcome
+# The reviewed properties of ccts-ic:TreePlantingDesign, each with the node
+# its value is stated on (the activity, or its site) and whether it is an
+# IRI-valued property (its statement's rdf:object a node) or a literal one.
+REVIEWED = {
+    "activityType": ("activity", CCTS_CS["tree-planting"]),
+    "targetsIndicator": ("activity", IND_TREES),
+    "appliesMethodology": ("activity", M001),
+    "site": ("activity", None),
+    "treeSpecies-proposed": ("activity", Literal("Malus domestica")),
+    "treesNumber-proposed": ("activity", Literal(120)),
+    "plantingDate-proposed": ("activity", Literal("2027-03-01", datatype=XSD.date)),
+    "siteAreaHectares": ("site", Literal("2.5", datatype=XSD.decimal)),
+    "priorLandCover": ("site", CCTS_CS.grassland),
+}
+PLATFORM = {"appliesMethodology"}  # iiplat: properties among the reviewed
+
+
+def shapes_graph():
+    g = Graph()
+    for path in SHAPE_FILES:
+        g.parse(path, format="turtle")
+    return g
+
+
+def registers():
+    g = Graph()
+    for path in DATA_FILES:
+        g.parse(path, format="turtle")
+    # The registers name the methodology and indicator by their CCTS IRIs; on
+    # the ledger the official IRIs carry the same edges (tests/ledger.py).
+    for ccts_iri, official in OFFICIAL.items():
+        for p, o in list(g.predicate_objects(ccts_iri)):
+            g.add((official, p, OFFICIAL.get(o, o)))
+    return g
+
+
+def design_data():
+    g = registers()
+    g.add((ACTIVITY, RDF.type, CCTS.TreePlantingActivity))
+    g.add((ACTIVITY, IIPLAT.title, Literal("Riverbank planting")))
+    g.add((ACTIVITY, CCTS.activityType, CCTS_CS["tree-planting"]))
+    g.add((ACTIVITY, CCTS.targetsIndicator, IND_TREES))
+    g.add((ACTIVITY, IIPLAT.appliesMethodology, M001))
+    g.add((ACTIVITY, CCTS.site, SITE))
+    g.add((ACTIVITY, CCTS["treeSpecies-proposed"], Literal("Malus domestica")))
+    g.add((ACTIVITY, CCTS["treesNumber-proposed"], Literal(120)))
+    g.add((ACTIVITY, CCTS["plantingDate-proposed"],
+          Literal("2027-03-01", datatype=XSD.date)))
+    g.add((SITE, RDF.type, CCTS.PlantingSite))
+    g.add((SITE, RDF.type, CCTS.Site))
+    g.add((SITE, CCTS.sitePhotoCid, Literal("bafy-site")))
+    g.add((SITE, CCTS.photoLatitude, Literal("-20.1", datatype=XSD.decimal)))
+    g.add((SITE, CCTS.photoLongitude, Literal("57.5", datatype=XSD.decimal)))
+    g.add((SITE, CCTS.siteAreaHectares, Literal("2.5", datatype=XSD.decimal)))
+    g.add((SITE, CCTS.priorLandCover, CCTS_CS.grassland))
+    return g
+
+
+def stated(g, member, stamp):
+    """The owner's statement of a reviewed property, as the projector keeps
+    it beside the unwrapped triple: an rdf:Statement about the activity (or
+    its site) carrying its message's consensus timestamp under
+    dcterms:source (TS-0005 step 3)."""
+    where, value = REVIEWED[member]
+    s = URIRef(f"{EX}statement/{member}/{stamp}")
+    g.add((s, RDF.type, RDF.Statement))
+    g.add((s, RDF.subject, SITE if where == "site" else ACTIVITY))
+    g.add((s, RDF.predicate, IIPLAT[member] if member in PLATFORM else CCTS[member]))
+    g.add((s, RDF.object, SITE if value is None else value))
+    source = BNode()
+    g.add((s, DCTERMS.source, source))
+    g.add((source, HGO.hasConsensusTimestamp, Literal(stamp)))
+    return s
+
+
+def review(g, reviewed, member, outcome, finding, stamp, motivated=True, predicate=VALIDATION):
+    """A reviewer's review of the statement: an iiplat:Review under the
+    predicate, naming its finding — a statement about the reviewed statement
+    under the review question's property — delivered on a review task and
+    registered on the bounty's contract at the timestamp."""
+    # The outcome in the IRI keeps two reviews registered at one timestamp apart (the tie case).
+    r = URIRef(f"{EX}review/{member}/{stamp}/{str(outcome).rsplit('/', 1)[-1]}")
+    g.add((r, RDF.type, IIPLAT.Review))
+    g.add((r, RDF.type, RDF.Statement))
+    g.add((r, RDF.subject, reviewed))
+    g.add((r, RDF.predicate, predicate))
+    g.add((r, RDF.object, outcome))
+    g.add((r, IIBOUNT.isDeliverableFor, EX.task))
+    record = BNode()
+    g.add((r, IIBOUNT.submissionRecord, record))
+    g.add((record, HGO.hasConsensusTimestamp, Literal(stamp)))
+    if motivated:
+        f = URIRef(f"{r}/statements/1")
+        g.add((r, IIPLAT.motivation, f))
+        g.add((f, RDF.type, RDF.Statement))
+        g.add((f, RDF.subject, reviewed))
+        g.add((f, RDF.predicate, CCTS[f"{member}-reviewFinding"]))
+        g.add((f, RDF.object, Literal(finding)))
+    return r
+
+
+def reviewed_design(g, outcome=CCTS_CS.valid, stamp="1700000000"):
+    """Every reviewed member of the design stated and reviewed; the
+    statements and reviews by member."""
+    statements, reviews = {}, {}
+    for i, member in enumerate(REVIEWED):
+        statements[member] = stated(g, member, f"{stamp}.{i:09d}")
+        reviews[member] = review(g, statements[member], member, outcome, "Checked.", f"{stamp}.{i + 100:09d}")
+    return statements, reviews
+
+
+def claim(g, prop, value, with_evidence=True):
+    c = BNode()
+    g.add((c, RDF.type, CLAIMONT.Claim))
+    g.add((c, CLAIMONT.hasSubject, ACTIVITY))
+    g.add((c, CLAIMONT.hasPredicate, CCTS[prop]))
+    g.add((c, CLAIMONT.hasObject, value))
+    if with_evidence:
+        e = BNode()
+        g.add((c, CLAIMONT.isSupportedBy, e))
+        g.add((e, RDF.type, CCTS.Evidence))
+        g.add((e, CCTS.evidenceKind, CCTS_CS["geotagged-photograph"]))
+        g.add((e, CCTS.evidenceContentCid, Literal("bafy-photo")))
+        g.add((e, CCTS.photoLatitude, Literal("-20.1", datatype=XSD.decimal)))
+        g.add((e, CCTS.photoLongitude, Literal("57.5", datatype=XSD.decimal)))
+    return c
+
+
+def conforms(data, shape, focus):
+    shapes = shapes_graph()
+    shapes.add((shape, SH.targetNode, focus))
+    ok, _, report = validate(data, shacl_graph=shapes,
+                             inference="none", advanced=True)
+    return ok, report
+
+
+class CorpusShapesTest(unittest.TestCase):
+    def test_generated_shapes_are_fresh(self):
+        result = subprocess.run(
+            [sys.executable, str(REPO_ROOT / "tooling" /
+                                 "generate_shapes.py"), "--check"],
+            capture_output=True, text=True,
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_complete_design_conforms(self):
+        ok, report = conforms(
+            design_data(), CCTSSHP["TreePlantingDesign-complete"], ACTIVITY)
+        self.assertTrue(ok, report)
+
+    def test_design_missing_a_member_does_not_conform(self):
+        data = design_data()
+        data.remove((SITE, CCTS.priorLandCover, None))
+        ok, _ = conforms(
+            data, CCTSSHP["TreePlantingDesign-complete"], ACTIVITY)
+        self.assertFalse(ok)
+
+    def test_design_inconsistent_with_registers_does_not_conform(self):
+        data = design_data()
+        data.set((ACTIVITY, CCTS.activityType, CCTS_CS["community-clean-up"]))
+        ok, _ = conforms(
+            data, CCTSSHP["TreePlantingDesign-complete"], ACTIVITY)
+        self.assertFalse(ok)
+
+    def test_fully_reviewed_validation_corpus_is_complete(self):
+        data = design_data()
+        reviewed_design(data)
+        ok, report = conforms(
+            data, CCTSSHP["TreePlantingDesignValidation-complete"], ACTIVITY)
+        self.assertTrue(ok, report)
+
+    def test_review_without_a_finding_does_not_complete_the_corpus(self):
+        data = design_data()
+        for i, member in enumerate(REVIEWED):
+            s = stated(data, member, f"1700000000.{i:09d}")
+            review(data, s, member, CCTS_CS.valid, "Checked.", f"1700000000.{i + 100:09d}", motivated=(i > 0))
+        ok, _ = conforms(
+            data, CCTSSHP["TreePlantingDesignValidation-complete"], ACTIVITY)
+        self.assertFalse(ok)
+
+    def test_claim_wrapper_requires_evidence(self):
+        data = registers()
+        good = claim(data, "treesNumber-implemented", Literal(118))
+        bad = claim(data, "treesNumber-implemented",
+                    Literal(118), with_evidence=False)
+        self.assertTrue(
+            conforms(data, CCTSSHP["treesNumber-implemented-claim"], good)[0])
+        self.assertFalse(
+            conforms(data, CCTSSHP["treesNumber-implemented-claim"], bad)[0])
+
+    def test_review_shape_checks_predicate_outcome_and_finding(self):
+        shape = CCTSSHP["treeSpecies-proposed-review"]
+        data = registers()
+        s = stated(data, "treeSpecies-proposed", "1700000000.000000001")
+        good = review(data, s, "treeSpecies-proposed", CCTS_CS.valid, "Endemic.", "1700000000.000000002")
+        self.assertTrue(conforms(data, shape, good)[0], "a valid review with a finding conforms")
+        invalid = review(data, s, "treeSpecies-proposed", CCTS_CS.invalid, "Not endemic.", "1700000000.000000003")
+        self.assertTrue(conforms(data, shape, invalid)[0], "an invalid review is still a well-formed review")
+        outside = review(data, s, "treeSpecies-proposed", CCTS_CS.approved, "Endemic.", "1700000000.000000004")
+        self.assertFalse(conforms(data, shape, outside)[0], "an outcome outside the scheme does not conform")
+        unmotivated = review(data, s, "treeSpecies-proposed", CCTS_CS.valid, "", "1700000000.000000005", motivated=False)
+        self.assertFalse(conforms(data, shape, unmotivated)[0], "a review without a finding does not conform")
+        empty = review(data, s, "treeSpecies-proposed", CCTS_CS.valid, "", "1700000000.000000006")
+        self.assertFalse(conforms(data, shape, empty)[0], "an empty finding does not conform")
+        wrong_predicate = review(data, s, "treeSpecies-proposed", CCTS_CS.verified, "Checked.",
+                                 "1700000000.000000007", predicate=CCTS.hasVerificationReviewOutcome)
+        self.assertFalse(conforms(data, shape, wrong_predicate)[0], "a review under another predicate does not conform")
+
+    def test_finding_statement_wrapper(self):
+        data = registers()
+        s = stated(data, "treeSpecies-proposed", "1700000000.000000001")
+        r = review(data, s, "treeSpecies-proposed", CCTS_CS.valid, "Endemic.", "1700000000.000000002")
+        finding = data.value(r, IIPLAT.motivation)
+        self.assertTrue(conforms(data, CCTSSHP["treeSpecies-proposed-reviewFinding-statement"], finding)[0])
+        data.set((finding, RDF.predicate, CCTS["treesNumber-proposed-reviewFinding"]))
+        self.assertFalse(conforms(data, CCTSSHP["treeSpecies-proposed-reviewFinding-statement"], finding)[0])
+
+    def implemented_tree(self):
+        data = design_data()
+        data.add(
+            (ACTIVITY, CCTS["treeSpecies-implemented"], Literal("Malus domestica")))
+        data.add((ACTIVITY, CCTS["treesNumber-implemented"], Literal(118)))
+        data.add((ACTIVITY, CCTS["plantingDate-implemented"],
+                 Literal("2027-03-05", datatype=XSD.date)))
+        return data
+
+    def test_monitoring_constraints_twelve_months_and_surviving_at_most_planted(self):
+        shape = CCTSSHP["TreePlantingMonitoring-complete"]
+        data = self.implemented_tree()
+        data.add((ACTIVITY, CCTS.survivalCheckDate,
+                 Literal("2028-03-06", datatype=XSD.date)))
+        data.add((ACTIVITY, CCTS.treesSurviving, Literal(100)))
+        data.add((ACTIVITY, CCTS.survivalRate,
+                 Literal("0.85", datatype=XSD.decimal)))
+        ok, report = conforms(data, shape, ACTIVITY)
+        self.assertTrue(ok, report)
+        early = self.implemented_tree()
+        early.add((ACTIVITY, CCTS.survivalCheckDate,
+                  Literal("2027-09-01", datatype=XSD.date)))
+        early.add((ACTIVITY, CCTS.treesSurviving, Literal(100)))
+        early.add((ACTIVITY, CCTS.survivalRate,
+                  Literal("0.85", datatype=XSD.decimal)))
+        self.assertFalse(conforms(early, shape, ACTIVITY)[
+                         0], "a check before twelve months does not conform")
+        too_many = self.implemented_tree()
+        too_many.add((ACTIVITY, CCTS.survivalCheckDate,
+                     Literal("2028-03-06", datatype=XSD.date)))
+        too_many.add((ACTIVITY, CCTS.treesSurviving, Literal(200)))
+        too_many.add((ACTIVITY, CCTS.survivalRate,
+                     Literal("0.85", datatype=XSD.decimal)))
+        self.assertFalse(conforms(too_many, shape, ACTIVITY)[
+                         0], "more surviving than planted does not conform")
+
+    def test_clean_up_monitoring_within_the_waste_area(self):
+        shape = CCTSSHP["CleanUpMonitoring-complete"]
+        data = registers()
+        data.add((ACTIVITY, RDF.type, CCTS.CommunityCleanUpActivity))
+        data.add((ACTIVITY, CCTS.site, SITE))
+        data.add((SITE, RDF.type, CCTS.CleanUpSite))
+        data.add((SITE, CCTS.wasteAreaSqm, Literal("400", datatype=XSD.decimal)))
+        data.add((ACTIVITY, CCTS.areaCleanedSqm,
+                 Literal("350", datatype=XSD.decimal)))
+        ok, report = conforms(data, shape, ACTIVITY)
+        self.assertTrue(ok, report)
+        data.set((ACTIVITY, CCTS.areaCleanedSqm,
+                 Literal("450", datatype=XSD.decimal)))
+        self.assertFalse(conforms(data, shape, ACTIVITY)[
+                         0], "cleaning more than the identified waste area does not conform")
+
+    def ask(self, data, test):
+        shapes = shapes_graph()
+        query = str(shapes.value(test, IIPLAT.askQuery)
+                    ).replace("$this", "?this")
+        return bool(data.query(query, initBindings={"this": ACTIVITY}))
+
+    def test_approved_only_when_latest_review_of_every_statement_is_valid(self):
+        test = CCTSSHP["TreePlantingDesignValidation-approved"]
+        data = design_data()
+        statements, _ = reviewed_design(data)
+        self.assertTrue(self.ask(data, test), "all valid should approve")
+        # A later invalid review of one statement withdraws the approval...
+        review(data, statements["treeSpecies-proposed"], "treeSpecies-proposed", CCTS_CS.invalid,
+               "Not endemic after all.", "1700000001.000000000")
+        self.assertFalse(self.ask(data, test), "a later invalid review should not approve")
+        # ...and a still later valid one restores it.
+        review(data, statements["treeSpecies-proposed"], "treeSpecies-proposed", CCTS_CS.valid,
+               "The owner changed the species.", "1700000002.000000000")
+        self.assertTrue(self.ask(data, test), "a later valid review should approve again")
+        # A fresh statement by the owner has no review: what changed is
+        # re-reviewed, and nothing else.
+        fresh = stated(data, "treesNumber-proposed", "1700000003.000000000")
+        self.assertFalse(self.ask(data, test), "a restated value without a review should not approve")
+        review(data, fresh, "treesNumber-proposed", CCTS_CS.valid, "Fits the area.", "1700000004.000000000")
+        self.assertTrue(self.ask(data, test), "the fresh statement's review should approve again")
+
+    def test_tied_reviews_do_not_approve(self):
+        """Two reviews of one statement registered at the same timestamp
+        are neither the latest: a contradiction cannot pass on the strength
+        of the one that says valid, and a later review settles it."""
+        test = CCTSSHP["TreePlantingDesignValidation-approved"]
+        data = design_data()
+        statements, _ = reviewed_design(data)
+        review(data, statements["treeSpecies-proposed"], "treeSpecies-proposed", CCTS_CS.invalid,
+               "Not endemic.", "1700000001.000000000")
+        review(data, statements["treeSpecies-proposed"], "treeSpecies-proposed", CCTS_CS.valid,
+               "Endemic.", "1700000001.000000000")
+        self.assertFalse(self.ask(data, test), "a tie should not approve")
+        review(data, statements["treeSpecies-proposed"], "treeSpecies-proposed", CCTS_CS.valid,
+               "Endemic, confirmed.", "1700000002.000000000")
+        self.assertTrue(self.ask(data, test), "a later valid review should settle the tie")
+
+    def test_not_approved_while_a_statement_is_unreviewed(self):
+        test = CCTSSHP["TreePlantingDesignValidation-approved"]
+        data = design_data()
+        for i, member in enumerate(REVIEWED):
+            s = stated(data, member, f"1700000000.{i:09d}")
+            if member != "priorLandCover":
+                review(data, s, member, CCTS_CS.valid, "Checked.", f"1700000000.{i + 100:09d}")
+        self.assertFalse(self.ask(data, test))
+
+    def test_not_approved_by_an_unmotivated_review(self):
+        test = CCTSSHP["TreePlantingDesignValidation-approved"]
+        data = design_data()
+        for i, member in enumerate(REVIEWED):
+            s = stated(data, member, f"1700000000.{i:09d}")
+            review(data, s, member, CCTS_CS.valid, "Checked.", f"1700000000.{i + 100:09d}", motivated=(i > 0))
+        self.assertFalse(self.ask(data, test))
+
+
+if __name__ == "__main__":
+    unittest.main()

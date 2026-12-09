@@ -1,172 +1,344 @@
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix owl:     <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix iiplat:  <https://independentimpact.org/ns/vocab/> .
 @prefix ccts:    <https://independentimpact.org/standards/ccts/> .
+@prefix ccts-cs: <https://independentimpact.org/standards/ccts/concepts/> .
 @prefix ccts-kd: <https://independentimpact.org/standards/ccts/knowledgeDomains/> .
 @prefix ccts-rr: <https://independentimpact.org/standards/ccts/reputationRequirements/> .
 @prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
 
 ccts-rr: a owl:Ontology ;
+    dcterms:license <https://www.apache.org/licenses/LICENSE-2.0> ;
+    owl:versionInfo "0.4.0" ;
     dcterms:title "Community Contribution Test Standard — KSR Ruleset"@en ;
-    dcterms:description "The Knowledge and Skills Reputation (KSR) ruleset of the Community Contribution Test Standard: per action, the KSR required to perform it, gained when the work is accepted, and lost when it is rejected, per knowledge domain; plus the bounds of each domain. The modelling terms (KsrRule and its properties) are platform candidates — the Protocol repo holds a draft reputation vocabulary that should supersede them (docs/platform-assumptions.md entry 7)."@en ;
+    dcterms:description "The Knowledge and Skills Reputation (KSR) ruleset of the Community Contribution Test Standard, expressed in the Independent Impact platform's reputation vocabulary (ii-namespace ns/vocab/vocab.ttl, ii-backend TS-0006): CCTS is the iiplat:ExpertiseStandard that carries the rules, and the skos:ConceptScheme of their domains, actions and events; each rule is an iiplat:ReputationRequirement (the KSR an agent must hold in a domain to perform an action) or an iiplat:ReputationAdjustmentRule (the signed KSR an event earns or costs in a domain). The actions are the information actions of actions/actions.ttl (iiplat:ProvideValue, iiplat:ReviewValue; decided 2026-12-02/04): this file holds the requirement they carry — every review action requires KSR in field verification — and the events and adjustment rules kept as later-phase design. The bounds of each domain are stated on the domain nodes themselves (iiplat:domainScoreLowerBound, iiplat:domainScoreUpperBound; glossary/knowledge-domains.ttl)."@en ;
     dcterms:issued "2026-08-07"^^xsd:date ;
+    dcterms:modified "2026-12-06"^^xsd:date ;
     owl:imports <https://independentimpact.org/standards/ccts/knowledgeDomains/> .
 
 # ---------------------------------------------------------------------------
-# Modelling terms (platform candidates)
-# ---------------------------------------------------------------------------
-
-ccts:KsrRule a owl:Class ;
-    rdfs:label "KSR rule"@en ;
-    rdfs:comment "The reputation consequences of one action under this standard, in one knowledge domain. Platform candidate."@en .
-
-ccts:KsrDomainBounds a owl:Class ;
-    rdfs:label "KSR domain bounds"@en ;
-    rdfs:comment "The score bounds of one knowledge domain under this standard. Platform candidate."@en .
-
-ccts:forAction a owl:DatatypeProperty ;
-    rdfs:label "for action"@en ;
-    rdfs:domain ccts:KsrRule ;
-    rdfs:range xsd:string .
-
-ccts:inKnowledgeDomain a owl:ObjectProperty ;
-    rdfs:label "in knowledge domain"@en .
-
-ccts:ksrRequired a owl:DatatypeProperty ;
-    rdfs:label "KSR required"@en ;
-    rdfs:comment "Minimum KSR score in the domain required to perform the action."@en ;
-    rdfs:domain ccts:KsrRule ;
-    rdfs:range xsd:integer .
-
-ccts:ksrGainedOnAcceptance a owl:DatatypeProperty ;
-    rdfs:label "KSR gained on acceptance"@en ;
-    rdfs:domain ccts:KsrRule ;
-    rdfs:range xsd:integer .
-
-ccts:ksrLostOnRejection a owl:DatatypeProperty ;
-    rdfs:label "KSR lost on rejection"@en ;
-    rdfs:domain ccts:KsrRule ;
-    rdfs:range xsd:integer .
-
-ccts:ksrMinimum a owl:DatatypeProperty ;
-    rdfs:label "KSR minimum"@en ;
-    rdfs:domain ccts:KsrDomainBounds ;
-    rdfs:range xsd:integer .
-
-ccts:ksrMaximum a owl:DatatypeProperty ;
-    rdfs:label "KSR maximum"@en ;
-    rdfs:domain ccts:KsrDomainBounds ;
-    rdfs:range xsd:integer .
-
-# ---------------------------------------------------------------------------
-# Domain bounds
-# ---------------------------------------------------------------------------
-
-ccts-rr:bounds-tree-planting-practice a ccts:KsrDomainBounds ;
-    ccts:inKnowledgeDomain ccts-kd:tree-planting-practice ;
-    ccts:ksrMinimum 0 ;
-    ccts:ksrMaximum 100 .
-
-ccts-rr:bounds-field-verification a ccts:KsrDomainBounds ;
-    ccts:inKnowledgeDomain ccts-kd:field-verification ;
-    ccts:ksrMinimum 0 ;
-    ccts:ksrMaximum 100 .
-
-ccts-rr:bounds-local-area-knowledge a ccts:KsrDomainBounds ;
-    ccts:inKnowledgeDomain ccts-kd:local-area-knowledge ;
-    ccts:ksrMinimum 0 ;
-    ccts:ksrMaximum 100 .
-
-# ---------------------------------------------------------------------------
-# Rules
+# The expertise standard
 #
-# Submitting a project design is open to anyone (required 0) — progressive
-# trust starts at zero. Review seats require demonstrated competence but are
-# open to every KSR-qualified reviewer; none are reserved for the standards
-# body.
+# TS-0006 "Reputation standards": a reputation standard's node is itself the
+# skos:ConceptScheme of its domains, actions and events, and its rules are
+# carried by the actions and events they are about, nested under each one's
+# iiplat:hasReputationRule (decided 2026-11-25; until then the standard's
+# node carried them and each rule named its trigger). CCTS is one standard
+# that is both an impact activity standard and the expertise standard for
+# its own knowledge domains. The node is typed
+# iiplat:ExpertiseStandard and skos:ConceptScheme in ontology/ccts-ontology.ttl,
+# its one definition site (an IRI is typed in one file only); this file adds
+# the scheme's label and the rules without re-typing it. On the platform each
+# rule is addressed beneath the standard's node as
+# ii:<standard-uuid>/rules/<ruleNumber>; the publication payload assigns the
+# numbers, as it substitutes the platform node for the namespace IRI.
+#
+# Each rule is typed both iiplat:ReputationRule and its kind, as the platform
+# shapes require of a standard's rules (iishape:ReputationRule; validators
+# without rdfs:subClassOf entailment target the base class by name).
+#
+# The knowledge domains are defined in glossary/knowledge-domains.ttl
+# (scheme ccts-cs:KnowledgeDomains), each typed iiplat:ReputationDomain beside
+# skos:Concept; they are additionally placed in the standard's own scheme
+# here, as TS-0006 requires of a rule's domain.
 # ---------------------------------------------------------------------------
 
-ccts-rr:rule-submit-project-design a ccts:KsrRule ;
-    rdfs:label "Submit project design"@en ;
-    ccts:forAction "submit-project-design" ;
-    ccts:inKnowledgeDomain ccts-kd:tree-planting-practice ;
-    ccts:ksrRequired 0 ;
-    ccts:ksrGainedOnAcceptance 2 ;
-    ccts:ksrLostOnRejection 1 .
+ccts: skos:prefLabel "Community Contribution Test Standard — reputation scheme"@en ;
+    skos:definition "The domains, actions and events over which the KSR rules of the Community Contribution Test Standard range."@en .
 
-ccts-rr:rule-submit-monitoring-report a ccts:KsrRule ;
-    rdfs:label "Submit monitoring report"@en ;
-    ccts:forAction "submit-monitoring-report" ;
-    ccts:inKnowledgeDomain ccts-kd:field-verification ;
-    ccts:ksrRequired 0 ;
-    ccts:ksrGainedOnAcceptance 2 ;
-    ccts:ksrLostOnRejection 1 .
+ccts-kd:tree-planting-practice skos:inScheme ccts: .
+ccts-kd:field-verification skos:inScheme ccts: .
+ccts-kd:local-area-knowledge skos:inScheme ccts: .
 
-ccts-rr:rule-submit-clean-up-design a ccts:KsrRule ;
-    rdfs:label "Submit clean-up design"@en ;
-    ccts:forAction "submit-clean-up-design" ;
-    ccts:inKnowledgeDomain ccts-kd:local-area-knowledge ;
-    ccts:ksrRequired 0 ;
-    ccts:ksrGainedOnAcceptance 2 ;
-    ccts:ksrLostOnRejection 1 .
+# ---------------------------------------------------------------------------
+# Actions
+#
+# What an agent does under this standard (iiplat:Action) are its information
+# actions, defined in actions/actions.ttl (decided 2026-12-02/04): providing
+# a value of a property (iiplat:ProvideValue) and reviewing a value of it
+# (iiplat:ReviewValue), each a concept of this scheme (skos:inScheme ccts:)
+# and each carrying the reputation rules it is about under
+# iiplat:hasReputationRule. An owner's actions and the stating of a finding
+# carry no rule — providing is open to anyone, progressive trust starts at
+# zero — and every review action carries the one requirement below. Until
+# 2026-12-04 this file defined six coarser actions (submit-project-design,
+# submit-monitoring-report, submit-clean-up-design, submit-clean-up-report,
+# submit-validation-review, submit-verification-review), retired with their
+# per-domain requirements: a bounty task is now one action for one reviewed
+# statement, and its requirements are derived from the action's rules and
+# the step's (TS-0001 "Instantiation"). The events below are not yet
+# re-linked to the information actions (iiplat:triggersEventOnSuccess /
+# iiplat:triggersEventOnFailure): they are later-phase design, to be
+# attached when the platform applies adjustment rules.
+# ---------------------------------------------------------------------------
 
-ccts-rr:rule-submit-clean-up-report a ccts:KsrRule ;
-    rdfs:label "Submit clean-up monitoring report"@en ;
-    ccts:forAction "submit-clean-up-report" ;
-    ccts:inKnowledgeDomain ccts-kd:local-area-knowledge ;
-    ccts:ksrRequired 0 ;
-    ccts:ksrGainedOnAcceptance 2 ;
-    ccts:ksrLostOnRejection 1 .
+# ---------------------------------------------------------------------------
+# Events
+#
+# What befalls an agent as the consequence of another agent's action
+# (iiplat:Event): the work an action produced is accepted, or is rejected.
+# Each carries, under iiplat:hasReputationRule, the adjustment rules it
+# triggers — one per domain the work exercises; a bounty task
+# names the rules its outcomes apply (iibount:acceptanceRule,
+# iibount:rejectionRule — TS-0001, TS-0006 "Callers"). Which action brings an
+# event about is said on the action, above: iiplat:triggersEventOnSuccess
+# names the *-accepted event, iiplat:triggersEventOnFailure the *-rejected one
+# (replacing, 2026-11-25, the skos:related each event carried toward its
+# action).
+# ---------------------------------------------------------------------------
 
-# Review seat rules exist per knowledge domain. WHICH rule governs a given
-# seat depends on the methodology the reviewed project applies (its
-# ccts:requiresKnowledgeDomain values) — the data-dependent eligibility
-# conditional stated in vvr/review-requirements.ttl.
+ccts-rr:project-design-accepted a skos:Concept , iiplat:Event ;
+    skos:inScheme ccts: ;
+    skos:prefLabel "Project design accepted"@en ;
+    iiplat:hasReputationRule ccts-rr:adj-project-design-accepted-tree-planting-practice .
 
-ccts-rr:rule-validation-review a ccts:KsrRule ;
-    rdfs:label "Take a validation review seat (tree planting practice)"@en ;
-    ccts:forAction "validation-review" ;
-    ccts:inKnowledgeDomain ccts-kd:tree-planting-practice ;
-    ccts:ksrRequired 10 ;
-    ccts:ksrGainedOnAcceptance 3 ;
-    ccts:ksrLostOnRejection 2 .
+ccts-rr:project-design-rejected a skos:Concept , iiplat:Event ;
+    skos:inScheme ccts: ;
+    skos:prefLabel "Project design rejected"@en ;
+    iiplat:hasReputationRule ccts-rr:adj-project-design-rejected-tree-planting-practice .
 
-ccts-rr:rule-validation-review-local-area a ccts:KsrRule ;
-    rdfs:label "Take a validation review seat (local area knowledge)"@en ;
-    ccts:forAction "validation-review" ;
-    ccts:inKnowledgeDomain ccts-kd:local-area-knowledge ;
-    ccts:ksrRequired 10 ;
-    ccts:ksrGainedOnAcceptance 3 ;
-    ccts:ksrLostOnRejection 2 .
+ccts-rr:monitoring-report-accepted a skos:Concept , iiplat:Event ;
+    skos:inScheme ccts: ;
+    skos:prefLabel "Monitoring report accepted"@en ;
+    iiplat:hasReputationRule ccts-rr:adj-monitoring-report-accepted-field-verification .
 
-ccts-rr:rule-validation-review-field-verification a ccts:KsrRule ;
-    rdfs:label "Take a validation review seat (field verification)"@en ;
-    ccts:forAction "validation-review" ;
-    ccts:inKnowledgeDomain ccts-kd:field-verification ;
-    ccts:ksrRequired 10 ;
-    ccts:ksrGainedOnAcceptance 3 ;
-    ccts:ksrLostOnRejection 2 .
+ccts-rr:monitoring-report-rejected a skos:Concept , iiplat:Event ;
+    skos:inScheme ccts: ;
+    skos:prefLabel "Monitoring report rejected"@en ;
+    iiplat:hasReputationRule ccts-rr:adj-monitoring-report-rejected-field-verification .
 
-ccts-rr:rule-verification-review-tree-planting a ccts:KsrRule ;
-    rdfs:label "Take a verification review seat (tree planting practice)"@en ;
-    ccts:forAction "verification-review" ;
-    ccts:inKnowledgeDomain ccts-kd:tree-planting-practice ;
-    ccts:ksrRequired 10 ;
-    ccts:ksrGainedOnAcceptance 3 ;
-    ccts:ksrLostOnRejection 2 .
+ccts-rr:clean-up-design-accepted a skos:Concept , iiplat:Event ;
+    skos:inScheme ccts: ;
+    skos:prefLabel "Clean-up design accepted"@en ;
+    iiplat:hasReputationRule ccts-rr:adj-clean-up-design-accepted-local-area-knowledge .
 
-ccts-rr:rule-verification-review a ccts:KsrRule ;
-    rdfs:label "Take a verification review seat (field verification)"@en ;
-    ccts:forAction "verification-review" ;
-    ccts:inKnowledgeDomain ccts-kd:field-verification ;
-    ccts:ksrRequired 10 ;
-    ccts:ksrGainedOnAcceptance 3 ;
-    ccts:ksrLostOnRejection 2 .
+ccts-rr:clean-up-design-rejected a skos:Concept , iiplat:Event ;
+    skos:inScheme ccts: ;
+    skos:prefLabel "Clean-up design rejected"@en ;
+    iiplat:hasReputationRule ccts-rr:adj-clean-up-design-rejected-local-area-knowledge .
 
-ccts-rr:rule-verification-review-local-area a ccts:KsrRule ;
-    rdfs:label "Take a verification review seat (local area knowledge)"@en ;
-    ccts:forAction "verification-review" ;
-    ccts:inKnowledgeDomain ccts-kd:local-area-knowledge ;
-    ccts:ksrRequired 10 ;
-    ccts:ksrGainedOnAcceptance 3 ;
-    ccts:ksrLostOnRejection 2 .
+ccts-rr:clean-up-report-accepted a skos:Concept , iiplat:Event ;
+    skos:inScheme ccts: ;
+    skos:prefLabel "Clean-up monitoring report accepted"@en ;
+    iiplat:hasReputationRule ccts-rr:adj-clean-up-report-accepted-local-area-knowledge .
+
+ccts-rr:clean-up-report-rejected a skos:Concept , iiplat:Event ;
+    skos:inScheme ccts: ;
+    skos:prefLabel "Clean-up monitoring report rejected"@en ;
+    iiplat:hasReputationRule ccts-rr:adj-clean-up-report-rejected-local-area-knowledge .
+
+ccts-rr:validation-review-accepted a skos:Concept , iiplat:Event ;
+    skos:inScheme ccts: ;
+    skos:prefLabel "Validation review accepted"@en ;
+    iiplat:hasReputationRule ccts-rr:adj-validation-review-accepted-tree-planting-practice ,
+        ccts-rr:adj-validation-review-accepted-field-verification ,
+        ccts-rr:adj-validation-review-accepted-local-area-knowledge .
+
+ccts-rr:validation-review-rejected a skos:Concept , iiplat:Event ;
+    skos:inScheme ccts: ;
+    skos:prefLabel "Validation review rejected"@en ;
+    iiplat:hasReputationRule ccts-rr:adj-validation-review-rejected-tree-planting-practice ,
+        ccts-rr:adj-validation-review-rejected-field-verification ,
+        ccts-rr:adj-validation-review-rejected-local-area-knowledge .
+
+ccts-rr:verification-review-accepted a skos:Concept , iiplat:Event ;
+    skos:inScheme ccts: ;
+    skos:prefLabel "Verification review accepted"@en ;
+    iiplat:hasReputationRule ccts-rr:adj-verification-review-accepted-tree-planting-practice ,
+        ccts-rr:adj-verification-review-accepted-field-verification ,
+        ccts-rr:adj-verification-review-accepted-local-area-knowledge .
+
+ccts-rr:verification-review-rejected a skos:Concept , iiplat:Event ;
+    skos:inScheme ccts: ;
+    skos:prefLabel "Verification review rejected"@en ;
+    iiplat:hasReputationRule ccts-rr:adj-verification-review-rejected-tree-planting-practice ,
+        ccts-rr:adj-verification-review-rejected-field-verification ,
+        ccts-rr:adj-verification-review-rejected-local-area-knowledge .
+
+# ---------------------------------------------------------------------------
+# Reputation requirements (iiplat:ReputationRequirement)
+#
+# The KSR an agent must hold in a domain to perform an action — carried by
+# the action under iiplat:hasReputationRule; a requirement names its domain
+# and minimum only. One requirement serves every review action
+# (actions/actions.ttl, iiplat:ReviewValue): KSR in field verification, the
+# domain every CCTS review exercises whatever the activity type — a rule may
+# be carried by any number of actions (TS-0006 "The rule node"; decided
+# 2026-12-06). An action carries any number of rules: reviewing the tree
+# species or the prior land cover takes some tree planting practice besides,
+# and reviewing a disposal route some local area knowledge, whatever the
+# methodology — two requirements shared by the actions concerned, at a
+# minimum below what the methodologies' review steps add, so that a step's
+# rule still adds (raising the domain's minimum for those tasks, adding the
+# domain for the others). The further
+# domain a review demands depends on the methodology the reviewed activity
+# applies (its ccts:requiresKnowledgeDomain: tree planting practice under
+# CCTS-M001, local area knowledge under CCTS-M002), not on the property
+# reviewed, so it is stated not here but on the review step of each
+# workflow — one step per methodology, each carrying under
+# iiplat:hasReputationRule the requirement that adds that domain to the
+# actions' (TS-0003 "Bounty-anchored steps": a step's rule may add to its
+# actions' requirements, never relax them). A task's requirements are the
+# per-domain maximum over its action's rules, those of the actions under
+# iiplat:motivateWith and the step's, derived at the template's
+# instantiation.
+#
+# Review seats require demonstrated competence but are open to every
+# KSR-qualified reviewer; none are reserved for the standards body. An
+# action with no requirement is open to anyone (formerly ccts:ksrRequired 0).
+# The platform shape iishape:ReputationRequirement admits only a positive
+# minimum, so "open" is expressed by the absence of a requirement, not by a
+# minimum of 0.
+# ---------------------------------------------------------------------------
+
+ccts-rr:req-review-field-verification a iiplat:ReputationRule , iiplat:ReputationRequirement ;
+    rdfs:label "A review requires KSR in field verification"@en ;
+    iiplat:reputationDomain ccts-kd:field-verification ;
+    iiplat:minimumReputationScore 10 .
+
+ccts-rr:req-review-tree-planting-practice a iiplat:ReputationRule , iiplat:ReputationRequirement ;
+    rdfs:label "Reviewing a species or land cover value requires some KSR in tree planting practice"@en ;
+    iiplat:reputationDomain ccts-kd:tree-planting-practice ;
+    iiplat:minimumReputationScore 8 .
+
+ccts-rr:req-review-local-area-knowledge a iiplat:ReputationRule , iiplat:ReputationRequirement ;
+    rdfs:label "Reviewing a disposal route requires some KSR in local area knowledge"@en ;
+    iiplat:reputationDomain ccts-kd:local-area-knowledge ;
+    iiplat:minimumReputationScore 8 .
+
+# ---------------------------------------------------------------------------
+# Reputation adjustment rules (iiplat:ReputationAdjustmentRule)
+#
+# The signed KSR an event earns (positive) or costs (negative) in a domain,
+# in whole units — carried by the event, above, under iiplat:hasReputationRule;
+# a rule names its domain and delta only. One rule per (event, domain) pair;
+# an event that touches several domains does so through one rule per domain.
+# NOT APPLIED IN THE PROTOTYPE (decided 2026-11-29): a standard specifies no
+# reputation adjustment rules for the Prototype of the platform, so the
+# bounty templates of the review steps name none (no iibount:acceptanceRule /
+# iibount:rejectionRule) and the events below trigger nothing yet. The rules
+# are kept as the standard's intended reputation design for a later phase;
+# when the platform applies them, a review step's bounty task will name the
+# pair that pays out its review (acceptance → the *-accepted rule of each
+# required domain, rejection in dispute → the *-rejected rule).
+# ---------------------------------------------------------------------------
+
+## Submissions: +2 on acceptance, -1 on rejection, in the one domain each
+## submission exercises.
+
+ccts-rr:adj-project-design-accepted-tree-planting-practice a iiplat:ReputationRule , iiplat:ReputationAdjustmentRule ;
+    rdfs:label "Project design accepted: +2 tree planting practice"@en ;
+    iiplat:reputationDomain ccts-kd:tree-planting-practice ;
+    iiplat:reputationDelta 2 .
+
+ccts-rr:adj-project-design-rejected-tree-planting-practice a iiplat:ReputationRule , iiplat:ReputationAdjustmentRule ;
+    rdfs:label "Project design rejected: -1 tree planting practice"@en ;
+    iiplat:reputationDomain ccts-kd:tree-planting-practice ;
+    iiplat:reputationDelta -1 .
+
+ccts-rr:adj-monitoring-report-accepted-field-verification a iiplat:ReputationRule , iiplat:ReputationAdjustmentRule ;
+    rdfs:label "Monitoring report accepted: +2 field verification"@en ;
+    iiplat:reputationDomain ccts-kd:field-verification ;
+    iiplat:reputationDelta 2 .
+
+ccts-rr:adj-monitoring-report-rejected-field-verification a iiplat:ReputationRule , iiplat:ReputationAdjustmentRule ;
+    rdfs:label "Monitoring report rejected: -1 field verification"@en ;
+    iiplat:reputationDomain ccts-kd:field-verification ;
+    iiplat:reputationDelta -1 .
+
+ccts-rr:adj-clean-up-design-accepted-local-area-knowledge a iiplat:ReputationRule , iiplat:ReputationAdjustmentRule ;
+    rdfs:label "Clean-up design accepted: +2 local area knowledge"@en ;
+    iiplat:reputationDomain ccts-kd:local-area-knowledge ;
+    iiplat:reputationDelta 2 .
+
+ccts-rr:adj-clean-up-design-rejected-local-area-knowledge a iiplat:ReputationRule , iiplat:ReputationAdjustmentRule ;
+    rdfs:label "Clean-up design rejected: -1 local area knowledge"@en ;
+    iiplat:reputationDomain ccts-kd:local-area-knowledge ;
+    iiplat:reputationDelta -1 .
+
+ccts-rr:adj-clean-up-report-accepted-local-area-knowledge a iiplat:ReputationRule , iiplat:ReputationAdjustmentRule ;
+    rdfs:label "Clean-up monitoring report accepted: +2 local area knowledge"@en ;
+    iiplat:reputationDomain ccts-kd:local-area-knowledge ;
+    iiplat:reputationDelta 2 .
+
+ccts-rr:adj-clean-up-report-rejected-local-area-knowledge a iiplat:ReputationRule , iiplat:ReputationAdjustmentRule ;
+    rdfs:label "Clean-up monitoring report rejected: -1 local area knowledge"@en ;
+    iiplat:reputationDomain ccts-kd:local-area-knowledge ;
+    iiplat:reputationDelta -1 .
+
+## Review seats: +3 on acceptance, -2 on rejection, per knowledge domain the
+## applied methodology requires.
+
+ccts-rr:adj-validation-review-accepted-tree-planting-practice a iiplat:ReputationRule , iiplat:ReputationAdjustmentRule ;
+    rdfs:label "Validation review accepted: +3 tree planting practice"@en ;
+    iiplat:reputationDomain ccts-kd:tree-planting-practice ;
+    iiplat:reputationDelta 3 .
+
+ccts-rr:adj-validation-review-rejected-tree-planting-practice a iiplat:ReputationRule , iiplat:ReputationAdjustmentRule ;
+    rdfs:label "Validation review rejected: -2 tree planting practice"@en ;
+    iiplat:reputationDomain ccts-kd:tree-planting-practice ;
+    iiplat:reputationDelta -2 .
+
+ccts-rr:adj-validation-review-accepted-field-verification a iiplat:ReputationRule , iiplat:ReputationAdjustmentRule ;
+    rdfs:label "Validation review accepted: +3 field verification"@en ;
+    iiplat:reputationDomain ccts-kd:field-verification ;
+    iiplat:reputationDelta 3 .
+
+ccts-rr:adj-validation-review-rejected-field-verification a iiplat:ReputationRule , iiplat:ReputationAdjustmentRule ;
+    rdfs:label "Validation review rejected: -2 field verification"@en ;
+    iiplat:reputationDomain ccts-kd:field-verification ;
+    iiplat:reputationDelta -2 .
+
+ccts-rr:adj-validation-review-accepted-local-area-knowledge a iiplat:ReputationRule , iiplat:ReputationAdjustmentRule ;
+    rdfs:label "Validation review accepted: +3 local area knowledge"@en ;
+    iiplat:reputationDomain ccts-kd:local-area-knowledge ;
+    iiplat:reputationDelta 3 .
+
+ccts-rr:adj-validation-review-rejected-local-area-knowledge a iiplat:ReputationRule , iiplat:ReputationAdjustmentRule ;
+    rdfs:label "Validation review rejected: -2 local area knowledge"@en ;
+    iiplat:reputationDomain ccts-kd:local-area-knowledge ;
+    iiplat:reputationDelta -2 .
+
+ccts-rr:adj-verification-review-accepted-tree-planting-practice a iiplat:ReputationRule , iiplat:ReputationAdjustmentRule ;
+    rdfs:label "Verification review accepted: +3 tree planting practice"@en ;
+    iiplat:reputationDomain ccts-kd:tree-planting-practice ;
+    iiplat:reputationDelta 3 .
+
+ccts-rr:adj-verification-review-rejected-tree-planting-practice a iiplat:ReputationRule , iiplat:ReputationAdjustmentRule ;
+    rdfs:label "Verification review rejected: -2 tree planting practice"@en ;
+    iiplat:reputationDomain ccts-kd:tree-planting-practice ;
+    iiplat:reputationDelta -2 .
+
+ccts-rr:adj-verification-review-accepted-field-verification a iiplat:ReputationRule , iiplat:ReputationAdjustmentRule ;
+    rdfs:label "Verification review accepted: +3 field verification"@en ;
+    iiplat:reputationDomain ccts-kd:field-verification ;
+    iiplat:reputationDelta 3 .
+
+ccts-rr:adj-verification-review-rejected-field-verification a iiplat:ReputationRule , iiplat:ReputationAdjustmentRule ;
+    rdfs:label "Verification review rejected: -2 field verification"@en ;
+    iiplat:reputationDomain ccts-kd:field-verification ;
+    iiplat:reputationDelta -2 .
+
+ccts-rr:adj-verification-review-accepted-local-area-knowledge a iiplat:ReputationRule , iiplat:ReputationAdjustmentRule ;
+    rdfs:label "Verification review accepted: +3 local area knowledge"@en ;
+    iiplat:reputationDomain ccts-kd:local-area-knowledge ;
+    iiplat:reputationDelta 3 .
+
+ccts-rr:adj-verification-review-rejected-local-area-knowledge a iiplat:ReputationRule , iiplat:ReputationAdjustmentRule ;
+    rdfs:label "Verification review rejected: -2 local area knowledge"@en ;
+    iiplat:reputationDomain ccts-kd:local-area-knowledge ;
+    iiplat:reputationDelta -2 .
+
+# ---------------------------------------------------------------------------
+# Retired modelling
+#
+# The former CCTS-minted KSR terms are retired in favour of the platform's:
+# ccts:KsrRule, ccts:forAction, ccts:ksrRequired, ccts:ksrGainedOnAcceptance
+# and ccts:ksrLostOnRejection (2026-11-23) by the rules above, and
+# ccts:KsrDomainBounds, ccts:inKnowledgeDomain, ccts:ksrMinimum and
+# ccts:ksrMaximum (2026-11-25) by iiplat:domainScoreLowerBound and
+# iiplat:domainScoreUpperBound, stated on each domain's node in
+# glossary/knowledge-domains.ttl.
+# ---------------------------------------------------------------------------

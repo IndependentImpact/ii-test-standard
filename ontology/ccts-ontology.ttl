@@ -1,60 +1,116 @@
-@prefix aiao:    <https://w3id.org/aiao/> .
-@prefix ccts:    <https://independentimpact.org/standards/ccts/> .
-@prefix dcterms: <http://purl.org/dc/terms/> .
-@prefix iiplat:  <https://independentimpact.org/ns/vocab/> .
-@prefix owl:     <http://www.w3.org/2002/07/owl#> .
-@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
-@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
-@prefix vann:    <http://purl.org/vocab/vann/> .
-@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix aiao:     <https://w3id.org/aiao/> .
+@prefix ccts:     <https://independentimpact.org/standards/ccts/> .
+@prefix ccts-cs:  <https://independentimpact.org/standards/ccts/concepts/> .
+@prefix ccts-ic:  <https://independentimpact.org/standards/ccts/informationCorpora/> .
+@prefix claimont: <https://w3id.org/claimont/> .
+@prefix dcterms:  <http://purl.org/dc/terms/> .
+@prefix iiplat:   <https://independentimpact.org/ns/vocab/> .
+@prefix owl:      <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:     <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema:   <https://schema.org/> .
+@prefix skos:     <http://www.w3.org/2004/02/skos/core#> .
+@prefix vann:     <http://purl.org/vocab/vann/> .
+@prefix xsd:      <http://www.w3.org/2001/XMLSchema#> .
 
 # ---------------------------------------------------------------------------
 # Ontology header
 # ---------------------------------------------------------------------------
 
-ccts: a owl:Ontology ;
+# The standard's node is also the iiplat:ExpertiseStandard that carries the
+# KSR rules and the skos:ConceptScheme of their domains, actions and events
+# (ii-backend TS-0006 "Reputation standards"): one standard that is both an
+# impact activity standard and the expertise standard for its own knowledge
+# domains. The rules, the concepts and the scheme's label live in
+# reputationRequirements/ksr-rules.ttl; the typing is here, the node's one
+# definition site.
+ccts: a owl:Ontology , iiplat:Standard , iiplat:ExpertiseStandard , skos:ConceptScheme ;
+    dcterms:license <https://www.apache.org/licenses/LICENSE-2.0> ;
     dcterms:title "Community Contribution Test Standard — Ontology"@en ;
-    dcterms:description "The OWL extension of the Community Contribution Test Standard (CCTS). Per the standard's design principle, this ontology contains exactly the unique predicates of the agents and activities that CCTS cares about; every other term is reused from the AIA Ontology Suite, the Independent Impact platform vocabulary, or Dublin Core. CCTS covers two activity types — tree planting and community clean-up — so that the platform's choice mechanisms (register cascades, per-type data requirements, methodology-dependent reviewer eligibility) are exercised. CCTS is a development and demonstration fixture, not a real standard."@en ;
+    dcterms:description "The OWL extension of the Community Contribution Test Standard (CCTS). CCTS subscribes to the worldview of the AIA Ontology Suite — agents, activities, environments, methodologies, indicators, claims, statements — and this ontology defines only what that suite and the Independent Impact platform vocabulary do not: the subclasses CCTS governs (its two activity types and their sites) and one property for every piece of information CCTS wants about them at each point of their lifecycle. An activity under CCTS goes through design, implementation and impact monitoring; the information of each stage is grouped into an information corpus (informationCorpora/information-corpora.ttl), one per workflow step, and each corpus has a review counterpart: for every reviewed property the standard mints a review question — the reviewer's finding on the stated value — and declares the information actions (actions/actions.ttl) that say who provides a value, who reviews it under which review predicate, and which finding motivates the review. CCTS covers two activity types — tree planting and community clean-up — so that the platform's choice mechanisms (register cascades, per-type corpora, methodology-dependent reviewer eligibility) are exercised. CCTS is a development and demonstration fixture, not a real standard."@en ;
     dcterms:publisher <https://independentimpact.org/> ;
     dcterms:issued "2026-08-07"^^xsd:date ;
+    dcterms:modified "2026-12-04"^^xsd:date ;
     vann:preferredNamespacePrefix "ccts" ;
     vann:preferredNamespaceUri "https://independentimpact.org/standards/ccts/" ;
-    owl:versionInfo "0.2.0" .
+    owl:versionInfo "0.4.0" .
+
+# ---------------------------------------------------------------------------
+# Naming conventions
+#
+# A property that describes the activity's plan carries the suffix
+# "-proposed"; the property that describes what was in fact done carries
+# "-implemented". The two are distinct properties: a proposed value is a
+# plain rdf:Statement by the owner, an implemented value a claimont:Claim
+# that must be supported by evidence. Properties measured at impact
+# monitoring (the survival check, the area cleaned) carry no suffix: they
+# pair with nothing. A property that describes the site rather than the
+# activity's plan (site area, prior land cover, waste area) carries no suffix
+# either: it is a design-time fact about the site, not re-measured later.
+#
+# A review is an iiplat:Review (ii-namespace; ii-backend TS-0003
+# "Information corpora"): a reified triple whose rdf:subject is the owner's
+# statement or claim reviewed, whose rdf:predicate is one of CCTS's two
+# review predicates — ccts:hasValidationReviewOutcome for a design,
+# ccts:hasVerificationReviewOutcome for an implementation or a monitoring
+# value — and whose rdf:object is an outcome concept of that predicate's
+# scheme (glossary/ccts-glossary.ttl). The review's iiplat:motivation names
+# the reviewer's finding: a statement about the reviewed statement under the
+# review question's property, "<core>-reviewFinding", a free-text property
+# whose subject is the reviewed statement or claim, never the activity.
+# Which finding motivates which review, and who may make it, is said by the
+# information actions of actions/actions.ttl (decided 2026-12-02/04).
+#
+# Retired in 0.4.0 (do not reuse): the boolean review properties
+# "<core>-acceptable" and "<core>-verified", whose subject was the activity
+# and whose motivation was a string on the statement (replaced by the
+# "<core>-reviewFinding" properties and the iiplat:Review model).
+#
+# Retired in 0.3.0 (do not reuse): ccts:treeSpecies, ccts:treesNumber,
+# ccts:plantingDate (split into their -proposed / -implemented pairs);
+# ccts:collectionPhotoCid, ccts:disposalReceiptCid (evidence is now carried
+# by the claim, claimont:isSupportedBy -> ccts:Evidence); ccts:elicitsProperty,
+# ccts:hasAnswerShape (replaced by iiplat:measurand and the property shapes);
+# ccts:QuestionRegister, ccts:QuestionRegisterSection (replaced by
+# iiplat:InformationCorpus); the review-deliverable model of vvr/
+# (ccts:Review and its subclasses, ccts:reviewOutcome, ccts:ReviewRequirement
+# and the mandate, outcome and seat-policy schemes).
+# ---------------------------------------------------------------------------
 
 # ---------------------------------------------------------------------------
 # Classes
 # ---------------------------------------------------------------------------
 
+ccts:correspondsToActivityType a owl:AnnotationProperty ;
+    rdfs:label "corresponds to activity type"@en ;
+    rdfs:comment "Links an activity class to the glossary activity-type concept it embodies. The design corpus shapes join on this to enforce class/activity-type agreement. Platform candidate."@en ;
+    rdfs:range skos:Concept ;
+    rdfs:isDefinedBy ccts: .
+
 ccts:CommunityContributionActivity a owl:Class ;
     rdfs:subClassOf aiao:Activity ;
     rdfs:label "Community contribution activity"@en ;
-    rdfs:comment "The abstract superclass of all activity types covered by CCTS. The common data requirement (contribution design) targets this class; per-type detail requirements target its subclasses."@en ;
-    rdfs:isDefinedBy ccts: .
-
-ccts:correspondsToActivityType a owl:AnnotationProperty ;
-    rdfs:label "corresponds to activity type"@en ;
-    rdfs:comment "Links an activity class to the glossary activity-type concept it embodies. The contribution design data requirement joins on this to enforce class/activity-type agreement. Platform candidate."@en ;
-    rdfs:range skos:Concept ;
+    rdfs:comment "The abstract superclass of all activity types covered by CCTS. The properties common to both types (activity type, indicator, methodology, site) have this class as their domain; the per-type properties have the subclasses."@en ;
     rdfs:isDefinedBy ccts: .
 
 ccts:TreePlantingActivity a owl:Class ;
     rdfs:subClassOf ccts:CommunityContributionActivity ;
     rdfs:label "Tree planting activity"@en ;
     rdfs:comment "An activity in which trees are planted at a site with the intention that they survive. Corresponds to the activity-type concept ccts-cs:tree-planting."@en ;
-    ccts:correspondsToActivityType <https://independentimpact.org/standards/ccts/concepts/tree-planting> ;
+    ccts:correspondsToActivityType ccts-cs:tree-planting ;
     rdfs:isDefinedBy ccts: .
 
 ccts:CommunityCleanUpActivity a owl:Class ;
     rdfs:subClassOf ccts:CommunityContributionActivity ;
     rdfs:label "Community clean-up activity"@en ;
     rdfs:comment "An activity in which waste is collected from an identified area and disposed of by recycling or landfill. Corresponds to the activity-type concept ccts-cs:community-clean-up."@en ;
-    ccts:correspondsToActivityType <https://independentimpact.org/standards/ccts/concepts/community-clean-up> ;
+    ccts:correspondsToActivityType ccts-cs:community-clean-up ;
     rdfs:isDefinedBy ccts: .
 
 ccts:Site a owl:Class ;
     rdfs:subClassOf aiao:Environment ;
     rdfs:label "Site"@en ;
-    rdfs:comment "A contiguous parcel of land on which a community contribution activity takes place, evidenced by a geotagged photograph."@en ;
+    rdfs:comment "A contiguous parcel of land on which a community contribution activity takes place, identified at design time by a geotagged photograph. A site is an entity of its own, authored by the activity's owner: the information CCTS wants about the site is recorded on the site's node, and the activity's design corpus reaches it through ccts:site."@en ;
     rdfs:isDefinedBy ccts: .
 
 ccts:PlantingSite a owl:Class ;
@@ -69,8 +125,35 @@ ccts:CleanUpSite a owl:Class ;
     rdfs:comment "A site identified as containing waste, described by the area of waste to be cleaned."@en ;
     rdfs:isDefinedBy ccts: .
 
+ccts:Evidence a owl:Class ;
+    rdfs:label "Evidence"@en ;
+    rdfs:comment "A content-addressed artefact — a geotagged photograph, a receipt — presented in support of a claim (claimont:isSupportedBy). An implementation or monitoring claim under CCTS must be supported by at least one piece of evidence; which kind each claim needs is said by the property's shape."@en ;
+    rdfs:isDefinedBy ccts: .
+
 # ---------------------------------------------------------------------------
-# Properties shared by all contribution activities
+# Evidence properties
+# ---------------------------------------------------------------------------
+
+ccts:evidenceContentCid a owl:DatatypeProperty ;
+    rdfs:label "evidence content ID"@en ;
+    rdfs:comment "Content address (CID) of the evidence artefact. The anchor syntax is fixed by the platform binding profile in force."@en ;
+    rdfs:domain ccts:Evidence ;
+    rdfs:range xsd:string ;
+    rdfs:isDefinedBy ccts: .
+
+ccts:evidenceKind a owl:ObjectProperty ;
+    rdfs:label "evidence kind"@en ;
+    rdfs:comment "What the evidence artefact is, from the CCTS evidence kind scheme (geotagged photograph, disposal receipt)."@en ;
+    rdfs:domain ccts:Evidence ;
+    rdfs:range skos:Concept ;
+    rdfs:isDefinedBy ccts: .
+
+# ---------------------------------------------------------------------------
+# Properties shared by all contribution activities — design stage
+#
+# Together with iiplat:title, iiplat:appliesMethodology (platform terms)
+# these are the members of both design corpora that do not depend on the
+# activity type.
 # ---------------------------------------------------------------------------
 
 ccts:site a owl:ObjectProperty ;
@@ -82,22 +165,22 @@ ccts:site a owl:ObjectProperty ;
 
 ccts:sitePhotoCid a owl:DatatypeProperty ;
     rdfs:label "site photo content ID"@en ;
-    rdfs:comment "Content address (CID) of a geotagged photograph of the site. The anchor syntax is fixed by the platform binding profile in force."@en ;
+    rdfs:comment "Content address (CID) of the geotagged photograph by which the site is identified at design time. The anchor syntax is fixed by the platform binding profile in force."@en ;
     rdfs:domain ccts:Site ;
     rdfs:range xsd:string ;
     rdfs:isDefinedBy ccts: .
 
 ccts:photoLatitude a owl:DatatypeProperty ;
     rdfs:label "photo latitude"@en ;
-    rdfs:comment "Latitude in decimal degrees (WGS84) recorded in the geotag of the site photograph."@en ;
-    rdfs:domain ccts:Site ;
+    rdfs:comment "Latitude in decimal degrees (WGS84) recorded in the geotag of a photograph: of the site photograph on a ccts:Site, of a photographic ccts:Evidence on the evidence node. Its domain is the union of the two, stated as schema:domainIncludes rather than rdfs:domain, whose two triples would mean the intersection (ii-namespace ns/vocab/README.md \"Domains and ranges\")."@en ;
+    schema:domainIncludes ccts:Site , ccts:Evidence ;
     rdfs:range xsd:decimal ;
     rdfs:isDefinedBy ccts: .
 
 ccts:photoLongitude a owl:DatatypeProperty ;
     rdfs:label "photo longitude"@en ;
-    rdfs:comment "Longitude in decimal degrees (WGS84) recorded in the geotag of the site photograph."@en ;
-    rdfs:domain ccts:Site ;
+    rdfs:comment "Longitude in decimal degrees (WGS84) recorded in the geotag of a photograph: of the site photograph on a ccts:Site, of a photographic ccts:Evidence on the evidence node. Its domain is the union of the two, stated as schema:domainIncludes rather than rdfs:domain, whose two triples would mean the intersection (ii-namespace ns/vocab/README.md \"Domains and ranges\")."@en ;
+    schema:domainIncludes ccts:Site , ccts:Evidence ;
     rdfs:range xsd:decimal ;
     rdfs:isDefinedBy ccts: .
 
@@ -106,9 +189,9 @@ ccts:photoLongitude a owl:DatatypeProperty ;
 #
 # These carry the standard's conditional logic: the activity declares its
 # type and target indicator; registers declare which activity types their
-# entries serve. The contribution design data requirement enforces
-# consistency across them. Platform candidates (docs/platform-assumptions.md;
-# proposed for the Standard Ontology in ii-namespace#30).
+# entries serve. The design corpus shapes enforce consistency across them.
+# Platform candidates (docs/platform-assumptions.md; proposed for the
+# Standard Ontology in ii-namespace#30).
 # ---------------------------------------------------------------------------
 
 ccts:activityType a owl:ObjectProperty ;
@@ -132,112 +215,368 @@ ccts:forActivityType a owl:ObjectProperty ;
     rdfs:isDefinedBy ccts: .
 
 # ---------------------------------------------------------------------------
-# Tree planting properties
+# Tree planting — design stage (corpus ccts-ic:TreePlantingDesign)
 # ---------------------------------------------------------------------------
 
-ccts:treeSpecies a owl:DatatypeProperty ;
-    rdfs:label "tree species"@en ;
-    rdfs:comment "The botanical or common name of the tree species planted."@en ;
+ccts:treeSpecies-proposed a owl:DatatypeProperty ;
+    rdfs:label "tree species (proposed)"@en ;
+    rdfs:comment "The botanical or common name of the tree species the activity proposes to plant."@en ;
     rdfs:domain ccts:TreePlantingActivity ;
     rdfs:range xsd:string ;
     rdfs:isDefinedBy ccts: .
 
-ccts:treesPlanted a owl:DatatypeProperty ;
-    rdfs:label "trees planted"@en ;
-    rdfs:comment "The number of trees planted during the activity."@en ;
+ccts:treesNumber-proposed a owl:DatatypeProperty ;
+    rdfs:label "trees planted (proposed)"@en ;
+    rdfs:comment "The number of trees the activity proposes to plant."@en ;
     rdfs:domain ccts:TreePlantingActivity ;
     rdfs:range xsd:integer ;
     rdfs:isDefinedBy ccts: .
 
-ccts:treesSurviving a owl:DatatypeProperty ;
-    rdfs:label "trees surviving"@en ;
-    rdfs:comment "The number of planted trees found alive at the survival check."@en ;
-    rdfs:domain ccts:TreePlantingActivity ;
-    rdfs:range xsd:integer ;
-    rdfs:isDefinedBy ccts: .
-
-ccts:plantingDate a owl:DatatypeProperty ;
-    rdfs:label "planting date"@en ;
-    rdfs:comment "The date on which planting was completed."@en ;
+ccts:plantingDate-proposed a owl:DatatypeProperty ;
+    rdfs:label "planting date (proposed)"@en ;
+    rdfs:comment "The date by which the activity proposes to complete planting."@en ;
     rdfs:domain ccts:TreePlantingActivity ;
     rdfs:range xsd:date ;
-    rdfs:isDefinedBy ccts: .
-
-ccts:survivalCheckDate a owl:DatatypeProperty ;
-    rdfs:label "survival check date"@en ;
-    rdfs:comment "The date on which the surviving trees were counted. Must be at least twelve months after the planting date (enforced by the monitoring report data requirement)."@en ;
-    rdfs:domain ccts:TreePlantingActivity ;
-    rdfs:range xsd:date ;
-    rdfs:isDefinedBy ccts: .
-
-ccts:survivalRate a owl:DatatypeProperty ;
-    rdfs:label "survival rate"@en ;
-    rdfs:comment "treesSurviving divided by treesPlanted, expressed as a fraction between 0 and 1. Derived; reported in the monitoring report."@en ;
-    rdfs:domain ccts:TreePlantingActivity ;
-    rdfs:range xsd:decimal ;
     rdfs:isDefinedBy ccts: .
 
 ccts:siteAreaHectares a owl:DatatypeProperty ;
     rdfs:label "site area (hectares)"@en ;
-    rdfs:comment "The area of the planting site in hectares."@en ;
+    rdfs:comment "The area of the planting site in hectares. A design-time fact about the site, recorded on the site's node."@en ;
     rdfs:domain ccts:PlantingSite ;
     rdfs:range xsd:decimal ;
     rdfs:isDefinedBy ccts: .
 
 ccts:priorLandCover a owl:ObjectProperty ;
     rdfs:label "prior land cover"@en ;
-    rdfs:comment "The land cover of the planting site before planting, taken from the CCTS land cover concept scheme. The tree planting methodology's applicability condition requires a non-forest prior land cover."@en ;
+    rdfs:comment "The land cover of the planting site before planting, taken from the CCTS land cover concept scheme. The tree planting methodology's applicability condition requires a non-forest prior land cover. A design-time fact about the site, recorded on the site's node."@en ;
     rdfs:domain ccts:PlantingSite ;
     rdfs:range skos:Concept ;
     rdfs:isDefinedBy ccts: .
 
 # ---------------------------------------------------------------------------
-# Community clean-up properties
+# Tree planting — implementation stage (corpus ccts-ic:TreePlantingImplementation)
 #
-# The methodology's three evidence stages: identify the area with waste
-# (site photo + GPS + waste area), collect (bag count + photo), dispose
-# (route + receipt).
+# Each value is claimed (claimont:Claim) and must be supported by evidence.
+# ---------------------------------------------------------------------------
+
+ccts:treeSpecies-implemented a owl:DatatypeProperty ;
+    rdfs:label "tree species (implemented)"@en ;
+    rdfs:comment "The botanical or common name of the tree species the activity in fact planted. Claimed with photographic evidence."@en ;
+    rdfs:domain ccts:TreePlantingActivity ;
+    rdfs:range xsd:string ;
+    rdfs:isDefinedBy ccts: .
+
+ccts:treesNumber-implemented a owl:DatatypeProperty ;
+    rdfs:label "trees planted (implemented)"@en ;
+    rdfs:comment "The number of trees the activity in fact planted. Claimed with photographic evidence."@en ;
+    rdfs:domain ccts:TreePlantingActivity ;
+    rdfs:range xsd:integer ;
+    rdfs:isDefinedBy ccts: .
+
+ccts:plantingDate-implemented a owl:DatatypeProperty ;
+    rdfs:label "planting date (implemented)"@en ;
+    rdfs:comment "The date on which planting was in fact completed. Claimed with photographic evidence."@en ;
+    rdfs:domain ccts:TreePlantingActivity ;
+    rdfs:range xsd:date ;
+    rdfs:isDefinedBy ccts: .
+
+# ---------------------------------------------------------------------------
+# Tree planting — impact monitoring stage (corpus ccts-ic:TreePlantingMonitoring)
+#
+# The survival check: CCTS-M001's monitoring requirement for the indicator
+# "trees surviving twelve months after planting". Each value is claimed and
+# must be supported by evidence.
+# ---------------------------------------------------------------------------
+
+ccts:survivalCheckDate a owl:DatatypeProperty ;
+    rdfs:label "survival check date"@en ;
+    rdfs:comment "The date on which the surviving trees were counted. Must be at least twelve months after the implemented planting date (enforced by the monitoring corpus shape)."@en ;
+    rdfs:domain ccts:TreePlantingActivity ;
+    rdfs:range xsd:date ;
+    rdfs:isDefinedBy ccts: .
+
+ccts:treesSurviving a owl:DatatypeProperty ;
+    rdfs:label "trees surviving"@en ;
+    rdfs:comment "The number of planted trees found alive at the survival check. At most the number of trees planted (implemented)."@en ;
+    rdfs:domain ccts:TreePlantingActivity ;
+    rdfs:range xsd:integer ;
+    rdfs:isDefinedBy ccts: .
+
+ccts:survivalRate a owl:DatatypeProperty ;
+    rdfs:label "survival rate"@en ;
+    rdfs:comment "treesSurviving divided by treesNumber-implemented, expressed as a fraction between 0 and 1. Derived, but reported by the owner and verified by the reviewer like any other monitored value."@en ;
+    rdfs:domain ccts:TreePlantingActivity ;
+    rdfs:range xsd:decimal ;
+    rdfs:isDefinedBy ccts: .
+
+# ---------------------------------------------------------------------------
+# Community clean-up — design stage (corpus ccts-ic:CleanUpDesign)
 # ---------------------------------------------------------------------------
 
 ccts:wasteAreaSqm a owl:DatatypeProperty ;
     rdfs:label "waste area (square metres)"@en ;
-    rdfs:comment "The area identified as containing waste, in square metres. Identification-stage evidence."@en ;
+    rdfs:comment "The area identified as containing waste, in square metres. CCTS-M002's identification stage; a design-time fact about the site, recorded on the site's node."@en ;
     rdfs:domain ccts:CleanUpSite ;
     rdfs:range xsd:decimal ;
     rdfs:isDefinedBy ccts: .
 
-ccts:areaCleanedSqm a owl:DatatypeProperty ;
-    rdfs:label "area cleaned (square metres)"@en ;
-    rdfs:comment "The area actually cleaned, in square metres. Cannot exceed the site's waste area. Reported in the monitoring report against the area-cleaned indicator."@en ;
+ccts:cleanUpDate-proposed a owl:DatatypeProperty ;
+    rdfs:label "clean-up date (proposed)"@en ;
+    rdfs:comment "The date by which the activity proposes to complete the collection and disposal of the waste."@en ;
     rdfs:domain ccts:CommunityCleanUpActivity ;
-    rdfs:range xsd:decimal ;
+    rdfs:range xsd:date ;
     rdfs:isDefinedBy ccts: .
 
-ccts:bagsCollected a owl:DatatypeProperty ;
-    rdfs:label "bags collected"@en ;
-    rdfs:comment "The number of waste bags collected. Collection-stage evidence."@en ;
-    rdfs:domain ccts:CommunityCleanUpActivity ;
-    rdfs:range xsd:integer ;
-    rdfs:isDefinedBy ccts: .
-
-ccts:collectionPhotoCid a owl:DatatypeProperty ;
-    rdfs:label "collection photo content ID"@en ;
-    rdfs:comment "Content address (CID) of a photograph of the collected bags. Collection-stage evidence."@en ;
-    rdfs:domain ccts:CommunityCleanUpActivity ;
-    rdfs:range xsd:string ;
-    rdfs:isDefinedBy ccts: .
-
-ccts:disposalRoute a owl:ObjectProperty ;
-    rdfs:label "disposal route"@en ;
-    rdfs:comment "How the collected waste was disposed of, from the CCTS disposal route scheme (recycled or landfilled). Disposal-stage evidence."@en ;
+ccts:disposalRoute-proposed a owl:ObjectProperty ;
+    rdfs:label "disposal route (proposed)"@en ;
+    rdfs:comment "How the activity proposes to dispose of the collected waste, from the CCTS disposal route scheme (recycled or landfilled)."@en ;
     rdfs:domain ccts:CommunityCleanUpActivity ;
     rdfs:range skos:Concept ;
     rdfs:isDefinedBy ccts: .
 
-ccts:disposalReceiptCid a owl:DatatypeProperty ;
-    rdfs:label "disposal receipt content ID"@en ;
-    rdfs:comment "Content address (CID) of the recycling or landfill receipt. Disposal-stage evidence."@en ;
+# ---------------------------------------------------------------------------
+# Community clean-up — implementation stage (corpus ccts-ic:CleanUpImplementation)
+#
+# CCTS-M002's collection and disposal stages. Each value is claimed and must
+# be supported by evidence: a photograph of the collected bags for the
+# collection, the recycling or landfill receipt for the disposal.
+# ---------------------------------------------------------------------------
+
+ccts:cleanUpDate-implemented a owl:DatatypeProperty ;
+    rdfs:label "clean-up date (implemented)"@en ;
+    rdfs:comment "The date on which the collection and disposal of the waste were in fact completed."@en ;
     rdfs:domain ccts:CommunityCleanUpActivity ;
+    rdfs:range xsd:date ;
+    rdfs:isDefinedBy ccts: .
+
+ccts:bagsCollected a owl:DatatypeProperty ;
+    rdfs:label "bags collected"@en ;
+    rdfs:comment "The number of waste bags collected. Claimed with a photograph of the collected bags as evidence. Has no proposed counterpart: CCTS does not ask for a bag estimate at design time."@en ;
+    rdfs:domain ccts:CommunityCleanUpActivity ;
+    rdfs:range xsd:integer ;
+    rdfs:isDefinedBy ccts: .
+
+ccts:disposalRoute-implemented a owl:ObjectProperty ;
+    rdfs:label "disposal route (implemented)"@en ;
+    rdfs:comment "How the collected waste was in fact disposed of, from the CCTS disposal route scheme. Claimed with the recycling or landfill receipt as evidence."@en ;
+    rdfs:domain ccts:CommunityCleanUpActivity ;
+    rdfs:range skos:Concept ;
+    rdfs:isDefinedBy ccts: .
+
+# ---------------------------------------------------------------------------
+# Community clean-up — impact monitoring stage (corpus ccts-ic:CleanUpMonitoring)
+# ---------------------------------------------------------------------------
+
+ccts:areaCleanedSqm a owl:DatatypeProperty ;
+    rdfs:label "area cleaned (square metres)"@en ;
+    rdfs:comment "The area actually cleaned, in square metres, against the area-cleaned indicator. Cannot exceed the site's waste area. Claimed with photographic evidence of the cleaned area."@en ;
+    rdfs:domain ccts:CommunityCleanUpActivity ;
+    rdfs:range xsd:decimal ;
+    rdfs:isDefinedBy ccts: .
+
+# ---------------------------------------------------------------------------
+# Review properties
+#
+# The review questions: for every reviewed core property, the reviewer's
+# finding on the owner's stated value — a free-text statement whose subject
+# is the reviewed rdf:Statement (a design) or claimont:Claim (an
+# implementation or monitoring value), named "<core>-reviewFinding". A
+# finding motivates an iiplat:Review of the same reviewed statement under
+# the stage's review predicate, below; the judgement itself is the review's
+# outcome, not the finding. A review step completes only when the latest
+# review of every reviewed statement carries an accepted outcome. Which core
+# properties get a review counterpart is the standard's choice: CCTS reviews
+# every substantive one, judges the site identification (site, photograph,
+# geotag) as one, and does not review the title.
+# ---------------------------------------------------------------------------
+
+# -- The review predicates: one per review objective, carried by the
+#    reviews themselves (rdf:predicate), with the outcome scheme each admits.
+
+ccts:hasValidationReviewOutcome a owl:ObjectProperty ;
+    rdfs:label "has validation review outcome"@en ;
+    rdfs:comment "The review predicate of a design validation: the rdf:predicate of an iiplat:Review whose rdf:subject is a design statement and whose rdf:object is a concept of ccts-cs:ValidationOutcomes — valid or invalid. A member of every design validation corpus."@en ;
+    rdfs:domain rdf:Statement ;
+    rdfs:range skos:Concept ;
+    rdfs:isDefinedBy ccts: .
+
+ccts:hasVerificationReviewOutcome a owl:ObjectProperty ;
+    rdfs:label "has verification review outcome"@en ;
+    rdfs:comment "The review predicate of an implementation or monitoring verification: the rdf:predicate of an iiplat:Review whose rdf:subject is a claim and whose rdf:object is a concept of ccts-cs:VerificationOutcomes — verified or not verified. A member of every verification corpus."@en ;
+    rdfs:domain claimont:Claim ;
+    rdfs:range skos:Concept ;
+    rdfs:isDefinedBy ccts: .
+
+# -- Validation of a design (corpora ccts-ic:TreePlantingDesignValidation,
+#    ccts-ic:CleanUpDesignValidation): common members
+
+ccts:activityType-reviewFinding a owl:DatatypeProperty ;
+    rdfs:label "activity type — validator's finding"@en ;
+    rdfs:comment "The validator's finding on the declared activity type: whether it agrees with the activity's class and with what the design describes, and why. A statement about the design statement reviewed, motivating its validation review."@en ;
+    rdfs:domain rdf:Statement ;
+    rdfs:range xsd:string ;
+    rdfs:isDefinedBy ccts: .
+
+ccts:targetsIndicator-reviewFinding a owl:DatatypeProperty ;
+    rdfs:label "indicator — validator's finding"@en ;
+    rdfs:comment "The validator's finding on the declared indicator: whether it is one CCTS approves for the activity, and why."@en ;
+    rdfs:domain rdf:Statement ;
+    rdfs:range xsd:string ;
+    rdfs:isDefinedBy ccts: .
+
+ccts:appliesMethodology-reviewFinding a owl:DatatypeProperty ;
+    rdfs:label "methodology — validator's finding"@en ;
+    rdfs:comment "The validator's finding on the applied methodology: whether it is approved under CCTS, serves the declared indicator and activity type, and applies to the activity as designed, and why."@en ;
+    rdfs:domain rdf:Statement ;
+    rdfs:range xsd:string ;
+    rdfs:isDefinedBy ccts: .
+
+ccts:site-reviewFinding a owl:DatatypeProperty ;
+    rdfs:label "site identification — validator's finding"@en ;
+    rdfs:comment "The validator's finding on the site as identified by its geotagged photograph: whether the photograph shows the site and its geotag places it where the design says, and why."@en ;
+    rdfs:domain rdf:Statement ;
+    rdfs:range xsd:string ;
+    rdfs:isDefinedBy ccts: .
+
+# -- Validation of a tree planting design
+
+ccts:treeSpecies-proposed-reviewFinding a owl:DatatypeProperty ;
+    rdfs:label "proposed tree species — validator's finding"@en ;
+    rdfs:comment "The validator's finding on the proposed tree species: whether it is acceptable under CCTS for the project region, and why."@en ;
+    rdfs:domain rdf:Statement ;
+    rdfs:range xsd:string ;
+    rdfs:isDefinedBy ccts: .
+
+ccts:treesNumber-proposed-reviewFinding a owl:DatatypeProperty ;
+    rdfs:label "proposed number of trees — validator's finding"@en ;
+    rdfs:comment "The validator's finding on the proposed number of trees: whether it is acceptable for the site's area and prior land cover, and why."@en ;
+    rdfs:domain rdf:Statement ;
+    rdfs:range xsd:string ;
+    rdfs:isDefinedBy ccts: .
+
+ccts:plantingDate-proposed-reviewFinding a owl:DatatypeProperty ;
+    rdfs:label "proposed planting date — validator's finding"@en ;
+    rdfs:comment "The validator's finding on the proposed planting date: whether it lies ahead and in a planting season for the species and region, and why."@en ;
+    rdfs:domain rdf:Statement ;
+    rdfs:range xsd:string ;
+    rdfs:isDefinedBy ccts: .
+
+ccts:siteAreaHectares-reviewFinding a owl:DatatypeProperty ;
+    rdfs:label "site area — validator's finding"@en ;
+    rdfs:comment "The validator's finding on the stated site area: whether it is plausible for the site shown and within CCTS-M001's limit, and why. About the site's statement."@en ;
+    rdfs:domain rdf:Statement ;
+    rdfs:range xsd:string ;
+    rdfs:isDefinedBy ccts: .
+
+ccts:priorLandCover-reviewFinding a owl:DatatypeProperty ;
+    rdfs:label "prior land cover — validator's finding"@en ;
+    rdfs:comment "The validator's finding on the stated prior land cover: whether it is consistent with the site photograph and not forest, as CCTS-M001 requires, and why. About the site's statement."@en ;
+    rdfs:domain rdf:Statement ;
+    rdfs:range xsd:string ;
+    rdfs:isDefinedBy ccts: .
+
+# -- Validation of a community clean-up design
+
+ccts:wasteAreaSqm-reviewFinding a owl:DatatypeProperty ;
+    rdfs:label "waste area — validator's finding"@en ;
+    rdfs:comment "The validator's finding on the stated waste area: whether it is plausible for the site shown in the photograph, and why. About the site's statement."@en ;
+    rdfs:domain rdf:Statement ;
+    rdfs:range xsd:string ;
+    rdfs:isDefinedBy ccts: .
+
+ccts:cleanUpDate-proposed-reviewFinding a owl:DatatypeProperty ;
+    rdfs:label "proposed clean-up date — validator's finding"@en ;
+    rdfs:comment "The validator's finding on the proposed clean-up date: whether it lies ahead and is feasible for the waste area, and why."@en ;
+    rdfs:domain rdf:Statement ;
+    rdfs:range xsd:string ;
+    rdfs:isDefinedBy ccts: .
+
+ccts:disposalRoute-proposed-reviewFinding a owl:DatatypeProperty ;
+    rdfs:label "proposed disposal route — validator's finding"@en ;
+    rdfs:comment "The validator's finding on the proposed disposal route: whether it is a route of the CCTS disposal route scheme available in the project region, and why."@en ;
+    rdfs:domain rdf:Statement ;
+    rdfs:range xsd:string ;
+    rdfs:isDefinedBy ccts: .
+
+# -- Verification of a tree planting implementation
+#    (corpus ccts-ic:TreePlantingImplementationVerification)
+
+ccts:treeSpecies-implemented-reviewFinding a owl:DatatypeProperty ;
+    rdfs:label "implemented tree species — verifier's finding"@en ;
+    rdfs:comment "The verifier's finding on the claimed species: how, and whether, the claim that the activity planted that species was verified from its evidence. A statement about the claim reviewed, motivating its verification review."@en ;
+    rdfs:domain claimont:Claim ;
+    rdfs:range xsd:string ;
+    rdfs:isDefinedBy ccts: .
+
+ccts:treesNumber-implemented-reviewFinding a owl:DatatypeProperty ;
+    rdfs:label "implemented number of trees — verifier's finding"@en ;
+    rdfs:comment "The verifier's finding on the claimed number of trees planted: how, and whether, it was verified from the evidence."@en ;
+    rdfs:domain claimont:Claim ;
+    rdfs:range xsd:string ;
+    rdfs:isDefinedBy ccts: .
+
+ccts:plantingDate-implemented-reviewFinding a owl:DatatypeProperty ;
+    rdfs:label "implemented planting date — verifier's finding"@en ;
+    rdfs:comment "The verifier's finding on the claimed completion date of planting: how, and whether, it was verified."@en ;
+    rdfs:domain claimont:Claim ;
+    rdfs:range xsd:string ;
+    rdfs:isDefinedBy ccts: .
+
+# -- Verification of a community clean-up implementation
+#    (corpus ccts-ic:CleanUpImplementationVerification)
+
+ccts:cleanUpDate-implemented-reviewFinding a owl:DatatypeProperty ;
+    rdfs:label "implemented clean-up date — verifier's finding"@en ;
+    rdfs:comment "The verifier's finding on the claimed completion date of the collection and disposal: how, and whether, it was verified."@en ;
+    rdfs:domain claimont:Claim ;
+    rdfs:range xsd:string ;
+    rdfs:isDefinedBy ccts: .
+
+ccts:bagsCollected-reviewFinding a owl:DatatypeProperty ;
+    rdfs:label "bags collected — verifier's finding"@en ;
+    rdfs:comment "The verifier's finding on the claimed number of bags collected: how, and whether, it was verified from the photograph of the collected bags."@en ;
+    rdfs:domain claimont:Claim ;
+    rdfs:range xsd:string ;
+    rdfs:isDefinedBy ccts: .
+
+ccts:disposalRoute-implemented-reviewFinding a owl:DatatypeProperty ;
+    rdfs:label "implemented disposal route — verifier's finding"@en ;
+    rdfs:comment "The verifier's finding on the claimed disposal route: how, and whether, the receipt verifies that the waste went that way."@en ;
+    rdfs:domain claimont:Claim ;
+    rdfs:range xsd:string ;
+    rdfs:isDefinedBy ccts: .
+
+# -- Verification of a tree planting monitoring report
+#    (corpus ccts-ic:TreePlantingMonitoringVerification)
+
+ccts:survivalCheckDate-reviewFinding a owl:DatatypeProperty ;
+    rdfs:label "survival check date — verifier's finding"@en ;
+    rdfs:comment "The verifier's finding on the claimed survival check date: how, and whether, it was verified to lie at least twelve months after planting."@en ;
+    rdfs:domain claimont:Claim ;
+    rdfs:range xsd:string ;
+    rdfs:isDefinedBy ccts: .
+
+ccts:treesSurviving-reviewFinding a owl:DatatypeProperty ;
+    rdfs:label "trees surviving — verifier's finding"@en ;
+    rdfs:comment "The verifier's finding on the claimed number of surviving trees: how, and whether, it was verified."@en ;
+    rdfs:domain claimont:Claim ;
+    rdfs:range xsd:string ;
+    rdfs:isDefinedBy ccts: .
+
+ccts:survivalRate-reviewFinding a owl:DatatypeProperty ;
+    rdfs:label "survival rate — verifier's finding"@en ;
+    rdfs:comment "The verifier's finding on the reported survival rate: whether it is the verified surviving count divided by the verified planted count."@en ;
+    rdfs:domain claimont:Claim ;
+    rdfs:range xsd:string ;
+    rdfs:isDefinedBy ccts: .
+
+# -- Verification of a community clean-up monitoring report
+#    (corpus ccts-ic:CleanUpMonitoringVerification)
+
+ccts:areaCleanedSqm-reviewFinding a owl:DatatypeProperty ;
+    rdfs:label "area cleaned — verifier's finding"@en ;
+    rdfs:comment "The verifier's finding on the claimed area cleaned: how, and whether, it was verified from the photographic evidence."@en ;
+    rdfs:domain claimont:Claim ;
     rdfs:range xsd:string ;
     rdfs:isDefinedBy ccts: .
 
@@ -251,12 +590,6 @@ ccts:disposalReceiptCid a owl:DatatypeProperty ;
 # the ii-namespace issue proposing its platform-side definition.
 # ---------------------------------------------------------------------------
 
-ccts:appliesMethodology a owl:ObjectProperty ;
-    rdfs:label "applies methodology"@en ;
-    rdfs:comment "Links an activity to the approved methodology it applies. Platform candidate: Standard Ontology / Methodology Ontology."@en ;
-    rdfs:domain ccts:CommunityContributionActivity ;
-    rdfs:isDefinedBy ccts: .
-
 ccts:approvalStatus a owl:ObjectProperty ;
     rdfs:label "approval status"@en ;
     rdfs:comment "The approval status of an indicator, methodology or instrument under this standard. Platform candidate: Standard Ontology."@en ;
@@ -265,16 +598,6 @@ ccts:approvalStatus a owl:ObjectProperty ;
 
 ccts:requiresKnowledgeDomain a owl:ObjectProperty ;
     rdfs:label "requires knowledge domain"@en ;
-    rdfs:comment "Links a methodology or review requirement to a knowledge domain in which competence is required. Platform candidate: Standard Ontology."@en ;
+    rdfs:comment "Links a methodology to a knowledge domain in which competence is required of its reviewers. Platform candidate: Standard Ontology."@en ;
     rdfs:range skos:Concept ;
-    rdfs:isDefinedBy ccts: .
-
-ccts:elicitsProperty a owl:ObjectProperty ;
-    rdfs:label "elicits property"@en ;
-    rdfs:comment "Links a question (aiao:Instrument) in the derived question register to the ontology property whose value it elicits. Platform candidate: question-register projection contract."@en ;
-    rdfs:isDefinedBy ccts: .
-
-ccts:hasAnswerShape a owl:ObjectProperty ;
-    rdfs:label "has answer shape"@en ;
-    rdfs:comment "Links a question (aiao:Instrument) in the derived question register to the SHACL property shape that constrains an acceptable answer. Platform candidate: question-register projection contract."@en ;
     rdfs:isDefinedBy ccts: .

@@ -7,12 +7,12 @@ import unittest
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-MANIFEST = REPO_ROOT / "dataRequirements" / "releases" / "0.2.0" / "release-manifest.jsonld"
+MANIFEST = REPO_ROOT / "releases" / "0.4.0" / "release-manifest.jsonld"
 
 # Corpus files that are deliberately not release artifacts: the manifest
 # itself, and test fixtures
 EXCLUDED_PREFIXES = (
-    "dataRequirements/releases/",
+    "releases/",
     "tests/",
 )
 

@@ -7,9 +7,12 @@
 @prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
 
 ccts-m:ApplicabilityShapes a owl:Ontology ;
+    dcterms:license <https://www.apache.org/licenses/LICENSE-2.0> ;
+    owl:versionInfo "0.4.0" ;
     dcterms:title "Community Contribution Test Standard — Methodology Applicability Shapes"@en ;
     dcterms:description "SHACL applicability conditions of methodologies CCTS-M001 and CCTS-M002, in the GHG_methodologies semantic-expansion form: per methodology, one semantic condition (against a concept scheme) and one quantitative condition (numeric bounds). A project design conforming to its methodology's shapes is prima facie eligible; validation reviewers confirm the assessment. The shapes target the per-methodology site classes, so each fires only for its own activity type."@en ;
     dcterms:issued "2026-08-07"^^xsd:date ;
+    dcterms:modified "2026-11-30"^^xsd:date ;
     owl:imports <https://independentimpact.org/standards/ccts/> ;
     owl:imports <https://independentimpact.org/standards/ccts/concepts/> .
 
@@ -49,7 +52,7 @@ ccts-m:M001QuantitativeApplicabilityShape a sh:NodeShape ;
 ccts-m:M002SemanticApplicabilityShape a sh:NodeShape ;
     sh:targetClass ccts:CommunityCleanUpActivity ;
     sh:property [
-        sh:path ccts:disposalRoute ;
+        sh:path ccts:disposalRoute-proposed ;
         sh:in ( ccts-cs:recycled ccts-cs:landfilled ) ;
         sh:maxCount 1 ;
         sh:message "CCTS-M002: the disposal route must be recycling or landfill (each evidenced by the facility's receipt)."@en

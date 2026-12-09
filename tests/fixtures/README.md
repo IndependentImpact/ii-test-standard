@@ -1,25 +1,28 @@
-# JSON-LD workflow fixtures
+# Test fixtures
 
-`valid-tree-workflow.jsonld` and `valid-clean-up-workflow.jsonld` are positive,
-standalone JSON-LD test-data graphs. Each graph contains:
+This directory holds no fixtures at present. The JSON-LD ledger-view
+fixtures of the document-review model (`valid-tree-workflow.jsonld`,
+`valid-clean-up-workflow.jsonld`: one activity that had completed both
+workflows, with its anchored contribution-design and monitoring-report
+artifacts, review mandates, bounties and `ccts:ValidationReview` /
+`ccts:VerificationReview` deliverables) were retired with that model in
+release 0.3.0, together with `tests/test_jsonld_workflow_fixtures.py`, which
+evaluated every workflow test against them. Nothing in them survives the
+information-corpus remodel: a review is now an `iiplat:Review` of one
+reified statement, delivered on one bounty task, and the corpora, not
+documents, are what the steps produce.
 
-- one activity with contribution-design, detail and monitoring values;
-- its site and the applicable register choices;
-- anchored contribution-design and monitoring-report artifacts;
-- a reviewer with sufficient KSR in every domain required by the methodology;
-- an earlier rejected and a later approved review for each mandate, so the
-  `latest-review` criterion is exercised rather than mere review existence;
-- `REGISTERED` activity state; and
-- an impact claim linked to the activity and exact monitoring-report CID.
+What replaces them, for now, is built in memory: `tests/test_corpus_shapes.py`
+assembles the ledger's view of an activity statement by statement — the
+owner's statements with their source messages' consensus timestamps, the
+reviewers' reviews with their submission records — and runs the corpus
+completeness shapes and the review steps' completion tests against it, the
+re-review sequence and the tie case included. `tests/ledger.py` reads the
+registers as the ledger holds them, under the official IRIs.
 
-The `fixture:` namespace represents test-harness state returned by platform
-helpers such as `get-entity-status`, `ksr-score`, `latest-review`, and
-`get-claim-for`. It is deliberately not CCTS ontology vocabulary and must not
-be loaded as part of the standard corpus. The embedded Fluree function source
-is illustrative and is not deployable by this repository, so
-`tests/test_jsonld_workflow_fixtures.py` evaluates the same helper contract
-against these explicit fixture-state triples.
-
-The JSON-LD graphs are validated against all canonical and applicability
-SHACL shapes plus the neutral artifact identity contract and Independent
-Impact anchoring profile.
+A rewritten end-to-end fixture — one activity through all three workflows as
+the platform would hold it on a run's branch, bounties and termination
+records included — is a known follow-up (the PR description of the remodel
+lists it). When it exists, keep its harness scaffolding (the scenario, the
+KSR scores) in a `fixture:` namespace of its own, never in CCTS vocabulary,
+so that it is not loaded as part of the standard.
