@@ -39,7 +39,7 @@ ccts-ind:trees-surviving-12m a ind:IndicatorDefinition, skos:Concept ;
     skos:definition "The number of planted trees found alive at a survival check conducted no earlier than twelve months after the planting date."@en ;
     ind:hasIndicatorStage ind:ImpactIndicator ;
     ind:hasUnit unit:NUM ;
-    ccts:approvalStatus ccts-cs:approved ;
+    ccts:approvalStatus ccts-cs:approved ; # NOTE (Alex, review): Should probably not be here.
     ccts:forActivityType ccts-cs:tree-planting ;
     dcterms:description "The tree planting indicator of the Community Contribution Test Standard. Reported per tree planting activity in the monitoring report as ccts:treesSurviving, with ccts:survivalRate as the derived companion value."@en ;
     skos:inScheme ccts-cs:Indicators ; # NOTE (Alex, review): Should not be here.
@@ -48,7 +48,7 @@ ccts-ind:trees-surviving-12m a ind:IndicatorDefinition, skos:Concept ;
 ccts-ind:area-cleaned-sqm a ind:IndicatorDefinition, skos:Concept ;
     skos:prefLabel "Area cleaned (square metres)"@en ;
     skos:altLabel "area cleaned"@en ;
-    skos:definition "The area from which waste was collected and disposed of by recycling or landfill, in square metres, evidenced by staged photographs and disposal receipts."@en ;
+    skos:definition "The area from which waste was collected and disposed of by recycling or landfill, in square metres, evidenced by photographs and disposal receipts."@en ;
     ind:hasIndicatorStage ind:ImpactIndicator ;
     ind:hasUnit unit:M2 ;
     ccts:approvalStatus ccts-cs:approved ;
