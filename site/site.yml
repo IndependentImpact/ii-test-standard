@@ -1,0 +1,21 @@
+# Settings of the summary site generator for this standard. The standard's
+# identity (title, prefix, namespace, status) is read from the catalog entry.
+catalog: catalog/catalog-entry.ttl
+short_title: CCTS
+site_url: https://independentimpact.github.io/ii-test-standard/
+
+glossary:
+  main_scheme: Glossary
+  key_terms_label: CCTS key terms
+
+workflow_order: [registration, implementation, monitoring-verification]
+
+ontology: ontology/ccts-ontology.ttl
+
+forbidden_names: []
+
+# Directories the generator never reads as the standard. ui/ is derived from
+# the corpora; dataRequirements/ is empty.
+excluded_dirs: [.git, tests, site, tooling, ui, dataRequirements]
+
+documents: []

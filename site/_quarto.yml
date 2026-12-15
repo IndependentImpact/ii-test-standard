@@ -1,0 +1,44 @@
+project:
+  type: website
+  output-dir: _site
+  # The ttl2d3 views (site/visualisations.py) and any mapped form's reference
+  # files, which pages link to and embed as they are.
+  resources:
+    - "visualisations/*.html"
+    # Each release's public RDF, the term index and the resolution rules (ADR-0016).
+    - "rdf/**"
+    - "brand/**"
+
+# website.title and website.site-url are set by the generator from the catalog
+# entry and site/site.yml.
+website:
+  title: ""
+  search: true
+  favicon: brand/nova-star-yellow.svg
+  page-footer:
+    left: "[[Quality of life]{.nova-line} [begins at home]{.nova-line}]{.nova-tagline}"
+    right: "[nova.org.za](https://nova.org.za/)"
+    center: "A test standard: no claim issued under it has any meaning outside testing and demonstration."
+  sidebar:
+    style: docked
+    logo: brand/nova-primary.svg
+    logo-alt: Nova Institute
+    collapse-level: 1
+    contents:
+      - index.qmd
+      # sidebar: workflows
+      # sidebar: indicators
+      # sidebar: methodologies
+      - text: Ontology
+        href: ontology.qmd
+      # sidebar: corpora
+      # sidebar: glossary
+      # sidebar: documents
+
+format:
+  html:
+    theme:
+      light: [flatly, nova-light.scss, theme.scss]
+      dark: [darkly, nova-dark.scss, theme.scss]
+    css: brand/nova.css
+    toc: true
