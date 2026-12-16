@@ -118,7 +118,7 @@ class WorkflowShapeBackingTest(unittest.TestCase):
                         self.assertEqual(len(step["forms"]), len(members), "one claim form per member")
                         for form in step["forms"]:
                             paths = self.field_paths(graph, CCTS_UI[form["form"]])
-                            self.assertEqual(paths, {CLAIMONT.hasObject, CLAIMONT.isSupportedBy})
+                            self.assertEqual(paths, {RDF.object, CLAIMONT.isSupportedBy})
                     else:
                         self.assertEqual(len(step["forms"]), 1, "one form for a statement corpus")
                         form = CCTS_UI[step["forms"][0]["form"]]

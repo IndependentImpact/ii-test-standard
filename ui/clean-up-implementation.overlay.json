@@ -1,5 +1,5 @@
 {
-  "https://independentimpact.org/standards/ccts/shape2form/CleanUpImplementation-cleanUpDate-implemented-claim-form|https://w3id.org/claimont/hasObject": {
+  "https://independentimpact.org/standards/ccts/shape2form/CleanUpImplementation-cleanUpDate-implemented-claim-form|http://www.w3.org/1999/02/22-rdf-syntax-ns#object": {
     "label": "Clean-up date",
     "help": "On what date were the collection and disposal of the waste completed? Provide evidence to support your claim. Evidence: the disposal receipt, which is dated.",
     "order": 1
@@ -10,7 +10,7 @@
     "order": 2,
     "widget": "https://shape2form.dev/vocab/ui#subform"
   },
-  "https://independentimpact.org/standards/ccts/shape2form/CleanUpImplementation-bagsCollected-claim-form|https://w3id.org/claimont/hasObject": {
+  "https://independentimpact.org/standards/ccts/shape2form/CleanUpImplementation-bagsCollected-claim-form|http://www.w3.org/1999/02/22-rdf-syntax-ns#object": {
     "label": "Bags collected",
     "help": "How many bags of waste did the activity collect? Provide evidence to support your claim. Evidence: a geotagged photograph of the collected bags.",
     "order": 1
@@ -21,7 +21,7 @@
     "order": 2,
     "widget": "https://shape2form.dev/vocab/ui#subform"
   },
-  "https://independentimpact.org/standards/ccts/shape2form/CleanUpImplementation-disposalRoute-implemented-claim-form|https://w3id.org/claimont/hasObject": {
+  "https://independentimpact.org/standards/ccts/shape2form/CleanUpImplementation-disposalRoute-implemented-claim-form|http://www.w3.org/1999/02/22-rdf-syntax-ns#object": {
     "label": "Disposal route taken",
     "help": "How was the collected waste disposed of? Provide evidence to support your claim. Evidence: the recycling or landfill receipt.",
     "order": 1,

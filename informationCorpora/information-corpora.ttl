@@ -166,9 +166,9 @@ ccts-ic:TreePlantingImplementation a iiplat:InformationCorpus ;
             ?subject ?predicate ?object .
             OPTIONAL {
               ?claim a claimont:Claim ;
-                     claimont:hasSubject ?subject ;
-                     claimont:hasPredicate ?predicate ;
-                     claimont:hasObject ?object ;
+                     rdf:subject ?subject ;
+                     rdf:predicate ?predicate ;
+                     rdf:object ?object ;
                      claimont:isSupportedBy ?evidence .
             }
           }
@@ -201,13 +201,13 @@ ccts-ic:TreePlantingImplementationVerification a iiplat:InformationCorpus ;
             BIND ($this AS ?about)
           }
           ?reviewed a claimont:Claim ;
-                    claimont:hasSubject ?about ;
-                    claimont:hasPredicate ?core ;
+                    rdf:subject ?about ;
+                    rdf:predicate ?core ;
                     dcterms:source/hgo:hasConsensusTimestamp ?stated .
           FILTER NOT EXISTS {
             ?laterStated a claimont:Claim ;
-                         claimont:hasSubject ?about ;
-                         claimont:hasPredicate ?core ;
+                         rdf:subject ?about ;
+                         rdf:predicate ?core ;
                          dcterms:source/hgo:hasConsensusTimestamp ?later .
             FILTER (STR(?later) > STR(?stated))
           }
@@ -265,9 +265,9 @@ ccts-ic:TreePlantingMonitoring a iiplat:InformationCorpus ;
             ?subject ?predicate ?object .
             OPTIONAL {
               ?claim a claimont:Claim ;
-                     claimont:hasSubject ?subject ;
-                     claimont:hasPredicate ?predicate ;
-                     claimont:hasObject ?object ;
+                     rdf:subject ?subject ;
+                     rdf:predicate ?predicate ;
+                     rdf:object ?object ;
                      claimont:isSupportedBy ?evidence .
             }
           }
@@ -300,13 +300,13 @@ ccts-ic:TreePlantingMonitoringVerification a iiplat:InformationCorpus ;
             BIND ($this AS ?about)
           }
           ?reviewed a claimont:Claim ;
-                    claimont:hasSubject ?about ;
-                    claimont:hasPredicate ?core ;
+                    rdf:subject ?about ;
+                    rdf:predicate ?core ;
                     dcterms:source/hgo:hasConsensusTimestamp ?stated .
           FILTER NOT EXISTS {
             ?laterStated a claimont:Claim ;
-                         claimont:hasSubject ?about ;
-                         claimont:hasPredicate ?core ;
+                         rdf:subject ?about ;
+                         rdf:predicate ?core ;
                          dcterms:source/hgo:hasConsensusTimestamp ?later .
             FILTER (STR(?later) > STR(?stated))
           }
@@ -483,9 +483,9 @@ ccts-ic:CleanUpImplementation a iiplat:InformationCorpus ;
             ?subject ?predicate ?object .
             OPTIONAL {
               ?claim a claimont:Claim ;
-                     claimont:hasSubject ?subject ;
-                     claimont:hasPredicate ?predicate ;
-                     claimont:hasObject ?object ;
+                     rdf:subject ?subject ;
+                     rdf:predicate ?predicate ;
+                     rdf:object ?object ;
                      claimont:isSupportedBy ?evidence .
             }
           }
@@ -518,13 +518,13 @@ ccts-ic:CleanUpImplementationVerification a iiplat:InformationCorpus ;
             BIND ($this AS ?about)
           }
           ?reviewed a claimont:Claim ;
-                    claimont:hasSubject ?about ;
-                    claimont:hasPredicate ?core ;
+                    rdf:subject ?about ;
+                    rdf:predicate ?core ;
                     dcterms:source/hgo:hasConsensusTimestamp ?stated .
           FILTER NOT EXISTS {
             ?laterStated a claimont:Claim ;
-                         claimont:hasSubject ?about ;
-                         claimont:hasPredicate ?core ;
+                         rdf:subject ?about ;
+                         rdf:predicate ?core ;
                          dcterms:source/hgo:hasConsensusTimestamp ?later .
             FILTER (STR(?later) > STR(?stated))
           }
@@ -580,9 +580,9 @@ ccts-ic:CleanUpMonitoring a iiplat:InformationCorpus ;
             ?subject ?predicate ?object .
             OPTIONAL {
               ?claim a claimont:Claim ;
-                     claimont:hasSubject ?subject ;
-                     claimont:hasPredicate ?predicate ;
-                     claimont:hasObject ?object ;
+                     rdf:subject ?subject ;
+                     rdf:predicate ?predicate ;
+                     rdf:object ?object ;
                      claimont:isSupportedBy ?evidence .
             }
           }
@@ -613,13 +613,13 @@ ccts-ic:CleanUpMonitoringVerification a iiplat:InformationCorpus ;
             BIND ($this AS ?about)
           }
           ?reviewed a claimont:Claim ;
-                    claimont:hasSubject ?about ;
-                    claimont:hasPredicate ?core ;
+                    rdf:subject ?about ;
+                    rdf:predicate ?core ;
                     dcterms:source/hgo:hasConsensusTimestamp ?stated .
           FILTER NOT EXISTS {
             ?laterStated a claimont:Claim ;
-                         claimont:hasSubject ?about ;
-                         claimont:hasPredicate ?core ;
+                         rdf:subject ?about ;
+                         rdf:predicate ?core ;
                          dcterms:source/hgo:hasConsensusTimestamp ?later .
             FILTER (STR(?later) > STR(?stated))
           }

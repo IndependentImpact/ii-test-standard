@@ -42,11 +42,12 @@ The projection rule: A FORM IS THE SHAPE OF WHAT THE AGENT SUBMITS.
 - A corpus answered by claims (claimont:Claim — implementation and
   monitoring) is one form PER PROVIDE-VALUE ACTION, the projection of the
   reified wrapper <local>-claim (informationCorpora/corpus-shapes.ttl): the
-  value under claimont:hasObject and the evidence under
-  claimont:isSupportedBy, as a subform. A plain field cannot carry evidence,
-  so a claim is submitted as a node of its own and gets a form of its own;
-  claimont:hasSubject (the activity) and claimont:hasPredicate (the
-  property) are not fields — the step and the action fix them.
+  value under rdf:object and the evidence under claimont:isSupportedBy, as
+  a subform (a claimont:Claim is an rdf:Statement, reified with the RDF
+  vocabulary). A plain field cannot carry evidence, so a claim is submitted
+  as a node of its own and gets a form of its own; rdf:subject (the
+  activity) and rdf:predicate (the property) are not fields — the step and
+  the action fix them.
 - A review corpus (iiplat:Review) is one form PER REVIEW-VALUE ACTION, the
   projection of <core>-review: the finding under iiplat:motivation (a subform,
   the finding's -statement wrapper: rdf:object is the finding) and the
@@ -502,7 +503,7 @@ def claim_bundle(src, corpus):
         l = local(prop)
         form = Form(CCTS_UI[f"{name}-{l}-claim-form"], src.action_label(action), CLAIMONT.Claim)
         constraints, image = src.project(src.value_shape(prop))
-        form.fields.append(Field(CCTS_UI[f"{name}-{l}-claim-object"], CLAIMONT.hasObject, src.question_label(prop),
+        form.fields.append(Field(CCTS_UI[f"{name}-{l}-claim-object"], RDF.object, src.question_label(prop),
                                  src.question_help(prop), constraints,
                                  widget=widget_for(constraints, image, None, None)))
         evidence_shape = src.evidence_shape(prop)
@@ -564,7 +565,7 @@ def bundle_description(src, b):
                 "of the review step's bounty.")
     elif src.is_claimed(corpus):
         kind = ("One form per provide-value action of the corpus — the projection of the generated <local>-claim "
-                "shape: the claimed value (claimont:hasObject) and the evidence that supports it "
+                "shape: the claimed value (rdf:object) and the evidence that supports it "
                 "(claimont:isSupportedBy, a subform). The claim's subject (the activity) and predicate (the "
                 "property) are fixed by the step and the action, not entered.")
     else:

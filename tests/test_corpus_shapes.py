@@ -167,9 +167,9 @@ def reviewed_design(g, outcome=CCTS_CS.valid, stamp="1700000000"):
 def claim(g, prop, value, with_evidence=True):
     c = BNode()
     g.add((c, RDF.type, CLAIMONT.Claim))
-    g.add((c, CLAIMONT.hasSubject, ACTIVITY))
-    g.add((c, CLAIMONT.hasPredicate, CCTS[prop]))
-    g.add((c, CLAIMONT.hasObject, value))
+    g.add((c, RDF.subject, ACTIVITY))
+    g.add((c, RDF.predicate, CCTS[prop]))
+    g.add((c, RDF.object, value))
     if with_evidence:
         e = BNode()
         g.add((c, CLAIMONT.isSupportedBy, e))

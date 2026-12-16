@@ -1,5 +1,5 @@
 {
-  "https://independentimpact.org/standards/ccts/shape2form/TreePlantingMonitoring-survivalCheckDate-claim-form|https://w3id.org/claimont/hasObject": {
+  "https://independentimpact.org/standards/ccts/shape2form/TreePlantingMonitoring-survivalCheckDate-claim-form|http://www.w3.org/1999/02/22-rdf-syntax-ns#object": {
     "label": "Survival check date",
     "help": "On what date were the surviving trees counted? Provide evidence to support your claim. At least twelve months after the planting date. Evidence: a geotagged photograph taken on the day of the count.",
     "order": 1
@@ -10,7 +10,7 @@
     "order": 2,
     "widget": "https://shape2form.dev/vocab/ui#subform"
   },
-  "https://independentimpact.org/standards/ccts/shape2form/TreePlantingMonitoring-treesSurviving-claim-form|https://w3id.org/claimont/hasObject": {
+  "https://independentimpact.org/standards/ccts/shape2form/TreePlantingMonitoring-treesSurviving-claim-form|http://www.w3.org/1999/02/22-rdf-syntax-ns#object": {
     "label": "Trees surviving",
     "help": "How many of the planted trees were found alive at the survival check? Provide evidence to support your claim. At most the number of trees planted. Evidence: geotagged photographs from which the surviving trees can be counted.",
     "order": 1
@@ -21,7 +21,7 @@
     "order": 2,
     "widget": "https://shape2form.dev/vocab/ui#subform"
   },
-  "https://independentimpact.org/standards/ccts/shape2form/TreePlantingMonitoring-survivalRate-claim-form|https://w3id.org/claimont/hasObject": {
+  "https://independentimpact.org/standards/ccts/shape2form/TreePlantingMonitoring-survivalRate-claim-form|http://www.w3.org/1999/02/22-rdf-syntax-ns#object": {
     "label": "Survival rate",
     "help": "What is the survival rate: the number of trees surviving divided by the number planted? Provide evidence to support your claim. A fraction between 0 and 1. The evidence is that of the two counts it is derived from.",
     "order": 1

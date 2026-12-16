@@ -1,5 +1,5 @@
 {
-  "https://independentimpact.org/standards/ccts/shape2form/CleanUpMonitoring-areaCleanedSqm-claim-form|https://w3id.org/claimont/hasObject": {
+  "https://independentimpact.org/standards/ccts/shape2form/CleanUpMonitoring-areaCleanedSqm-claim-form|http://www.w3.org/1999/02/22-rdf-syntax-ns#object": {
     "label": "Area cleaned",
     "help": "What area did the activity clean, in square metres? Provide evidence to support your claim. At most the waste area identified on the site. Evidence: a geotagged photograph of the cleaned area.",
     "order": 1

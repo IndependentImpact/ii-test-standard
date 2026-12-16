@@ -1,5 +1,5 @@
 {
-  "https://independentimpact.org/standards/ccts/shape2form/TreePlantingImplementation-treeSpecies-implemented-claim-form|https://w3id.org/claimont/hasObject": {
+  "https://independentimpact.org/standards/ccts/shape2form/TreePlantingImplementation-treeSpecies-implemented-claim-form|http://www.w3.org/1999/02/22-rdf-syntax-ns#object": {
     "label": "Tree species planted",
     "help": "What species of trees did the activity plant? Provide evidence to support your claim. Evidence: a geotagged photograph in which the species can be recognised.",
     "order": 1
@@ -10,7 +10,7 @@
     "order": 2,
     "widget": "https://shape2form.dev/vocab/ui#subform"
   },
-  "https://independentimpact.org/standards/ccts/shape2form/TreePlantingImplementation-treesNumber-implemented-claim-form|https://w3id.org/claimont/hasObject": {
+  "https://independentimpact.org/standards/ccts/shape2form/TreePlantingImplementation-treesNumber-implemented-claim-form|http://www.w3.org/1999/02/22-rdf-syntax-ns#object": {
     "label": "Number of trees planted",
     "help": "How many trees did the activity plant? Provide evidence to support your claim. Evidence: geotagged photographs from which the planted trees can be counted.",
     "order": 1
@@ -21,7 +21,7 @@
     "order": 2,
     "widget": "https://shape2form.dev/vocab/ui#subform"
   },
-  "https://independentimpact.org/standards/ccts/shape2form/TreePlantingImplementation-plantingDate-implemented-claim-form|https://w3id.org/claimont/hasObject": {
+  "https://independentimpact.org/standards/ccts/shape2form/TreePlantingImplementation-plantingDate-implemented-claim-form|http://www.w3.org/1999/02/22-rdf-syntax-ns#object": {
     "label": "Planting date",
     "help": "On what date was planting completed? Provide evidence to support your claim. Evidence: a geotagged photograph taken on the day planting was completed.",
     "order": 1

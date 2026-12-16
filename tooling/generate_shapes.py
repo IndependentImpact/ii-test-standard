@@ -37,8 +37,9 @@ For every corpus member it emits, in the cctsshp: namespace:
                        a design value, and for a reviewer's finding (whose
                        rdf:subject is the statement reviewed).
   <local>-claim        the reified wrapper of a claimont:Claim answer: as above
-                       with claimont:hasSubject / hasPredicate / hasObject, and
-                       claimont:isSupportedBy conforming to <local>-evidence.
+                       (a Claim is an rdf:Statement, reified with rdf:subject /
+                       rdf:predicate / rdf:object), plus claimont:isSupportedBy
+                       conforming to <local>-evidence.
 
 and for every reviewed property (every iiplat:ReviewValue action):
 
@@ -319,17 +320,17 @@ cctsshp:{l}-claim a sh:NodeShape ;
     sh:property cctsshp:{l}-claim-subject , cctsshp:{l}-claim-predicate , cctsshp:{l}-claim-object , cctsshp:{l}-claim-evidence .
 
 cctsshp:{l}-claim-subject a sh:PropertyShape ;
-    sh:path claimont:hasSubject ;
+    sh:path rdf:subject ;
     sh:nodeKind sh:IRI ;
     sh:minCount 1 ; sh:maxCount 1 .
 
 cctsshp:{l}-claim-predicate a sh:PropertyShape ;
-    sh:path claimont:hasPredicate ;
+    sh:path rdf:predicate ;
     sh:hasValue {qname(prop)} ;
     sh:minCount 1 ; sh:maxCount 1 .
 
 cctsshp:{l}-claim-object a sh:PropertyShape ;
-    sh:path claimont:hasObject ;
+    sh:path rdf:object ;
     sh:node cctsshp:{local(src.value_shape(prop))} ;
     sh:minCount 1 ; sh:maxCount 1 .
 
@@ -391,7 +392,7 @@ def latest_reviewed_pattern(r):
     string order chronological and keeps the precision a numeric cast
     would lose (ii-backend TS-0001 "Registration time")."""
     if r.claim:
-        head = f"a claimont:Claim ; claimont:hasSubject ?about ; claimont:hasPredicate {qname(r.core)}"
+        head = f"a claimont:Claim ; rdf:subject ?about ; rdf:predicate {qname(r.core)}"
     else:
         head = f"a rdf:Statement ; rdf:subject ?about ; rdf:predicate {qname(r.core)}"
     return f'''?reviewed {head} ;

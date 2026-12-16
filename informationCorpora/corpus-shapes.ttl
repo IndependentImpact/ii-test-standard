@@ -260,17 +260,17 @@ cctsshp:areaCleanedSqm-claim a sh:NodeShape ;
     sh:property cctsshp:areaCleanedSqm-claim-subject , cctsshp:areaCleanedSqm-claim-predicate , cctsshp:areaCleanedSqm-claim-object , cctsshp:areaCleanedSqm-claim-evidence .
 
 cctsshp:areaCleanedSqm-claim-subject a sh:PropertyShape ;
-    sh:path claimont:hasSubject ;
+    sh:path rdf:subject ;
     sh:nodeKind sh:IRI ;
     sh:minCount 1 ; sh:maxCount 1 .
 
 cctsshp:areaCleanedSqm-claim-predicate a sh:PropertyShape ;
-    sh:path claimont:hasPredicate ;
+    sh:path rdf:predicate ;
     sh:hasValue ccts:areaCleanedSqm ;
     sh:minCount 1 ; sh:maxCount 1 .
 
 cctsshp:areaCleanedSqm-claim-object a sh:PropertyShape ;
-    sh:path claimont:hasObject ;
+    sh:path rdf:object ;
     sh:node cctsshp:areaCleanedSqm-value ;
     sh:minCount 1 ; sh:maxCount 1 .
 
@@ -286,17 +286,17 @@ cctsshp:bagsCollected-claim a sh:NodeShape ;
     sh:property cctsshp:bagsCollected-claim-subject , cctsshp:bagsCollected-claim-predicate , cctsshp:bagsCollected-claim-object , cctsshp:bagsCollected-claim-evidence .
 
 cctsshp:bagsCollected-claim-subject a sh:PropertyShape ;
-    sh:path claimont:hasSubject ;
+    sh:path rdf:subject ;
     sh:nodeKind sh:IRI ;
     sh:minCount 1 ; sh:maxCount 1 .
 
 cctsshp:bagsCollected-claim-predicate a sh:PropertyShape ;
-    sh:path claimont:hasPredicate ;
+    sh:path rdf:predicate ;
     sh:hasValue ccts:bagsCollected ;
     sh:minCount 1 ; sh:maxCount 1 .
 
 cctsshp:bagsCollected-claim-object a sh:PropertyShape ;
-    sh:path claimont:hasObject ;
+    sh:path rdf:object ;
     sh:node cctsshp:bagsCollected-value ;
     sh:minCount 1 ; sh:maxCount 1 .
 
@@ -312,17 +312,17 @@ cctsshp:cleanUpDate-implemented-claim a sh:NodeShape ;
     sh:property cctsshp:cleanUpDate-implemented-claim-subject , cctsshp:cleanUpDate-implemented-claim-predicate , cctsshp:cleanUpDate-implemented-claim-object , cctsshp:cleanUpDate-implemented-claim-evidence .
 
 cctsshp:cleanUpDate-implemented-claim-subject a sh:PropertyShape ;
-    sh:path claimont:hasSubject ;
+    sh:path rdf:subject ;
     sh:nodeKind sh:IRI ;
     sh:minCount 1 ; sh:maxCount 1 .
 
 cctsshp:cleanUpDate-implemented-claim-predicate a sh:PropertyShape ;
-    sh:path claimont:hasPredicate ;
+    sh:path rdf:predicate ;
     sh:hasValue ccts:cleanUpDate-implemented ;
     sh:minCount 1 ; sh:maxCount 1 .
 
 cctsshp:cleanUpDate-implemented-claim-object a sh:PropertyShape ;
-    sh:path claimont:hasObject ;
+    sh:path rdf:object ;
     sh:node cctsshp:cleanUpDate-implemented-value ;
     sh:minCount 1 ; sh:maxCount 1 .
 
@@ -358,17 +358,17 @@ cctsshp:disposalRoute-implemented-claim a sh:NodeShape ;
     sh:property cctsshp:disposalRoute-implemented-claim-subject , cctsshp:disposalRoute-implemented-claim-predicate , cctsshp:disposalRoute-implemented-claim-object , cctsshp:disposalRoute-implemented-claim-evidence .
 
 cctsshp:disposalRoute-implemented-claim-subject a sh:PropertyShape ;
-    sh:path claimont:hasSubject ;
+    sh:path rdf:subject ;
     sh:nodeKind sh:IRI ;
     sh:minCount 1 ; sh:maxCount 1 .
 
 cctsshp:disposalRoute-implemented-claim-predicate a sh:PropertyShape ;
-    sh:path claimont:hasPredicate ;
+    sh:path rdf:predicate ;
     sh:hasValue ccts:disposalRoute-implemented ;
     sh:minCount 1 ; sh:maxCount 1 .
 
 cctsshp:disposalRoute-implemented-claim-object a sh:PropertyShape ;
-    sh:path claimont:hasObject ;
+    sh:path rdf:object ;
     sh:node cctsshp:disposalRoute-implemented-value ;
     sh:minCount 1 ; sh:maxCount 1 .
 
@@ -444,17 +444,17 @@ cctsshp:plantingDate-implemented-claim a sh:NodeShape ;
     sh:property cctsshp:plantingDate-implemented-claim-subject , cctsshp:plantingDate-implemented-claim-predicate , cctsshp:plantingDate-implemented-claim-object , cctsshp:plantingDate-implemented-claim-evidence .
 
 cctsshp:plantingDate-implemented-claim-subject a sh:PropertyShape ;
-    sh:path claimont:hasSubject ;
+    sh:path rdf:subject ;
     sh:nodeKind sh:IRI ;
     sh:minCount 1 ; sh:maxCount 1 .
 
 cctsshp:plantingDate-implemented-claim-predicate a sh:PropertyShape ;
-    sh:path claimont:hasPredicate ;
+    sh:path rdf:predicate ;
     sh:hasValue ccts:plantingDate-implemented ;
     sh:minCount 1 ; sh:maxCount 1 .
 
 cctsshp:plantingDate-implemented-claim-object a sh:PropertyShape ;
-    sh:path claimont:hasObject ;
+    sh:path rdf:object ;
     sh:node cctsshp:plantingDate-implemented-value ;
     sh:minCount 1 ; sh:maxCount 1 .
 
@@ -570,17 +570,17 @@ cctsshp:survivalCheckDate-claim a sh:NodeShape ;
     sh:property cctsshp:survivalCheckDate-claim-subject , cctsshp:survivalCheckDate-claim-predicate , cctsshp:survivalCheckDate-claim-object , cctsshp:survivalCheckDate-claim-evidence .
 
 cctsshp:survivalCheckDate-claim-subject a sh:PropertyShape ;
-    sh:path claimont:hasSubject ;
+    sh:path rdf:subject ;
     sh:nodeKind sh:IRI ;
     sh:minCount 1 ; sh:maxCount 1 .
 
 cctsshp:survivalCheckDate-claim-predicate a sh:PropertyShape ;
-    sh:path claimont:hasPredicate ;
+    sh:path rdf:predicate ;
     sh:hasValue ccts:survivalCheckDate ;
     sh:minCount 1 ; sh:maxCount 1 .
 
 cctsshp:survivalCheckDate-claim-object a sh:PropertyShape ;
-    sh:path claimont:hasObject ;
+    sh:path rdf:object ;
     sh:node cctsshp:survivalCheckDate-value ;
     sh:minCount 1 ; sh:maxCount 1 .
 
@@ -596,17 +596,17 @@ cctsshp:survivalRate-claim a sh:NodeShape ;
     sh:property cctsshp:survivalRate-claim-subject , cctsshp:survivalRate-claim-predicate , cctsshp:survivalRate-claim-object , cctsshp:survivalRate-claim-evidence .
 
 cctsshp:survivalRate-claim-subject a sh:PropertyShape ;
-    sh:path claimont:hasSubject ;
+    sh:path rdf:subject ;
     sh:nodeKind sh:IRI ;
     sh:minCount 1 ; sh:maxCount 1 .
 
 cctsshp:survivalRate-claim-predicate a sh:PropertyShape ;
-    sh:path claimont:hasPredicate ;
+    sh:path rdf:predicate ;
     sh:hasValue ccts:survivalRate ;
     sh:minCount 1 ; sh:maxCount 1 .
 
 cctsshp:survivalRate-claim-object a sh:PropertyShape ;
-    sh:path claimont:hasObject ;
+    sh:path rdf:object ;
     sh:node cctsshp:survivalRate-value ;
     sh:minCount 1 ; sh:maxCount 1 .
 
@@ -662,17 +662,17 @@ cctsshp:treeSpecies-implemented-claim a sh:NodeShape ;
     sh:property cctsshp:treeSpecies-implemented-claim-subject , cctsshp:treeSpecies-implemented-claim-predicate , cctsshp:treeSpecies-implemented-claim-object , cctsshp:treeSpecies-implemented-claim-evidence .
 
 cctsshp:treeSpecies-implemented-claim-subject a sh:PropertyShape ;
-    sh:path claimont:hasSubject ;
+    sh:path rdf:subject ;
     sh:nodeKind sh:IRI ;
     sh:minCount 1 ; sh:maxCount 1 .
 
 cctsshp:treeSpecies-implemented-claim-predicate a sh:PropertyShape ;
-    sh:path claimont:hasPredicate ;
+    sh:path rdf:predicate ;
     sh:hasValue ccts:treeSpecies-implemented ;
     sh:minCount 1 ; sh:maxCount 1 .
 
 cctsshp:treeSpecies-implemented-claim-object a sh:PropertyShape ;
-    sh:path claimont:hasObject ;
+    sh:path rdf:object ;
     sh:node cctsshp:treeSpecies-implemented-value ;
     sh:minCount 1 ; sh:maxCount 1 .
 
@@ -708,17 +708,17 @@ cctsshp:treesNumber-implemented-claim a sh:NodeShape ;
     sh:property cctsshp:treesNumber-implemented-claim-subject , cctsshp:treesNumber-implemented-claim-predicate , cctsshp:treesNumber-implemented-claim-object , cctsshp:treesNumber-implemented-claim-evidence .
 
 cctsshp:treesNumber-implemented-claim-subject a sh:PropertyShape ;
-    sh:path claimont:hasSubject ;
+    sh:path rdf:subject ;
     sh:nodeKind sh:IRI ;
     sh:minCount 1 ; sh:maxCount 1 .
 
 cctsshp:treesNumber-implemented-claim-predicate a sh:PropertyShape ;
-    sh:path claimont:hasPredicate ;
+    sh:path rdf:predicate ;
     sh:hasValue ccts:treesNumber-implemented ;
     sh:minCount 1 ; sh:maxCount 1 .
 
 cctsshp:treesNumber-implemented-claim-object a sh:PropertyShape ;
-    sh:path claimont:hasObject ;
+    sh:path rdf:object ;
     sh:node cctsshp:treesNumber-implemented-value ;
     sh:minCount 1 ; sh:maxCount 1 .
 
@@ -754,17 +754,17 @@ cctsshp:treesSurviving-claim a sh:NodeShape ;
     sh:property cctsshp:treesSurviving-claim-subject , cctsshp:treesSurviving-claim-predicate , cctsshp:treesSurviving-claim-object , cctsshp:treesSurviving-claim-evidence .
 
 cctsshp:treesSurviving-claim-subject a sh:PropertyShape ;
-    sh:path claimont:hasSubject ;
+    sh:path rdf:subject ;
     sh:nodeKind sh:IRI ;
     sh:minCount 1 ; sh:maxCount 1 .
 
 cctsshp:treesSurviving-claim-predicate a sh:PropertyShape ;
-    sh:path claimont:hasPredicate ;
+    sh:path rdf:predicate ;
     sh:hasValue ccts:treesSurviving ;
     sh:minCount 1 ; sh:maxCount 1 .
 
 cctsshp:treesSurviving-claim-object a sh:PropertyShape ;
-    sh:path claimont:hasObject ;
+    sh:path rdf:object ;
     sh:node cctsshp:treesSurviving-value ;
     sh:minCount 1 ; sh:maxCount 1 .
 
@@ -1913,10 +1913,10 @@ cctsshp:areaCleanedSqm-reviewed a sh:SPARQLConstraint ;
         PREFIX ccts-cs:  <https://independentimpact.org/standards/ccts/concepts/>
         SELECT $this WHERE {
           BIND ($this AS ?about)
-          ?reviewed a claimont:Claim ; claimont:hasSubject ?about ; claimont:hasPredicate ccts:areaCleanedSqm ;
+          ?reviewed a claimont:Claim ; rdf:subject ?about ; rdf:predicate ccts:areaCleanedSqm ;
                       dcterms:source/hgo:hasConsensusTimestamp ?stated .
             FILTER NOT EXISTS {
-              ?laterStated a claimont:Claim ; claimont:hasSubject ?about ; claimont:hasPredicate ccts:areaCleanedSqm ;
+              ?laterStated a claimont:Claim ; rdf:subject ?about ; rdf:predicate ccts:areaCleanedSqm ;
                            dcterms:source/hgo:hasConsensusTimestamp ?later .
               FILTER (STR(?later) > STR(?stated))
             }
@@ -1945,10 +1945,10 @@ cctsshp:bagsCollected-reviewed a sh:SPARQLConstraint ;
         PREFIX ccts-cs:  <https://independentimpact.org/standards/ccts/concepts/>
         SELECT $this WHERE {
           BIND ($this AS ?about)
-          ?reviewed a claimont:Claim ; claimont:hasSubject ?about ; claimont:hasPredicate ccts:bagsCollected ;
+          ?reviewed a claimont:Claim ; rdf:subject ?about ; rdf:predicate ccts:bagsCollected ;
                       dcterms:source/hgo:hasConsensusTimestamp ?stated .
             FILTER NOT EXISTS {
-              ?laterStated a claimont:Claim ; claimont:hasSubject ?about ; claimont:hasPredicate ccts:bagsCollected ;
+              ?laterStated a claimont:Claim ; rdf:subject ?about ; rdf:predicate ccts:bagsCollected ;
                            dcterms:source/hgo:hasConsensusTimestamp ?later .
               FILTER (STR(?later) > STR(?stated))
             }
@@ -1977,10 +1977,10 @@ cctsshp:cleanUpDate-implemented-reviewed a sh:SPARQLConstraint ;
         PREFIX ccts-cs:  <https://independentimpact.org/standards/ccts/concepts/>
         SELECT $this WHERE {
           BIND ($this AS ?about)
-          ?reviewed a claimont:Claim ; claimont:hasSubject ?about ; claimont:hasPredicate ccts:cleanUpDate-implemented ;
+          ?reviewed a claimont:Claim ; rdf:subject ?about ; rdf:predicate ccts:cleanUpDate-implemented ;
                       dcterms:source/hgo:hasConsensusTimestamp ?stated .
             FILTER NOT EXISTS {
-              ?laterStated a claimont:Claim ; claimont:hasSubject ?about ; claimont:hasPredicate ccts:cleanUpDate-implemented ;
+              ?laterStated a claimont:Claim ; rdf:subject ?about ; rdf:predicate ccts:cleanUpDate-implemented ;
                            dcterms:source/hgo:hasConsensusTimestamp ?later .
               FILTER (STR(?later) > STR(?stated))
             }
@@ -2041,10 +2041,10 @@ cctsshp:disposalRoute-implemented-reviewed a sh:SPARQLConstraint ;
         PREFIX ccts-cs:  <https://independentimpact.org/standards/ccts/concepts/>
         SELECT $this WHERE {
           BIND ($this AS ?about)
-          ?reviewed a claimont:Claim ; claimont:hasSubject ?about ; claimont:hasPredicate ccts:disposalRoute-implemented ;
+          ?reviewed a claimont:Claim ; rdf:subject ?about ; rdf:predicate ccts:disposalRoute-implemented ;
                       dcterms:source/hgo:hasConsensusTimestamp ?stated .
             FILTER NOT EXISTS {
-              ?laterStated a claimont:Claim ; claimont:hasSubject ?about ; claimont:hasPredicate ccts:disposalRoute-implemented ;
+              ?laterStated a claimont:Claim ; rdf:subject ?about ; rdf:predicate ccts:disposalRoute-implemented ;
                            dcterms:source/hgo:hasConsensusTimestamp ?later .
               FILTER (STR(?later) > STR(?stated))
             }
@@ -2105,10 +2105,10 @@ cctsshp:plantingDate-implemented-reviewed a sh:SPARQLConstraint ;
         PREFIX ccts-cs:  <https://independentimpact.org/standards/ccts/concepts/>
         SELECT $this WHERE {
           BIND ($this AS ?about)
-          ?reviewed a claimont:Claim ; claimont:hasSubject ?about ; claimont:hasPredicate ccts:plantingDate-implemented ;
+          ?reviewed a claimont:Claim ; rdf:subject ?about ; rdf:predicate ccts:plantingDate-implemented ;
                       dcterms:source/hgo:hasConsensusTimestamp ?stated .
             FILTER NOT EXISTS {
-              ?laterStated a claimont:Claim ; claimont:hasSubject ?about ; claimont:hasPredicate ccts:plantingDate-implemented ;
+              ?laterStated a claimont:Claim ; rdf:subject ?about ; rdf:predicate ccts:plantingDate-implemented ;
                            dcterms:source/hgo:hasConsensusTimestamp ?later .
               FILTER (STR(?later) > STR(?stated))
             }
@@ -2265,10 +2265,10 @@ cctsshp:survivalCheckDate-reviewed a sh:SPARQLConstraint ;
         PREFIX ccts-cs:  <https://independentimpact.org/standards/ccts/concepts/>
         SELECT $this WHERE {
           BIND ($this AS ?about)
-          ?reviewed a claimont:Claim ; claimont:hasSubject ?about ; claimont:hasPredicate ccts:survivalCheckDate ;
+          ?reviewed a claimont:Claim ; rdf:subject ?about ; rdf:predicate ccts:survivalCheckDate ;
                       dcterms:source/hgo:hasConsensusTimestamp ?stated .
             FILTER NOT EXISTS {
-              ?laterStated a claimont:Claim ; claimont:hasSubject ?about ; claimont:hasPredicate ccts:survivalCheckDate ;
+              ?laterStated a claimont:Claim ; rdf:subject ?about ; rdf:predicate ccts:survivalCheckDate ;
                            dcterms:source/hgo:hasConsensusTimestamp ?later .
               FILTER (STR(?later) > STR(?stated))
             }
@@ -2297,10 +2297,10 @@ cctsshp:survivalRate-reviewed a sh:SPARQLConstraint ;
         PREFIX ccts-cs:  <https://independentimpact.org/standards/ccts/concepts/>
         SELECT $this WHERE {
           BIND ($this AS ?about)
-          ?reviewed a claimont:Claim ; claimont:hasSubject ?about ; claimont:hasPredicate ccts:survivalRate ;
+          ?reviewed a claimont:Claim ; rdf:subject ?about ; rdf:predicate ccts:survivalRate ;
                       dcterms:source/hgo:hasConsensusTimestamp ?stated .
             FILTER NOT EXISTS {
-              ?laterStated a claimont:Claim ; claimont:hasSubject ?about ; claimont:hasPredicate ccts:survivalRate ;
+              ?laterStated a claimont:Claim ; rdf:subject ?about ; rdf:predicate ccts:survivalRate ;
                            dcterms:source/hgo:hasConsensusTimestamp ?later .
               FILTER (STR(?later) > STR(?stated))
             }
@@ -2361,10 +2361,10 @@ cctsshp:treeSpecies-implemented-reviewed a sh:SPARQLConstraint ;
         PREFIX ccts-cs:  <https://independentimpact.org/standards/ccts/concepts/>
         SELECT $this WHERE {
           BIND ($this AS ?about)
-          ?reviewed a claimont:Claim ; claimont:hasSubject ?about ; claimont:hasPredicate ccts:treeSpecies-implemented ;
+          ?reviewed a claimont:Claim ; rdf:subject ?about ; rdf:predicate ccts:treeSpecies-implemented ;
                       dcterms:source/hgo:hasConsensusTimestamp ?stated .
             FILTER NOT EXISTS {
-              ?laterStated a claimont:Claim ; claimont:hasSubject ?about ; claimont:hasPredicate ccts:treeSpecies-implemented ;
+              ?laterStated a claimont:Claim ; rdf:subject ?about ; rdf:predicate ccts:treeSpecies-implemented ;
                            dcterms:source/hgo:hasConsensusTimestamp ?later .
               FILTER (STR(?later) > STR(?stated))
             }
@@ -2425,10 +2425,10 @@ cctsshp:treesNumber-implemented-reviewed a sh:SPARQLConstraint ;
         PREFIX ccts-cs:  <https://independentimpact.org/standards/ccts/concepts/>
         SELECT $this WHERE {
           BIND ($this AS ?about)
-          ?reviewed a claimont:Claim ; claimont:hasSubject ?about ; claimont:hasPredicate ccts:treesNumber-implemented ;
+          ?reviewed a claimont:Claim ; rdf:subject ?about ; rdf:predicate ccts:treesNumber-implemented ;
                       dcterms:source/hgo:hasConsensusTimestamp ?stated .
             FILTER NOT EXISTS {
-              ?laterStated a claimont:Claim ; claimont:hasSubject ?about ; claimont:hasPredicate ccts:treesNumber-implemented ;
+              ?laterStated a claimont:Claim ; rdf:subject ?about ; rdf:predicate ccts:treesNumber-implemented ;
                            dcterms:source/hgo:hasConsensusTimestamp ?later .
               FILTER (STR(?later) > STR(?stated))
             }
@@ -2489,10 +2489,10 @@ cctsshp:treesSurviving-reviewed a sh:SPARQLConstraint ;
         PREFIX ccts-cs:  <https://independentimpact.org/standards/ccts/concepts/>
         SELECT $this WHERE {
           BIND ($this AS ?about)
-          ?reviewed a claimont:Claim ; claimont:hasSubject ?about ; claimont:hasPredicate ccts:treesSurviving ;
+          ?reviewed a claimont:Claim ; rdf:subject ?about ; rdf:predicate ccts:treesSurviving ;
                       dcterms:source/hgo:hasConsensusTimestamp ?stated .
             FILTER NOT EXISTS {
-              ?laterStated a claimont:Claim ; claimont:hasSubject ?about ; claimont:hasPredicate ccts:treesSurviving ;
+              ?laterStated a claimont:Claim ; rdf:subject ?about ; rdf:predicate ccts:treesSurviving ;
                            dcterms:source/hgo:hasConsensusTimestamp ?later .
               FILTER (STR(?later) > STR(?stated))
             }
@@ -2921,10 +2921,10 @@ cctsshp:CleanUpImplementationVerification-approved a iiplat:SparqlAskQuery ;
           FILTER NOT EXISTS {
             {
               BIND ($this AS ?about)
-              ?reviewed a claimont:Claim ; claimont:hasSubject ?about ; claimont:hasPredicate ccts:bagsCollected ;
+              ?reviewed a claimont:Claim ; rdf:subject ?about ; rdf:predicate ccts:bagsCollected ;
                         dcterms:source/hgo:hasConsensusTimestamp ?stated .
               FILTER NOT EXISTS {
-                ?laterStated a claimont:Claim ; claimont:hasSubject ?about ; claimont:hasPredicate ccts:bagsCollected ;
+                ?laterStated a claimont:Claim ; rdf:subject ?about ; rdf:predicate ccts:bagsCollected ;
                              dcterms:source/hgo:hasConsensusTimestamp ?later .
                 FILTER (STR(?later) > STR(?stated))
               }
@@ -2952,10 +2952,10 @@ cctsshp:CleanUpImplementationVerification-approved a iiplat:SparqlAskQuery ;
             UNION
             {
               BIND ($this AS ?about)
-              ?reviewed a claimont:Claim ; claimont:hasSubject ?about ; claimont:hasPredicate ccts:cleanUpDate-implemented ;
+              ?reviewed a claimont:Claim ; rdf:subject ?about ; rdf:predicate ccts:cleanUpDate-implemented ;
                         dcterms:source/hgo:hasConsensusTimestamp ?stated .
               FILTER NOT EXISTS {
-                ?laterStated a claimont:Claim ; claimont:hasSubject ?about ; claimont:hasPredicate ccts:cleanUpDate-implemented ;
+                ?laterStated a claimont:Claim ; rdf:subject ?about ; rdf:predicate ccts:cleanUpDate-implemented ;
                              dcterms:source/hgo:hasConsensusTimestamp ?later .
                 FILTER (STR(?later) > STR(?stated))
               }
@@ -2983,10 +2983,10 @@ cctsshp:CleanUpImplementationVerification-approved a iiplat:SparqlAskQuery ;
             UNION
             {
               BIND ($this AS ?about)
-              ?reviewed a claimont:Claim ; claimont:hasSubject ?about ; claimont:hasPredicate ccts:disposalRoute-implemented ;
+              ?reviewed a claimont:Claim ; rdf:subject ?about ; rdf:predicate ccts:disposalRoute-implemented ;
                         dcterms:source/hgo:hasConsensusTimestamp ?stated .
               FILTER NOT EXISTS {
-                ?laterStated a claimont:Claim ; claimont:hasSubject ?about ; claimont:hasPredicate ccts:disposalRoute-implemented ;
+                ?laterStated a claimont:Claim ; rdf:subject ?about ; rdf:predicate ccts:disposalRoute-implemented ;
                              dcterms:source/hgo:hasConsensusTimestamp ?later .
                 FILTER (STR(?later) > STR(?stated))
               }
@@ -3030,10 +3030,10 @@ cctsshp:CleanUpMonitoringVerification-approved a iiplat:SparqlAskQuery ;
           FILTER NOT EXISTS {
             {
               BIND ($this AS ?about)
-              ?reviewed a claimont:Claim ; claimont:hasSubject ?about ; claimont:hasPredicate ccts:areaCleanedSqm ;
+              ?reviewed a claimont:Claim ; rdf:subject ?about ; rdf:predicate ccts:areaCleanedSqm ;
                         dcterms:source/hgo:hasConsensusTimestamp ?stated .
               FILTER NOT EXISTS {
-                ?laterStated a claimont:Claim ; claimont:hasSubject ?about ; claimont:hasPredicate ccts:areaCleanedSqm ;
+                ?laterStated a claimont:Claim ; rdf:subject ?about ; rdf:predicate ccts:areaCleanedSqm ;
                              dcterms:source/hgo:hasConsensusTimestamp ?later .
                 FILTER (STR(?later) > STR(?stated))
               }
@@ -3372,10 +3372,10 @@ cctsshp:TreePlantingImplementationVerification-approved a iiplat:SparqlAskQuery 
           FILTER NOT EXISTS {
             {
               BIND ($this AS ?about)
-              ?reviewed a claimont:Claim ; claimont:hasSubject ?about ; claimont:hasPredicate ccts:plantingDate-implemented ;
+              ?reviewed a claimont:Claim ; rdf:subject ?about ; rdf:predicate ccts:plantingDate-implemented ;
                         dcterms:source/hgo:hasConsensusTimestamp ?stated .
               FILTER NOT EXISTS {
-                ?laterStated a claimont:Claim ; claimont:hasSubject ?about ; claimont:hasPredicate ccts:plantingDate-implemented ;
+                ?laterStated a claimont:Claim ; rdf:subject ?about ; rdf:predicate ccts:plantingDate-implemented ;
                              dcterms:source/hgo:hasConsensusTimestamp ?later .
                 FILTER (STR(?later) > STR(?stated))
               }
@@ -3403,10 +3403,10 @@ cctsshp:TreePlantingImplementationVerification-approved a iiplat:SparqlAskQuery 
             UNION
             {
               BIND ($this AS ?about)
-              ?reviewed a claimont:Claim ; claimont:hasSubject ?about ; claimont:hasPredicate ccts:treeSpecies-implemented ;
+              ?reviewed a claimont:Claim ; rdf:subject ?about ; rdf:predicate ccts:treeSpecies-implemented ;
                         dcterms:source/hgo:hasConsensusTimestamp ?stated .
               FILTER NOT EXISTS {
-                ?laterStated a claimont:Claim ; claimont:hasSubject ?about ; claimont:hasPredicate ccts:treeSpecies-implemented ;
+                ?laterStated a claimont:Claim ; rdf:subject ?about ; rdf:predicate ccts:treeSpecies-implemented ;
                              dcterms:source/hgo:hasConsensusTimestamp ?later .
                 FILTER (STR(?later) > STR(?stated))
               }
@@ -3434,10 +3434,10 @@ cctsshp:TreePlantingImplementationVerification-approved a iiplat:SparqlAskQuery 
             UNION
             {
               BIND ($this AS ?about)
-              ?reviewed a claimont:Claim ; claimont:hasSubject ?about ; claimont:hasPredicate ccts:treesNumber-implemented ;
+              ?reviewed a claimont:Claim ; rdf:subject ?about ; rdf:predicate ccts:treesNumber-implemented ;
                         dcterms:source/hgo:hasConsensusTimestamp ?stated .
               FILTER NOT EXISTS {
-                ?laterStated a claimont:Claim ; claimont:hasSubject ?about ; claimont:hasPredicate ccts:treesNumber-implemented ;
+                ?laterStated a claimont:Claim ; rdf:subject ?about ; rdf:predicate ccts:treesNumber-implemented ;
                              dcterms:source/hgo:hasConsensusTimestamp ?later .
                 FILTER (STR(?later) > STR(?stated))
               }
@@ -3481,10 +3481,10 @@ cctsshp:TreePlantingMonitoringVerification-approved a iiplat:SparqlAskQuery ;
           FILTER NOT EXISTS {
             {
               BIND ($this AS ?about)
-              ?reviewed a claimont:Claim ; claimont:hasSubject ?about ; claimont:hasPredicate ccts:survivalCheckDate ;
+              ?reviewed a claimont:Claim ; rdf:subject ?about ; rdf:predicate ccts:survivalCheckDate ;
                         dcterms:source/hgo:hasConsensusTimestamp ?stated .
               FILTER NOT EXISTS {
-                ?laterStated a claimont:Claim ; claimont:hasSubject ?about ; claimont:hasPredicate ccts:survivalCheckDate ;
+                ?laterStated a claimont:Claim ; rdf:subject ?about ; rdf:predicate ccts:survivalCheckDate ;
                              dcterms:source/hgo:hasConsensusTimestamp ?later .
                 FILTER (STR(?later) > STR(?stated))
               }
@@ -3512,10 +3512,10 @@ cctsshp:TreePlantingMonitoringVerification-approved a iiplat:SparqlAskQuery ;
             UNION
             {
               BIND ($this AS ?about)
-              ?reviewed a claimont:Claim ; claimont:hasSubject ?about ; claimont:hasPredicate ccts:survivalRate ;
+              ?reviewed a claimont:Claim ; rdf:subject ?about ; rdf:predicate ccts:survivalRate ;
                         dcterms:source/hgo:hasConsensusTimestamp ?stated .
               FILTER NOT EXISTS {
-                ?laterStated a claimont:Claim ; claimont:hasSubject ?about ; claimont:hasPredicate ccts:survivalRate ;
+                ?laterStated a claimont:Claim ; rdf:subject ?about ; rdf:predicate ccts:survivalRate ;
                              dcterms:source/hgo:hasConsensusTimestamp ?later .
                 FILTER (STR(?later) > STR(?stated))
               }
@@ -3543,10 +3543,10 @@ cctsshp:TreePlantingMonitoringVerification-approved a iiplat:SparqlAskQuery ;
             UNION
             {
               BIND ($this AS ?about)
-              ?reviewed a claimont:Claim ; claimont:hasSubject ?about ; claimont:hasPredicate ccts:treesSurviving ;
+              ?reviewed a claimont:Claim ; rdf:subject ?about ; rdf:predicate ccts:treesSurviving ;
                         dcterms:source/hgo:hasConsensusTimestamp ?stated .
               FILTER NOT EXISTS {
-                ?laterStated a claimont:Claim ; claimont:hasSubject ?about ; claimont:hasPredicate ccts:treesSurviving ;
+                ?laterStated a claimont:Claim ; rdf:subject ?about ; rdf:predicate ccts:treesSurviving ;
                              dcterms:source/hgo:hasConsensusTimestamp ?later .
                 FILTER (STR(?later) > STR(?stated))
               }
