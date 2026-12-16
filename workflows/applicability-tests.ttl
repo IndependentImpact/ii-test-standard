@@ -35,7 +35,7 @@ cctsshp:check-governed-by-ccts
     a iiplat:SparqlAskQuery ;
     rdfs:comment "The workflow applies to an activity that names CCTS as its governing standard (aiao:isGovernedBy), so that the standard's data requirements apply to what it publishes. CCTS is named by its official IRI — a placeholder until CCTS is published (docs/platform-assumptions.md entry 18)."@en ;
     iiplat:askQuery """
-        PREFIX aiao: <https://w3id.org/aiao/>
+        PREFIX aiao: <http://w3id.org/aiao#>
         ASK { $this aiao:isGovernedBy <https://data.independentimpact.org/00000000-0000-4000-8000-000000000001> . }
     """ .
 

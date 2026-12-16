@@ -7,7 +7,7 @@ title: CCTS Monitoring and Verification Workflow
 process_graph: workflows/monitoring-verification/monitoring-verification-process.ttl
 bounty_templates: workflows/monitoring-verification/monitoring-verification-bounty-templates.jsonld
 workflow_target: https://independentimpact.org/standards/ccts/
-subject_class: https://w3id.org/aiao/Activity
+subject_class: http://w3id.org/aiao#Activity
 applicability_test: cctsshp:check-governed-by-ccts
 issues_credential_type: ccts-cs:impact-verification-certificate
 canonical_shape_sources:
@@ -32,7 +32,7 @@ prefixes:
   ccts-ui: https://independentimpact.org/standards/ccts/shape2form/
   ccts-wf: https://independentimpact.org/standards/ccts/workflows/
   cctsshp: https://independentimpact.org/ns/shapes/standards/ccts/
-  claimont: https://w3id.org/claimont/
+  claimont: http://w3id.org/claimont#
   iiplat: https://independentimpact.org/ns/vocab/
   rdf: http://www.w3.org/1999/02/22-rdf-syntax-ns#
 steps:

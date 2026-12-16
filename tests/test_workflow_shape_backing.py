@@ -22,7 +22,7 @@ ACTIONS = REPO_ROOT / "actions" / "actions.ttl"
 SH = Namespace("http://www.w3.org/ns/shacl#")
 IIPLAT = Namespace("https://independentimpact.org/ns/vocab/")
 IIBOUNT = Namespace("https://independentimpact.org/ns/vocab/bounties/")
-CLAIMONT = Namespace("https://w3id.org/claimont/")
+CLAIMONT = Namespace("http://w3id.org/claimont#")
 CCTS = Namespace("https://independentimpact.org/standards/ccts/")
 CCTS_UI = Namespace("https://independentimpact.org/standards/ccts/shape2form/")
 

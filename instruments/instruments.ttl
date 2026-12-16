@@ -1,4 +1,4 @@
-@prefix aiao:    <https://w3id.org/aiao/> .
+@prefix aiao:    <http://w3id.org/aiao#> .
 @prefix ccts:    <https://independentimpact.org/standards/ccts/> .
 @prefix ccts-cs: <https://independentimpact.org/standards/ccts/concepts/> .
 @prefix ccts-ic: <https://independentimpact.org/standards/ccts/informationCorpora/> .

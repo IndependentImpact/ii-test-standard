@@ -101,7 +101,7 @@ CCTS_ACT = Namespace("https://independentimpact.org/standards/ccts/actions/")
 CCTSSHP = Namespace("https://independentimpact.org/ns/shapes/standards/ccts/")
 IIPLAT = Namespace("https://independentimpact.org/ns/vocab/")
 IIBOUNT = Namespace("https://independentimpact.org/ns/vocab/bounties/")
-CLAIMONT = Namespace("https://w3id.org/claimont/")
+CLAIMONT = Namespace("http://w3id.org/claimont#")
 DCTERMS = Namespace("http://purl.org/dc/terms/")
 SH = Namespace("http://www.w3.org/ns/shacl#")
 XSD = Namespace("http://www.w3.org/2001/XMLSchema#")
@@ -127,7 +127,7 @@ ACCEPTED = {
 SPARQL_PREFIXES = """        PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
         PREFIX dcterms:  <http://purl.org/dc/terms/>
         PREFIX hgo:      <https://hashgraphontology.xyz/core/>
-        PREFIX claimont: <https://w3id.org/claimont/>
+        PREFIX claimont: <http://w3id.org/claimont#>
         PREFIX iiplat:   <https://independentimpact.org/ns/vocab/>
         PREFIX iibount:  <https://independentimpact.org/ns/vocab/bounties/>
         PREFIX ccts:     <https://independentimpact.org/standards/ccts/>

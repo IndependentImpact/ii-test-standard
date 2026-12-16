@@ -18,7 +18,7 @@ HTML_DIR="$OUT_ROOT/html"
 # platform's (the design forms), and rdf: / claimont: (a claim form's
 # rdf:object and claimont:isSupportedBy, a review form's rdf:object
 # and iiplat:motivation).
-ALLOWED_PREFIXES="https://independentimpact.org/standards/ccts/,https://independentimpact.org/ns/vocab/,http://www.w3.org/1999/02/22-rdf-syntax-ns#,https://w3id.org/claimont/"
+ALLOWED_PREFIXES="https://independentimpact.org/standards/ccts/,https://independentimpact.org/ns/vocab/,http://www.w3.org/1999/02/22-rdf-syntax-ns#,http://w3id.org/claimont#"
 
 mkdir -p "$SCHEMA_DIR" "$HTML_DIR"
 

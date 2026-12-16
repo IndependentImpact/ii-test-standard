@@ -15,7 +15,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 REGISTER = REPO_ROOT / "instruments" / "instruments.ttl"
 CORPORA = REPO_ROOT / "informationCorpora" / "information-corpora.ttl"
 
-AIAO = Namespace("https://w3id.org/aiao/")
+AIAO = Namespace("http://w3id.org/aiao#")
 SCHEMA = Namespace("https://schema.org/")
 IIPLAT = Namespace("https://independentimpact.org/ns/vocab/")
 DCTERMS = Namespace("http://purl.org/dc/terms/")

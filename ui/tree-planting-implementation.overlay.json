@@ -4,7 +4,7 @@
     "help": "What species of trees did the activity plant? Provide evidence to support your claim. Evidence: a geotagged photograph in which the species can be recognised.",
     "order": 1
   },
-  "https://independentimpact.org/standards/ccts/shape2form/TreePlantingImplementation-treeSpecies-implemented-claim-form|https://w3id.org/claimont/isSupportedBy": {
+  "https://independentimpact.org/standards/ccts/shape2form/TreePlantingImplementation-treeSpecies-implemented-claim-form|http://w3id.org/claimont#isSupportedBy": {
     "label": "Evidence",
     "help": "A geotagged photograph as evidence: a ccts:Evidence of kind ccts-cs:geotagged-photograph with a content ID and the geotag's coordinates.",
     "order": 2,
@@ -15,7 +15,7 @@
     "help": "How many trees did the activity plant? Provide evidence to support your claim. Evidence: geotagged photographs from which the planted trees can be counted.",
     "order": 1
   },
-  "https://independentimpact.org/standards/ccts/shape2form/TreePlantingImplementation-treesNumber-implemented-claim-form|https://w3id.org/claimont/isSupportedBy": {
+  "https://independentimpact.org/standards/ccts/shape2form/TreePlantingImplementation-treesNumber-implemented-claim-form|http://w3id.org/claimont#isSupportedBy": {
     "label": "Evidence",
     "help": "A geotagged photograph as evidence: a ccts:Evidence of kind ccts-cs:geotagged-photograph with a content ID and the geotag's coordinates.",
     "order": 2,
@@ -26,7 +26,7 @@
     "help": "On what date was planting completed? Provide evidence to support your claim. Evidence: a geotagged photograph taken on the day planting was completed.",
     "order": 1
   },
-  "https://independentimpact.org/standards/ccts/shape2form/TreePlantingImplementation-plantingDate-implemented-claim-form|https://w3id.org/claimont/isSupportedBy": {
+  "https://independentimpact.org/standards/ccts/shape2form/TreePlantingImplementation-plantingDate-implemented-claim-form|http://w3id.org/claimont#isSupportedBy": {
     "label": "Evidence",
     "help": "A geotagged photograph as evidence: a ccts:Evidence of kind ccts-cs:geotagged-photograph with a content ID and the geotag's coordinates.",
     "order": 2,

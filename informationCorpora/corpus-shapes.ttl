@@ -3,7 +3,7 @@
 @prefix ccts-ic:  <https://independentimpact.org/standards/ccts/informationCorpora/> .
 @prefix ccts-act: <https://independentimpact.org/standards/ccts/actions/> .
 @prefix cctsshp:  <https://independentimpact.org/ns/shapes/standards/ccts/> .
-@prefix claimont: <https://w3id.org/claimont/> .
+@prefix claimont: <http://w3id.org/claimont#> .
 @prefix dcterms:  <http://purl.org/dc/terms/> .
 @prefix hgo:      <https://hashgraphontology.xyz/core/> .
 @prefix iibount:  <https://independentimpact.org/ns/vocab/bounties/> .
@@ -1842,7 +1842,7 @@ cctsshp:activityType-reviewed a sh:SPARQLConstraint ;
         PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
         PREFIX dcterms:  <http://purl.org/dc/terms/>
         PREFIX hgo:      <https://hashgraphontology.xyz/core/>
-        PREFIX claimont: <https://w3id.org/claimont/>
+        PREFIX claimont: <http://w3id.org/claimont#>
         PREFIX iiplat:   <https://independentimpact.org/ns/vocab/>
         PREFIX iibount:  <https://independentimpact.org/ns/vocab/bounties/>
         PREFIX ccts:     <https://independentimpact.org/standards/ccts/>
@@ -1874,7 +1874,7 @@ cctsshp:appliesMethodology-reviewed a sh:SPARQLConstraint ;
         PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
         PREFIX dcterms:  <http://purl.org/dc/terms/>
         PREFIX hgo:      <https://hashgraphontology.xyz/core/>
-        PREFIX claimont: <https://w3id.org/claimont/>
+        PREFIX claimont: <http://w3id.org/claimont#>
         PREFIX iiplat:   <https://independentimpact.org/ns/vocab/>
         PREFIX iibount:  <https://independentimpact.org/ns/vocab/bounties/>
         PREFIX ccts:     <https://independentimpact.org/standards/ccts/>
@@ -1906,7 +1906,7 @@ cctsshp:areaCleanedSqm-reviewed a sh:SPARQLConstraint ;
         PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
         PREFIX dcterms:  <http://purl.org/dc/terms/>
         PREFIX hgo:      <https://hashgraphontology.xyz/core/>
-        PREFIX claimont: <https://w3id.org/claimont/>
+        PREFIX claimont: <http://w3id.org/claimont#>
         PREFIX iiplat:   <https://independentimpact.org/ns/vocab/>
         PREFIX iibount:  <https://independentimpact.org/ns/vocab/bounties/>
         PREFIX ccts:     <https://independentimpact.org/standards/ccts/>
@@ -1938,7 +1938,7 @@ cctsshp:bagsCollected-reviewed a sh:SPARQLConstraint ;
         PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
         PREFIX dcterms:  <http://purl.org/dc/terms/>
         PREFIX hgo:      <https://hashgraphontology.xyz/core/>
-        PREFIX claimont: <https://w3id.org/claimont/>
+        PREFIX claimont: <http://w3id.org/claimont#>
         PREFIX iiplat:   <https://independentimpact.org/ns/vocab/>
         PREFIX iibount:  <https://independentimpact.org/ns/vocab/bounties/>
         PREFIX ccts:     <https://independentimpact.org/standards/ccts/>
@@ -1970,7 +1970,7 @@ cctsshp:cleanUpDate-implemented-reviewed a sh:SPARQLConstraint ;
         PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
         PREFIX dcterms:  <http://purl.org/dc/terms/>
         PREFIX hgo:      <https://hashgraphontology.xyz/core/>
-        PREFIX claimont: <https://w3id.org/claimont/>
+        PREFIX claimont: <http://w3id.org/claimont#>
         PREFIX iiplat:   <https://independentimpact.org/ns/vocab/>
         PREFIX iibount:  <https://independentimpact.org/ns/vocab/bounties/>
         PREFIX ccts:     <https://independentimpact.org/standards/ccts/>
@@ -2002,7 +2002,7 @@ cctsshp:cleanUpDate-proposed-reviewed a sh:SPARQLConstraint ;
         PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
         PREFIX dcterms:  <http://purl.org/dc/terms/>
         PREFIX hgo:      <https://hashgraphontology.xyz/core/>
-        PREFIX claimont: <https://w3id.org/claimont/>
+        PREFIX claimont: <http://w3id.org/claimont#>
         PREFIX iiplat:   <https://independentimpact.org/ns/vocab/>
         PREFIX iibount:  <https://independentimpact.org/ns/vocab/bounties/>
         PREFIX ccts:     <https://independentimpact.org/standards/ccts/>
@@ -2034,7 +2034,7 @@ cctsshp:disposalRoute-implemented-reviewed a sh:SPARQLConstraint ;
         PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
         PREFIX dcterms:  <http://purl.org/dc/terms/>
         PREFIX hgo:      <https://hashgraphontology.xyz/core/>
-        PREFIX claimont: <https://w3id.org/claimont/>
+        PREFIX claimont: <http://w3id.org/claimont#>
         PREFIX iiplat:   <https://independentimpact.org/ns/vocab/>
         PREFIX iibount:  <https://independentimpact.org/ns/vocab/bounties/>
         PREFIX ccts:     <https://independentimpact.org/standards/ccts/>
@@ -2066,7 +2066,7 @@ cctsshp:disposalRoute-proposed-reviewed a sh:SPARQLConstraint ;
         PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
         PREFIX dcterms:  <http://purl.org/dc/terms/>
         PREFIX hgo:      <https://hashgraphontology.xyz/core/>
-        PREFIX claimont: <https://w3id.org/claimont/>
+        PREFIX claimont: <http://w3id.org/claimont#>
         PREFIX iiplat:   <https://independentimpact.org/ns/vocab/>
         PREFIX iibount:  <https://independentimpact.org/ns/vocab/bounties/>
         PREFIX ccts:     <https://independentimpact.org/standards/ccts/>
@@ -2098,7 +2098,7 @@ cctsshp:plantingDate-implemented-reviewed a sh:SPARQLConstraint ;
         PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
         PREFIX dcterms:  <http://purl.org/dc/terms/>
         PREFIX hgo:      <https://hashgraphontology.xyz/core/>
-        PREFIX claimont: <https://w3id.org/claimont/>
+        PREFIX claimont: <http://w3id.org/claimont#>
         PREFIX iiplat:   <https://independentimpact.org/ns/vocab/>
         PREFIX iibount:  <https://independentimpact.org/ns/vocab/bounties/>
         PREFIX ccts:     <https://independentimpact.org/standards/ccts/>
@@ -2130,7 +2130,7 @@ cctsshp:plantingDate-proposed-reviewed a sh:SPARQLConstraint ;
         PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
         PREFIX dcterms:  <http://purl.org/dc/terms/>
         PREFIX hgo:      <https://hashgraphontology.xyz/core/>
-        PREFIX claimont: <https://w3id.org/claimont/>
+        PREFIX claimont: <http://w3id.org/claimont#>
         PREFIX iiplat:   <https://independentimpact.org/ns/vocab/>
         PREFIX iibount:  <https://independentimpact.org/ns/vocab/bounties/>
         PREFIX ccts:     <https://independentimpact.org/standards/ccts/>
@@ -2162,7 +2162,7 @@ cctsshp:priorLandCover-reviewed a sh:SPARQLConstraint ;
         PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
         PREFIX dcterms:  <http://purl.org/dc/terms/>
         PREFIX hgo:      <https://hashgraphontology.xyz/core/>
-        PREFIX claimont: <https://w3id.org/claimont/>
+        PREFIX claimont: <http://w3id.org/claimont#>
         PREFIX iiplat:   <https://independentimpact.org/ns/vocab/>
         PREFIX iibount:  <https://independentimpact.org/ns/vocab/bounties/>
         PREFIX ccts:     <https://independentimpact.org/standards/ccts/>
@@ -2194,7 +2194,7 @@ cctsshp:site-reviewed a sh:SPARQLConstraint ;
         PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
         PREFIX dcterms:  <http://purl.org/dc/terms/>
         PREFIX hgo:      <https://hashgraphontology.xyz/core/>
-        PREFIX claimont: <https://w3id.org/claimont/>
+        PREFIX claimont: <http://w3id.org/claimont#>
         PREFIX iiplat:   <https://independentimpact.org/ns/vocab/>
         PREFIX iibount:  <https://independentimpact.org/ns/vocab/bounties/>
         PREFIX ccts:     <https://independentimpact.org/standards/ccts/>
@@ -2226,7 +2226,7 @@ cctsshp:siteAreaHectares-reviewed a sh:SPARQLConstraint ;
         PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
         PREFIX dcterms:  <http://purl.org/dc/terms/>
         PREFIX hgo:      <https://hashgraphontology.xyz/core/>
-        PREFIX claimont: <https://w3id.org/claimont/>
+        PREFIX claimont: <http://w3id.org/claimont#>
         PREFIX iiplat:   <https://independentimpact.org/ns/vocab/>
         PREFIX iibount:  <https://independentimpact.org/ns/vocab/bounties/>
         PREFIX ccts:     <https://independentimpact.org/standards/ccts/>
@@ -2258,7 +2258,7 @@ cctsshp:survivalCheckDate-reviewed a sh:SPARQLConstraint ;
         PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
         PREFIX dcterms:  <http://purl.org/dc/terms/>
         PREFIX hgo:      <https://hashgraphontology.xyz/core/>
-        PREFIX claimont: <https://w3id.org/claimont/>
+        PREFIX claimont: <http://w3id.org/claimont#>
         PREFIX iiplat:   <https://independentimpact.org/ns/vocab/>
         PREFIX iibount:  <https://independentimpact.org/ns/vocab/bounties/>
         PREFIX ccts:     <https://independentimpact.org/standards/ccts/>
@@ -2290,7 +2290,7 @@ cctsshp:survivalRate-reviewed a sh:SPARQLConstraint ;
         PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
         PREFIX dcterms:  <http://purl.org/dc/terms/>
         PREFIX hgo:      <https://hashgraphontology.xyz/core/>
-        PREFIX claimont: <https://w3id.org/claimont/>
+        PREFIX claimont: <http://w3id.org/claimont#>
         PREFIX iiplat:   <https://independentimpact.org/ns/vocab/>
         PREFIX iibount:  <https://independentimpact.org/ns/vocab/bounties/>
         PREFIX ccts:     <https://independentimpact.org/standards/ccts/>
@@ -2322,7 +2322,7 @@ cctsshp:targetsIndicator-reviewed a sh:SPARQLConstraint ;
         PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
         PREFIX dcterms:  <http://purl.org/dc/terms/>
         PREFIX hgo:      <https://hashgraphontology.xyz/core/>
-        PREFIX claimont: <https://w3id.org/claimont/>
+        PREFIX claimont: <http://w3id.org/claimont#>
         PREFIX iiplat:   <https://independentimpact.org/ns/vocab/>
         PREFIX iibount:  <https://independentimpact.org/ns/vocab/bounties/>
         PREFIX ccts:     <https://independentimpact.org/standards/ccts/>
@@ -2354,7 +2354,7 @@ cctsshp:treeSpecies-implemented-reviewed a sh:SPARQLConstraint ;
         PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
         PREFIX dcterms:  <http://purl.org/dc/terms/>
         PREFIX hgo:      <https://hashgraphontology.xyz/core/>
-        PREFIX claimont: <https://w3id.org/claimont/>
+        PREFIX claimont: <http://w3id.org/claimont#>
         PREFIX iiplat:   <https://independentimpact.org/ns/vocab/>
         PREFIX iibount:  <https://independentimpact.org/ns/vocab/bounties/>
         PREFIX ccts:     <https://independentimpact.org/standards/ccts/>
@@ -2386,7 +2386,7 @@ cctsshp:treeSpecies-proposed-reviewed a sh:SPARQLConstraint ;
         PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
         PREFIX dcterms:  <http://purl.org/dc/terms/>
         PREFIX hgo:      <https://hashgraphontology.xyz/core/>
-        PREFIX claimont: <https://w3id.org/claimont/>
+        PREFIX claimont: <http://w3id.org/claimont#>
         PREFIX iiplat:   <https://independentimpact.org/ns/vocab/>
         PREFIX iibount:  <https://independentimpact.org/ns/vocab/bounties/>
         PREFIX ccts:     <https://independentimpact.org/standards/ccts/>
@@ -2418,7 +2418,7 @@ cctsshp:treesNumber-implemented-reviewed a sh:SPARQLConstraint ;
         PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
         PREFIX dcterms:  <http://purl.org/dc/terms/>
         PREFIX hgo:      <https://hashgraphontology.xyz/core/>
-        PREFIX claimont: <https://w3id.org/claimont/>
+        PREFIX claimont: <http://w3id.org/claimont#>
         PREFIX iiplat:   <https://independentimpact.org/ns/vocab/>
         PREFIX iibount:  <https://independentimpact.org/ns/vocab/bounties/>
         PREFIX ccts:     <https://independentimpact.org/standards/ccts/>
@@ -2450,7 +2450,7 @@ cctsshp:treesNumber-proposed-reviewed a sh:SPARQLConstraint ;
         PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
         PREFIX dcterms:  <http://purl.org/dc/terms/>
         PREFIX hgo:      <https://hashgraphontology.xyz/core/>
-        PREFIX claimont: <https://w3id.org/claimont/>
+        PREFIX claimont: <http://w3id.org/claimont#>
         PREFIX iiplat:   <https://independentimpact.org/ns/vocab/>
         PREFIX iibount:  <https://independentimpact.org/ns/vocab/bounties/>
         PREFIX ccts:     <https://independentimpact.org/standards/ccts/>
@@ -2482,7 +2482,7 @@ cctsshp:treesSurviving-reviewed a sh:SPARQLConstraint ;
         PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
         PREFIX dcterms:  <http://purl.org/dc/terms/>
         PREFIX hgo:      <https://hashgraphontology.xyz/core/>
-        PREFIX claimont: <https://w3id.org/claimont/>
+        PREFIX claimont: <http://w3id.org/claimont#>
         PREFIX iiplat:   <https://independentimpact.org/ns/vocab/>
         PREFIX iibount:  <https://independentimpact.org/ns/vocab/bounties/>
         PREFIX ccts:     <https://independentimpact.org/standards/ccts/>
@@ -2514,7 +2514,7 @@ cctsshp:wasteAreaSqm-reviewed a sh:SPARQLConstraint ;
         PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
         PREFIX dcterms:  <http://purl.org/dc/terms/>
         PREFIX hgo:      <https://hashgraphontology.xyz/core/>
-        PREFIX claimont: <https://w3id.org/claimont/>
+        PREFIX claimont: <http://w3id.org/claimont#>
         PREFIX iiplat:   <https://independentimpact.org/ns/vocab/>
         PREFIX iibount:  <https://independentimpact.org/ns/vocab/bounties/>
         PREFIX ccts:     <https://independentimpact.org/standards/ccts/>
@@ -2679,7 +2679,7 @@ cctsshp:CleanUpDesignValidation-approved a iiplat:SparqlAskQuery ;
         PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
         PREFIX dcterms:  <http://purl.org/dc/terms/>
         PREFIX hgo:      <https://hashgraphontology.xyz/core/>
-        PREFIX claimont: <https://w3id.org/claimont/>
+        PREFIX claimont: <http://w3id.org/claimont#>
         PREFIX iiplat:   <https://independentimpact.org/ns/vocab/>
         PREFIX iibount:  <https://independentimpact.org/ns/vocab/bounties/>
         PREFIX ccts:     <https://independentimpact.org/standards/ccts/>
@@ -2912,7 +2912,7 @@ cctsshp:CleanUpImplementationVerification-approved a iiplat:SparqlAskQuery ;
         PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
         PREFIX dcterms:  <http://purl.org/dc/terms/>
         PREFIX hgo:      <https://hashgraphontology.xyz/core/>
-        PREFIX claimont: <https://w3id.org/claimont/>
+        PREFIX claimont: <http://w3id.org/claimont#>
         PREFIX iiplat:   <https://independentimpact.org/ns/vocab/>
         PREFIX iibount:  <https://independentimpact.org/ns/vocab/bounties/>
         PREFIX ccts:     <https://independentimpact.org/standards/ccts/>
@@ -3021,7 +3021,7 @@ cctsshp:CleanUpMonitoringVerification-approved a iiplat:SparqlAskQuery ;
         PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
         PREFIX dcterms:  <http://purl.org/dc/terms/>
         PREFIX hgo:      <https://hashgraphontology.xyz/core/>
-        PREFIX claimont: <https://w3id.org/claimont/>
+        PREFIX claimont: <http://w3id.org/claimont#>
         PREFIX iiplat:   <https://independentimpact.org/ns/vocab/>
         PREFIX iibount:  <https://independentimpact.org/ns/vocab/bounties/>
         PREFIX ccts:     <https://independentimpact.org/standards/ccts/>
@@ -3068,7 +3068,7 @@ cctsshp:TreePlantingDesignValidation-approved a iiplat:SparqlAskQuery ;
         PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
         PREFIX dcterms:  <http://purl.org/dc/terms/>
         PREFIX hgo:      <https://hashgraphontology.xyz/core/>
-        PREFIX claimont: <https://w3id.org/claimont/>
+        PREFIX claimont: <http://w3id.org/claimont#>
         PREFIX iiplat:   <https://independentimpact.org/ns/vocab/>
         PREFIX iibount:  <https://independentimpact.org/ns/vocab/bounties/>
         PREFIX ccts:     <https://independentimpact.org/standards/ccts/>
@@ -3363,7 +3363,7 @@ cctsshp:TreePlantingImplementationVerification-approved a iiplat:SparqlAskQuery 
         PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
         PREFIX dcterms:  <http://purl.org/dc/terms/>
         PREFIX hgo:      <https://hashgraphontology.xyz/core/>
-        PREFIX claimont: <https://w3id.org/claimont/>
+        PREFIX claimont: <http://w3id.org/claimont#>
         PREFIX iiplat:   <https://independentimpact.org/ns/vocab/>
         PREFIX iibount:  <https://independentimpact.org/ns/vocab/bounties/>
         PREFIX ccts:     <https://independentimpact.org/standards/ccts/>
@@ -3472,7 +3472,7 @@ cctsshp:TreePlantingMonitoringVerification-approved a iiplat:SparqlAskQuery ;
         PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
         PREFIX dcterms:  <http://purl.org/dc/terms/>
         PREFIX hgo:      <https://hashgraphontology.xyz/core/>
-        PREFIX claimont: <https://w3id.org/claimont/>
+        PREFIX claimont: <http://w3id.org/claimont#>
         PREFIX iiplat:   <https://independentimpact.org/ns/vocab/>
         PREFIX iibount:  <https://independentimpact.org/ns/vocab/bounties/>
         PREFIX ccts:     <https://independentimpact.org/standards/ccts/>

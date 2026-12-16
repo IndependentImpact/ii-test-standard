@@ -4,7 +4,7 @@
     "help": "What area did the activity clean, in square metres? Provide evidence to support your claim. At most the waste area identified on the site. Evidence: a geotagged photograph of the cleaned area.",
     "order": 1
   },
-  "https://independentimpact.org/standards/ccts/shape2form/CleanUpMonitoring-areaCleanedSqm-claim-form|https://w3id.org/claimont/isSupportedBy": {
+  "https://independentimpact.org/standards/ccts/shape2form/CleanUpMonitoring-areaCleanedSqm-claim-form|http://w3id.org/claimont#isSupportedBy": {
     "label": "Evidence",
     "help": "A geotagged photograph as evidence: a ccts:Evidence of kind ccts-cs:geotagged-photograph with a content ID and the geotag's coordinates.",
     "order": 2,

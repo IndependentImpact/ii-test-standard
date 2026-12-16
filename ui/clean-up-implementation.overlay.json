@@ -4,7 +4,7 @@
     "help": "On what date were the collection and disposal of the waste completed? Provide evidence to support your claim. Evidence: the disposal receipt, which is dated.",
     "order": 1
   },
-  "https://independentimpact.org/standards/ccts/shape2form/CleanUpImplementation-cleanUpDate-implemented-claim-form|https://w3id.org/claimont/isSupportedBy": {
+  "https://independentimpact.org/standards/ccts/shape2form/CleanUpImplementation-cleanUpDate-implemented-claim-form|http://w3id.org/claimont#isSupportedBy": {
     "label": "Evidence",
     "help": "A disposal receipt as evidence: a ccts:Evidence of kind ccts-cs:disposal-receipt with a content ID.",
     "order": 2,
@@ -15,7 +15,7 @@
     "help": "How many bags of waste did the activity collect? Provide evidence to support your claim. Evidence: a geotagged photograph of the collected bags.",
     "order": 1
   },
-  "https://independentimpact.org/standards/ccts/shape2form/CleanUpImplementation-bagsCollected-claim-form|https://w3id.org/claimont/isSupportedBy": {
+  "https://independentimpact.org/standards/ccts/shape2form/CleanUpImplementation-bagsCollected-claim-form|http://w3id.org/claimont#isSupportedBy": {
     "label": "Evidence",
     "help": "A geotagged photograph as evidence: a ccts:Evidence of kind ccts-cs:geotagged-photograph with a content ID and the geotag's coordinates.",
     "order": 2,
@@ -27,7 +27,7 @@
     "order": 1,
     "widget": "https://shape2form.dev/vocab/ui#radio"
   },
-  "https://independentimpact.org/standards/ccts/shape2form/CleanUpImplementation-disposalRoute-implemented-claim-form|https://w3id.org/claimont/isSupportedBy": {
+  "https://independentimpact.org/standards/ccts/shape2form/CleanUpImplementation-disposalRoute-implemented-claim-form|http://w3id.org/claimont#isSupportedBy": {
     "label": "Evidence",
     "help": "A disposal receipt as evidence: a ccts:Evidence of kind ccts-cs:disposal-receipt with a content ID.",
     "order": 2,

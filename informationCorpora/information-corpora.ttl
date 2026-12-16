@@ -1,7 +1,7 @@
 @prefix ccts:     <https://independentimpact.org/standards/ccts/> .
 @prefix ccts-ic:  <https://independentimpact.org/standards/ccts/informationCorpora/> .
 @prefix cctsshp:  <https://independentimpact.org/ns/shapes/standards/ccts/> .
-@prefix claimont: <https://w3id.org/claimont/> .
+@prefix claimont: <http://w3id.org/claimont#> .
 @prefix dcterms:  <http://purl.org/dc/terms/> .
 @prefix iiplat:   <https://independentimpact.org/ns/vocab/> .
 @prefix owl:      <http://www.w3.org/2002/07/owl#> .
@@ -47,7 +47,7 @@ ccts-ic:TreePlantingDesign a iiplat:InformationCorpus ;
         PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
         PREFIX dcterms:  <http://purl.org/dc/terms/>
         PREFIX hgo:      <https://hashgraphontology.xyz/core/>
-        PREFIX claimont: <https://w3id.org/claimont/>
+        PREFIX claimont: <http://w3id.org/claimont#>
         PREFIX iiplat:   <https://independentimpact.org/ns/vocab/>
         PREFIX ccts:     <https://independentimpact.org/standards/ccts/>
         SELECT ?subject ?predicate ?object WHERE {
@@ -87,7 +87,7 @@ ccts-ic:TreePlantingDesignValidation a iiplat:InformationCorpus ;
         PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
         PREFIX dcterms:  <http://purl.org/dc/terms/>
         PREFIX hgo:      <https://hashgraphontology.xyz/core/>
-        PREFIX claimont: <https://w3id.org/claimont/>
+        PREFIX claimont: <http://w3id.org/claimont#>
         PREFIX iiplat:   <https://independentimpact.org/ns/vocab/>
         PREFIX iibount:  <https://independentimpact.org/ns/vocab/bounties/>
         PREFIX ccts:     <https://independentimpact.org/standards/ccts/>
@@ -156,7 +156,7 @@ ccts-ic:TreePlantingImplementation a iiplat:InformationCorpus ;
         PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
         PREFIX dcterms:  <http://purl.org/dc/terms/>
         PREFIX hgo:      <https://hashgraphontology.xyz/core/>
-        PREFIX claimont: <https://w3id.org/claimont/>
+        PREFIX claimont: <http://w3id.org/claimont#>
         PREFIX iiplat:   <https://independentimpact.org/ns/vocab/>
         PREFIX ccts:     <https://independentimpact.org/standards/ccts/>
         SELECT ?subject ?predicate ?object ?evidence WHERE {
@@ -191,7 +191,7 @@ ccts-ic:TreePlantingImplementationVerification a iiplat:InformationCorpus ;
         PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
         PREFIX dcterms:  <http://purl.org/dc/terms/>
         PREFIX hgo:      <https://hashgraphontology.xyz/core/>
-        PREFIX claimont: <https://w3id.org/claimont/>
+        PREFIX claimont: <http://w3id.org/claimont#>
         PREFIX iiplat:   <https://independentimpact.org/ns/vocab/>
         PREFIX iibount:  <https://independentimpact.org/ns/vocab/bounties/>
         PREFIX ccts:     <https://independentimpact.org/standards/ccts/>
@@ -255,7 +255,7 @@ ccts-ic:TreePlantingMonitoring a iiplat:InformationCorpus ;
         PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
         PREFIX dcterms:  <http://purl.org/dc/terms/>
         PREFIX hgo:      <https://hashgraphontology.xyz/core/>
-        PREFIX claimont: <https://w3id.org/claimont/>
+        PREFIX claimont: <http://w3id.org/claimont#>
         PREFIX iiplat:   <https://independentimpact.org/ns/vocab/>
         PREFIX ccts:     <https://independentimpact.org/standards/ccts/>
         SELECT ?subject ?predicate ?object ?evidence WHERE {
@@ -290,7 +290,7 @@ ccts-ic:TreePlantingMonitoringVerification a iiplat:InformationCorpus ;
         PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
         PREFIX dcterms:  <http://purl.org/dc/terms/>
         PREFIX hgo:      <https://hashgraphontology.xyz/core/>
-        PREFIX claimont: <https://w3id.org/claimont/>
+        PREFIX claimont: <http://w3id.org/claimont#>
         PREFIX iiplat:   <https://independentimpact.org/ns/vocab/>
         PREFIX iibount:  <https://independentimpact.org/ns/vocab/bounties/>
         PREFIX ccts:     <https://independentimpact.org/standards/ccts/>
@@ -366,7 +366,7 @@ ccts-ic:CleanUpDesign a iiplat:InformationCorpus ;
         PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
         PREFIX dcterms:  <http://purl.org/dc/terms/>
         PREFIX hgo:      <https://hashgraphontology.xyz/core/>
-        PREFIX claimont: <https://w3id.org/claimont/>
+        PREFIX claimont: <http://w3id.org/claimont#>
         PREFIX iiplat:   <https://independentimpact.org/ns/vocab/>
         PREFIX ccts:     <https://independentimpact.org/standards/ccts/>
         SELECT ?subject ?predicate ?object WHERE {
@@ -404,7 +404,7 @@ ccts-ic:CleanUpDesignValidation a iiplat:InformationCorpus ;
         PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
         PREFIX dcterms:  <http://purl.org/dc/terms/>
         PREFIX hgo:      <https://hashgraphontology.xyz/core/>
-        PREFIX claimont: <https://w3id.org/claimont/>
+        PREFIX claimont: <http://w3id.org/claimont#>
         PREFIX iiplat:   <https://independentimpact.org/ns/vocab/>
         PREFIX iibount:  <https://independentimpact.org/ns/vocab/bounties/>
         PREFIX ccts:     <https://independentimpact.org/standards/ccts/>
@@ -473,7 +473,7 @@ ccts-ic:CleanUpImplementation a iiplat:InformationCorpus ;
         PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
         PREFIX dcterms:  <http://purl.org/dc/terms/>
         PREFIX hgo:      <https://hashgraphontology.xyz/core/>
-        PREFIX claimont: <https://w3id.org/claimont/>
+        PREFIX claimont: <http://w3id.org/claimont#>
         PREFIX iiplat:   <https://independentimpact.org/ns/vocab/>
         PREFIX ccts:     <https://independentimpact.org/standards/ccts/>
         SELECT ?subject ?predicate ?object ?evidence WHERE {
@@ -508,7 +508,7 @@ ccts-ic:CleanUpImplementationVerification a iiplat:InformationCorpus ;
         PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
         PREFIX dcterms:  <http://purl.org/dc/terms/>
         PREFIX hgo:      <https://hashgraphontology.xyz/core/>
-        PREFIX claimont: <https://w3id.org/claimont/>
+        PREFIX claimont: <http://w3id.org/claimont#>
         PREFIX iiplat:   <https://independentimpact.org/ns/vocab/>
         PREFIX iibount:  <https://independentimpact.org/ns/vocab/bounties/>
         PREFIX ccts:     <https://independentimpact.org/standards/ccts/>
@@ -570,7 +570,7 @@ ccts-ic:CleanUpMonitoring a iiplat:InformationCorpus ;
         PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
         PREFIX dcterms:  <http://purl.org/dc/terms/>
         PREFIX hgo:      <https://hashgraphontology.xyz/core/>
-        PREFIX claimont: <https://w3id.org/claimont/>
+        PREFIX claimont: <http://w3id.org/claimont#>
         PREFIX iiplat:   <https://independentimpact.org/ns/vocab/>
         PREFIX ccts:     <https://independentimpact.org/standards/ccts/>
         SELECT ?subject ?predicate ?object ?evidence WHERE {
@@ -603,7 +603,7 @@ ccts-ic:CleanUpMonitoringVerification a iiplat:InformationCorpus ;
         PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
         PREFIX dcterms:  <http://purl.org/dc/terms/>
         PREFIX hgo:      <https://hashgraphontology.xyz/core/>
-        PREFIX claimont: <https://w3id.org/claimont/>
+        PREFIX claimont: <http://w3id.org/claimont#>
         PREFIX iiplat:   <https://independentimpact.org/ns/vocab/>
         PREFIX iibount:  <https://independentimpact.org/ns/vocab/bounties/>
         PREFIX ccts:     <https://independentimpact.org/standards/ccts/>
