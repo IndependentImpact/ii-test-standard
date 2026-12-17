@@ -1,0 +1,9 @@
+---
+title: "Community Contribution Test Standard"
+---
+
+A deliberately minimal standard used to develop and demonstrate the Independent Impact platform. It is a test fixture, not a real standard.
+
+{{< include _journey.qmd >}}
+
+Read what each step asks for under Information corpora, the [glossary](glossary/Glossary.qmd) and the [ontology](ontology.qmd).
