@@ -8,6 +8,7 @@
 @prefix claimont: <http://w3id.org/claimont#> .
 @prefix dcterms:  <http://purl.org/dc/terms/> .
 @prefix iiplat:   <https://independentimpact.org/ns/vocab/> .
+@prefix impact:   <http://w3id.org/impactont#> .
 @prefix owl:      <http://www.w3.org/2002/07/owl#> .
 @prefix rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs:     <http://www.w3.org/2000/01/rdf-schema#> .
@@ -22,9 +23,9 @@ ccts-act: a owl:Ontology ;
     dcterms:license <https://www.apache.org/licenses/LICENSE-2.0> ;
     owl:versionInfo "0.4.0" ;
     dcterms:title "Community Contribution Test Standard — Information Actions"@en ;
-    dcterms:description "The information actions of the Community Contribution Test Standard (ii-backend TS-0003 \"Information actions\"; ii-namespace iiplat:ProvideValue, iiplat:ReviewValue): for every property that is a member of an information corpus (informationCorpora/information-corpora.ttl), the action of providing a value for it — an iiplat:ProvideValue naming the property (iiplat:forProperty), the question it is performed with (iiplat:performWithInstrument, instruments/instruments.ttl) and the form its output takes (iiplat:expectedOutputType: an rdf:Statement for a design value or a finding, a claimont:Claim for an implementation or a monitoring value) — and, for every property CCTS reviews, the action of reviewing a value of it: an iiplat:ReviewValue naming the reviewed property, the review predicate its reviews carry (iiplat:reviewPredicate: ccts:hasValidationReviewOutcome for a design, ccts:hasVerificationReviewOutcome for an implementation or a monitoring value), the finding that motivates each review (iiplat:motivateWith: the action of answering the review question for that property), its output (an iiplat:Review) and the shape that output must conform to (iiplat:outputValidityTest: the generated <core>-review shape of informationCorpora/corpus-shapes.ttl, which holds the review to its predicate, its outcome scheme and its finding). The actions are the explicit link from a core property to its review. Each is an iiplat:Action and a concept of the standard's own reputation scheme (reputationRequirements/ksr-rules.ttl), carrying under iiplat:hasReputationRule the KSR an agent must hold to perform it: providing a value is open to anyone — an owner's actions carry no rule, and neither does stating a finding — while every review action requires KSR in field verification, one rule they all share (ccts-rr:req-review-field-verification — a rule may be carried by any number of actions), and a few require more: reviewing the tree species or the prior land cover takes some tree planting practice, reviewing a disposal route some local area knowledge, whatever the methodology (ccts-rr:req-review-tree-planting-practice, ccts-rr:req-review-local-area-knowledge — an action carries any number of rules); the knowledge domain the applied methodology demands besides is added by the review step of the workflow that requires the action (workflows/, iiplat:hasReputationRule on the step), since which domain that is depends on the methodology, not on the property. A workflow step names the actions it requires or the corpus it produces, from which the actions are derived; a review step's bounty template names one task per review action (iibount:taskAction), filled at instantiation with the reviewed statement and the derived requirements (TS-0001 \"Instantiation\")."@en ;
+    dcterms:description "The information actions of the Community Contribution Test Standard (ii-backend TS-0003 \"Information actions\"; ii-namespace iiplat:ProvideValue, iiplat:ReviewValue): for every property that is a member of an information corpus (informationCorpora/information-corpora.ttl), the action of providing a value for it — an iiplat:ProvideValue naming the property (iiplat:forProperty), the question it is performed with (iiplat:performWithInstrument, instruments/instruments.ttl) and the form its output takes (iiplat:expectedOutputType: an rdf:Statement for a design value or a finding, a claimont:Claim for an implementation or a monitoring value) — and, for every property CCTS reviews, the action of reviewing a value of it: an iiplat:ReviewValue naming the reviewed property, the review predicate its reviews carry (iiplat:reviewPredicate: ccts:hasValidationReviewOutcome for a design, ccts:hasVerificationReviewOutcome for an implementation or a monitoring value), the finding that motivates each review (iiplat:motivateWith: the action of answering the review question for that property), its output (an iiplat:Review) and the shape that output must conform to (iiplat:outputValidityTest: the generated <core>-review shape of informationCorpora/corpus-shapes.ttl, which holds the review to its predicate, its outcome scheme and its finding). A provide-value action whose output is a claim about an impact names, under iiplat:supportWith, the actions whose outputs support the claim — statements about the claim, by the owner, each the output of a supporting action performed on the claim (iiplat:forSubjectClass claimont:Claim): the count photograph's content ID and coordinates for the change in living trees (decided 2026-12-16; the implementation claims still carry a ccts:Evidence node under claimont:isSupportedBy and follow in a later revision). The actions are the explicit link from a core property to its review. Each is an iiplat:Action and a concept of the standard's own reputation scheme (reputationRequirements/ksr-rules.ttl), carrying under iiplat:hasReputationRule the KSR an agent must hold to perform it: providing a value is open to anyone — an owner's actions carry no rule, and neither does stating a finding — while every review action requires KSR in field verification, one rule they all share (ccts-rr:req-review-field-verification — a rule may be carried by any number of actions), and a few require more: reviewing the tree species or the prior land cover takes some tree planting practice, reviewing a disposal route some local area knowledge, whatever the methodology (ccts-rr:req-review-tree-planting-practice, ccts-rr:req-review-local-area-knowledge — an action carries any number of rules); the knowledge domain the applied methodology demands besides is added by the review step of the workflow that requires the action (workflows/, iiplat:hasReputationRule on the step), since which domain that is depends on the methodology, not on the property. A workflow step names the actions it requires or the corpus it produces, from which the actions are derived; a review step's bounty template names one task per review action (iibount:taskAction), filled at instantiation with the reviewed statement and the derived requirements (TS-0001 \"Instantiation\")."@en ;
     dcterms:issued "2026-12-04"^^xsd:date ;
-    dcterms:modified "2026-12-06"^^xsd:date ;
+    dcterms:modified "2026-12-18"^^xsd:date ;
     owl:imports <https://independentimpact.org/standards/ccts/> ,
         <https://independentimpact.org/standards/ccts/informationCorpora/> ,
         <https://independentimpact.org/standards/ccts/instruments/> ,
@@ -567,81 +568,99 @@ ccts-act:reviewValueFor-plantingDate-implemented a iiplat:ReviewValue , iiplat:A
     iiplat:hasReputationRule ccts-rr:req-review-field-verification .
 
 # ---------------------------------------------------------------------------
-# Providing the values of ccts-ic:TreePlantingMonitoring (claims with evidence)
+# Providing the values of ccts-ic:TreePlantingMonitoring: claims about the
+# impact (impact:Impact, iiplat:forSubjectClass — impactont's properties
+# have the event as their domain, and these actions cover the impact alone),
+# each supported by statements about the claim (iiplat:supportWith;
+# ii-namespace; decided 2026-12-16): the count photograph's content ID
+# supports both the period (the photograph is taken on the day of the
+# count, the period's end) and the delta, and the photograph's coordinates
+# the delta besides. A supporting action's subject is the claim it supports
+# (iiplat:forSubjectClass claimont:Claim); one supporting action may be
+# named by several claim actions, as one motivating action by several
+# review actions.
 # ---------------------------------------------------------------------------
 
-ccts-act:provideValueFor-survivalCheckDate a iiplat:ProvideValue , iiplat:Action , skos:Concept ;
+ccts-act:provideValueFor-livingTreesImpact-hasTemporalLocation a iiplat:ProvideValue , iiplat:Action , skos:Concept ;
     skos:inScheme ccts: ;
-    skos:prefLabel "Provide the survival check date"@en ;
-    iiplat:forProperty ccts:survivalCheckDate ;
-    iiplat:performWithInstrument ccts-inst:survivalCheckDate ;
-    iiplat:expectedOutputType claimont:Claim .
+    skos:prefLabel "Provide the monitoring period"@en ;
+    iiplat:forProperty impact:hasTemporalLocation ;
+    iiplat:forSubjectClass impact:Impact ;
+    iiplat:performWithInstrument ccts-inst:livingTreesImpact-monPer ;
+    iiplat:expectedOutputType claimont:Claim ;
+    iiplat:supportWith ccts-act:provideValueFor-livingTrees-supportingPhotoCid .
 
-ccts-act:provideValueFor-treesSurviving a iiplat:ProvideValue , iiplat:Action , skos:Concept ;
+ccts-act:provideValueFor-livingTreesImpact-hasIndicatorValueDelta a iiplat:ProvideValue , iiplat:Action , skos:Concept ;
     skos:inScheme ccts: ;
-    skos:prefLabel "Provide the trees surviving"@en ;
-    iiplat:forProperty ccts:treesSurviving ;
-    iiplat:performWithInstrument ccts-inst:treesSurviving ;
-    iiplat:expectedOutputType claimont:Claim .
+    skos:prefLabel "Provide the change in the number of living trees"@en ;
+    iiplat:forProperty impact:hasIndicatorValueDelta ;
+    iiplat:forSubjectClass impact:Impact ;
+    iiplat:performWithInstrument ccts-inst:livingTrees-number ;
+    iiplat:expectedOutputType claimont:Claim ;
+    iiplat:supportWith ccts-act:provideValueFor-livingTrees-supportingPhotoCid ,
+        ccts-act:provideValueFor-livingTrees-photoLatitude ,
+        ccts-act:provideValueFor-livingTrees-photoLongitude .
 
-ccts-act:provideValueFor-survivalRate a iiplat:ProvideValue , iiplat:Action , skos:Concept ;
+ccts-act:provideValueFor-livingTrees-supportingPhotoCid a iiplat:ProvideValue , iiplat:Action , skos:Concept ;
     skos:inScheme ccts: ;
-    skos:prefLabel "Provide the survival rate"@en ;
-    iiplat:forProperty ccts:survivalRate ;
-    iiplat:performWithInstrument ccts-inst:survivalRate ;
-    iiplat:expectedOutputType claimont:Claim .
+    skos:prefLabel "Provide the count photograph"@en ;
+    iiplat:forProperty ccts:supportingPhotoCid ;
+    iiplat:forSubjectClass claimont:Claim ;
+    iiplat:performWithInstrument ccts-inst:livingTrees-photoCid ;
+    iiplat:expectedOutputType rdf:Statement .
+
+ccts-act:provideValueFor-livingTrees-photoLatitude a iiplat:ProvideValue , iiplat:Action , skos:Concept ;
+    skos:inScheme ccts: ;
+    skos:prefLabel "Provide the count photograph's latitude"@en ;
+    iiplat:forProperty ccts:photoLatitude ;
+    iiplat:forSubjectClass claimont:Claim ;
+    iiplat:performWithInstrument ccts-inst:livingTrees-photoLatitude ;
+    iiplat:expectedOutputType rdf:Statement .
+
+ccts-act:provideValueFor-livingTrees-photoLongitude a iiplat:ProvideValue , iiplat:Action , skos:Concept ;
+    skos:inScheme ccts: ;
+    skos:prefLabel "Provide the count photograph's longitude"@en ;
+    iiplat:forProperty ccts:photoLongitude ;
+    iiplat:forSubjectClass claimont:Claim ;
+    iiplat:performWithInstrument ccts-inst:livingTrees-photoLongitude ;
+    iiplat:expectedOutputType rdf:Statement .
 
 # ---------------------------------------------------------------------------
 # Compiling ccts-ic:TreePlantingMonitoringVerification: stating the findings, and reviewing the values of ccts-ic:TreePlantingMonitoring under ccts:hasVerificationReviewOutcome
 # ---------------------------------------------------------------------------
 
-ccts-act:provideValueFor-survivalCheckDate-reviewFinding a iiplat:ProvideValue , iiplat:Action , skos:Concept ;
+ccts-act:provideValueFor-hasTemporalLocation-reviewFinding a iiplat:ProvideValue , iiplat:Action , skos:Concept ;
     skos:inScheme ccts: ;
-    skos:prefLabel "State a finding on the survival check date"@en ;
-    iiplat:forProperty ccts:survivalCheckDate-reviewFinding ;
-    iiplat:performWithInstrument ccts-inst:survivalCheckDate-reviewFinding ;
+    skos:prefLabel "State a finding on the monitoring period"@en ;
+    iiplat:forProperty ccts:hasTemporalLocation-reviewFinding ;
+    iiplat:performWithInstrument ccts-inst:hasTemporalLocation-reviewFinding ;
     iiplat:expectedOutputType rdf:Statement .
 
-ccts-act:reviewValueFor-survivalCheckDate a iiplat:ReviewValue , iiplat:Action , skos:Concept ;
+ccts-act:reviewValueFor-livingTreesImpact-hasTemporalLocation a iiplat:ReviewValue , iiplat:Action , skos:Concept ;
     skos:inScheme ccts: ;
-    skos:prefLabel "Verify the survival check date"@en ;
-    iiplat:forProperty ccts:survivalCheckDate ;
+    skos:prefLabel "Verify the monitoring period"@en ;
+    iiplat:forProperty impact:hasTemporalLocation ;
+    iiplat:forSubjectClass impact:Impact ;
     iiplat:reviewPredicate ccts:hasVerificationReviewOutcome ;
-    iiplat:motivateWith ccts-act:provideValueFor-survivalCheckDate-reviewFinding ;
+    iiplat:motivateWith ccts-act:provideValueFor-hasTemporalLocation-reviewFinding ;
     iiplat:expectedOutputType iiplat:Review ;
-    iiplat:outputValidityTest cctsshp:survivalCheckDate-review ;
+    iiplat:outputValidityTest cctsshp:hasTemporalLocation-review ;
     iiplat:hasReputationRule ccts-rr:req-review-field-verification .
 
-ccts-act:provideValueFor-treesSurviving-reviewFinding a iiplat:ProvideValue , iiplat:Action , skos:Concept ;
+ccts-act:provideValueFor-hasIndicatorValueDelta-reviewFinding a iiplat:ProvideValue , iiplat:Action , skos:Concept ;
     skos:inScheme ccts: ;
-    skos:prefLabel "State a finding on the trees surviving"@en ;
-    iiplat:forProperty ccts:treesSurviving-reviewFinding ;
-    iiplat:performWithInstrument ccts-inst:treesSurviving-reviewFinding ;
+    skos:prefLabel "State a finding on the change in the number of living trees"@en ;
+    iiplat:forProperty ccts:hasIndicatorValueDelta-reviewFinding ;
+    iiplat:performWithInstrument ccts-inst:hasIndicatorValueDelta-reviewFinding ;
     iiplat:expectedOutputType rdf:Statement .
 
-ccts-act:reviewValueFor-treesSurviving a iiplat:ReviewValue , iiplat:Action , skos:Concept ;
+ccts-act:reviewValueFor-livingTreesImpact-hasIndicatorValueDelta a iiplat:ReviewValue , iiplat:Action , skos:Concept ;
     skos:inScheme ccts: ;
-    skos:prefLabel "Verify the trees surviving"@en ;
-    iiplat:forProperty ccts:treesSurviving ;
+    skos:prefLabel "Verify the change in living trees"@en ;
+    iiplat:forProperty impact:hasIndicatorValueDelta ;
+    iiplat:forSubjectClass impact:Impact ;
     iiplat:reviewPredicate ccts:hasVerificationReviewOutcome ;
-    iiplat:motivateWith ccts-act:provideValueFor-treesSurviving-reviewFinding ;
+    iiplat:motivateWith ccts-act:provideValueFor-hasIndicatorValueDelta-reviewFinding ;
     iiplat:expectedOutputType iiplat:Review ;
-    iiplat:outputValidityTest cctsshp:treesSurviving-review ;
-    iiplat:hasReputationRule ccts-rr:req-review-field-verification .
-
-ccts-act:provideValueFor-survivalRate-reviewFinding a iiplat:ProvideValue , iiplat:Action , skos:Concept ;
-    skos:inScheme ccts: ;
-    skos:prefLabel "State a finding on the survival rate"@en ;
-    iiplat:forProperty ccts:survivalRate-reviewFinding ;
-    iiplat:performWithInstrument ccts-inst:survivalRate-reviewFinding ;
-    iiplat:expectedOutputType rdf:Statement .
-
-ccts-act:reviewValueFor-survivalRate a iiplat:ReviewValue , iiplat:Action , skos:Concept ;
-    skos:inScheme ccts: ;
-    skos:prefLabel "Verify the survival rate"@en ;
-    iiplat:forProperty ccts:survivalRate ;
-    iiplat:reviewPredicate ccts:hasVerificationReviewOutcome ;
-    iiplat:motivateWith ccts-act:provideValueFor-survivalRate-reviewFinding ;
-    iiplat:expectedOutputType iiplat:Review ;
-    iiplat:outputValidityTest cctsshp:survivalRate-review ;
+    iiplat:outputValidityTest cctsshp:hasIndicatorValueDelta-review ;
     iiplat:hasReputationRule ccts-rr:req-review-field-verification .

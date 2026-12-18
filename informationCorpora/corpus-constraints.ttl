@@ -12,9 +12,9 @@ cctsshp:CorpusConstraints a owl:Ontology ;
     dcterms:license <https://www.apache.org/licenses/LICENSE-2.0> ;
     owl:versionInfo "0.4.0" ;
     dcterms:title "Community Contribution Test Standard — Corpus Constraints"@en ;
-    dcterms:description "The standards-body-authored constraints that hold between the members of an information corpus, or between a corpus and the registers, which no single property's value shape can express: the design consistency conditionals (the applied methodology serves the declared indicator and activity type; the activity's class agrees with its declared type), the applied methodology's applicability conditions on the design, and the cross-property rules of the monitoring corpora (the survival check no earlier than twelve months after planting; surviving trees at most those planted; the area cleaned at most the waste area identified on the site). One target-less sh:NodeShape per corpus that has such constraints, named <corpus local name>-constraints in the cctsshp: namespace; the generated corpus completeness shape (informationCorpora/corpus-shapes.ttl) reaches it through sh:node, so a corpus is complete only when its members are all present, well-formed and consistent. Evaluated against the dereified data on the run's branch; validation of the SPARQL conditionals requires the CCTS registers (methodologies, indicators) and ontology in the data graph, which the ledger holds. Every node carries an explicit IRI (no anonymous nodes in a named graph)."@en ;
+    dcterms:description "The standards-body-authored constraints that hold between the members of an information corpus, or between a corpus and the registers, which no single property's value shape can express: the design consistency conditionals (the applied methodology serves the declared indicator and activity type; the activity's class agrees with its declared type), the applied methodology's applicability conditions on the design, and the cross-property rules of the monitoring corpora (a living-trees impact's period beginning no earlier than twelve months after the planting date of the activity it is the impact of, reached through impact:hasProvenance, and its change in living trees at most the trees that activity planted; the area cleaned at most the waste area identified on the site). One target-less sh:NodeShape per corpus that has such constraints, named <corpus local name>-constraints in the cctsshp: namespace; the generated corpus completeness shape (informationCorpora/corpus-shapes.ttl) reaches it through sh:node, so a corpus is complete only when its members are all present, well-formed and consistent. Evaluated against the dereified data on the run's branch; validation of the SPARQL conditionals requires the CCTS registers (methodologies, indicators) and ontology in the data graph, which the ledger holds. Every node carries an explicit IRI (no anonymous nodes in a named graph)."@en ;
     dcterms:issued "2026-08-07"^^xsd:date ;
-    dcterms:modified "2026-11-30"^^xsd:date ;
+    dcterms:modified "2026-12-18"^^xsd:date ;
     owl:imports <https://independentimpact.org/standards/ccts/> ;
     owl:imports <https://independentimpact.org/standards/ccts/concepts/> ;
     owl:imports <https://independentimpact.org/standards/ccts/methodologies/> .
@@ -98,30 +98,47 @@ cctsshp:CleanUpDesign-constraints-site a sh:PropertyShape ;
     sh:node ccts-m:M002QuantitativeApplicabilityShape .
 
 # ---------------------------------------------------------------------------
-# Tree planting monitoring — the survival check's cross-property rules
+# Tree planting monitoring — the rules between the impact and its activity.
+# The focus node is the impact ($this); the activity is reached through
+# impact:hasProvenance, and the implemented planting facts are read off it
+# (unwrapped onto the activity by the projector, as every core value is).
 # ---------------------------------------------------------------------------
 
 cctsshp:TreePlantingMonitoring-constraints a sh:NodeShape ;
-    rdfs:comment "The survival check took place no earlier than twelve months after the implemented planting date, and found at most as many trees as were planted."@en ;
-    sh:property cctsshp:TreePlantingMonitoring-constraints-surviving-at-most-planted ;
-    sh:sparql cctsshp:TreePlantingMonitoring-constraints-twelve-months .
+    rdfs:comment "A living-trees impact's monitoring period begins no earlier than twelve months after the implemented planting date of the activity it is the impact of, and its change in living trees is at most the number of trees that activity planted."@en ;
+    sh:sparql cctsshp:TreePlantingMonitoring-constraints-twelve-months ,
+        cctsshp:TreePlantingMonitoring-constraints-delta-at-most-planted .
 
-cctsshp:TreePlantingMonitoring-constraints-surviving-at-most-planted a sh:PropertyShape ;
-    sh:path ccts:treesSurviving ;
-    sh:lessThanOrEquals ccts:treesNumber-implemented ;
-    sh:message "The number of surviving trees cannot exceed the number of trees planted."@en .
-
-# SHACL core has no date arithmetic, so the twelve-month rule is a SPARQL
-# constraint.
+# SHACL core has no date arithmetic and the planting date is on another
+# node, so both rules are SPARQL constraints. The period's beginning is a
+# time:Instant with an xsd:dateTimeStamp; the planting date an xsd:date,
+# lifted to the dateTime of its midnight (UTC) for the comparison.
 cctsshp:TreePlantingMonitoring-constraints-twelve-months a sh:SPARQLConstraint ;
-    sh:message "The survival check must take place no earlier than twelve months after the planting date."@en ;
+    sh:message "The monitoring period must begin no earlier than twelve months after the planting date."@en ;
     sh:select """
-        PREFIX ccts: <https://independentimpact.org/standards/ccts/>
-        PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+        PREFIX ccts:   <https://independentimpact.org/standards/ccts/>
+        PREFIX impact: <http://w3id.org/impactont#>
+        PREFIX time:   <http://www.w3.org/2006/time#>
+        PREFIX xsd:    <http://www.w3.org/2001/XMLSchema#>
         SELECT $this WHERE {
-            $this ccts:plantingDate-implemented ?planted ;
-                  ccts:survivalCheckDate ?checked .
-            FILTER (?checked < (?planted + "P12M"^^xsd:yearMonthDuration))
+            $this impact:hasProvenance ?activity ;
+                  impact:hasTemporalLocation/time:hasBeginning/time:inXSDDateTimeStamp ?from .
+            ?activity ccts:plantingDate-implemented ?planted .
+            FILTER (xsd:dateTime(STR(?from)) < (xsd:dateTime(CONCAT(STR(?planted), "T00:00:00Z")) + "P12M"^^xsd:yearMonthDuration))
+        }
+    """ .
+
+cctsshp:TreePlantingMonitoring-constraints-delta-at-most-planted a sh:SPARQLConstraint ;
+    sh:message "The change in living trees cannot exceed the number of trees planted."@en ;
+    sh:select """
+        PREFIX rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+        PREFIX ccts:   <https://independentimpact.org/standards/ccts/>
+        PREFIX impact: <http://w3id.org/impactont#>
+        SELECT $this WHERE {
+            $this impact:hasProvenance ?activity ;
+                  impact:hasIndicatorValueDelta/rdf:value ?delta .
+            ?activity ccts:treesNumber-implemented ?planted .
+            FILTER (?delta > ?planted)
         }
     """ .
 

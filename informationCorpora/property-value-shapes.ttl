@@ -4,6 +4,8 @@
 @prefix cctsshp:  <https://independentimpact.org/ns/shapes/standards/ccts/> .
 @prefix dcterms:  <http://purl.org/dc/terms/> .
 @prefix ii:       <https://data.independentimpact.org/> .
+@prefix iishape:  <https://independentimpact.org/ns/shapes/> .
+@prefix impact:   <http://w3id.org/impactont#> .
 @prefix owl:      <http://www.w3.org/2002/07/owl#> .
 @prefix rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs:     <http://www.w3.org/2000/01/rdf-schema#> .
@@ -15,9 +17,9 @@ cctsshp:PropertyValueShapes a owl:Ontology ;
     dcterms:license <https://www.apache.org/licenses/LICENSE-2.0> ;
     owl:versionInfo "0.4.0" ;
     dcterms:title "Community Contribution Test Standard — Property Value Shapes"@en ;
-    dcterms:description "The standards-body-authored half of CCTS's data requirements: for every property that is a member of an information corpus (informationCorpora/information-corpora.ttl), one value shape — a target-less sh:NodeShape, named <property local name>-value in the cctsshp: namespace, that the property's value must conform to (datatype, bounds, pattern, allowed concepts, class). The value shape is written once and reused twice by the generated half (informationCorpora/corpus-shapes.ttl, from tooling/generate_shapes.py): in the dereified wrapper, the sh:PropertyShape whose sh:path is the property, which the corpus completeness shape applies to the activity once the Fluree projector has unwrapped the owner's statements; and in the reified wrapper, the shape of the rdf:Statement or claimont:Claim node as the agent submits it, whose rdf:object must conform to the same value shape. A review question's value is the reviewer's finding, free text: every -reviewFinding property shares cctsshp:review-finding-value, which the generator applies to any such member that has no value shape of its own; a review predicate's value is an outcome concept of its scheme (cctsshp:hasValidationReviewOutcome-value, cctsshp:hasVerificationReviewOutcome-value), which the generator applies to the rdf:object of an iiplat:Review under it. A claim property also names the evidence its claim must carry: <property local name>-evidence, a node shape the generator attaches to claimont:isSupportedBy. Every node here carries an explicit IRI — property shapes, list cells included — because Fluree accepts no anonymous node inside a named graph (ii-backend TS-0024 Addendum A, finding 6a); the cctsshp: namespace is catalogued as ledger-authored under CCTS's authority and these shapes are written into its graph at the standard's publication."@en ;
+    dcterms:description "The standards-body-authored half of CCTS's data requirements: for every property that is a member of an information corpus (informationCorpora/information-corpora.ttl), one value shape — a target-less sh:NodeShape, named <property local name>-value in the cctsshp: namespace, that the property's value must conform to (datatype, bounds, pattern, allowed concepts, class). The value shape is written once and reused twice by the generated half (informationCorpora/corpus-shapes.ttl, from tooling/generate_shapes.py): in the dereified wrapper, the sh:PropertyShape whose sh:path is the property, which the corpus completeness shape applies to the activity once the Fluree projector has unwrapped the owner's statements; and in the reified wrapper, the shape of the rdf:Statement or claimont:Claim node as the agent submits it, whose rdf:object must conform to the same value shape. A review question's value is the reviewer's finding, free text: every -reviewFinding property shares cctsshp:review-finding-value, which the generator applies to any such member that has no value shape of its own; a review predicate's value is an outcome concept of its scheme (cctsshp:hasValidationReviewOutcome-value, cctsshp:hasVerificationReviewOutcome-value), which the generator applies to the rdf:object of an iiplat:Review under it. A claim property whose claims carry a ccts:Evidence node also names the evidence its claim must carry: <property local name>-evidence, a node shape the generator attaches to claimont:isSupportedBy; a claim property whose action names supporting actions instead (iiplat:supportWith — the tree planting monitoring claims, about the impact) has no -evidence shape, the generator holding claimont:isSupportedBy to the supporting actions' statement wrappers (decided 2026-12-16). A member of an impact corpus is one of impactont's properties, and its value shape builds on the platform's shape for it (iishape:). Every node here carries an explicit IRI — property shapes, list cells included — because Fluree accepts no anonymous node inside a named graph (ii-backend TS-0024 Addendum A, finding 6a); the cctsshp: namespace is catalogued as ledger-authored under CCTS's authority and these shapes are written into its graph at the standard's publication."@en ;
     dcterms:issued "2026-11-30"^^xsd:date ;
-    dcterms:modified "2026-12-04"^^xsd:date ;
+    dcterms:modified "2026-12-18"^^xsd:date ;
     owl:imports <https://independentimpact.org/standards/ccts/> ;
     owl:imports <https://independentimpact.org/standards/ccts/concepts/> .
 
@@ -213,28 +215,35 @@ cctsshp:plantingDate-implemented-evidence a sh:NodeShape ;
     sh:node cctsshp:PhotographicEvidence .
 
 # ---------------------------------------------------------------------------
-# Tree planting — impact monitoring (claims)
+# Tree planting — impact monitoring (claims about the impact). The members
+# are impactont's, so each value shape builds on the platform's shape for
+# the member (ii-backend platform-shapes.ttl, the iishape: namespace, which
+# the platform resolves as any catalogued namespace's) and adds what CCTS
+# requires besides. The cross-property rules — the period begins twelve
+# months after planting, the delta is at most the number planted — are the
+# corpus constraints (corpus-constraints.ttl). The delta's claim is
+# supported by statements about the claim (actions/actions.ttl,
+# iiplat:supportWith), whose value shapes are below; it carries no
+# ccts:Evidence, so no -evidence shape.
 # ---------------------------------------------------------------------------
 
-cctsshp:survivalCheckDate-value a sh:NodeShape ;
-    sh:node cctsshp:date-value .
-cctsshp:survivalCheckDate-evidence a sh:NodeShape ;
-    sh:node cctsshp:PhotographicEvidence .
+cctsshp:hasTemporalLocation-value a sh:NodeShape ;
+    rdfs:comment "A monitoring period: the platform's period — a time:ProperInterval with one beginning and one end, UTC instants, the end after the beginning."@en ;
+    sh:node iishape:Period .
 
-cctsshp:treesSurviving-value a sh:NodeShape ;
+cctsshp:hasIndicatorValueDelta-value a sh:NodeShape ;
+    rdfs:comment "The change in living trees over the period: the platform's indicator-value delta — an impact:IndicatorValueDelta with one rdf:value and the data:DataAction that produced it under data:lineage — whose value under CCTS-M001 is a count, an integer of at least 0 (the surviving planted trees)."@en ;
+    sh:node iishape:IndicatorValueDelta ;
+    sh:property cctsshp:hasIndicatorValueDelta-value-count .
+
+cctsshp:hasIndicatorValueDelta-value-count a sh:PropertyShape ;
+    sh:path rdf:value ;
     sh:datatype xsd:integer ;
     sh:minInclusive 0 ;
-    sh:message "The number of surviving trees is an integer of at least 0."@en .
-cctsshp:treesSurviving-evidence a sh:NodeShape ;
-    sh:node cctsshp:PhotographicEvidence .
+    sh:message "The change in living trees is a count: an integer of at least 0."@en .
 
-cctsshp:survivalRate-value a sh:NodeShape ;
-    sh:datatype xsd:decimal ;
-    sh:minInclusive 0 ;
-    sh:maxInclusive 1 ;
-    sh:message "The survival rate is a fraction between 0 and 1."@en .
-cctsshp:survivalRate-evidence a sh:NodeShape ;
-    sh:node cctsshp:PhotographicEvidence .
+cctsshp:supportingPhotoCid-value a sh:NodeShape ;
+    sh:node cctsshp:content-id-value .
 
 # ---------------------------------------------------------------------------
 # Community clean-up — design

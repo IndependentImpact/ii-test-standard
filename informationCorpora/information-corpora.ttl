@@ -4,6 +4,7 @@
 @prefix claimont: <http://w3id.org/claimont#> .
 @prefix dcterms:  <http://purl.org/dc/terms/> .
 @prefix iiplat:   <https://independentimpact.org/ns/vocab/> .
+@prefix impact:   <http://w3id.org/impactont#> .
 @prefix owl:      <http://www.w3.org/2002/07/owl#> .
 @prefix rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs:     <http://www.w3.org/2000/01/rdf-schema#> .
@@ -13,9 +14,9 @@ ccts-ic: a owl:Ontology ;
     dcterms:license <https://www.apache.org/licenses/LICENSE-2.0> ;
     owl:versionInfo "0.4.0" ;
     dcterms:title "Community Contribution Test Standard — Information Corpora"@en ;
-    dcterms:description "The information corpora of the Community Contribution Test Standard (iiplat:InformationCorpus): the named bodies of information CCTS wants about an activity at each point of its lifecycle, and the review counterparts a reviewer compiles. There is one corpus per workflow step and per activity type — the design, implementation and impact monitoring stages each have a core corpus answered by the activity's owner and a review corpus compiled by a validator or verifier — so that each activity is held only to the requirements of its own type, without branching inside a corpus. A corpus names its members (dcterms:hasPart: the properties whose values make it up, defined in ontology/ccts-ontology.ttl), the class of entity it is compiled for (iiplat:forSubjectClass), the form in which an answer is submitted (iiplat:answerType: a plain rdf:Statement for a design value, a claimont:Claim supported by ccts:Evidence for an implementation or a monitoring value, an iiplat:Review for a review), the query that selects its information for one activity from the ledger (iiplat:sparqlQueryText, the activity being $this) and the shape that says when it is complete (iiplat:corpusShape, defined in informationCorpora/corpus-shapes.ttl). The values of a core corpus are unwrapped onto the activity — or its site, for the site's members — by the Fluree projector (ii-backend TS-0005 step 4), so a core corpus's query reads them as plain triples, reaching a claim's evidence through the claim node that still carries it. A review corpus's members are of two kinds (ii-backend TS-0003 \"Information corpora\"; decided 2026-12-01/04): the review questions' properties — the reviewer's findings, one per reviewed property, each a statement about the owner's statement or claim reviewed — and the stage's review predicate, carried by the reviews themselves: an iiplat:Review is a reified triple whose rdf:subject is the reviewed statement, whose rdf:predicate is the review predicate and whose rdf:object is the outcome, naming its finding under iiplat:motivation. Every statement of the reviewed corpus is reviewed individually, so a review corpus's information is identified per (reviewed statement, member property). A reviewer is not the activity's author, so reviews and findings stay reified (the author gate of TS-0005 step 4); each review reaches the ledger as the one deliverable of a task of the review step's bounty (iibount:isDeliverableFor), registered on the bounty's contract (iibount:submissionRecord), its finding carried in the same document, and the corpus's query selects, for every latest statement of the reviewed corpus, the latest registered review and its finding, unwrapped. Which finding motivates which review, and who may make it, is said by the information actions of actions/actions.ttl, which link a core property to its review explicitly. Corpus completeness — every reviewed statement reviewed and every finding present — is distinct from the completion of the step that produces the corpus: a review step completes only when the latest review of every reviewed statement carries the accepted outcome (informationCorpora/corpus-shapes.ttl, the -approved tests)."@en ;
+    dcterms:description "The information corpora of the Community Contribution Test Standard (iiplat:InformationCorpus): the named bodies of information CCTS wants about an activity at each point of its lifecycle, and the review counterparts a reviewer compiles. There is one corpus per workflow step and per activity type — the design, implementation and impact monitoring stages each have a core corpus answered by the activity's owner and a review corpus compiled by a validator or verifier — so that each activity is held only to the requirements of its own type, without branching inside a corpus. The subject of a design or implementation corpus is the activity; the subject of tree planting's monitoring corpus is the impact — an impact:Impact in the living-trees indicator, one per monitoring period, created by the owner with the activity as its provenance, for which the monitoring workflow is run (ii-backend TS-0003 \"Impacts\"; decided 2026-12-16): the corpus is an iiplat:ImpactInformationCorpus whose members are the impact's own properties, the period and the indicator value delta, and whose completeness rests on the platform's impact-complete shape. The clean-up type's monitoring corpus still takes the activity as its subject, pending the same treatment. A corpus names its members (dcterms:hasPart: the properties whose values make it up, defined in ontology/ccts-ontology.ttl), the class of entity it is compiled for (iiplat:forSubjectClass), the form in which an answer is submitted (iiplat:answerType: a plain rdf:Statement for a design value, a claimont:Claim supported by ccts:Evidence for an implementation or a monitoring value, an iiplat:Review for a review), the query that selects its information for one activity from the ledger (iiplat:sparqlQueryText, the activity being $this) and the shape that says when it is complete (iiplat:corpusShape, defined in informationCorpora/corpus-shapes.ttl). The values of a core corpus are unwrapped onto the activity — or its site, for the site's members — by the Fluree projector (ii-backend TS-0005 step 4), so a core corpus's query reads them as plain triples, reaching a claim's evidence through the claim node that still carries it. A review corpus's members are of two kinds (ii-backend TS-0003 \"Information corpora\"; decided 2026-12-01/04): the review questions' properties — the reviewer's findings, one per reviewed property, each a statement about the owner's statement or claim reviewed — and the stage's review predicate, carried by the reviews themselves: an iiplat:Review is a reified triple whose rdf:subject is the reviewed statement, whose rdf:predicate is the review predicate and whose rdf:object is the outcome, naming its finding under iiplat:motivation. Every statement of the reviewed corpus is reviewed individually, so a review corpus's information is identified per (reviewed statement, member property). A reviewer is not the activity's author, so reviews and findings stay reified (the author gate of TS-0005 step 4); each review reaches the ledger as the one deliverable of a task of the review step's bounty (iibount:isDeliverableFor), registered on the bounty's contract (iibount:submissionRecord), its finding carried in the same document, and the corpus's query selects, for every latest statement of the reviewed corpus, the latest registered review and its finding, unwrapped. Which finding motivates which review, and who may make it, is said by the information actions of actions/actions.ttl, which link a core property to its review explicitly. Corpus completeness — every reviewed statement reviewed and every finding present — is distinct from the completion of the step that produces the corpus: a review step completes only when the latest review of every reviewed statement carries the accepted outcome (informationCorpora/corpus-shapes.ttl, the -approved tests)."@en ;
     dcterms:issued "2026-11-30"^^xsd:date ;
-    dcterms:modified "2026-12-04"^^xsd:date ;
+    dcterms:modified "2026-12-18"^^xsd:date ;
     owl:imports <https://independentimpact.org/standards/ccts/> .
 
 # ---------------------------------------------------------------------------
@@ -240,16 +241,15 @@ ccts-ic:TreePlantingImplementationVerification a iiplat:InformationCorpus ;
         }
     """ .
 
-ccts-ic:TreePlantingMonitoring a iiplat:InformationCorpus ;
+ccts-ic:TreePlantingMonitoring a iiplat:ImpactInformationCorpus , iiplat:InformationCorpus ;
     rdfs:label "Tree planting monitoring"@en ;
     dcterms:title "Tree planting monitoring"@en ;
-    dcterms:description "The survival check CCTS-M001 requires: when the surviving trees were counted, how many survived and the resulting survival rate, each claim supported by a geotagged photograph. Produced by the monitoring and verification workflow's monitoring step; verified through ccts-ic:TreePlantingMonitoringVerification."@en ;
-    iiplat:forSubjectClass ccts:TreePlantingActivity ;
+    dcterms:description "The survival check CCTS-M001 requires, as an impact: for one impact of a tree planting activity in the living-trees indicator (ccts-ind:livingTrees), the monitoring period — a time:ProperInterval beginning no earlier than twelve months after the implemented planting date — and the change in living trees over it — an impact:IndicatorValueDelta whose value is the count of planted trees found alive at the period's end, under CCTS-M001's folded counterfactual, naming under data:lineage the data action that produced it (a stub until the Jellyfish integration) — each claimed by the owner for the impact, the delta's claim supported by the geotagged count photograph stated about the claim (actions/actions.ttl, iiplat:supportWith). The subject is the impact ($this), which the owner creates on the platform with the activity as its provenance before starting the run; one impact, one run, one period — a later period is a further impact. Produced by the monitoring and verification workflow's monitoring step; verified through ccts-ic:TreePlantingMonitoringVerification. Until 2026-12-18 the corpus took the activity as its subject and so admitted one survival check per activity."@en ;
+    iiplat:forSubjectClass impact:Impact ;
     iiplat:answerType claimont:Claim ;
     dcterms:hasPart
-        ccts:survivalCheckDate ,
-        ccts:treesSurviving ,
-        ccts:survivalRate ;
+        impact:hasTemporalLocation ,
+        impact:hasIndicatorValueDelta ;
     iiplat:corpusShape cctsshp:TreePlantingMonitoring-complete ;
     iiplat:sparqlQueryText """
         PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
@@ -257,10 +257,11 @@ ccts-ic:TreePlantingMonitoring a iiplat:InformationCorpus ;
         PREFIX hgo:      <https://hashgraphontology.xyz/core/>
         PREFIX claimont: <http://w3id.org/claimont#>
         PREFIX iiplat:   <https://independentimpact.org/ns/vocab/>
+        PREFIX impact:   <http://w3id.org/impactont#>
         PREFIX ccts:     <https://independentimpact.org/standards/ccts/>
-        SELECT ?subject ?predicate ?object ?evidence WHERE {
+        SELECT ?subject ?predicate ?object ?support WHERE {
           {
-            VALUES ?predicate { ccts:survivalCheckDate ccts:treesSurviving ccts:survivalRate }
+            VALUES ?predicate { impact:hasTemporalLocation impact:hasIndicatorValueDelta }
             BIND ($this AS ?subject)
             ?subject ?predicate ?object .
             OPTIONAL {
@@ -268,7 +269,7 @@ ccts-ic:TreePlantingMonitoring a iiplat:InformationCorpus ;
                      rdf:subject ?subject ;
                      rdf:predicate ?predicate ;
                      rdf:object ?object ;
-                     claimont:isSupportedBy ?evidence .
+                     claimont:isSupportedBy ?support .
             }
           }
         }
@@ -277,13 +278,12 @@ ccts-ic:TreePlantingMonitoring a iiplat:InformationCorpus ;
 ccts-ic:TreePlantingMonitoringVerification a iiplat:InformationCorpus ;
     rdfs:label "Tree planting monitoring verification"@en ;
     dcterms:title "Tree planting monitoring verification"@en ;
-    dcterms:description "A verifier's review of each member of ccts-ic:TreePlantingMonitoring: for the owner's latest claim of each reviewed property, one iiplat:Review under ccts:hasVerificationReviewOutcome — verified or not verified — motivated by the verifier's finding on that claim (the -reviewFinding members). Produced by the monitoring and verification workflow's verification review step for CCTS-M001, which completes only when every latest review is verified."@en ;
-    iiplat:forSubjectClass ccts:TreePlantingActivity ;
+    dcterms:description "A verifier's review of each member of ccts-ic:TreePlantingMonitoring: for the owner's latest claim of each reviewed property of the impact, one iiplat:Review under ccts:hasVerificationReviewOutcome — verified or not verified — motivated by the verifier's finding on that claim (the -reviewFinding members). The subject is the impact, as the reviewed corpus's. Produced by the monitoring and verification workflow's verification review step for CCTS-M001, which completes only when every latest review is verified."@en ;
+    iiplat:forSubjectClass impact:Impact ;
     iiplat:answerType iiplat:Review ;
     dcterms:hasPart
-        ccts:survivalCheckDate-reviewFinding ,
-        ccts:treesSurviving-reviewFinding ,
-        ccts:survivalRate-reviewFinding ,
+        ccts:hasTemporalLocation-reviewFinding ,
+        ccts:hasIndicatorValueDelta-reviewFinding ,
         ccts:hasVerificationReviewOutcome ;
     iiplat:corpusShape cctsshp:TreePlantingMonitoringVerification-complete ;
     iiplat:sparqlQueryText """
@@ -293,10 +293,11 @@ ccts-ic:TreePlantingMonitoringVerification a iiplat:InformationCorpus ;
         PREFIX claimont: <http://w3id.org/claimont#>
         PREFIX iiplat:   <https://independentimpact.org/ns/vocab/>
         PREFIX iibount:  <https://independentimpact.org/ns/vocab/bounties/>
+        PREFIX impact:   <http://w3id.org/impactont#>
         PREFIX ccts:     <https://independentimpact.org/standards/ccts/>
         SELECT ?subject ?predicate ?object ?review WHERE {
           {
-            VALUES ?core { ccts:survivalCheckDate ccts:treesSurviving ccts:survivalRate }
+            VALUES ?core { impact:hasTemporalLocation impact:hasIndicatorValueDelta }
             BIND ($this AS ?about)
           }
           ?reviewed a claimont:Claim ;

@@ -5,6 +5,8 @@
 @prefix ccts-inst: <https://independentimpact.org/standards/ccts/instruments/> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix iiplat:  <https://independentimpact.org/ns/vocab/> .
+@prefix impact:  <http://w3id.org/impactont#> .
+@prefix time:    <http://www.w3.org/2006/time#> .
 @prefix owl:     <http://www.w3.org/2002/07/owl#> .
 @prefix schema:  <https://schema.org/> .
 @prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
@@ -18,9 +20,9 @@ ccts-inst: a owl:Ontology ;
     dcterms:license <https://www.apache.org/licenses/LICENSE-2.0> ;
     owl:versionInfo "0.4.0" ;
     dcterms:title "Community Contribution Test Standard — Question Register"@en ;
-    dcterms:description "The questions by which the values of CCTS's properties are obtained from an agent: one question per member of an information corpus (informationCorpora/information-corpora.ttl), the owner's questions and the reviewer's alike. Each question is an aiao:Instrument that is also a schema:Question: schema:name is its short title, schema:text the question put to the agent, iiplat:measurand the property the answer supplies, and skos:note optional guidance. A question carries nothing else — not the shape its answer must satisfy, which is the property shape whose sh:path is the measurand (informationCorpora/corpus-shapes.ttl), and not the corpus it belongs to, which is said by the corpus (dcterms:hasPart) — so a question that serves several corpora, as the common design questions do, is defined once. The register is authored, not generated: the question text is the standards body's own. The form in which an answer is submitted (a plain statement, a claim with evidence) is the corpus's iiplat:answerType, which is why an implementation question asks for evidence. A review question asks the reviewer for a finding on the owner's statement or claim of one property: its answer is a statement about that reviewed statement — never about the activity — which motivates the reviewer's iiplat:Review of it (iiplat:motivation); the judgement itself is the review's outcome, not an answer to a question. The action of answering each question, and who may perform it, is said in actions/actions.ttl (iiplat:performWithInstrument)."@en ;
+    dcterms:description "The questions by which the values of CCTS's properties are obtained from an agent: one question per member of an information corpus (informationCorpora/information-corpora.ttl), the owner's questions and the reviewer's alike. Each question is an aiao:Instrument that is also a schema:Question: schema:name is its short title, schema:text the question put to the agent, iiplat:measurand the property the answer supplies, and skos:note optional guidance. A question carries nothing else — not the shape its answer must satisfy, which is the property shape whose sh:path is the measurand (informationCorpora/corpus-shapes.ttl), and not the corpus it belongs to, which is said by the corpus (dcterms:hasPart) — so a question that serves several corpora, as the common design questions do, is defined once. The register is authored, not generated: the question text is the standards body's own. The form in which an answer is submitted (a plain statement, a claim with evidence) is the corpus's iiplat:answerType, which is why an implementation question asks for evidence. A review question asks the reviewer for a finding on the owner's statement or claim of one property: its answer is a statement about that reviewed statement — never about the activity — which motivates the reviewer's iiplat:Review of it (iiplat:motivation); the judgement itself is the review's outcome, not an answer to a question. The action of answering each question, and who may perform it, is said in actions/actions.ttl (iiplat:performWithInstrument). A question may be composite (impact:comprises; ii-backend platform shapes, iishape:CompositeQuestion; decided 2026-12-16): its measurand is the action's property and its parts' measurands are properties of the answer's object, as the monitoring period question's parts are the period's beginning and end. A question answered about a claim rather than about the activity — a support question, named by the claim's action under iiplat:supportWith — is defined like any other; which subject it is answered on is the action's (iiplat:forSubjectClass)."@en ;
     dcterms:issued "2026-08-07"^^xsd:date ;
-    dcterms:modified "2026-12-04"^^xsd:date ;
+    dcterms:modified "2026-12-18"^^xsd:date ;
     owl:imports <https://independentimpact.org/standards/ccts/> .
 
 # ---------------------------------------------------------------------------
@@ -210,46 +212,70 @@ ccts-inst:plantingDate-implemented-reviewFinding a aiao:Instrument , schema:Ques
 
 # ---------------------------------------------------------------------------
 # Tree planting — impact monitoring (ccts-ic:TreePlantingMonitoring).
-# The survival check; answered by the owner as claims supported by evidence.
+# Answered by the owner for the impact — an impact:Impact in the
+# living-trees indicator, one per monitoring period, created with the
+# activity as its provenance — as claims: the monitoring period and the
+# change in living trees over it, the latter supported by the geotagged
+# photograph from which the trees were counted, stated about the claim.
 # ---------------------------------------------------------------------------
 
-ccts-inst:survivalCheckDate a aiao:Instrument , schema:Question ;
-    schema:name "Survival check date"@en ;
-    schema:text "On what date were the surviving trees counted? Provide evidence to support your claim."@en ;
-    iiplat:measurand ccts:survivalCheckDate ;
-    skos:note "At least twelve months after the planting date. Evidence: a geotagged photograph taken on the day of the count."@en .
+ccts-inst:livingTreesImpact-monPer a aiao:Instrument , schema:Question ;
+    schema:name "Monitoring period"@en ;
+    schema:text "Over what period is this impact monitored: from when to when? Provide the geotagged photograph taken on the day of the count to support your claim."@en ;
+    iiplat:measurand impact:hasTemporalLocation ;
+    impact:comprises ccts-inst:livingTreesImpact-monPer-startDate , ccts-inst:livingTreesImpact-monPer-endDate ;
+    skos:note "A period, never a single date: it begins no earlier than twelve months after the planting date and ends with the count. One impact per period; a later period is a further impact."@en .
 
-ccts-inst:treesSurviving a aiao:Instrument , schema:Question ;
-    schema:name "Trees surviving"@en ;
-    schema:text "How many of the planted trees were found alive at the survival check? Provide evidence to support your claim."@en ;
-    iiplat:measurand ccts:treesSurviving ;
-    skos:note "At most the number of trees planted. Evidence: geotagged photographs from which the surviving trees can be counted."@en .
+ccts-inst:livingTreesImpact-monPer-startDate a aiao:Instrument , schema:Question ;
+    schema:name "Period start"@en ;
+    schema:text "On what date does the monitoring period begin?"@en ;
+    iiplat:measurand time:hasBeginning ;
+    skos:note "At least twelve months after the implemented planting date."@en .
 
-ccts-inst:survivalRate a aiao:Instrument , schema:Question ;
-    schema:name "Survival rate"@en ;
-    schema:text "What is the survival rate: the number of trees surviving divided by the number planted? Provide evidence to support your claim."@en ;
-    iiplat:measurand ccts:survivalRate ;
-    skos:note "A fraction between 0 and 1. The evidence is that of the two counts it is derived from."@en .
+ccts-inst:livingTreesImpact-monPer-endDate a aiao:Instrument , schema:Question ;
+    schema:name "Period end"@en ;
+    schema:text "On what date does the monitoring period end — the date the surviving trees were counted?"@en ;
+    iiplat:measurand time:hasEnd ;
+    skos:note "After the period's start; the day of the count."@en .
+
+ccts-inst:livingTrees-number a aiao:Instrument , schema:Question ;
+    schema:name "Change in living trees"@en ;
+    schema:text "How many of the planted trees were found alive at the end of the monitoring period? Provide the geotagged photograph the count was made from to support your claim."@en ;
+    iiplat:measurand impact:hasIndicatorValueDelta ;
+    skos:note "The activity's impact in the living-trees indicator over the period: under CCTS-M001 the surviving planted count is the change attributable to the planting. At most the number of trees planted."@en .
+
+ccts-inst:livingTrees-photoCid a aiao:Instrument , schema:Question ;
+    schema:name "Count photograph"@en ;
+    schema:text "What is the content ID of the geotagged photograph from which the surviving trees were counted?"@en ;
+    iiplat:measurand ccts:supportingPhotoCid ;
+    skos:note "Answered about the claim it supports — the period's and the delta's alike, the same photograph supporting both. A photograph taken on the site on the day of the count, the period's end, from which the surviving planted trees can be counted."@en .
+
+ccts-inst:livingTrees-photoLatitude a aiao:Instrument , schema:Question ;
+    schema:name "Count photograph latitude"@en ;
+    schema:text "What is the latitude at which the count photograph was taken?"@en ;
+    iiplat:measurand ccts:photoLatitude ;
+    skos:note "Answered about the claim it supports. From the photograph's geotag; must fall on the site."@en .
+
+ccts-inst:livingTrees-photoLongitude a aiao:Instrument , schema:Question ;
+    schema:name "Count photograph longitude"@en ;
+    schema:text "What is the longitude at which the count photograph was taken?"@en ;
+    iiplat:measurand ccts:photoLongitude ;
+    skos:note "Answered about the claim it supports. From the photograph's geotag; must fall on the site."@en .
 
 # ---------------------------------------------------------------------------
 # Tree planting — monitoring verification
 # (ccts-ic:TreePlantingMonitoringVerification)
 # ---------------------------------------------------------------------------
 
-ccts-inst:survivalCheckDate-reviewFinding a aiao:Instrument , schema:Question ;
-    schema:name "Survival check date — verification finding"@en ;
-    schema:text "Were you able to verify that the survival check took place on the date claimed, at least twelve months after planting? State how you verified the claim and what you found."@en ;
-    iiplat:measurand ccts:survivalCheckDate-reviewFinding .
+ccts-inst:hasTemporalLocation-reviewFinding a aiao:Instrument , schema:Question ;
+    schema:name "Monitoring period — verification finding"@en ;
+    schema:text "Were you able to verify that the claimed monitoring period begins at least twelve months after planting and is the period the count was made in? State how you verified the claim and what you found."@en ;
+    iiplat:measurand ccts:hasTemporalLocation-reviewFinding .
 
-ccts-inst:treesSurviving-reviewFinding a aiao:Instrument , schema:Question ;
-    schema:name "Trees surviving — verification finding"@en ;
-    schema:text "Were you able to verify, from its evidence, the number of surviving trees the activity claims? State how you verified the claim and what you found."@en ;
-    iiplat:measurand ccts:treesSurviving-reviewFinding .
-
-ccts-inst:survivalRate-reviewFinding a aiao:Instrument , schema:Question ;
-    schema:name "Survival rate — verification finding"@en ;
-    schema:text "Is the reported survival rate the verified surviving count divided by the verified planted count? State your finding."@en ;
-    iiplat:measurand ccts:survivalRate-reviewFinding .
+ccts-inst:hasIndicatorValueDelta-reviewFinding a aiao:Instrument , schema:Question ;
+    schema:name "Change in living trees — verification finding"@en ;
+    schema:text "Were you able to verify, from the supporting photograph, the number of surviving planted trees the owner claims for the period? State how you verified the claim and what you found."@en ;
+    iiplat:measurand ccts:hasIndicatorValueDelta-reviewFinding .
 
 # ---------------------------------------------------------------------------
 # Community clean-up — design (ccts-ic:CleanUpDesign)

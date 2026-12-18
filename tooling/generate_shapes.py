@@ -39,7 +39,18 @@ For every corpus member it emits, in the cctsshp: namespace:
   <local>-claim        the reified wrapper of a claimont:Claim answer: as above
                        (a Claim is an rdf:Statement, reified with rdf:subject /
                        rdf:predicate / rdf:object), plus claimont:isSupportedBy
-                       conforming to <local>-evidence.
+                       — conforming to <local>-evidence where the property's
+                       claims carry a ccts:Evidence node, or, where the
+                       property's provide-value action names supporting
+                       actions (iiplat:supportWith), holding one statement
+                       per supporting action: a statement about the claim
+                       under the supporting action's property, conforming to
+                       that property's -statement wrapper (the predicate set
+                       as a sh:in, and one SPARQL constraint per support,
+                       <local>-claim-supported-by-<support>, since SHACL Core
+                       cannot say "one of each" without qualified shapes).
+                       A support property that is a member of no corpus gets
+                       its -statement wrapper here too.
 
 and for every reviewed property (every iiplat:ReviewValue action):
 
@@ -67,7 +78,11 @@ and for every corpus:
                        answered — through the dereified wrappers for a core
                        corpus (site members through <Corpus>-site), through
                        the -reviewed constraints for a review corpus — and,
-                       where authored, <Corpus>-constraints hold.
+                       where authored, <Corpus>-constraints hold. An impact
+                       corpus (iiplat:ImpactInformationCorpus, subject class
+                       impact:Impact) builds on the platform's
+                       iishape:ImpactComplete besides (ii-backend
+                       platform-shapes.ttl), as the platform requires of one.
   <Corpus>-approved    for a review corpus: the SPARQL ASK test a review step
                        names as its completion test — for every reviewed
                        property, the owner's latest statement has a latest
@@ -75,6 +90,16 @@ and for every corpus:
                        timestamp, TS-0003 "What the completion test reads")
                        whose outcome is the accepted one and which names a
                        finding.
+  <Corpus>-approved-of-provenance
+                       for a review corpus whose subject is an activity: the
+                       same test asked of the activity an impact is the impact
+                       of ($this impact:hasProvenance ?activity) — what a step
+                       of a workflow run for an impact names as its readiness
+                       test when it requires the activity's review to have
+                       been accepted (the monitoring step: the design is
+                       validated). Emitted on demand: for the corpora whose
+                       variant a step of workflows/*/*-process.ttl names,
+                       since a test nothing names is not a test.
 
 Every node carries an explicit IRI: Fluree accepts no anonymous node in a
 named graph (ii-backend TS-0024 Addendum A, finding 6a). The output must
@@ -92,6 +117,7 @@ CORPORA = REPO_ROOT / "informationCorpora" / "information-corpora.ttl"
 ACTIONS = REPO_ROOT / "actions" / "actions.ttl"
 VALUE_SHAPES = REPO_ROOT / "informationCorpora" / "property-value-shapes.ttl"
 CONSTRAINTS = REPO_ROOT / "informationCorpora" / "corpus-constraints.ttl"
+PROCESS_GRAPHS = sorted((REPO_ROOT / "workflows").glob("*/*-process.ttl"))
 OUTPUT = REPO_ROOT / "informationCorpora" / "corpus-shapes.ttl"
 
 CCTS = Namespace("https://independentimpact.org/standards/ccts/")
@@ -101,6 +127,8 @@ CCTS_ACT = Namespace("https://independentimpact.org/standards/ccts/actions/")
 CCTSSHP = Namespace("https://independentimpact.org/ns/shapes/standards/ccts/")
 IIPLAT = Namespace("https://independentimpact.org/ns/vocab/")
 IIBOUNT = Namespace("https://independentimpact.org/ns/vocab/bounties/")
+IISHAPE = Namespace("https://independentimpact.org/ns/shapes/")
+IMPACT = Namespace("http://w3id.org/impactont#")
 CLAIMONT = Namespace("http://w3id.org/claimont#")
 DCTERMS = Namespace("http://purl.org/dc/terms/")
 SH = Namespace("http://www.w3.org/ns/shacl#")
@@ -110,8 +138,9 @@ PREFIXES = {
     "ccts": str(CCTS), "ccts-cs": str(CCTS_CS), "ccts-ic": str(CCTS_IC), "ccts-act": str(CCTS_ACT),
     "cctsshp": str(CCTSSHP), "claimont": str(CLAIMONT), "dcterms": str(DCTERMS),
     "hgo": "https://hashgraphontology.xyz/core/", "iibount": str(IIBOUNT),
-    "iiplat": str(IIPLAT), "owl": "http://www.w3.org/2002/07/owl#", "rdf": str(RDF),
-    "rdfs": str(RDFS), "sh": str(SH), "xsd": str(XSD),
+    "iiplat": str(IIPLAT), "iishape": str(IISHAPE), "impact": str(IMPACT),
+    "owl": "http://www.w3.org/2002/07/owl#", "rdf": str(RDF),
+    "rdfs": str(RDFS), "sh": str(SH), "time": "http://www.w3.org/2006/time#", "xsd": str(XSD),
 }
 SITE_CLASSES = {CCTS.Site, CCTS.PlantingSite, CCTS.CleanUpSite}
 # Properties with no rdfs:domain (they serve both the site and evidence
@@ -123,6 +152,12 @@ ACCEPTED = {
     CCTS.hasValidationReviewOutcome: CCTS_CS.valid,
     CCTS.hasVerificationReviewOutcome: CCTS_CS.verified,
 }
+# Labels for the impactont members of an impact corpus, which CCTS's
+# ontology does not define.
+IMPACT_LABELS = {
+    IMPACT.hasTemporalLocation: "monitoring period",
+    IMPACT.hasIndicatorValueDelta: "change in the indicator's value",
+}
 
 SPARQL_PREFIXES = """        PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
         PREFIX dcterms:  <http://purl.org/dc/terms/>
@@ -130,6 +165,7 @@ SPARQL_PREFIXES = """        PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-
         PREFIX claimont: <http://w3id.org/claimont#>
         PREFIX iiplat:   <https://independentimpact.org/ns/vocab/>
         PREFIX iibount:  <https://independentimpact.org/ns/vocab/bounties/>
+        PREFIX impact:   <http://w3id.org/impactont#>
         PREFIX ccts:     <https://independentimpact.org/standards/ccts/>
         PREFIX ccts-cs:  <https://independentimpact.org/standards/ccts/concepts/>"""
 
@@ -143,7 +179,7 @@ def qname(iri):
 
 
 def local(iri):
-    return str(iri).rsplit("/", 1)[-1]
+    return str(iri).rsplit("/", 1)[-1].rsplit("#", 1)[-1]
 
 
 class Review:
@@ -177,6 +213,45 @@ class Sources:
 
     def is_review(self, corpus):
         return self.answer_type(corpus) == IIPLAT.Review
+
+    def is_impact(self, corpus):
+        """Whether the corpus is compiled for an impact (an
+        iiplat:ImpactInformationCorpus; subject class impact:Impact)."""
+        return (corpus, RDF.type, IIPLAT.ImpactInformationCorpus) in self.cor
+
+    def is_activity_subject(self, corpus):
+        """Whether the corpus's subject is an activity — reachable from an
+        impact through impact:hasProvenance."""
+        return not self.is_impact(corpus)
+
+    def provide_action(self, prop):
+        """The provide-value action for the property that is not a
+        supporting action (one named under iiplat:supportWith is for a
+        claim, not for the corpus's subject); None for none."""
+        supporting = set(self.act.objects(None, IIPLAT.supportWith))
+        for action in self.act.subjects(IIPLAT.forProperty, prop):
+            if (action, RDF.type, IIPLAT.ProvideValue) in self.act and action not in supporting:
+                return action
+        return None
+
+    def supports(self, prop):
+        """The support properties of the property's claims: the
+        iiplat:forProperty of every action the property's provide-value
+        action names under iiplat:supportWith, sorted; empty where the
+        action names none (its claims then carry a ccts:Evidence node)."""
+        action = self.provide_action(prop)
+        if action is None:
+            return []
+        out = [self.act.value(a, IIPLAT.forProperty) for a in self.act.objects(action, IIPLAT.supportWith)]
+        return sorted(out, key=local)
+
+    def support_members(self):
+        """Every support property, sorted: the properties the supporting
+        actions are for."""
+        out = set()
+        for action in self.act.objects(None, IIPLAT.supportWith):
+            out.add(self.act.value(action, IIPLAT.forProperty))
+        return sorted(out, key=local)
 
     def is_review_predicate(self, prop):
         return prop in ACCEPTED
@@ -242,12 +317,29 @@ class Sources:
             return candidate
         raise SystemExit(f"no evidence shape for claim property {prop}: define {qname(candidate)} in {VALUE_SHAPES.name}")
 
+    def named_of_provenance(self):
+        """The review corpora whose -approved-of-provenance variant a step
+        names (iiplat:readinessTest or iiplat:completionTest), read off the
+        process graphs."""
+        named = set()
+        for path in PROCESS_GRAPHS:
+            g = Graph().parse(path, format="turtle")
+            for predicate in (IIPLAT.readinessTest, IIPLAT.completionTest, IIPLAT.applicabilityTest):
+                for test in g.objects(None, predicate):
+                    name = local(test)
+                    if name.endswith("-approved-of-provenance"):
+                        named.add(CCTS_IC[name[: -len("-approved-of-provenance")]])
+        return named
+
     def constraints_shape(self, corpus):
         candidate = CCTSSHP[f"{local(corpus)}-constraints"]
         return candidate if (candidate, RDF.type, SH.NodeShape) in self.con else None
 
     def label(self, iri):
         value = self.ont.value(iri, RDFS.label) or self.cor.value(iri, RDFS.label)
+        if value is None:
+            # A member that is not CCTS's — impactont's — is labelled here.
+            value = IMPACT_LABELS.get(iri)
         return str(value) if value is not None else local(iri)
 
 
@@ -312,6 +404,9 @@ cctsshp:{l}-statement-object a sh:PropertyShape ;
 
 
 def claim_wrapper(src, prop):
+    supports = src.supports(prop)
+    if supports:
+        return supported_claim_wrapper(src, prop, supports)
     l = local(prop)
     return f'''
 cctsshp:{l}-claim a sh:NodeShape ;
@@ -340,6 +435,87 @@ cctsshp:{l}-claim-evidence a sh:PropertyShape ;
     sh:minCount 1 ;
     sh:message "The claim must be supported by at least one piece of evidence of the required kind."@en .
 '''
+
+
+def supported_claim_wrapper(src, prop, supports):
+    """The claim wrapper of a property whose provide-value action names
+    supporting actions: claimont:isSupportedBy holds one statement per
+    support — an rdf:Statement about the claim under the support's
+    property. SHACL Core without qualified value shapes cannot say "one of
+    each", so the property shape holds every support to the set of
+    predicates and the count, and one SPARQL constraint per support asks
+    for that support."""
+    l = local(prop)
+    names = [local(p) for p in supports]
+    cells = []
+    for i, p in enumerate(supports):
+        cell = f"cctsshp:{l}-claim-support-in" + ("" if i == 0 else f"-{i}")
+        rest = "rdf:nil" if i == len(supports) - 1 else f"cctsshp:{l}-claim-support-in-{i + 1}"
+        cells.append(f"{cell} rdf:first {qname(p)} ; rdf:rest {rest} .")
+    in_cells = "\n".join(cells)
+    sparql = "".join(f'''
+cctsshp:{l}-claim-supported-by-{n} a sh:SPARQLConstraint ;
+    sh:message "The claim is not supported by a {src.label(p)} stated about it."@en ;
+    sh:select """
+{SPARQL_PREFIXES}
+        SELECT $this WHERE {{
+          FILTER NOT EXISTS {{
+            $this claimont:isSupportedBy ?support .
+            ?support rdf:subject $this ;
+                     rdf:predicate {qname(p)} ;
+                     rdf:object ?value .
+          }}
+        }}
+    """ .
+''' for n, p in zip(names, supports))
+    return f'''
+cctsshp:{l}-claim a sh:NodeShape ;
+    rdfs:comment "A claimont:Claim answering the {src.label(prop)} question, supported by one statement about the claim per supporting action ({", ".join(qname(p) for p in supports)}; iiplat:supportWith)."@en ;
+    sh:class claimont:Claim ;
+    sh:property cctsshp:{l}-claim-subject , cctsshp:{l}-claim-predicate , cctsshp:{l}-claim-object , cctsshp:{l}-claim-support ;
+    sh:sparql {" , ".join(f"cctsshp:{l}-claim-supported-by-{n}" for n in names)} .
+
+cctsshp:{l}-claim-subject a sh:PropertyShape ;
+    sh:path rdf:subject ;
+    sh:nodeKind sh:IRI ;
+    sh:minCount 1 ; sh:maxCount 1 .
+
+cctsshp:{l}-claim-predicate a sh:PropertyShape ;
+    sh:path rdf:predicate ;
+    sh:hasValue {qname(prop)} ;
+    sh:minCount 1 ; sh:maxCount 1 .
+
+cctsshp:{l}-claim-object a sh:PropertyShape ;
+    sh:path rdf:object ;
+    sh:node cctsshp:{local(src.value_shape(prop))} ;
+    sh:minCount 1 ; sh:maxCount 1 .
+
+cctsshp:{l}-claim-support a sh:PropertyShape ;
+    sh:path claimont:isSupportedBy ;
+    sh:node cctsshp:{l}-claim-support-statement ;
+    sh:minCount {len(supports)} ;
+    sh:message "The claim must be supported by a statement about it for each of its {len(supports)} supporting actions."@en .
+
+cctsshp:{l}-claim-support-statement a sh:NodeShape ;
+    rdfs:comment "A support of the {src.label(prop)} claim: an rdf:Statement about the claim under one of its support properties, conforming to that property's -statement wrapper."@en ;
+    sh:class rdf:Statement ;
+    sh:property cctsshp:{l}-claim-support-subject , cctsshp:{l}-claim-support-predicate , cctsshp:{l}-claim-support-object .
+
+cctsshp:{l}-claim-support-subject a sh:PropertyShape ;
+    sh:path rdf:subject ;
+    sh:nodeKind sh:IRI ;
+    sh:minCount 1 ; sh:maxCount 1 .
+
+cctsshp:{l}-claim-support-predicate a sh:PropertyShape ;
+    sh:path rdf:predicate ;
+    sh:in cctsshp:{l}-claim-support-in ;
+    sh:minCount 1 ; sh:maxCount 1 .
+{in_cells}
+
+cctsshp:{l}-claim-support-object a sh:PropertyShape ;
+    sh:path rdf:object ;
+    sh:minCount 1 ; sh:maxCount 1 .
+{sparql}'''
 
 
 def review_shape(src, r):
@@ -375,9 +551,17 @@ cctsshp:{c}-review-motivation a sh:PropertyShape ;
 '''
 
 
-def about_pattern(src, prop):
+def about_pattern(src, prop, via_provenance=False):
     """The pattern binding ?about to the node the property's value is stated
-    on: the activity itself, or its site for a site member."""
+    on: the subject itself — the activity, or the impact for an impact
+    corpus's member — or the activity's site for a site member; or, with
+    via_provenance, the activity an impact is the impact of (and its site),
+    for a test asked of an impact about its provenance."""
+    if via_provenance:
+        lead = "$this impact:hasProvenance ?activity .\n              "
+        if src.is_site_member(prop):
+            return lead + "?activity ccts:site ?about ."
+        return lead + "BIND (?activity AS ?about)"
     if src.is_site_member(prop):
         return "$this ccts:site ?about ."
     return "BIND ($this AS ?about)"
@@ -462,6 +646,8 @@ def complete_shape(src, corpus):
     tail = " and the corpus's constraints hold" if constraints else ""
     what = ("every statement of the corpus it reviews has a registered review naming a finding"
             if review else f"every member of ccts-ic:{name} is answered")
+    if src.is_impact(corpus) and not review:
+        what += " and the impact is complete as the platform requires (iishape:ImpactComplete)"
     out = f'''
 cctsshp:{name}-complete a sh:NodeShape ;
     rdfs:comment "{src.label(corpus)} is complete for the subject: {what}{tail}."@en ;
@@ -477,8 +663,13 @@ cctsshp:{name}-complete a sh:NodeShape ;
         if site:
             refs.append(f"cctsshp:{name}-site")
         out += "    sh:property " + " ,\n        ".join(refs) + " "
+    nodes = []
+    if src.is_impact(corpus) and not review:
+        nodes.append("iishape:ImpactComplete")
     if constraints:
-        out += f";\n    sh:node cctsshp:{name}-constraints "
+        nodes.append(f"cctsshp:{name}-constraints")
+    if nodes:
+        out += ";\n    sh:node " + " , ".join(nodes) + " "
     out += ".\n"
     if not review:
         site = [p for p in members if src.is_site_member(p)]
@@ -497,7 +688,7 @@ cctsshp:{name}-site-complete a sh:NodeShape ;
     return out
 
 
-def approved_query(src, corpus):
+def approved_query(src, corpus, via_provenance=False):
     name = local(corpus)
     reviews = src.reviews(corpus)
     predicates = sorted({qname(r.predicate) for r in reviews})
@@ -505,7 +696,7 @@ def approved_query(src, corpus):
     groups = []
     for r in reviews:
         groups.append(f'''            {{
-              {about_pattern(src, r.core)}
+              {about_pattern(src, r.core, via_provenance)}
               {latest_reviewed_pattern(r).replace(chr(10), chr(10) + "  ")}
               FILTER NOT EXISTS {{
                 {latest_review_pattern(r, 16)}
@@ -516,6 +707,19 @@ def approved_query(src, corpus):
               }}
             }}''')
     body = "\n            UNION\n".join(groups)
+    if via_provenance:
+        return f'''
+cctsshp:{name}-approved-of-provenance a iiplat:SparqlAskQuery ;
+    rdfs:comment "cctsshp:{name}-approved asked of the activity the subject is the impact of ($this impact:hasProvenance ?activity): the readiness test of a step of a workflow run for an impact that requires the activity's review producing ccts-ic:{name} to have been accepted."@en ;
+    iiplat:askQuery """
+{SPARQL_PREFIXES}
+        ASK {{
+          FILTER NOT EXISTS {{
+{body}
+          }}
+        }}
+    """ .
+'''
     return f'''
 cctsshp:{name}-approved a iiplat:SparqlAskQuery ;
     rdfs:comment "The review step producing ccts-ic:{name} is complete: for every reviewed property, the owner's latest statement for the subject has a latest registered review — the deliverable of a review task, registered on its bounty's contract (iibount:submissionRecord) and ordered by the registration's consensus timestamp — under {" / ".join(predicates)} whose outcome is {" / ".join(accepted)} and which names a finding. Any other outcome, a reviewed statement without a review, or two reviews of one statement registered at the same timestamp (a tie is no latest), leaves the step open until the owner has addressed it and a fresh review accepts every statement."@en ;
@@ -557,6 +761,11 @@ def generate():
         out.append(claim_wrapper(src, p) if p in claim_members else statement_wrapper(src, p, finding=False))
     for p in finding_members:
         out.append(statement_wrapper(src, p, finding=True))
+    support_only = [p for p in src.support_members() if p not in seen]
+    if support_only:
+        out.append(section("Support wrappers — the statements about a claim that support it (iiplat:supportWith), for support properties that are members of no corpus"))
+        for p in support_only:
+            out.append(statement_wrapper(src, p, finding=False))
     out.append(section("Review shapes — one per reviewed property: the review-value action's iiplat:outputValidityTest"))
     for r in reviews:
         out.append(review_shape(src, r))
@@ -570,6 +779,14 @@ def generate():
     for corpus in src.corpora():
         if src.is_review(corpus):
             out.append(approved_query(src, corpus))
+    named = src.named_of_provenance()
+    if named:
+        out.append(section("The same tests asked of an impact's provenance — readiness tests of the steps of a workflow run for an impact"))
+        for corpus in src.corpora():
+            if corpus in named:
+                if not (src.is_review(corpus) and src.is_activity_subject(corpus)):
+                    raise SystemExit(f"{qname(corpus)}: a step names its -approved-of-provenance, but it is not a review corpus of an activity")
+                out.append(approved_query(src, corpus, via_provenance=True))
     return "".join(out)
 
 

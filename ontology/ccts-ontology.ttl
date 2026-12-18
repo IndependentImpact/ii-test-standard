@@ -5,6 +5,7 @@
 @prefix claimont: <http://w3id.org/claimont#> .
 @prefix dcterms:  <http://purl.org/dc/terms/> .
 @prefix iiplat:   <https://independentimpact.org/ns/vocab/> .
+@prefix impact:   <http://w3id.org/impactont#> .
 @prefix owl:      <http://www.w3.org/2002/07/owl#> .
 @prefix rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs:     <http://www.w3.org/2000/01/rdf-schema#> .
@@ -17,20 +18,25 @@
 # Ontology header
 # ---------------------------------------------------------------------------
 
-# The standard's node is also the iiplat:ExpertiseStandard that carries the
-# KSR rules and the skos:ConceptScheme of their domains, actions and events
-# (ii-backend TS-0006 "Reputation standards"): one standard that is both an
-# impact activity standard and the expertise standard for its own knowledge
-# domains. The rules, the concepts and the scheme's label live in
+# The standard's node is an iiplat:ImpactAccountingStandard — it prescribes
+# a workflow whose subject is an impact (workflows/monitoring-verification/
+# monitoring-verification-process.ttl; ii-namespace, ii-backend TS-0003
+# "Impacts"; typed so 2026-12-18, when the platform's rule of exactly one
+# kind per standard was lifted, TS-0013 §11.1) — and also the
+# iiplat:ExpertiseStandard that carries the KSR rules and the
+# skos:ConceptScheme of their domains, actions and events (ii-backend TS-0006
+# "Reputation standards"): one standard that is both an impact accounting
+# standard and the expertise standard for its own knowledge domains. The
+# rules, the concepts and the scheme's label live in
 # reputationRequirements/ksr-rules.ttl; the typing is here, the node's one
 # definition site.
-ccts: a owl:Ontology , iiplat:Standard , iiplat:ExpertiseStandard , skos:ConceptScheme ;
+ccts: a owl:Ontology , iiplat:Standard , iiplat:ImpactAccountingStandard , iiplat:ExpertiseStandard , skos:ConceptScheme ;
     dcterms:license <https://www.apache.org/licenses/LICENSE-2.0> ;
     dcterms:title "Community Contribution Test Standard — Ontology"@en ;
     dcterms:description "The OWL extension of the Community Contribution Test Standard (CCTS). CCTS subscribes to the worldview of the AIA Ontology Suite — agents, activities, environments, methodologies, indicators, claims, statements — and this ontology defines only what that suite and the Independent Impact platform vocabulary do not: the subclasses CCTS governs (its two activity types and their sites) and one property for every piece of information CCTS wants about them at each point of their lifecycle. An activity under CCTS goes through design, implementation and impact monitoring; the information of each stage is grouped into an information corpus (informationCorpora/information-corpora.ttl), one per workflow step, and each corpus has a review counterpart: for every reviewed property the standard mints a review question — the reviewer's finding on the stated value — and declares the information actions (actions/actions.ttl) that say who provides a value, who reviews it under which review predicate, and which finding motivates the review. CCTS covers two activity types — tree planting and community clean-up — so that the platform's choice mechanisms (register cascades, per-type corpora, methodology-dependent reviewer eligibility) are exercised. CCTS is a development and demonstration fixture, not a real standard."@en ;
     dcterms:publisher <https://independentimpact.org/> ;
     dcterms:issued "2026-08-07"^^xsd:date ;
-    dcterms:modified "2026-12-04"^^xsd:date ;
+    dcterms:modified "2026-12-18"^^xsd:date ;
     vann:preferredNamespacePrefix "ccts" ;
     vann:preferredNamespaceUri "https://independentimpact.org/standards/ccts/" ;
     owl:versionInfo "0.4.0" .
@@ -42,11 +48,18 @@ ccts: a owl:Ontology , iiplat:Standard , iiplat:ExpertiseStandard , skos:Concept
 # "-proposed"; the property that describes what was in fact done carries
 # "-implemented". The two are distinct properties: a proposed value is a
 # plain rdf:Statement by the owner, an implemented value a claimont:Claim
-# that must be supported by evidence. Properties measured at impact
-# monitoring (the survival check, the area cleaned) carry no suffix: they
-# pair with nothing. A property that describes the site rather than the
-# activity's plan (site area, prior land cover, waste area) carries no suffix
-# either: it is a design-time fact about the site, not re-measured later.
+# that must be supported by evidence. What impact monitoring measures is not
+# a property of the activity at all but of an impact — an impact:Impact,
+# an entity of its own on the platform, one per indicator and monitoring
+# period, whose provenance is the activity (ii-backend TS-0003 "Impacts";
+# decided 2026-12-16): its period (impact:hasTemporalLocation) and the change
+# in its indicator's value (impact:hasIndicatorValueDelta), both impactont's
+# properties, claimed by the owner for the impact and verified for it. CCTS
+# defines no monitoring property of the activity for tree planting any more
+# (the clean-up type's area cleaned is still one, pending the same
+# treatment). A property that describes the site rather than the activity's
+# plan (site area, prior land cover, waste area) carries no suffix either: it
+# is a design-time fact about the site, not re-measured later.
 #
 # A review is an iiplat:Review (ii-namespace; ii-backend TS-0003
 # "Information corpora"): a reified triple whose rdf:subject is the owner's
@@ -64,7 +77,13 @@ ccts: a owl:Ontology , iiplat:Standard , iiplat:ExpertiseStandard , skos:Concept
 # Retired in 0.4.0 (do not reuse): the boolean review properties
 # "<core>-acceptable" and "<core>-verified", whose subject was the activity
 # and whose motivation was a string on the statement (replaced by the
-# "<core>-reviewFinding" properties and the iiplat:Review model).
+# "<core>-reviewFinding" properties and the iiplat:Review model); and, with
+# the impact model (2026-12-18), ccts:survivalCheckDate, ccts:treesSurviving
+# and ccts:survivalRate with their -reviewFinding properties — the survival
+# check is now an impact in the living-trees indicator, its period and its
+# delta impactont's properties, reviewed through
+# ccts:hasTemporalLocation-reviewFinding and
+# ccts:hasIndicatorValueDelta-reviewFinding.
 #
 # Retired in 0.3.0 (do not reuse): ccts:treeSpecies, ccts:treesNumber,
 # ccts:plantingDate (split into their -proposed / -implemented pairs);
@@ -127,7 +146,7 @@ ccts:CleanUpSite a owl:Class ;
 
 ccts:Evidence a owl:Class ;
     rdfs:label "Evidence"@en ;
-    rdfs:comment "A content-addressed artefact — a geotagged photograph, a receipt — presented in support of a claim (claimont:isSupportedBy). An implementation or monitoring claim under CCTS must be supported by at least one piece of evidence; which kind each claim needs is said by the property's shape."@en ;
+    rdfs:comment "A content-addressed artefact — a geotagged photograph, a receipt — presented in support of a claim (claimont:isSupportedBy). An implementation claim under CCTS, and the clean-up type's monitoring claim, must be supported by at least one piece of evidence; which kind each claim needs is said by the property's shape. The tree planting monitoring claims — about an impact — are supported differently: by statements about the claim, each the output of a provide-value action the claim's action names under iiplat:supportWith (ii-namespace; actions/actions.ttl), which is the form this class gives way to (decided 2026-12-16; the implementation claims follow in a later revision)."@en ;
     rdfs:isDefinedBy ccts: .
 
 # ---------------------------------------------------------------------------
@@ -170,17 +189,24 @@ ccts:sitePhotoCid a owl:DatatypeProperty ;
     rdfs:range xsd:string ;
     rdfs:isDefinedBy ccts: .
 
+ccts:supportingPhotoCid a owl:DatatypeProperty ;
+    rdfs:label "supporting photo content ID"@en ;
+    rdfs:comment "Content address (CID) of a geotagged photograph stated in support of a claim: the subject is the claimont:Claim it supports, the statement being the output of a supporting action the claim's action names under iiplat:supportWith (actions/actions.ttl; added 2026-12-18 for the living-trees count photograph). The anchor syntax is fixed by the platform binding profile in force."@en ;
+    rdfs:domain claimont:Claim ;
+    rdfs:range xsd:string ;
+    rdfs:isDefinedBy ccts: .
+
 ccts:photoLatitude a owl:DatatypeProperty ;
     rdfs:label "photo latitude"@en ;
-    rdfs:comment "Latitude in decimal degrees (WGS84) recorded in the geotag of a photograph: of the site photograph on a ccts:Site, of a photographic ccts:Evidence on the evidence node. Its domain is the union of the two, stated as schema:domainIncludes rather than rdfs:domain, whose two triples would mean the intersection (ii-namespace ns/vocab/README.md \"Domains and ranges\")."@en ;
-    schema:domainIncludes ccts:Site , ccts:Evidence ;
+    rdfs:comment "Latitude in decimal degrees (WGS84) recorded in the geotag of a photograph: of the site photograph on a ccts:Site, of a photographic ccts:Evidence on the evidence node, of a supporting photograph (ccts:supportingPhotoCid) on the claimont:Claim it supports. Its domain is the union of the three, stated as schema:domainIncludes rather than rdfs:domain, whose two triples would mean the intersection (ii-namespace ns/vocab/README.md \"Domains and ranges\")."@en ;
+    schema:domainIncludes ccts:Site , ccts:Evidence , claimont:Claim ;
     rdfs:range xsd:decimal ;
     rdfs:isDefinedBy ccts: .
 
 ccts:photoLongitude a owl:DatatypeProperty ;
     rdfs:label "photo longitude"@en ;
-    rdfs:comment "Longitude in decimal degrees (WGS84) recorded in the geotag of a photograph: of the site photograph on a ccts:Site, of a photographic ccts:Evidence on the evidence node. Its domain is the union of the two, stated as schema:domainIncludes rather than rdfs:domain, whose two triples would mean the intersection (ii-namespace ns/vocab/README.md \"Domains and ranges\")."@en ;
-    schema:domainIncludes ccts:Site , ccts:Evidence ;
+    rdfs:comment "Longitude in decimal degrees (WGS84) recorded in the geotag of a photograph: of the site photograph on a ccts:Site, of a photographic ccts:Evidence on the evidence node, of a supporting photograph (ccts:supportingPhotoCid) on the claimont:Claim it supports. Its domain is the union of the three, stated as schema:domainIncludes rather than rdfs:domain, whose two triples would mean the intersection (ii-namespace ns/vocab/README.md \"Domains and ranges\")."@en ;
+    schema:domainIncludes ccts:Site , ccts:Evidence , claimont:Claim ;
     rdfs:range xsd:decimal ;
     rdfs:isDefinedBy ccts: .
 
@@ -283,31 +309,21 @@ ccts:plantingDate-implemented a owl:DatatypeProperty ;
 # ---------------------------------------------------------------------------
 # Tree planting — impact monitoring stage (corpus ccts-ic:TreePlantingMonitoring)
 #
-# The survival check: CCTS-M001's monitoring requirement for the indicator
-# "trees surviving twelve months after planting". Each value is claimed and
-# must be supported by evidence.
+# The survival check is an impact: an impact:Impact in the living-trees
+# indicator (indicators/indicators.ttl, ccts-ind:livingTrees), created by
+# the activity's owner with the activity as its provenance, for which the
+# monitoring workflow is run. Its members are impactont's — the monitoring
+# period, impact:hasTemporalLocation, a time:ProperInterval; and the change
+# in the number of living trees over it, impact:hasIndicatorValueDelta, an
+# impact:IndicatorValueDelta whose rdf:value is the count of surviving
+# planted trees (the counterfactual being that without the planting none of
+# them exist — CCTS-M001) and whose data:lineage names the data action that
+# produced it (a stub node typed data:DataAction until the Jellyfish
+# integration) — so CCTS defines no property here. Each value is claimed
+# and must be supported; the support of the delta is the geotagged
+# photograph from which the trees were counted, stated about the claim
+# (iiplat:supportWith; actions/actions.ttl).
 # ---------------------------------------------------------------------------
-
-ccts:survivalCheckDate a owl:DatatypeProperty ;
-    rdfs:label "survival check date"@en ;
-    rdfs:comment "The date on which the surviving trees were counted. Must be at least twelve months after the implemented planting date (enforced by the monitoring corpus shape)."@en ;
-    rdfs:domain ccts:TreePlantingActivity ;
-    rdfs:range xsd:date ;
-    rdfs:isDefinedBy ccts: .
-
-ccts:treesSurviving a owl:DatatypeProperty ;
-    rdfs:label "trees surviving"@en ;
-    rdfs:comment "The number of planted trees found alive at the survival check. At most the number of trees planted (implemented)."@en ;
-    rdfs:domain ccts:TreePlantingActivity ;
-    rdfs:range xsd:integer ;
-    rdfs:isDefinedBy ccts: .
-
-ccts:survivalRate a owl:DatatypeProperty ;
-    rdfs:label "survival rate"@en ;
-    rdfs:comment "treesSurviving divided by treesNumber-implemented, expressed as a fraction between 0 and 1. Derived, but reported by the owner and verified by the reviewer like any other monitored value."@en ;
-    rdfs:domain ccts:TreePlantingActivity ;
-    rdfs:range xsd:decimal ;
-    rdfs:isDefinedBy ccts: .
 
 # ---------------------------------------------------------------------------
 # Community clean-up — design stage (corpus ccts-ic:CleanUpDesign)
@@ -547,25 +563,19 @@ ccts:disposalRoute-implemented-reviewFinding a owl:DatatypeProperty ;
     rdfs:isDefinedBy ccts: .
 
 # -- Verification of a tree planting monitoring report
-#    (corpus ccts-ic:TreePlantingMonitoringVerification)
+#    (corpus ccts-ic:TreePlantingMonitoringVerification): findings on the
+#    owner's claims about the impact
 
-ccts:survivalCheckDate-reviewFinding a owl:DatatypeProperty ;
-    rdfs:label "survival check date — verifier's finding"@en ;
-    rdfs:comment "The verifier's finding on the claimed survival check date: how, and whether, it was verified to lie at least twelve months after planting."@en ;
+ccts:hasTemporalLocation-reviewFinding a owl:DatatypeProperty ;
+    rdfs:label "monitoring period — verifier's finding"@en ;
+    rdfs:comment "The verifier's finding on the claimed monitoring period of a living-trees impact: how, and whether, it was verified to begin no earlier than twelve months after the implemented planting date, and to be the period the count was made in."@en ;
     rdfs:domain claimont:Claim ;
     rdfs:range xsd:string ;
     rdfs:isDefinedBy ccts: .
 
-ccts:treesSurviving-reviewFinding a owl:DatatypeProperty ;
-    rdfs:label "trees surviving — verifier's finding"@en ;
-    rdfs:comment "The verifier's finding on the claimed number of surviving trees: how, and whether, it was verified."@en ;
-    rdfs:domain claimont:Claim ;
-    rdfs:range xsd:string ;
-    rdfs:isDefinedBy ccts: .
-
-ccts:survivalRate-reviewFinding a owl:DatatypeProperty ;
-    rdfs:label "survival rate — verifier's finding"@en ;
-    rdfs:comment "The verifier's finding on the reported survival rate: whether it is the verified surviving count divided by the verified planted count."@en ;
+ccts:hasIndicatorValueDelta-reviewFinding a owl:DatatypeProperty ;
+    rdfs:label "indicator value delta — verifier's finding"@en ;
+    rdfs:comment "The verifier's finding on the claimed change in living trees over the monitoring period: how, and whether, the count of surviving planted trees was verified from the supporting photographs, and that it does not exceed the number planted."@en ;
     rdfs:domain claimont:Claim ;
     rdfs:range xsd:string ;
     rdfs:isDefinedBy ccts: .

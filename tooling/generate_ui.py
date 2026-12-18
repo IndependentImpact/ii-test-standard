@@ -42,12 +42,26 @@ The projection rule: A FORM IS THE SHAPE OF WHAT THE AGENT SUBMITS.
 - A corpus answered by claims (claimont:Claim — implementation and
   monitoring) is one form PER PROVIDE-VALUE ACTION, the projection of the
   reified wrapper <local>-claim (informationCorpora/corpus-shapes.ttl): the
-  value under rdf:object and the evidence under claimont:isSupportedBy, as
-  a subform (a claimont:Claim is an rdf:Statement, reified with the RDF
-  vocabulary). A plain field cannot carry evidence, so a claim is submitted
-  as a node of its own and gets a form of its own; rdf:subject (the
-  activity) and rdf:predicate (the property) are not fields — the step and
-  the action fix them.
+  value under rdf:object and, under claimont:isSupportedBy, the evidence —
+  as a subform, where the property's claims carry a ccts:Evidence node — or
+  the supports, where the claim's action names supporting actions
+  (iiplat:supportWith): one subform, entered once per supporting action —
+  the support statement, its rdf:predicate chosen among the supports'
+  properties and its rdf:object the value — since a form has one field
+  per path and every support travels under claimont:isSupportedBy. A plain field
+  cannot carry evidence, so a claim is submitted as a node of its own and
+  gets a form of its own; rdf:subject (the activity, or the impact) and
+  rdf:predicate (the property) are not fields — the step and the action
+  fix them. A claimed value that is a node rather than a literal — the
+  members of an impact corpus — is a subform under rdf:object: a composite
+  question's parts (impact:comprises) are its fields, an instant part
+  (time:hasBeginning, time:hasEnd) a nested instant subform with its one
+  time:inXSDDateTimeStamp field; a value shape with property shapes of its
+  own (the indicator-value delta's count) is a subform of those fields. The
+  classes the platform's shapes fix for such nodes (iishape:, not among the
+  sources here) are known by rule (OBJECT_CLASSES); the delta's data:lineage
+  stub — a node typed data:DataAction and nothing else, until the Jellyfish
+  integration — is no field: the client adds it when it composes the claim.
 - A review corpus (iiplat:Review) is one form PER REVIEW-VALUE ACTION, the
   projection of <core>-review: the finding under iiplat:motivation (a subform,
   the finding's -statement wrapper: rdf:object is the finding) and the
@@ -99,6 +113,7 @@ PROCESS_GRAPHS = {
     "registration": REPO_ROOT / "workflows" / "registration" / "registration-process.ttl",
     "implementation": REPO_ROOT / "workflows" / "implementation" / "implementation-process.ttl",
     "monitoring-verification": REPO_ROOT / "workflows" / "monitoring-verification" / "monitoring-verification-process.ttl",
+    "clean-up-monitoring-verification": REPO_ROOT / "workflows" / "clean-up-monitoring-verification" / "clean-up-monitoring-verification-process.ttl",
 }
 # The sources every form is a projection of, named in each workflow YAML.
 CANONICAL_SOURCES = [
@@ -128,6 +143,9 @@ CCTSSHP = Namespace("https://independentimpact.org/ns/shapes/standards/ccts/")
 IIPLAT = Namespace("https://independentimpact.org/ns/vocab/")
 IIBOUNT = Namespace("https://independentimpact.org/ns/vocab/bounties/")
 CLAIMONT = Namespace("http://w3id.org/claimont#")
+IMPACT = Namespace("http://w3id.org/impactont#")
+TIME = Namespace("http://www.w3.org/2006/time#")
+DATA = Namespace("https://jellyfiiish.xyz/ns/")
 SCHEMA = Namespace("https://schema.org/")
 SH = Namespace("http://www.w3.org/ns/shacl#")
 UI = Namespace("https://shape2form.dev/vocab/ui#")
@@ -138,12 +156,25 @@ PREFIXES = {
     "ccts-inst": str(CCTS_INST), "ccts-act": str(CCTS_ACT), "ccts-wf": str(CCTS_WF),
     "ccts-ui": str(CCTS_UI), "cctsshp": str(CCTSSHP), "claimont": str(CLAIMONT),
     "dcterms": str(DCTERMS), "iiplat": str(IIPLAT), "iibount": str(IIBOUNT),
+    "impact": str(IMPACT), "time": str(TIME), "data": str(DATA),
     "owl": "http://www.w3.org/2002/07/owl#", "rdf": str(RDF), "rdfs": str(RDFS),
     "sh": str(SH), "xsd": str(XSD),
 }
 # The prefixes a bundle's Turtle declares (every bundle the same, for
 # stable diffs).
-BUNDLE_PREFIXES = ["ccts", "ccts-cs", "ccts-ui", "claimont", "dcterms", "iiplat", "owl", "rdf", "rdfs", "sh", "xsd"]
+BUNDLE_PREFIXES = ["ccts", "ccts-cs", "ccts-ui", "claimont", "dcterms", "iiplat", "impact", "owl", "rdf", "rdfs",
+                   "sh", "time", "xsd"]
+# The classes of the node values an impact corpus's claims carry, fixed by
+# the platform's shapes (ii-backend platform-shapes.ttl: iishape:Period,
+# iishape:IndicatorValueDelta, iishape:UtcInstant), which are not among
+# the sources here: keyed by the member's value shape.
+OBJECT_CLASSES = {
+    CCTSSHP["hasTemporalLocation-value"]: TIME.ProperInterval,
+    CCTSSHP["hasIndicatorValueDelta-value"]: IMPACT.IndicatorValueDelta,
+}
+# The parts of a composite question whose answer is an instant: a
+# time:Instant with one time:inXSDDateTimeStamp.
+INSTANT_PARTS = {TIME.hasBeginning, TIME.hasEnd}
 SITE_CLASSES = {CCTS.Site, CCTS.PlantingSite, CCTS.CleanUpSite}
 UNDOMAINED_SITE_MEMBERS = {CCTS.photoLatitude, CCTS.photoLongitude}
 # The value constraints shape2form parses, in the order a field states them.
@@ -164,7 +195,7 @@ def qname(iri):
 
 
 def local(iri):
-    return str(iri).rsplit("/", 1)[-1]
+    return str(iri).rsplit("/", 1)[-1].rsplit("#", 1)[-1]
 
 
 def slug(name):
@@ -237,24 +268,51 @@ class Sources:
 
     # -- instruments and actions --
 
-    def instrument(self, prop):
+    def supporting_actions(self):
+        """Every action named under iiplat:supportWith: one performed on a
+        claim, not on the corpus's subject."""
+        return set(self.act.objects(None, IIPLAT.supportWith))
+
+    def instrument(self, prop, action=None):
+        """The question measuring the property: the one the action is
+        performed with where an action is given, else the one named by the
+        property's own provide-value action — never a supporting action's,
+        which may measure the same property about a claim."""
+        if action is None:
+            action = self.provide_action(prop)
+        q = self.act.value(action, IIPLAT.performWithInstrument)
+        if q is not None:
+            return q
         for q in self.ins.subjects(IIPLAT.measurand, prop):
             return q
         raise SystemExit(f"no question measures {qname(prop)} (instruments/instruments.ttl)")
 
-    def question_label(self, prop):
-        return text(self.ins, self.instrument(prop), SCHEMA.name)
+    def question_label(self, prop, action=None):
+        return text(self.ins, self.instrument(prop, action), SCHEMA.name)
 
-    def question_help(self, prop):
-        q = self.instrument(prop)
+    def question_help(self, prop, action=None):
+        q = self.instrument(prop, action)
         parts = [text(self.ins, q, SCHEMA.text), text(self.ins, q, SKOS.note)]
         return " ".join(p for p in parts if p)
 
+    def parts(self, question):
+        """The parts of a composite question (impact:comprises), each as
+        (measurand, question), in the order the register lists them."""
+        out = [(self.ins.value(q, IIPLAT.measurand), q) for q in self.ins.objects(question, IMPACT.comprises)]
+        # A period's beginning before its end; otherwise by the question's name.
+        return sorted(out, key=lambda mq: (0 if mq[0] == TIME.hasBeginning else 1, local(mq[1])))
+
     def provide_action(self, prop):
+        supporting = self.supporting_actions()
         for a in self.act.subjects(IIPLAT.forProperty, prop):
-            if (a, RDF.type, IIPLAT.ProvideValue) in self.act:
+            if (a, RDF.type, IIPLAT.ProvideValue) in self.act and a not in supporting:
                 return a
         raise SystemExit(f"no provide-value action for {qname(prop)} (actions/actions.ttl)")
+
+    def supports(self, action):
+        """The supporting actions a claim's action names, in the order of
+        their names."""
+        return sorted(self.act.objects(action, IIPLAT.supportWith), key=local)
 
     def action_label(self, action):
         return text(self.act, action, SKOS.prefLabel)
@@ -288,6 +346,19 @@ class Sources:
         if local(prop).endswith("-reviewFinding"):
             return CCTSSHP["review-finding-value"]
         raise SystemExit(f"no value shape for {qname(prop)}")
+
+    def value_properties(self, shape):
+        """The property shapes a value shape carries of its own — a node
+        value's fields (the delta's count) — each as (path, constraints)."""
+        out = []
+        for ps in self.val.objects(shape, SH.property):
+            constraints, image = self.project(self.val.value(ps, SH.node))
+            for p in PROJECTED:
+                v = self.val.value(ps, p)
+                if v is not None:
+                    constraints[p] = list(Collection(self.val, v)) if p == SH["in"] else v
+            out.append((self.val.value(ps, SH.path), constraints, image))
+        return sorted(out, key=lambda e: local(e[0]))
 
     def evidence_shape(self, prop):
         """The evidence node shape a claim property's claim must point at
@@ -492,9 +563,64 @@ def evidence_form(src, name, evidence_shape):
     return form
 
 
+def object_form(src, name, prop, action):
+    """The subform of a claimed value that is a node: the parts of the
+    action's composite question, or the value shape's own property shapes;
+    None where the value is a literal (no parts, no property shapes)."""
+    l = local(prop)
+    value_shape = src.value_shape(prop)
+    parts = src.parts(src.instrument(prop, action))
+    properties = src.value_properties(value_shape)
+    if not parts and not properties:
+        return None
+    cls = OBJECT_CLASSES.get(value_shape)
+    if cls is None:
+        raise SystemExit(f"{qname(prop)}: the claimed value is a node but its class is not known (OBJECT_CLASSES)")
+    form = Form(CCTS_UI[f"{name}-{l}-object-form"], src.question_label(prop, action), cls)
+    for measurand, question in parts:
+        label, help_ = text(src.ins, question, SCHEMA.name), " ".join(
+            t for t in (text(src.ins, question, SCHEMA.text), text(src.ins, question, SKOS.note)) if t)
+        m = local(measurand)
+        if measurand in INSTANT_PARTS:
+            instant = Form(CCTS_UI[f"{name}-{l}-{m}-instant-form"], label, TIME.Instant)
+            instant.fields.append(Field(CCTS_UI[f"{name}-{l}-{m}-instant-timestamp"], TIME.inXSDDateTimeStamp,
+                                        label, help_ + " A UTC timestamp.", {SH.datatype: XSD.dateTimeStamp}))
+            form.fields.append(Field(CCTS_UI[f"{name}-{l}-{m}"], measurand, label, help_, node=instant,
+                                     widget=WIDGET_SUBFORM))
+        else:
+            raise SystemExit(f"{qname(question)}: a composite question's part {qname(measurand)} is of no known form")
+    for path, constraints, image in properties:
+        form.fields.append(Field(CCTS_UI[f"{name}-{l}-{local(path)}"], path, src.question_label(prop, action),
+                                 src.question_help(prop, action), constraints,
+                                 widget=widget_for(constraints, image, None, None)))
+    return form
+
+
+def support_form(src, name, prop, supports):
+    """The subform of a claim's supports: one support statement per
+    supporting action, each an rdf:Statement about the claim whose
+    rdf:predicate is the support's property — a choice among the supports,
+    since a form has one field per path and the supports share
+    claimont:isSupportedBy — and whose rdf:object is its value. The
+    statement's subject (the claim) is fixed by the supporting action, not
+    entered. The object's constraints are per predicate and so cannot be
+    stated here; they remain the corpus shapes' (the supports' -statement
+    wrappers)."""
+    props = [src.act.value(a, IIPLAT.forProperty) for a in supports]
+    form = Form(CCTS_UI[f"{name}-{local(prop)}-support-form"], "Support", RDF.Statement)
+    help_ = " ".join(f"{qname(p)} — {src.question_help(p, a)}" for p, a in zip(props, supports))
+    form.fields.append(Field(CCTS_UI[f"{name}-{local(prop)}-support-predicate"], RDF.predicate, "Support",
+                             "Which support this statement is: " + "; ".join(
+                                 f"{src.action_label(a)} ({qname(p)})" for p, a in zip(props, supports)) + ".",
+                             {SH["in"]: props}, widget=widget_for({SH["in"]: props}, False, None, None)))
+    form.fields.append(Field(CCTS_UI[f"{name}-{local(prop)}-support-object"], RDF.object, "Value", help_))
+    return form
+
+
 def claim_bundle(src, corpus):
     """One form per provide-value action, the projection of <local>-claim:
-    the value and the evidence."""
+    the value (a field, or a subform for a node value) and, under
+    claimont:isSupportedBy, the evidence or the supports."""
     b = Bundle(corpus, src)
     name = b.name
     evidence_forms = {}
@@ -502,16 +628,29 @@ def claim_bundle(src, corpus):
         action = src.provide_action(prop)
         l = local(prop)
         form = Form(CCTS_UI[f"{name}-{l}-claim-form"], src.action_label(action), CLAIMONT.Claim)
-        constraints, image = src.project(src.value_shape(prop))
-        form.fields.append(Field(CCTS_UI[f"{name}-{l}-claim-object"], RDF.object, src.question_label(prop),
-                                 src.question_help(prop), constraints,
-                                 widget=widget_for(constraints, image, None, None)))
-        evidence_shape = src.evidence_shape(prop)
-        if evidence_shape not in evidence_forms:
-            evidence_forms[evidence_shape] = evidence_form(src, name, evidence_shape)
-        form.fields.append(Field(CCTS_UI[f"{name}-{l}-claim-evidence"], CLAIMONT.isSupportedBy, "Evidence",
-                                 text(src.val, evidence_shape, RDFS.comment), node=evidence_forms[evidence_shape],
-                                 max_count=None, widget=WIDGET_SUBFORM))
+        node = object_form(src, name, prop, action)
+        if node is not None:
+            form.fields.append(Field(CCTS_UI[f"{name}-{l}-claim-object"], RDF.object, src.question_label(prop, action),
+                                     src.question_help(prop, action), node=node, widget=WIDGET_SUBFORM))
+        else:
+            constraints, image = src.project(src.value_shape(prop))
+            form.fields.append(Field(CCTS_UI[f"{name}-{l}-claim-object"], RDF.object, src.question_label(prop, action),
+                                     src.question_help(prop, action), constraints,
+                                     widget=widget_for(constraints, image, None, None)))
+        supports = src.supports(action)
+        if supports:
+            form.fields.append(Field(CCTS_UI[f"{name}-{l}-claim-support"], CLAIMONT.isSupportedBy, "Supports",
+                                     f"The statements about this claim that support it: one per supporting action, "
+                                     f"{len(supports)} in all — " + ", ".join(src.action_label(a) for a in supports) + ".",
+                                     node=support_form(src, name, prop, supports), min_count=len(supports),
+                                     max_count=len(supports), widget=WIDGET_SUBFORM))
+        else:
+            evidence_shape = src.evidence_shape(prop)
+            if evidence_shape not in evidence_forms:
+                evidence_forms[evidence_shape] = evidence_form(src, name, evidence_shape)
+            form.fields.append(Field(CCTS_UI[f"{name}-{l}-claim-evidence"], CLAIMONT.isSupportedBy, "Evidence",
+                                     text(src.val, evidence_shape, RDFS.comment), node=evidence_forms[evidence_shape],
+                                     max_count=None, widget=WIDGET_SUBFORM))
         b.forms.append(form)
         b.performs[form.iri] = [action]
     return b
@@ -563,6 +702,17 @@ def bundle_description(src, b):
                 "and the outcome (rdf:object). The statement reviewed (rdf:subject) and the review predicate "
                 "(rdf:predicate) are fixed by the bounty task and the action, not entered. One form is one task "
                 "of the review step's bounty.")
+    elif src.is_claimed(corpus) and src.subject_class(corpus) == IMPACT.Impact:
+        kind = ("One form per provide-value action of the corpus — the projection of the generated <local>-claim "
+                "shape — for a claim about the impact the workflow is run for: the claimed value (rdf:object, a "
+                "subform where the value is a node — the period's beginning and end, each an instant; the "
+                "delta's count) and the supports (claimont:isSupportedBy, a subform entered once per supporting "
+                "action: a statement about the claim whose rdf:predicate is the support's property, chosen among "
+                "the supports, and whose rdf:object is its value). The claim's subject (the impact) and predicate "
+                "(the property) are fixed by the step and the action, not entered, and so is each support's "
+                "subject (the claim). The delta's data:lineage stub — a node typed "
+                "data:DataAction and nothing else, until the Jellyfish integration — is added by the client, not "
+                "entered.")
     elif src.is_claimed(corpus):
         kind = ("One form per provide-value action of the corpus — the projection of the generated <local>-claim "
                 "shape: the claimed value (rdf:object) and the evidence that supports it "
@@ -692,7 +842,7 @@ def workflow_yaml(src, name, path, bundles):
         "issues_credential_type": yname(g.value(wf, IIPLAT.issuesCredentialType)),
         "canonical_shape_sources": CANONICAL_SOURCES,
         "prefixes": {p: PREFIXES[p] for p in ("ccts", "ccts-act", "ccts-cs", "ccts-ic", "ccts-ui", "ccts-wf",
-                                              "cctsshp", "claimont", "iiplat", "rdf")},
+                                              "cctsshp", "claimont", "iiplat", "impact", "rdf")},
         "steps": [],
     }
     for step in Collection(g, g.value(wf, IIPLAT.hasWorkflowStep)):
