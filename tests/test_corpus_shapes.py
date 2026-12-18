@@ -5,10 +5,17 @@ a review of the owner's latest statement of every reviewed property — an
 iiplat:Review under ccts:hasValidationReviewOutcome naming a finding —
 completes the validation corpus, a review without a finding does not; a
 claim with photographic evidence conforms to its claim wrapper, one without
-evidence does not; a review conforms to its review shape (the review-value
-action's output validity test) only with the predicate, an outcome of the
-scheme and a finding; and the review step's ASK test is true only when the
-latest registered review of every latest statement is valid."""
+evidence does not; a claim about an impact conforms to its claim wrapper
+only with one support statement per supporting action; a review conforms to
+its review shape (the review-value action's output validity test) only with
+the predicate, an outcome of the scheme and a finding; the review step's ASK
+test is true only when the latest registered review of every latest
+statement is valid, and the same test asked of an impact's provenance
+follows the impact's activity; and the monitoring corpus of a living-trees
+impact is complete only when the period begins twelve months after planting
+and the delta is at most the trees planted (the platform's impact-complete
+shape, tests/fixtures/platform-shapes.ttl, resolving the iishape: nodes it
+builds on)."""
 
 import subprocess
 import sys
@@ -27,6 +34,8 @@ SHAPE_FILES = [
     REPO_ROOT / "informationCorpora" / "property-value-shapes.ttl",
     REPO_ROOT / "informationCorpora" / "corpus-constraints.ttl",
     REPO_ROOT / "methodologies" / "applicability-shapes.ttl",
+    # The platform's shapes (iishape:), which the ledger holds: a snapshot.
+    REPO_ROOT / "tests" / "fixtures" / "platform-shapes.ttl",
 ]
 DATA_FILES = [
     REPO_ROOT / "ontology" / "ccts-ontology.ttl",
@@ -46,9 +55,13 @@ HGO = Namespace("https://hashgraphontology.xyz/core/")
 SH = Namespace("http://www.w3.org/ns/shacl#")
 II = Namespace("https://data.independentimpact.org/")
 METH = Namespace("http://independentimpact.org/methodology/")
+IMPACT = Namespace("http://w3id.org/impactont#")
+AIAO = Namespace("http://w3id.org/aiao#")
+TIME = Namespace("http://www.w3.org/2006/time#")
+DATA = Namespace("https://jellyfiiish.xyz/ns/")
 EX = Namespace("https://example.org/run/")
 
-ACTIVITY, SITE = EX.activity, EX.site
+ACTIVITY, SITE, IMPACT_NODE = EX.activity, EX.site, EX.impact
 M001 = II["00000000-0000-4000-8000-000000000011"]
 IND_TREES = II["00000000-0000-4000-8000-000000000021"]
 CCTS_INST = Namespace("https://independentimpact.org/standards/ccts/instruments/")
@@ -74,6 +87,11 @@ def shapes_graph():
     g = Graph()
     for path in SHAPE_FILES:
         g.parse(path, format="turtle")
+    # The platform's shapes are loaded for the nodes CCTS reaches through
+    # sh:node, not to validate the test data as the platform would: their
+    # targets are dropped, so that only the shape conforms() targets runs.
+    for target in (SH.targetClass, SH.targetNode, SH.targetSubjectsOf, SH.targetObjectsOf):
+        g.remove((None, target, None))
     return g
 
 
@@ -162,6 +180,58 @@ def reviewed_design(g, outcome=CCTS_CS.valid, stamp="1700000000"):
         statements[member] = stated(g, member, f"{stamp}.{i:09d}")
         reviews[member] = review(g, statements[member], member, outcome, "Checked.", f"{stamp}.{i + 100:09d}")
     return statements, reviews
+
+
+def period(g, start, end):
+    """A monitoring period as the platform wants it: a time:ProperInterval
+    with a beginning and an end, each a time:Instant with a UTC timestamp."""
+    p, b, e = BNode(), BNode(), BNode()
+    g.add((p, RDF.type, TIME.ProperInterval))
+    g.add((p, TIME.hasBeginning, b))
+    g.add((b, RDF.type, TIME.Instant))
+    g.add((b, TIME.inXSDDateTimeStamp, Literal(start, datatype=XSD.dateTimeStamp)))
+    g.add((p, TIME.hasEnd, e))
+    g.add((e, RDF.type, TIME.Instant))
+    g.add((e, TIME.inXSDDateTimeStamp, Literal(end, datatype=XSD.dateTimeStamp)))
+    return p
+
+
+def delta(g, count, with_lineage=True):
+    """An indicator-value delta: the count, and the stub data:DataAction
+    under data:lineage (a node typed data:DataAction and nothing else)."""
+    d = BNode()
+    g.add((d, RDF.type, IMPACT.IndicatorValueDelta))
+    g.add((d, RDF.value, Literal(count)))
+    if with_lineage:
+        action = BNode()
+        g.add((d, DATA.lineage, action))
+        g.add((action, RDF.type, DATA.DataAction))
+    return d
+
+
+def impact_claim(g, prop, value, supports):
+    """The owner's claim about the impact, supported by one statement about
+    the claim per support property given: (property, value) pairs."""
+    c = URIRef(f"{EX}claim/{prop.rsplit('#', 1)[-1]}")
+    g.add((c, RDF.type, CLAIMONT.Claim))
+    g.add((c, RDF.subject, IMPACT_NODE))
+    g.add((c, RDF.predicate, prop))
+    g.add((c, RDF.object, value))
+    for i, (support_prop, support_value) in enumerate(supports):
+        st = URIRef(f"{c}/supports/{i}")
+        g.add((c, CLAIMONT.isSupportedBy, st))
+        g.add((st, RDF.type, RDF.Statement))
+        g.add((st, RDF.subject, c))
+        g.add((st, RDF.predicate, support_prop))
+        g.add((st, RDF.object, support_value))
+    return c
+
+
+PHOTO_SUPPORTS = [
+    (CCTS.supportingPhotoCid, Literal("bafy-count")),
+    (CCTS.photoLatitude, Literal("-20.1", datatype=XSD.decimal)),
+    (CCTS.photoLongitude, Literal("57.5", datatype=XSD.decimal)),
+]
 
 
 def claim(g, prop, value, with_evidence=True):
@@ -279,32 +349,73 @@ class CorpusShapesTest(unittest.TestCase):
                  Literal("2027-03-05", datatype=XSD.date)))
         return data
 
-    def test_monitoring_constraints_twelve_months_and_surviving_at_most_planted(self):
-        shape = CCTSSHP["TreePlantingMonitoring-complete"]
+    def monitored_impact(self, start="2028-03-06T00:00:00Z", end="2028-03-20T00:00:00Z", count=100,
+                         with_lineage=True, modality=True):
+        """A living-trees impact of the implemented activity, as the ledger
+        holds it once the projector has unwrapped the owner's claims: its
+        identity (indicator, provenance), its period, its delta and its
+        modality on the node."""
         data = self.implemented_tree()
-        data.add((ACTIVITY, CCTS.survivalCheckDate,
-                 Literal("2028-03-06", datatype=XSD.date)))
-        data.add((ACTIVITY, CCTS.treesSurviving, Literal(100)))
-        data.add((ACTIVITY, CCTS.survivalRate,
-                 Literal("0.85", datatype=XSD.decimal)))
-        ok, report = conforms(data, shape, ACTIVITY)
+        # The ledger holds the indicator as an impact:Indicator through the
+        # Indicator Ontology (ind:IndicatorDefinition rdfs:subClassOf it),
+        # which is not among the registers here.
+        data.add((IND_TREES, RDF.type, IMPACT.Indicator))
+        # An activity's node carries aiao:Activity beside its CCTS class
+        # (TS-0013 §6.1), the platform's validators doing no subclass reasoning.
+        data.add((ACTIVITY, RDF.type, AIAO.Activity))
+        data.add((IMPACT_NODE, RDF.type, IMPACT.Impact))
+        data.add((IMPACT_NODE, RDF.type, IMPACT.Event))
+        data.add((IMPACT_NODE, IMPACT.isDefinedByIndicator, IND_TREES))
+        data.add((IMPACT_NODE, IMPACT.hasProvenance, ACTIVITY))
+        data.add((IMPACT_NODE, IMPACT.hasTemporalLocation, period(data, start, end)))
+        data.add((IMPACT_NODE, IMPACT.hasIndicatorValueDelta, delta(data, count, with_lineage)))
+        if modality:
+            data.add((IMPACT_NODE, IMPACT.hasModality, IMPACT.Real))
+        return data
+
+    def test_monitoring_corpus_is_complete_for_a_well_formed_impact(self):
+        shape = CCTSSHP["TreePlantingMonitoring-complete"]
+        ok, report = conforms(self.monitored_impact(), shape, IMPACT_NODE)
         self.assertTrue(ok, report)
-        early = self.implemented_tree()
-        early.add((ACTIVITY, CCTS.survivalCheckDate,
-                  Literal("2027-09-01", datatype=XSD.date)))
-        early.add((ACTIVITY, CCTS.treesSurviving, Literal(100)))
-        early.add((ACTIVITY, CCTS.survivalRate,
-                  Literal("0.85", datatype=XSD.decimal)))
-        self.assertFalse(conforms(early, shape, ACTIVITY)[
-                         0], "a check before twelve months does not conform")
-        too_many = self.implemented_tree()
-        too_many.add((ACTIVITY, CCTS.survivalCheckDate,
-                     Literal("2028-03-06", datatype=XSD.date)))
-        too_many.add((ACTIVITY, CCTS.treesSurviving, Literal(200)))
-        too_many.add((ACTIVITY, CCTS.survivalRate,
-                     Literal("0.85", datatype=XSD.decimal)))
-        self.assertFalse(conforms(too_many, shape, ACTIVITY)[
-                         0], "more surviving than planted does not conform")
+        self.assertFalse(conforms(self.monitored_impact(end="2028-03-01T00:00:00Z"), shape, IMPACT_NODE)[0],
+                         "a period ending before it begins does not conform")
+        self.assertFalse(conforms(self.monitored_impact(with_lineage=False), shape, IMPACT_NODE)[0],
+                         "a delta without its lineage stub does not conform (iishape:ImpactComplete)")
+        self.assertFalse(conforms(self.monitored_impact(modality=False), shape, IMPACT_NODE)[0],
+                         "an impact without a modality is not complete (iishape:ImpactComplete)")
+
+    def test_monitoring_constraints_twelve_months_and_delta_at_most_planted(self):
+        shape = CCTSSHP["TreePlantingMonitoring-complete"]
+        self.assertTrue(conforms(self.monitored_impact(start="2028-03-05T00:00:00Z"), shape, IMPACT_NODE)[0],
+                        "a period beginning exactly twelve months after planting conforms")
+        self.assertFalse(conforms(self.monitored_impact(start="2027-09-01T00:00:00Z", end="2027-09-20T00:00:00Z"),
+                                  shape, IMPACT_NODE)[0],
+                         "a period beginning before twelve months does not conform")
+        self.assertFalse(conforms(self.monitored_impact(count=200), shape, IMPACT_NODE)[0],
+                         "a delta above the trees planted does not conform")
+
+    def test_impact_claim_wrapper_requires_one_support_per_supporting_action(self):
+        shape = CCTSSHP["hasIndicatorValueDelta-claim"]
+        data = registers()
+        good = impact_claim(data, IMPACT.hasIndicatorValueDelta, delta(data, 100), PHOTO_SUPPORTS)
+        ok, report = conforms(data, shape, good)
+        self.assertTrue(ok, report)
+        short = registers()
+        c = impact_claim(short, IMPACT.hasIndicatorValueDelta, delta(short, 100), PHOTO_SUPPORTS[:2])
+        self.assertFalse(conforms(short, shape, c)[0], "a claim missing a support does not conform")
+        stranger = registers()
+        c = impact_claim(stranger, IMPACT.hasIndicatorValueDelta, delta(stranger, 100),
+                         PHOTO_SUPPORTS[:2] + [(CCTS.sitePhotoCid, Literal("bafy-site"))])
+        self.assertFalse(conforms(stranger, shape, c)[0], "a support under another property does not conform")
+        period_shape = CCTSSHP["hasTemporalLocation-claim"]
+        data = registers()
+        good = impact_claim(data, IMPACT.hasTemporalLocation, period(data, "2028-03-06T00:00:00Z", "2028-03-20T00:00:00Z"),
+                            PHOTO_SUPPORTS[:1])
+        ok, report = conforms(data, period_shape, good)
+        self.assertTrue(ok, report)
+        bare = registers()
+        c = impact_claim(bare, IMPACT.hasTemporalLocation, period(bare, "2028-03-06T00:00:00Z", "2028-03-20T00:00:00Z"), [])
+        self.assertFalse(conforms(bare, period_shape, c)[0], "an unsupported period claim does not conform")
 
     def test_clean_up_monitoring_within_the_waste_area(self):
         shape = CCTSSHP["CleanUpMonitoring-complete"]
@@ -322,11 +433,25 @@ class CorpusShapesTest(unittest.TestCase):
         self.assertFalse(conforms(data, shape, ACTIVITY)[
                          0], "cleaning more than the identified waste area does not conform")
 
-    def ask(self, data, test):
+    def ask(self, data, test, subject=ACTIVITY):
         shapes = shapes_graph()
         query = str(shapes.value(test, IIPLAT.askQuery)
                     ).replace("$this", "?this")
-        return bool(data.query(query, initBindings={"this": ACTIVITY}))
+        return bool(data.query(query, initBindings={"this": subject}))
+
+    def test_approved_of_provenance_follows_the_impacts_activity(self):
+        """The monitoring step's readiness test asks of the impact whether
+        its activity's design is validated: true once every reviewed design
+        statement of the activity carries a valid latest review, false while
+        one is invalid — exactly as the test asked of the activity itself."""
+        test = CCTSSHP["TreePlantingDesignValidation-approved-of-provenance"]
+        data = self.monitored_impact()
+        statements, _ = reviewed_design(data)
+        self.assertTrue(self.ask(data, test, IMPACT_NODE), "a validated design should ready the impact's monitoring")
+        self.assertTrue(self.ask(data, CCTSSHP["TreePlantingDesignValidation-approved"]), "and the activity's own test agrees")
+        review(data, statements["treeSpecies-proposed"], "treeSpecies-proposed", CCTS_CS.invalid,
+               "Not endemic after all.", "1700000001.000000000")
+        self.assertFalse(self.ask(data, test, IMPACT_NODE), "an invalid latest review should not ready it")
 
     def test_approved_only_when_latest_review_of_every_statement_is_valid(self):
         test = CCTSSHP["TreePlantingDesignValidation-approved"]

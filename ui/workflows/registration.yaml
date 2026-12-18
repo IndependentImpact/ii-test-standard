@@ -34,6 +34,7 @@ prefixes:
   cctsshp: https://independentimpact.org/ns/shapes/standards/ccts/
   claimont: http://w3id.org/claimont#
   iiplat: https://independentimpact.org/ns/vocab/
+  impact: http://w3id.org/impactont#
   rdf: http://www.w3.org/1999/02/22-rdf-syntax-ns#
 steps:
 - id: ccts-wf:reg-s1-tree

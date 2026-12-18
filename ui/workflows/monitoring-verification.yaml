@@ -7,8 +7,8 @@ title: CCTS Monitoring and Verification Workflow
 process_graph: workflows/monitoring-verification/monitoring-verification-process.ttl
 bounty_templates: workflows/monitoring-verification/monitoring-verification-bounty-templates.jsonld
 workflow_target: https://independentimpact.org/standards/ccts/
-subject_class: http://w3id.org/aiao#Activity
-applicability_test: cctsshp:check-governed-by-ccts
+subject_class: impact:Impact
+applicability_test: cctsshp:check-impact-governed-by-ccts
 issues_credential_type: ccts-cs:impact-verification-certificate
 canonical_shape_sources:
 - ontology/ccts-ontology.ttl
@@ -34,12 +34,13 @@ prefixes:
   cctsshp: https://independentimpact.org/ns/shapes/standards/ccts/
   claimont: http://w3id.org/claimont#
   iiplat: https://independentimpact.org/ns/vocab/
+  impact: http://w3id.org/impactont#
   rdf: http://www.w3.org/1999/02/22-rdf-syntax-ns#
 steps:
 - id: ccts-wf:mv-s1-tree
   title: Compile tree planting monitoring report
-  applicability_test: cctsshp:check-is-tree-planting
-  readiness_test: cctsshp:TreePlantingImplementationVerification-approved
+  applicability_test: cctsshp:check-impact-of-tree-planting
+  readiness_test: cctsshp:TreePlantingDesignValidation-approved-of-provenance
   completion_test: cctsshp:TreePlantingMonitoring-complete
   performed_by: owner
   corpus: ccts-ic:TreePlantingMonitoring
@@ -47,15 +48,13 @@ steps:
   bundle: ui/tree-planting-monitoring-ui-shapes.ttl
   overlay: ui/tree-planting-monitoring.overlay.json
   forms:
-  - form: TreePlantingMonitoring-survivalCheckDate-claim-form
-    action: ccts-act:provideValueFor-survivalCheckDate
-  - form: TreePlantingMonitoring-treesSurviving-claim-form
-    action: ccts-act:provideValueFor-treesSurviving
-  - form: TreePlantingMonitoring-survivalRate-claim-form
-    action: ccts-act:provideValueFor-survivalRate
+  - form: TreePlantingMonitoring-hasTemporalLocation-claim-form
+    action: ccts-act:provideValueFor-livingTreesImpact-hasTemporalLocation
+  - form: TreePlantingMonitoring-hasIndicatorValueDelta-claim-form
+    action: ccts-act:provideValueFor-livingTreesImpact-hasIndicatorValueDelta
 - id: ccts-wf:mv-s2-m001
   title: Verification review (CCTS-M001)
-  applicability_test: cctsshp:check-applies-m001
+  applicability_test: cctsshp:check-impact-applies-m001
   readiness_test: cctsshp:TreePlantingMonitoring-complete
   completion_test: cctsshp:TreePlantingMonitoringVerification-approved
   performed_by: bounty-seat
@@ -64,41 +63,10 @@ steps:
   bundle: ui/tree-planting-monitoring-verification-ui-shapes.ttl
   overlay: ui/tree-planting-monitoring-verification.overlay.json
   forms:
-  - form: TreePlantingMonitoringVerification-survivalCheckDate-review-form
-    action: ccts-act:reviewValueFor-survivalCheckDate
-  - form: TreePlantingMonitoringVerification-treesSurviving-review-form
-    action: ccts-act:reviewValueFor-treesSurviving
-  - form: TreePlantingMonitoringVerification-survivalRate-review-form
-    action: ccts-act:reviewValueFor-survivalRate
+  - form: TreePlantingMonitoringVerification-hasTemporalLocation-review-form
+    action: ccts-act:reviewValueFor-livingTreesImpact-hasTemporalLocation
+  - form: TreePlantingMonitoringVerification-hasIndicatorValueDelta-review-form
+    action: ccts-act:reviewValueFor-livingTreesImpact-hasIndicatorValueDelta
   bounty_template: ccts-wf:mv-s2-m001/bounty-template
   reputation_rules:
   - ccts-wf:mv-s2-m001/rules/1
-- id: ccts-wf:mv-s1-cleanup
-  title: Compile community clean-up monitoring report
-  applicability_test: cctsshp:check-is-clean-up
-  readiness_test: cctsshp:CleanUpImplementationVerification-approved
-  completion_test: cctsshp:CleanUpMonitoring-complete
-  performed_by: owner
-  corpus: ccts-ic:CleanUpMonitoring
-  answer_type: claimont:Claim
-  bundle: ui/clean-up-monitoring-ui-shapes.ttl
-  overlay: ui/clean-up-monitoring.overlay.json
-  forms:
-  - form: CleanUpMonitoring-areaCleanedSqm-claim-form
-    action: ccts-act:provideValueFor-areaCleanedSqm
-- id: ccts-wf:mv-s2-m002
-  title: Verification review (CCTS-M002)
-  applicability_test: cctsshp:check-applies-m002
-  readiness_test: cctsshp:CleanUpMonitoring-complete
-  completion_test: cctsshp:CleanUpMonitoringVerification-approved
-  performed_by: bounty-seat
-  corpus: ccts-ic:CleanUpMonitoringVerification
-  answer_type: iiplat:Review
-  bundle: ui/clean-up-monitoring-verification-ui-shapes.ttl
-  overlay: ui/clean-up-monitoring-verification.overlay.json
-  forms:
-  - form: CleanUpMonitoringVerification-areaCleanedSqm-review-form
-    action: ccts-act:reviewValueFor-areaCleanedSqm
-  bounty_template: ccts-wf:mv-s2-m002/bounty-template
-  reputation_rules:
-  - ccts-wf:mv-s2-m002/rules/1

@@ -1,6 +1,22 @@
 # Test fixtures
 
-This directory holds no fixtures at present. The JSON-LD ledger-view
+## `platform-shapes.ttl` — the platform's SHACL shapes, a snapshot
+
+A copy of ii-backend's `assets/storage-service/shacl-shapes/platform-shapes.ttl`
+(the `iishape:` namespace) as of that repository's working tree on
+2026-12-18 (commit `5495074`, the Impact Handler, plus the lifting of the
+one-kind-per-standard constraint on `iishape:Standard`), taken 2026-12-18. It is a fixture, not an
+artefact of the standard: `tests/test_corpus_shapes.py` loads it so that the
+shapes CCTS reaches through `sh:node` — `iishape:ImpactComplete`, on which the
+tree planting monitoring corpus's completeness shape builds, and
+`iishape:Period` and `iishape:IndicatorValueDelta`, on which its members'
+value shapes build — resolve under pySHACL as they do on the platform, where
+the ledger holds them. Refresh it when the platform's shapes change in a way
+that bears on CCTS; nothing here is edited by hand.
+
+## Retired fixtures
+
+The directory held no other fixtures at the time of writing. The JSON-LD ledger-view
 fixtures of the document-review model (`valid-tree-workflow.jsonld`,
 `valid-clean-up-workflow.jsonld`: one activity that had completed both
 workflows, with its anchored contribution-design and monitoring-report

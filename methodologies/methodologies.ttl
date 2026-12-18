@@ -19,6 +19,7 @@ ccts-m: a owl:Ontology ;
     dcterms:title "Community Contribution Test Standard — Approved Methodologies"@en ;
     dcterms:description "Approved methodologies of the Community Contribution Test Standard. Each methodology is typed as meth:Methodology (Methodology Ontology — a declared platform assumption, docs/platform-assumptions.md entry 4) and as skos:Concept for catalogue use. Approval statuses use ccts-cs:ApprovalStatus, indicators reference ccts-cs:Indicators, and knowledge domains reference ccts-cs:KnowledgeDomains."@en ;
     dcterms:issued "2026-08-07"^^xsd:date ;
+    dcterms:modified "2026-12-18"^^xsd:date ;
     owl:imports <https://independentimpact.org/standards/ccts/indicators/> ;
     owl:imports <https://independentimpact.org/standards/ccts/knowledgeDomains/> .
 
@@ -36,13 +37,13 @@ ccts-cs:Methodologies a skos:ConceptScheme ;
 # ---------------------------------------------------------------------------
 
 ccts-m:ccts-m001 a meth:Methodology, skos:Concept ;
-    skos:prefLabel "CCTS-M001 — Direct count of surviving trees with geotagged photo evidence"@en ;
+    skos:prefLabel "CCTS-M001 — Direct count of surviving planted trees with geotagged photo evidence"@en ;
     meth:methodCode "CCTS-M001" ;
     meth:hasVersion "CCTS-2026-08-07" ;
-    dcterms:description "The number of surviving trees is determined by a direct physical count at each planting site, conducted no earlier than twelve months after the planting date. Each site count is evidenced by at least one geotagged photograph whose coordinates fall on the site. The survival rate is the count of surviving trees divided by the count of trees planted."@en ;
-    skos:definition "Direct count of surviving trees at least twelve months after planting, evidenced by geotagged photographs, reported per planting site."@en ;
+    dcterms:description "The activity's impact in the living-trees indicator (ccts-ind:livingTrees) over a monitoring period is the number of planted trees found alive at the end of the period, determined by a direct physical count at the planting site: the counterfactual folded into the methodology is that without the planting none of the planted trees would exist, so the change in living trees attributable to the activity is the surviving planted count itself. The period begins no earlier than twelve months after the planting date; the count is evidenced by at least one geotagged photograph whose coordinates fall on the site, stated in support of the claim. One impact per monitoring period, each reported through the monitoring workflow for the impact (revised 2026-12-18; until then the methodology named a single survival check per activity and a derived survival rate)."@en ;
+    skos:definition "Direct count of surviving planted trees over a monitoring period beginning at least twelve months after planting, evidenced by geotagged photographs, reported as the activity's impact in the living-trees indicator."@en ;
     ccts:approvalStatus ccts-cs:approved ; # NOTE (Alex, review): Should be removed.
-    meth:forIndicator ccts-ind:trees-surviving-12m ; # NOTE (Alex, review): 
+    meth:forIndicator ccts-ind:livingTrees ; # NOTE (Alex, review): 
     ccts:forActivityType ccts-cs:tree-planting ; # NOTE (Alex, review): Should really be part of the applicabilityTest for the meth's worfklow.
     ccts:requiresKnowledgeDomain ccts-kd:tree-planting-practice , ccts-kd:field-verification ; # NOTE (Alex, review): Should not be specified here. Should be specified in the review steps of the meth, if there are such.
     skos:inScheme ccts-cs:Methodologies ;

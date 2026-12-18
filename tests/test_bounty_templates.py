@@ -48,7 +48,7 @@ REVIEW_STEPS = {
     "impl-s2-m001": ("verification", "ccts-m001"),
     "impl-s2-m002": ("verification", "ccts-m002"),
     "mv-s2-m001": ("verification", "ccts-m001"),
-    "mv-s2-m002": ("verification", "ccts-m002"),
+    "cumv-s2-m002": ("verification", "ccts-m002"),
 }
 SEAT_EXCLUSION = URIRef("https://independentimpact.org/ns/config/bounty-seat-exclusions#WORKFLOW_SUBJECT_AUTHOR")
 # The requirement every review action carries (ksr-rules.ttl, shared by all

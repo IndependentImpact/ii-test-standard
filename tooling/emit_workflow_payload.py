@@ -114,6 +114,12 @@ DEFINITIONS_CONTEXT = {
     "ccts-m": "https://independentimpact.org/standards/ccts/methodologies/",
     "ccts-act": "https://independentimpact.org/standards/ccts/actions/",
     "cctsshp": CCTSSHP,
+    # The monitoring workflow's tests are about an impact (impactont) and
+    # its shapes build on the platform's (iishape:) and reach time: nodes.
+    "impact": "http://w3id.org/impactont#",
+    "iishape": "https://independentimpact.org/ns/shapes/",
+    "time": "http://www.w3.org/2006/time#",
+    "data": "https://jellyfiiish.xyz/ns/",
 }
 
 CONTEXT = {
@@ -132,6 +138,7 @@ CONTEXT = {
     "ccts-act": "https://independentimpact.org/standards/ccts/actions/",
     "ccts-ic": "https://independentimpact.org/standards/ccts/informationCorpora/",
     "cctsshp": "https://independentimpact.org/ns/shapes/standards/ccts/",
+    "impact": "http://w3id.org/impactont#",
 }
 
 # The template members whose objects travel nested, as TS-0001 nests a
@@ -142,7 +149,7 @@ NESTED = {IIBOUNT.hasTask, IIBOUNT.hasSeat, IIBOUNT.hasReward, IIPLAT.hasReputat
 
 # The steps whose work is done under a bounty instantiated from the step's
 # template (workflows/*/*-process.ttl, the review steps).
-BOUNTY_ANCHORED_STEPS = {"reg-s2-m001", "reg-s2-m002", "impl-s2-m001", "impl-s2-m002", "mv-s2-m001", "mv-s2-m002"}
+BOUNTY_ANCHORED_STEPS = {"reg-s2-m001", "reg-s2-m002", "impl-s2-m001", "impl-s2-m002", "mv-s2-m001", "cumv-s2-m002"}
 
 
 def compact(iri):

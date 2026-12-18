@@ -49,10 +49,12 @@
         "ccts:release-0.4.0-workflow-tests",
         "ccts:release-0.4.0-registration-process",
         "ccts:release-0.4.0-monitoring-verification-process",
+        "ccts:release-0.4.0-clean-up-monitoring-verification-process",
         "ccts:release-0.4.0-implementation-process",
         "ccts:release-0.4.0-registration-bounty-templates",
         "ccts:release-0.4.0-implementation-bounty-templates",
         "ccts:release-0.4.0-monitoring-verification-bounty-templates",
+        "ccts:release-0.4.0-clean-up-monitoring-verification-bounty-templates",
         "ccts:release-0.4.0-option-sources",
         "ccts:release-0.4.0-question-register",
         "ccts:release-0.4.0-tree-planting-design-ui-shapes",
@@ -93,7 +95,8 @@
         "ccts:release-0.4.0-clean-up-monitoring-verification-overlay",
         "ccts:release-0.4.0-registration-workflow",
         "ccts:release-0.4.0-implementation-workflow",
-        "ccts:release-0.4.0-monitoring-verification-workflow"
+        "ccts:release-0.4.0-monitoring-verification-workflow",
+        "ccts:release-0.4.0-clean-up-monitoring-verification-workflow"
       ]
     },
     {
@@ -250,6 +253,15 @@
       "ccts:dependencyOrder": 111
     },
     {
+      "@id": "ccts:release-0.4.0-clean-up-monitoring-verification-process",
+      "@type": "ccts:ReleaseArtifact",
+      "ccts:relativePath": "workflows/clean-up-monitoring-verification/clean-up-monitoring-verification-process.ttl",
+      "ccts:artifactRole": "workflow",
+      "ccts:parseFormat": "text/turtle",
+      "ccts:sourceStatus": "authored",
+      "ccts:dependencyOrder": 116
+    },
+    {
       "@id": "ccts:release-0.4.0-implementation-process",
       "@type": "ccts:ReleaseArtifact",
       "ccts:relativePath": "workflows/implementation/implementation-process.ttl",
@@ -284,6 +296,15 @@
       "ccts:parseFormat": "application/ld+json",
       "ccts:sourceStatus": "authored",
       "ccts:dependencyOrder": 115
+    },
+    {
+      "@id": "ccts:release-0.4.0-clean-up-monitoring-verification-bounty-templates",
+      "@type": "ccts:ReleaseArtifact",
+      "ccts:relativePath": "workflows/clean-up-monitoring-verification/clean-up-monitoring-verification-bounty-templates.jsonld",
+      "ccts:artifactRole": "bounty-templates",
+      "ccts:parseFormat": "application/ld+json",
+      "ccts:sourceStatus": "authored",
+      "ccts:dependencyOrder": 118
     },
     {
       "@id": "ccts:release-0.4.0-option-sources",
@@ -635,6 +656,14 @@
       "@id": "ccts:release-0.4.0-monitoring-verification-workflow",
       "@type": "ccts:ReleaseArtifact",
       "ccts:relativePath": "ui/workflows/monitoring-verification.yaml",
+      "ccts:artifactRole": "workflow-definition",
+      "ccts:parseFormat": "application/yaml",
+      "ccts:sourceStatus": "generated"
+    },
+    {
+      "@id": "ccts:release-0.4.0-clean-up-monitoring-verification-workflow",
+      "@type": "ccts:ReleaseArtifact",
+      "ccts:relativePath": "ui/workflows/clean-up-monitoring-verification.yaml",
       "ccts:artifactRole": "workflow-definition",
       "ccts:parseFormat": "application/yaml",
       "ccts:sourceStatus": "generated"

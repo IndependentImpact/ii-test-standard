@@ -44,6 +44,8 @@ STANDARD = URIRef("https://independentimpact.org/standards/ccts/")
 
 STANDARD_SLUG = "ccts"
 TEST_NAMESPACE = f"https://independentimpact.org/ns/shapes/standards/{STANDARD_SLUG}/"
+# The platform's own shapes namespace (ii-backend platform-shapes.ttl, iishape:).
+PLATFORM_SHAPES = "https://independentimpact.org/ns/shapes/"
 # iishape:WorkflowStep's pattern for a test reference (platform-shapes.ttl)
 TEST_IRI_PATTERN = re.compile(
     r"^https://independentimpact\.org/ns/shapes/standards/[a-z0-9]+(-[a-z0-9]+)*/[^/]+$"
@@ -101,7 +103,7 @@ class WorkflowDefinitionTest(unittest.TestCase):
     def test_workflows_carry_the_required_members(self):
         graph = process_graphs()
         workflows = list(graph.subjects(RDF.type, IIPLAT.Workflow))
-        self.assertEqual(len(workflows), 3, "expected exactly three workflows: registration, implementation, monitoring and verification")
+        self.assertEqual(len(workflows), 4, "expected exactly four workflows: registration, implementation, monitoring and verification (for an impact), clean-up monitoring and verification (for the activity, pending the clean-up type's remodel)")
         corpus = corpus_graph()
         for workflow in workflows:
             with self.subTest(workflow=str(workflow)):
@@ -282,11 +284,19 @@ class WorkflowDefinitionTest(unittest.TestCase):
                                 f"{workflow} exercises no SPARQL test")
 
     def test_shapes_reached_by_sh_node_exist_in_corpus(self):
+        """Every shape a test reaches through sh:node is one of the corpus's —
+        or one of the platform's (the iishape: namespace, ii-backend
+        platform-shapes.ttl, which the ledger holds and the platform resolves
+        as any catalogued namespace's: an impact corpus's completeness shape
+        builds on iishape:ImpactComplete, its members' value shapes on
+        iishape:Period and iishape:IndicatorValueDelta)."""
         bundle = bundle_graph()
         corpus = corpus_graph()
         node_shapes = set(corpus.subjects(RDF.type, SH.NodeShape))
         for shape in bundle.objects(None, SH.node):
             with self.subTest(shape=str(shape)):
+                if str(shape).startswith(PLATFORM_SHAPES) and not str(shape).startswith(TEST_NAMESPACE):
+                    continue
                 self.assertIn(shape, node_shapes,
                               f"{shape} is not a sh:NodeShape in the corpus")
 

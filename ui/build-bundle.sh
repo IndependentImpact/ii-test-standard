@@ -15,10 +15,12 @@ SCHEMA_DIR="$OUT_ROOT/schema"
 HTML_DIR="$OUT_ROOT/html"
 
 # The namespaces a field's sh:path may come from: the standard's own and the
-# platform's (the design forms), and rdf: / claimont: (a claim form's
+# platform's (the design forms), rdf: / claimont: (a claim form's
 # rdf:object and claimont:isSupportedBy, a review form's rdf:object
-# and iiplat:motivation).
-ALLOWED_PREFIXES="https://independentimpact.org/standards/ccts/,https://independentimpact.org/ns/vocab/,http://www.w3.org/1999/02/22-rdf-syntax-ns#,http://w3id.org/claimont#"
+# and iiplat:motivation), and time: (a monitoring period's beginning and
+# end and their instants' timestamps, the parts of an impact corpus's
+# period claim; added 2026-12-18).
+ALLOWED_PREFIXES="https://independentimpact.org/standards/ccts/,https://independentimpact.org/ns/vocab/,http://www.w3.org/1999/02/22-rdf-syntax-ns#,http://w3id.org/claimont#,http://www.w3.org/2006/time#"
 
 mkdir -p "$SCHEMA_DIR" "$HTML_DIR"
 
