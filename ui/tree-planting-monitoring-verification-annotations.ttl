@@ -5,53 +5,36 @@
 
 @prefix ui: <https://shape2form.dev/vocab/ui#> .
 
-<https://independentimpact.org/standards/ccts/shape2form/TreePlantingMonitoringVerification-survivalCheckDate-review-motivation>
-  ui:label "Survival check date — verification finding" ;
-  ui:help "Were you able to verify that the survival check took place on the date claimed, at least twelve months after planting? State how you verified the claim and what you found." ;
+<https://independentimpact.org/standards/ccts/shape2form/TreePlantingMonitoringVerification-hasIndicatorValueDelta-review-motivation>
+  ui:label "Change in living trees — verification finding" ;
+  ui:help "Were you able to verify, from the supporting photograph, the number of surviving planted trees the owner claims for the period? State how you verified the claim and what you found." ;
   ui:order 1 ;
   ui:widget <https://shape2form.dev/vocab/ui#subform> .
 
-<https://independentimpact.org/standards/ccts/shape2form/TreePlantingMonitoringVerification-survivalCheckDate-review-object>
+<https://independentimpact.org/standards/ccts/shape2form/TreePlantingMonitoringVerification-hasIndicatorValueDelta-review-object>
   ui:label "Outcome" ;
   ui:help "Verified — The reviewed claim was verified from its evidence; the accepted outcome of a verification review. Not verified — The reviewed claim could not be verified from its evidence; the owner revises the claim or its evidence and a fresh review follows." ;
   ui:order 2 ;
   ui:widget <https://shape2form.dev/vocab/ui#radio> .
 
-<https://independentimpact.org/standards/ccts/shape2form/TreePlantingMonitoringVerification-survivalCheckDate-reviewFinding-statement-object>
+<https://independentimpact.org/standards/ccts/shape2form/TreePlantingMonitoringVerification-hasIndicatorValueDelta-reviewFinding-statement-object>
   ui:label "Finding" ;
   ui:help "Free text, about the statement reviewed; it motivates the outcome." ;
   ui:order 1 .
 
-<https://independentimpact.org/standards/ccts/shape2form/TreePlantingMonitoringVerification-survivalRate-review-motivation>
-  ui:label "Survival rate — verification finding" ;
-  ui:help "Is the reported survival rate the verified surviving count divided by the verified planted count? State your finding." ;
+<https://independentimpact.org/standards/ccts/shape2form/TreePlantingMonitoringVerification-hasTemporalLocation-review-motivation>
+  ui:label "Monitoring period — verification finding" ;
+  ui:help "Were you able to verify that the claimed monitoring period begins at least twelve months after planting and is the period the count was made in? State how you verified the claim and what you found." ;
   ui:order 1 ;
   ui:widget <https://shape2form.dev/vocab/ui#subform> .
 
-<https://independentimpact.org/standards/ccts/shape2form/TreePlantingMonitoringVerification-survivalRate-review-object>
+<https://independentimpact.org/standards/ccts/shape2form/TreePlantingMonitoringVerification-hasTemporalLocation-review-object>
   ui:label "Outcome" ;
   ui:help "Verified — The reviewed claim was verified from its evidence; the accepted outcome of a verification review. Not verified — The reviewed claim could not be verified from its evidence; the owner revises the claim or its evidence and a fresh review follows." ;
   ui:order 2 ;
   ui:widget <https://shape2form.dev/vocab/ui#radio> .
 
-<https://independentimpact.org/standards/ccts/shape2form/TreePlantingMonitoringVerification-survivalRate-reviewFinding-statement-object>
-  ui:label "Finding" ;
-  ui:help "Free text, about the statement reviewed; it motivates the outcome." ;
-  ui:order 1 .
-
-<https://independentimpact.org/standards/ccts/shape2form/TreePlantingMonitoringVerification-treesSurviving-review-motivation>
-  ui:label "Trees surviving — verification finding" ;
-  ui:help "Were you able to verify, from its evidence, the number of surviving trees the activity claims? State how you verified the claim and what you found." ;
-  ui:order 1 ;
-  ui:widget <https://shape2form.dev/vocab/ui#subform> .
-
-<https://independentimpact.org/standards/ccts/shape2form/TreePlantingMonitoringVerification-treesSurviving-review-object>
-  ui:label "Outcome" ;
-  ui:help "Verified — The reviewed claim was verified from its evidence; the accepted outcome of a verification review. Not verified — The reviewed claim could not be verified from its evidence; the owner revises the claim or its evidence and a fresh review follows." ;
-  ui:order 2 ;
-  ui:widget <https://shape2form.dev/vocab/ui#radio> .
-
-<https://independentimpact.org/standards/ccts/shape2form/TreePlantingMonitoringVerification-treesSurviving-reviewFinding-statement-object>
+<https://independentimpact.org/standards/ccts/shape2form/TreePlantingMonitoringVerification-hasTemporalLocation-reviewFinding-statement-object>
   ui:label "Finding" ;
   ui:help "Free text, about the statement reviewed; it motivates the outcome." ;
   ui:order 1 .

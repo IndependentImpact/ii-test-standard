@@ -4,10 +4,12 @@
 @prefix claimont: <http://w3id.org/claimont#> .
 @prefix dcterms:  <http://purl.org/dc/terms/> .
 @prefix iiplat:   <https://independentimpact.org/ns/vocab/> .
+@prefix impact:   <http://w3id.org/impactont#> .
 @prefix owl:      <http://www.w3.org/2002/07/owl#> .
 @prefix rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs:     <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix sh:       <http://www.w3.org/ns/shacl#> .
+@prefix time:     <http://www.w3.org/2006/time#> .
 @prefix xsd:      <http://www.w3.org/2001/XMLSchema#> .
 
 ccts-ui:TreePlantingImplementationVerificationUiShapes a owl:Ontology ;

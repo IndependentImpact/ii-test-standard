@@ -16,19 +16,29 @@ cctsshp: a owl:Ontology ;
     dcterms:title "Community Contribution Test Standard — Workflow Tests"@en ;
     dcterms:description "The tests of CCTS's three workflows (ii-backend TS-0003 \"Workflow Tests\") that are not corpus shapes: the applicability tests. What a test decides is said by the predicate that names it, not by any class of the test's own: iiplat:applicabilityTest on a workflow or a step decides whether it applies to the activity at all — a step that does not apply is neither offered nor required — and iiplat:readinessTest and iiplat:completionTest on a step decide whether the activity may start it and whether it is done. Since the information-corpus remodel (0.3.0) every readiness and completion test is derived from a corpus: a step that compiles a corpus names the corpus's completeness shape, <Corpus>-complete (iiplat:corpusShape), as its completion test and the previous corpus's as its readiness test; a review step names the generated SPARQL ASK test <Corpus>-approved — the latest review of every reviewed statement carries the accepted outcome — as its completion test. Those nodes are generated into informationCorpora/corpus-shapes.ttl by tooling/generate_shapes.py; this file keeps only what is authored by hand: the applicability tests, SPARQL ASK queries in which the subject is $this. All of them are content of this namespace, https://independentimpact.org/ns/shapes/standards/ccts/, which the platform catalogues as ledger-authored under CCTS's authority (TS-0003 \"Identity\"; TS-0030 \"Graph Layout\"), and they travel with the workflows' publications as members of the envelope's definitions (TS-0013 §4.8.8, §18.1) together with the corpus shapes, the property value shapes and the corpus constraints they depend on. A test that names the standard or a methodology names it by its official IRI — a placeholder until CCTS is published (docs/platform-assumptions.md entry 18)."@en ;
     dcterms:issued "2026-10-31"^^xsd:date ;
-    dcterms:modified "2026-12-04"^^xsd:date ;
+    dcterms:modified "2026-12-18"^^xsd:date ;
     owl:imports <https://independentimpact.org/standards/ccts/> ;
     owl:imports cctsshp:CorpusShapes .
 
 # ---------------------------------------------------------------------------
 # Applicability tests — the nodes named under iiplat:applicabilityTest
 #
-# The three workflows apply only to an activity governed by CCTS. Within a
-# workflow, the step that compiles a corpus applies by the activity's class
+# The activity workflows apply only to an activity governed by CCTS. Within
+# a workflow, the step that compiles a corpus applies by the activity's class
 # (the design step runs before any methodology is chosen), and the review
 # step by the methodology the activity applies — which knowledge domains the
 # reviewer must hold reputation in is derived from that methodology, and a
 # bounty template is fixed per step.
+#
+# The monitoring and verification workflow is run for an impact, not an
+# activity (ii-backend TS-0003 "Impacts"): its subject
+# is an impact:Impact whose provenance is the activity, so its tests reach
+# the activity through impact:hasProvenance — the workflow applies to an
+# impact of an activity governed by CCTS, in the living-trees indicator
+# (the one indicator CCTS accounts impacts in so far), and its steps by the
+# activity's class and methodology as above. The impact's indicator is
+# named by its official IRI, a placeholder like the standard's
+# (tests/ledger.py).
 # ---------------------------------------------------------------------------
 
 cctsshp:check-governed-by-ccts
@@ -69,4 +79,36 @@ cctsshp:check-applies-m002
     iiplat:askQuery """
         PREFIX iiplat: <https://independentimpact.org/ns/vocab/>
         ASK { $this iiplat:appliesMethodology <https://data.independentimpact.org/00000000-0000-4000-8000-000000000012> . }
+    """ .
+
+cctsshp:check-impact-governed-by-ccts
+    a iiplat:SparqlAskQuery ;
+    rdfs:comment "The monitoring and verification workflow applies to an impact of an activity that names CCTS as its governing standard, in the living-trees indicator (ccts-ind:livingTrees, by its official IRI — a placeholder, tests/ledger.py). The subject is the impact; the activity is its provenance."@en ;
+    iiplat:askQuery """
+        PREFIX aiao:   <http://w3id.org/aiao#>
+        PREFIX impact: <http://w3id.org/impactont#>
+        ASK {
+          $this a impact:Impact ;
+                impact:isDefinedByIndicator <https://data.independentimpact.org/00000000-0000-4000-8000-000000000021> ;
+                impact:hasProvenance ?activity .
+          ?activity aiao:isGovernedBy <https://data.independentimpact.org/00000000-0000-4000-8000-000000000001> .
+        }
+    """ .
+
+cctsshp:check-impact-of-tree-planting
+    a iiplat:SparqlAskQuery ;
+    rdfs:comment "The step applies to an impact of a tree planting activity: one whose provenance is typed ccts:TreePlantingActivity. Names the step that compiles the tree planting monitoring corpus."@en ;
+    iiplat:askQuery """
+        PREFIX ccts:   <https://independentimpact.org/standards/ccts/>
+        PREFIX impact: <http://w3id.org/impactont#>
+        ASK { $this impact:hasProvenance ?activity . ?activity a ccts:TreePlantingActivity . }
+    """ .
+
+cctsshp:check-impact-applies-m001
+    a iiplat:SparqlAskQuery ;
+    rdfs:comment "The step applies to an impact of an activity applying CCTS-M001 (by its official IRI). Names the verification review step of the monitoring and verification workflow."@en ;
+    iiplat:askQuery """
+        PREFIX iiplat: <https://independentimpact.org/ns/vocab/>
+        PREFIX impact: <http://w3id.org/impactont#>
+        ASK { $this impact:hasProvenance ?activity . ?activity iiplat:appliesMethodology <https://data.independentimpact.org/00000000-0000-4000-8000-000000000011> . }
     """ .
