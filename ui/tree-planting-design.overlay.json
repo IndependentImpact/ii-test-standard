@@ -1,0 +1,85 @@
+{
+  "https://independentimpact.org/standards/ccts/shape2form/TreePlantingDesign-form|https://independentimpact.org/ns/vocab/title": {
+    "label": "Project title",
+    "help": "What is the title of the community contribution project? A short name for the project, at least three characters.",
+    "order": 1
+  },
+  "https://independentimpact.org/standards/ccts/shape2form/TreePlantingDesign-form|https://independentimpact.org/standards/ccts/activityType": {
+    "label": "Activity type",
+    "help": "What type of community contribution activity is this? Tree planting or community clean-up. Your choice filters the indicators and methodologies offered next and decides which further questions follow.",
+    "order": 2,
+    "widget": "https://shape2form.dev/vocab/ui#radio"
+  },
+  "https://independentimpact.org/standards/ccts/shape2form/TreePlantingDesign-form|https://independentimpact.org/standards/ccts/targetsIndicator": {
+    "label": "Indicator",
+    "help": "Against which approved CCTS indicator will the activity report? Approved indicators for the chosen activity type, from the CCTS indicator register.",
+    "order": 3,
+    "widget": "https://shape2form.dev/vocab/ui#select",
+    "optionSource": {
+      "sourceType": "fluree",
+      "constraints": {
+        "activityType": "https://independentimpact.org/standards/ccts/activityType"
+      }
+    }
+  },
+  "https://independentimpact.org/standards/ccts/shape2form/TreePlantingDesign-form|https://independentimpact.org/ns/vocab/appliesMethodology": {
+    "label": "Methodology",
+    "help": "Which approved CCTS methodology will the activity apply? Approved methodologies serving the chosen indicator, from the CCTS methodology register. Name the specific methodology version.",
+    "order": 4,
+    "widget": "https://shape2form.dev/vocab/ui#select",
+    "optionSource": {
+      "sourceType": "fluree",
+      "constraints": {
+        "indicator": "https://independentimpact.org/standards/ccts/targetsIndicator"
+      }
+    }
+  },
+  "https://independentimpact.org/standards/ccts/shape2form/TreePlantingDesign-form|https://independentimpact.org/standards/ccts/site": {
+    "label": "Site",
+    "help": "On which site will the activity take place? The site is an entity of its own: create it (a planting site or a clean-up site) and answer the site questions on it.",
+    "order": 5,
+    "widget": "https://shape2form.dev/vocab/ui#subform"
+  },
+  "https://independentimpact.org/standards/ccts/shape2form/TreePlantingDesign-form|https://independentimpact.org/standards/ccts/treeSpecies-proposed": {
+    "label": "Proposed tree species",
+    "help": "What species of trees will the activity plant? Botanical or common name; one species per activity.",
+    "order": 6
+  },
+  "https://independentimpact.org/standards/ccts/shape2form/TreePlantingDesign-form|https://independentimpact.org/standards/ccts/treesNumber-proposed": {
+    "label": "Proposed number of trees",
+    "help": "How many trees will the activity plant? At least one.",
+    "order": 7
+  },
+  "https://independentimpact.org/standards/ccts/shape2form/TreePlantingDesign-form|https://independentimpact.org/standards/ccts/plantingDate-proposed": {
+    "label": "Proposed planting date",
+    "help": "By what date will planting be completed?",
+    "order": 8
+  },
+  "https://independentimpact.org/standards/ccts/shape2form/TreePlantingDesign-site-form|https://independentimpact.org/standards/ccts/sitePhotoCid": {
+    "label": "Site photograph",
+    "help": "Provide a geotagged photograph that identifies the site. The content address of the photograph. Its geotag supplies the next two answers.",
+    "order": 1,
+    "widget": "https://shape2form.dev/vocab/ui#imageCapture"
+  },
+  "https://independentimpact.org/standards/ccts/shape2form/TreePlantingDesign-site-form|https://independentimpact.org/standards/ccts/photoLatitude": {
+    "label": "Photo latitude",
+    "help": "What latitude does the site photograph's geotag record? Decimal degrees, WGS84.",
+    "order": 2
+  },
+  "https://independentimpact.org/standards/ccts/shape2form/TreePlantingDesign-site-form|https://independentimpact.org/standards/ccts/photoLongitude": {
+    "label": "Photo longitude",
+    "help": "What longitude does the site photograph's geotag record? Decimal degrees, WGS84.",
+    "order": 3
+  },
+  "https://independentimpact.org/standards/ccts/shape2form/TreePlantingDesign-site-form|https://independentimpact.org/standards/ccts/siteAreaHectares": {
+    "label": "Site area",
+    "help": "What is the area of the planting site, in hectares? Answered on the site. CCTS-M001 applies to sites of at most 100 hectares.",
+    "order": 4
+  },
+  "https://independentimpact.org/standards/ccts/shape2form/TreePlantingDesign-site-form|https://independentimpact.org/standards/ccts/priorLandCover": {
+    "label": "Prior land cover",
+    "help": "What was the land cover of the planting site before planting? Answered on the site, from the CCTS land cover scheme. CCTS-M001 does not apply to a site that was already forest.",
+    "order": 5,
+    "widget": "https://shape2form.dev/vocab/ui#radio"
+  }
+}

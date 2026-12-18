@@ -1,0 +1,53 @@
+{
+  "https://independentimpact.org/standards/ccts/shape2form/TreePlantingImplementationVerification-treeSpecies-implemented-review-form|https://independentimpact.org/ns/vocab/motivation": {
+    "label": "Tree species — verification finding",
+    "help": "Were you able to verify, from its evidence, that the activity planted the species of trees it claims? State how you verified the claim and what you found.",
+    "order": 1,
+    "widget": "https://shape2form.dev/vocab/ui#subform"
+  },
+  "https://independentimpact.org/standards/ccts/shape2form/TreePlantingImplementationVerification-treeSpecies-implemented-review-form|http://www.w3.org/1999/02/22-rdf-syntax-ns#object": {
+    "label": "Outcome",
+    "help": "Verified — The reviewed claim was verified from its evidence; the accepted outcome of a verification review. Not verified — The reviewed claim could not be verified from its evidence; the owner revises the claim or its evidence and a fresh review follows.",
+    "order": 2,
+    "widget": "https://shape2form.dev/vocab/ui#radio"
+  },
+  "https://independentimpact.org/standards/ccts/shape2form/TreePlantingImplementationVerification-treesNumber-implemented-review-form|https://independentimpact.org/ns/vocab/motivation": {
+    "label": "Number of trees — verification finding",
+    "help": "Were you able to verify, from its evidence, that the activity planted the number of trees it claims? State how you verified the claim and what you found.",
+    "order": 1,
+    "widget": "https://shape2form.dev/vocab/ui#subform"
+  },
+  "https://independentimpact.org/standards/ccts/shape2form/TreePlantingImplementationVerification-treesNumber-implemented-review-form|http://www.w3.org/1999/02/22-rdf-syntax-ns#object": {
+    "label": "Outcome",
+    "help": "Verified — The reviewed claim was verified from its evidence; the accepted outcome of a verification review. Not verified — The reviewed claim could not be verified from its evidence; the owner revises the claim or its evidence and a fresh review follows.",
+    "order": 2,
+    "widget": "https://shape2form.dev/vocab/ui#radio"
+  },
+  "https://independentimpact.org/standards/ccts/shape2form/TreePlantingImplementationVerification-plantingDate-implemented-review-form|https://independentimpact.org/ns/vocab/motivation": {
+    "label": "Planting date — verification finding",
+    "help": "Were you able to verify that planting was completed on the date the activity claims? State how you verified the claim and what you found.",
+    "order": 1,
+    "widget": "https://shape2form.dev/vocab/ui#subform"
+  },
+  "https://independentimpact.org/standards/ccts/shape2form/TreePlantingImplementationVerification-plantingDate-implemented-review-form|http://www.w3.org/1999/02/22-rdf-syntax-ns#object": {
+    "label": "Outcome",
+    "help": "Verified — The reviewed claim was verified from its evidence; the accepted outcome of a verification review. Not verified — The reviewed claim could not be verified from its evidence; the owner revises the claim or its evidence and a fresh review follows.",
+    "order": 2,
+    "widget": "https://shape2form.dev/vocab/ui#radio"
+  },
+  "https://independentimpact.org/standards/ccts/shape2form/TreePlantingImplementationVerification-treeSpecies-implemented-reviewFinding-statement-form|http://www.w3.org/1999/02/22-rdf-syntax-ns#object": {
+    "label": "Finding",
+    "help": "Free text, about the statement reviewed; it motivates the outcome.",
+    "order": 1
+  },
+  "https://independentimpact.org/standards/ccts/shape2form/TreePlantingImplementationVerification-treesNumber-implemented-reviewFinding-statement-form|http://www.w3.org/1999/02/22-rdf-syntax-ns#object": {
+    "label": "Finding",
+    "help": "Free text, about the statement reviewed; it motivates the outcome.",
+    "order": 1
+  },
+  "https://independentimpact.org/standards/ccts/shape2form/TreePlantingImplementationVerification-plantingDate-implemented-reviewFinding-statement-form|http://www.w3.org/1999/02/22-rdf-syntax-ns#object": {
+    "label": "Finding",
+    "help": "Free text, about the statement reviewed; it motivates the outcome.",
+    "order": 1
+  }
+}

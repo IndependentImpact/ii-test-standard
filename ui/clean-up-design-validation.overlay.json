@@ -1,0 +1,121 @@
+{
+  "https://independentimpact.org/standards/ccts/shape2form/CleanUpDesignValidation-activityType-review-form|https://independentimpact.org/ns/vocab/motivation": {
+    "label": "Activity type — finding",
+    "help": "Does the declared activity type agree with the activity's class and with what the design describes? State your finding.",
+    "order": 1,
+    "widget": "https://shape2form.dev/vocab/ui#subform"
+  },
+  "https://independentimpact.org/standards/ccts/shape2form/CleanUpDesignValidation-activityType-review-form|http://www.w3.org/1999/02/22-rdf-syntax-ns#object": {
+    "label": "Outcome",
+    "help": "Valid — The reviewed design statement is acceptable under CCTS; the accepted outcome of a validation review. Invalid — The reviewed design statement is not acceptable under CCTS; the owner revises it and a fresh review follows.",
+    "order": 2,
+    "widget": "https://shape2form.dev/vocab/ui#radio"
+  },
+  "https://independentimpact.org/standards/ccts/shape2form/CleanUpDesignValidation-targetsIndicator-review-form|https://independentimpact.org/ns/vocab/motivation": {
+    "label": "Indicator — finding",
+    "help": "Is the declared indicator one CCTS approves for this activity? State your finding.",
+    "order": 1,
+    "widget": "https://shape2form.dev/vocab/ui#subform"
+  },
+  "https://independentimpact.org/standards/ccts/shape2form/CleanUpDesignValidation-targetsIndicator-review-form|http://www.w3.org/1999/02/22-rdf-syntax-ns#object": {
+    "label": "Outcome",
+    "help": "Valid — The reviewed design statement is acceptable under CCTS; the accepted outcome of a validation review. Invalid — The reviewed design statement is not acceptable under CCTS; the owner revises it and a fresh review follows.",
+    "order": 2,
+    "widget": "https://shape2form.dev/vocab/ui#radio"
+  },
+  "https://independentimpact.org/standards/ccts/shape2form/CleanUpDesignValidation-appliesMethodology-review-form|https://independentimpact.org/ns/vocab/motivation": {
+    "label": "Methodology — finding",
+    "help": "Is the applied methodology approved under CCTS, does it serve the declared indicator and activity type, and does it apply to the activity as designed? State your finding.",
+    "order": 1,
+    "widget": "https://shape2form.dev/vocab/ui#subform"
+  },
+  "https://independentimpact.org/standards/ccts/shape2form/CleanUpDesignValidation-appliesMethodology-review-form|http://www.w3.org/1999/02/22-rdf-syntax-ns#object": {
+    "label": "Outcome",
+    "help": "Valid — The reviewed design statement is acceptable under CCTS; the accepted outcome of a validation review. Invalid — The reviewed design statement is not acceptable under CCTS; the owner revises it and a fresh review follows.",
+    "order": 2,
+    "widget": "https://shape2form.dev/vocab/ui#radio"
+  },
+  "https://independentimpact.org/standards/ccts/shape2form/CleanUpDesignValidation-site-review-form|https://independentimpact.org/ns/vocab/motivation": {
+    "label": "Site identification — finding",
+    "help": "Does the photograph show the site, and does its geotag place it where the design says? State your finding.",
+    "order": 1,
+    "widget": "https://shape2form.dev/vocab/ui#subform"
+  },
+  "https://independentimpact.org/standards/ccts/shape2form/CleanUpDesignValidation-site-review-form|http://www.w3.org/1999/02/22-rdf-syntax-ns#object": {
+    "label": "Outcome",
+    "help": "Valid — The reviewed design statement is acceptable under CCTS; the accepted outcome of a validation review. Invalid — The reviewed design statement is not acceptable under CCTS; the owner revises it and a fresh review follows.",
+    "order": 2,
+    "widget": "https://shape2form.dev/vocab/ui#radio"
+  },
+  "https://independentimpact.org/standards/ccts/shape2form/CleanUpDesignValidation-wasteAreaSqm-review-form|https://independentimpact.org/ns/vocab/motivation": {
+    "label": "Waste area — finding",
+    "help": "Is the stated waste area plausible for the site shown in the photograph? State your finding.",
+    "order": 1,
+    "widget": "https://shape2form.dev/vocab/ui#subform"
+  },
+  "https://independentimpact.org/standards/ccts/shape2form/CleanUpDesignValidation-wasteAreaSqm-review-form|http://www.w3.org/1999/02/22-rdf-syntax-ns#object": {
+    "label": "Outcome",
+    "help": "Valid — The reviewed design statement is acceptable under CCTS; the accepted outcome of a validation review. Invalid — The reviewed design statement is not acceptable under CCTS; the owner revises it and a fresh review follows.",
+    "order": 2,
+    "widget": "https://shape2form.dev/vocab/ui#radio"
+  },
+  "https://independentimpact.org/standards/ccts/shape2form/CleanUpDesignValidation-cleanUpDate-proposed-review-form|https://independentimpact.org/ns/vocab/motivation": {
+    "label": "Proposed clean-up date — finding",
+    "help": "Does the proposed clean-up date lie ahead, and is it feasible for the waste area? State your finding.",
+    "order": 1,
+    "widget": "https://shape2form.dev/vocab/ui#subform"
+  },
+  "https://independentimpact.org/standards/ccts/shape2form/CleanUpDesignValidation-cleanUpDate-proposed-review-form|http://www.w3.org/1999/02/22-rdf-syntax-ns#object": {
+    "label": "Outcome",
+    "help": "Valid — The reviewed design statement is acceptable under CCTS; the accepted outcome of a validation review. Invalid — The reviewed design statement is not acceptable under CCTS; the owner revises it and a fresh review follows.",
+    "order": 2,
+    "widget": "https://shape2form.dev/vocab/ui#radio"
+  },
+  "https://independentimpact.org/standards/ccts/shape2form/CleanUpDesignValidation-disposalRoute-proposed-review-form|https://independentimpact.org/ns/vocab/motivation": {
+    "label": "Proposed disposal route — finding",
+    "help": "Is the proposed disposal route one of the CCTS disposal route scheme, available in the project region? State your finding.",
+    "order": 1,
+    "widget": "https://shape2form.dev/vocab/ui#subform"
+  },
+  "https://independentimpact.org/standards/ccts/shape2form/CleanUpDesignValidation-disposalRoute-proposed-review-form|http://www.w3.org/1999/02/22-rdf-syntax-ns#object": {
+    "label": "Outcome",
+    "help": "Valid — The reviewed design statement is acceptable under CCTS; the accepted outcome of a validation review. Invalid — The reviewed design statement is not acceptable under CCTS; the owner revises it and a fresh review follows.",
+    "order": 2,
+    "widget": "https://shape2form.dev/vocab/ui#radio"
+  },
+  "https://independentimpact.org/standards/ccts/shape2form/CleanUpDesignValidation-activityType-reviewFinding-statement-form|http://www.w3.org/1999/02/22-rdf-syntax-ns#object": {
+    "label": "Finding",
+    "help": "Free text, about the statement reviewed; it motivates the outcome.",
+    "order": 1
+  },
+  "https://independentimpact.org/standards/ccts/shape2form/CleanUpDesignValidation-targetsIndicator-reviewFinding-statement-form|http://www.w3.org/1999/02/22-rdf-syntax-ns#object": {
+    "label": "Finding",
+    "help": "Free text, about the statement reviewed; it motivates the outcome.",
+    "order": 1
+  },
+  "https://independentimpact.org/standards/ccts/shape2form/CleanUpDesignValidation-appliesMethodology-reviewFinding-statement-form|http://www.w3.org/1999/02/22-rdf-syntax-ns#object": {
+    "label": "Finding",
+    "help": "Free text, about the statement reviewed; it motivates the outcome.",
+    "order": 1
+  },
+  "https://independentimpact.org/standards/ccts/shape2form/CleanUpDesignValidation-site-reviewFinding-statement-form|http://www.w3.org/1999/02/22-rdf-syntax-ns#object": {
+    "label": "Finding",
+    "help": "Free text, about the statement reviewed; it motivates the outcome.",
+    "order": 1
+  },
+  "https://independentimpact.org/standards/ccts/shape2form/CleanUpDesignValidation-wasteAreaSqm-reviewFinding-statement-form|http://www.w3.org/1999/02/22-rdf-syntax-ns#object": {
+    "label": "Finding",
+    "help": "Free text, about the statement reviewed; it motivates the outcome.",
+    "order": 1
+  },
+  "https://independentimpact.org/standards/ccts/shape2form/CleanUpDesignValidation-cleanUpDate-proposed-reviewFinding-statement-form|http://www.w3.org/1999/02/22-rdf-syntax-ns#object": {
+    "label": "Finding",
+    "help": "Free text, about the statement reviewed; it motivates the outcome.",
+    "order": 1
+  },
+  "https://independentimpact.org/standards/ccts/shape2form/CleanUpDesignValidation-disposalRoute-proposed-reviewFinding-statement-form|http://www.w3.org/1999/02/22-rdf-syntax-ns#object": {
+    "label": "Finding",
+    "help": "Free text, about the statement reviewed; it motivates the outcome.",
+    "order": 1
+  }
+}

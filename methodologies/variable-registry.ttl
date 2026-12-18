@@ -4,13 +4,17 @@
 @prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix ccts:    <https://independentimpact.org/standards/ccts/> .
 @prefix ccts-m:  <https://independentimpact.org/standards/ccts/methodologies/> .
+@prefix impact:  <http://w3id.org/impactont#> .
 @prefix unit:    <http://qudt.org/vocab/unit/> .
 @prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
 
 ccts-m:VariableRegistry a owl:Ontology ;
+    dcterms:license <https://www.apache.org/licenses/LICENSE-2.0> ;
+    owl:versionInfo "0.4.0" ;
     dcterms:title "Community Contribution Test Standard — Methodology Variable Registry"@en ;
     dcterms:description "The variable registries of methodologies CCTS-M001 and CCTS-M002: the contract between data collection (the monitoring report forms) and each methodology's calculation. Each variable carries the ontology property it is bound to, its role, and its QUDT unit — the GHG_methodologies variable-registry form. meth: terms are a declared platform assumption (docs/platform-assumptions.md entry 4)."@en ;
     dcterms:issued "2026-08-07"^^xsd:date ;
+    dcterms:modified "2026-12-18"^^xsd:date ;
     owl:imports <https://independentimpact.org/standards/ccts/methodologies/> .
 
 # ---------------------------------------------------------------------------
@@ -20,34 +24,26 @@ ccts-m:VariableRegistry a owl:Ontology ;
 ccts-m:var-trees-planted a meth:Variable ;
     rdfs:label "Trees planted (N_planted)"@en ;
     dcterms:description "Total number of trees planted, recorded in the project design and confirmed in the monitoring report."@en ;
-    meth:boundToProperty ccts:treesPlanted ;
+    meth:boundToProperty ccts:treesNumber ;
     meth:hasVariableRole meth:MeasuredInput ;
     meth:hasUnit unit:NUM ;
     meth:partOfMethodology ccts-m:ccts-m001 .
 
-ccts-m:var-trees-surviving a meth:Variable ;
-    rdfs:label "Trees surviving (N_surviving)"@en ;
-    dcterms:description "Number of planted trees found alive at the survival check, counted directly per site."@en ;
-    meth:boundToProperty ccts:treesSurviving ;
-    meth:hasVariableRole meth:MeasuredInput ;
+ccts-m:var-living-trees-delta a meth:Variable ;
+    rdfs:label "Change in living trees (ΔN_living)"@en ;
+    dcterms:description "The activity's impact in the living-trees indicator over a monitoring period: the number of planted trees found alive at the end of the period, counted directly on the site. Under CCTS-M001's folded counterfactual (without the planting, none of the planted trees exist) this count is the change attributable to the activity, so it is reported as the impact's indicator value delta (impact:hasIndicatorValueDelta, rdf:value). At most N_planted."@en ;
+    meth:boundToProperty impact:hasIndicatorValueDelta ;
+    meth:hasVariableRole meth:ReportedOutput ;
     meth:hasUnit unit:NUM ;
-    meth:partOfMethodology ccts-m:ccts-m001 .
-
-ccts-m:var-survival-rate a meth:Variable ;
-    rdfs:label "Survival rate (R)"@en ;
-    dcterms:description "R = N_surviving / N_planted. The single equation of CCTS-M001. Reported as a fraction between 0 and 1."@en ;
-    meth:boundToProperty ccts:survivalRate ;
-    meth:hasVariableRole meth:DerivedOutput ;
-    meth:hasUnit unit:UNITLESS ;
     meth:partOfMethodology ccts-m:ccts-m001 .
 
 # ---------------------------------------------------------------------------
 # Monitoring requirement
 # ---------------------------------------------------------------------------
 
-ccts-m:mon-survival-check a meth:MonitoringRequirement ;
-    rdfs:label "Twelve-month survival check"@en ;
-    dcterms:description "One survival check per activity, conducted no earlier than twelve months after the planting date. The check records the survival check date, the count of surviving trees, and at least one geotagged photograph per planting site whose coordinates fall on the site. Enforced by the monitoring report data requirement (dataRequirements/monitoring-report-shapes.ttl)."@en ;
+ccts-m:mon-living-trees-impact a meth:MonitoringRequirement ;
+    rdfs:label "Living-trees impact per monitoring period"@en ;
+    dcterms:description "One impact (impact:Impact) in the living-trees indicator per monitoring period, created by the activity's owner with the activity as its provenance, its period beginning no earlier than twelve months after the implemented planting date. For each, the owner claims the period (impact:hasTemporalLocation) and the change in living trees over it (impact:hasIndicatorValueDelta), the latter supported by at least one geotagged photograph whose coordinates fall on the site, from which the surviving planted trees were counted; a verifier reviews each claim. Enforced by the monitoring corpus (informationCorpora/information-corpora.ttl, ccts-ic:TreePlantingMonitoring) and its shapes. Replaces ccts-m:mon-survival-check (retired 2026-12-18), which admitted one survival check per activity."@en ;
     meth:partOfMethodology ccts-m:ccts-m001 .
 
 # ---------------------------------------------------------------------------

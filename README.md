@@ -1,66 +1,103 @@
 # Community Contribution Test Standard (CCTS)
 
-A structurally complete, deliberately minimal impact-accounting standard for the
-Independent Impact platform. **CCTS is a development and demonstration fixture,
-not a real standard.** No claim issued under it has any meaning outside testing.
+A structurally complete, deliberately minimal impact-accounting standard for the Independent Impact platform. **CCTS is a development and demonstration fixture, not a real standard.** No claim issued under it has any meaning outside testing and demonstration.
 
-Its purpose is to answer, in runnable form, the question *"what is a standard,
-concretely, in the Independent Impact ecosystem?"* — every component type a
-standard must supply is present here in its simplest possible instantiation, so
-the platform's full functionality (onboarding, forms, workflows, validation,
-verification, reputation gating, packaging and ledger bootstrap) can be
-exercised and demonstrated without waiting for a real standard such as the
-[Nova Institute Impact Accounting Standard (NIAS)](https://github.com/IndependentImpact/NovaImpactAccountingStandard)
-to be finalised.
+Its purpose is to answer, in runnable form, the question _"what is a standard, concretely, in the Independent Impact ecosystem?"_ — every component type a standard must supply is present here in its simplest possible instantiation, so the platform's full functionality (onboarding, forms, workflows, validation, verification, reputation gating, packaging and ledger bootstrap) can be exercised and demonstrated without waiting for a real standard such as the [Nova Institute Impact Accounting Standard (NIAS)](https://github.com/IndependentImpact/NovaImpactAccountingStandard) to be finalised.
 
 ## Domain
 
-Two activity types, so the platform's **choice mechanisms** are exercised, not
-just its components:
+The standard defines two activity types, so the platform's **choice mechanisms** are exercised, not just its components:
 
-| | Tree planting | Community clean-up |
-|---|---|---|
-| Indicator | trees surviving twelve months after planting | area cleaned (m²) |
-| Methodology | CCTS-M001: direct count with geotagged photo evidence | CCTS-M002: staged evidence — identify (GPS + photo), collect (bag count + photo), dispose (recycling/landfill receipt) |
-| Knowledge domains | tree planting practice + field verification | local area knowledge + field verification |
+|                   | Tree planting                                         | Community clean-up                                                                                                     |
+| ----------------- | ----------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| Indicator         | trees surviving twelve months after planting          | area cleaned (m²)                                                                                                      |
+| Methodology       | CCTS-M001: direct count with geotagged photo evidence | CCTS-M002: staged evidence — identify (GPS + photo), collect (bag count + photo), dispose (recycling/landfill receipt) |
+| Knowledge domains | tree planting practice + field verification           | local area knowledge + field verification                                                                              |
+
+## How the standard is built (0.4.0)
+
+CCTS is written the way a standard for the platform is meant to be written, stage by stage:
+
+1. **Worldview.** CCTS subscribes to the AIA Ontology Suite — agents, activities, environments, methodologies, indicators, claims, statements — and governs activities (and their sites) through their lifecycle.
+2. **Classes.** `ontology/` subclasses only what the AIA suite lacks: the two activity types, their sites, and the evidence a claim points at.
+3. **Lifecycle.** An activity goes through design → implementation → impact monitoring. Each stage is one workflow (`workflows/`).
+4. **Properties.** One property per piece of information per stage (`ccts:treeSpecies-proposed`, `ccts:treeSpecies-implemented`,
+   `ccts:treesSurviving`, …), and for every substantive one a review question a reviewer answers — the reviewer's free-text finding on the owner's stated value (`…-reviewFinding`). Two **review predicates** carry the judgements themselves: `ccts:hasValidationReviewOutcome` (valid / invalid) for a design, `ccts:hasVerificationReviewOutcome` (verified / not verified) for an implementation or a monitoring value.
+5. **Information corpora.** `informationCorpora/` groups the properties into one `iiplat:InformationCorpus` per workflow step and activity type — design, implementation and monitoring, each with its validation or verification counterpart — with the form its answers take (a plain statement, a claim with evidence, a review), the SPARQL query that selects it for an activity, and the shape that says when it is complete. A review corpus's members are the findings and the stage's review predicate; its query returns, for the owner's latest statement of every reviewed property, the latest registered review and its finding.
+6. **Questions.** `instruments/` drafts one question per corpus member (the review predicates aside): an `aiao:Instrument` and `schema:Question` whose `iiplat:measurand` is the property.
+7. **Information actions.** `actions/` declares, for every corpus member, the action of providing a value for it (`iiplat:ProvideValue`: the property, the question, the output's form) and, for every reviewed property, the
+   action of reviewing a value of it (`iiplat:ReviewValue`: the property, the review predicate, the finding that motivates the review, the shape the review must conform to) — the explicit link from a core property to its review, and the carrier of the reputation requirements: every review action requires KSR in field verification; the knowledge domain the applied methodology demands besides is added by the workflow's review step.
+8. **Shapes.** `informationCorpora/property-value-shapes.ttl` constrains each property's value once; `tooling/generate_shapes.py` derives from it, the ontology, the corpora and the actions the wrappers (dereified, as the projector unwraps an owner's statements onto the activity; reified, as an agent submits them), one review shape per reviewed property (the review-value action's output validity test), the corpus completeness shapes and the review steps' completion tests (`informationCorpora/corpus-shapes.ttl`), with the cross-member rules of `informationCorpora/corpus-constraints.ttl`. A core corpus needs no "latest value" rule of its own: the projector writes an owner's statement onto the activity as an upsert, which replaces the predicate's earlier value rather than adding to it (ii-backend TS-0005 Addendum B, probes U1 and A4), so the unwrapped subject holds one value per member and `sh:maxCount 1` is sound; only the reified statements accumulate, which is why the review queries select the owner's latest statement by its source message's consensus timestamp.
+9. **Workflows and bounties.** Each step produces one corpus, from which the actions it requires are derived; its completion test is the corpus's completeness shape or, for a review step, the query that the latest review of every reviewed statement carries the accepted outcome. A review step's bounty template holds one task per review-value action, filled at instantiation with the owner's latest statement as the task's subject and with the requirements derived from the action's rule and the step's own (the applied methodology's knowledge domain), and its seat excludes the activity's author. A review that is not accepted sends the owner back to the corpus and to a fresh review bounty for what changed. The completion test takes any registered review of the statement and does not check the task's outcome (`iibount:taskOutcome`, written by the termination record): until the platform implements disputes (ii-backend TS-0001 "dispute", ROADMAP #15b), a registered review already implies a qualified reviewer — the seat's reputation requirements and the author exclusion are enforced when the seat is assigned, and nothing can yet dispute a deliverable — so the outcome check would add only a wait for the bounty's termination. It is deliberately deferred until disputes exist; a review that is disputed and rejected will then stop counting without a change to the standard.
 
 Three conditional mechanisms are wired end to end:
 
-1. **Register cascades** — the contribution design form's indicator picker is
-   filtered by the chosen activity type and the methodology picker by the
-   chosen indicator, via shape2form `optionSource` constraints served from the
-   CCTS registers (`dataRequirements/fluree/serve-options-demo.md`).
-2. **targetClass branching** — the per-type detail and monitoring data
-   requirements target the concrete activity classes, so one workflow check
-   names both shapes and only the right one fires.
+1. **Register cascades** — the design form's indicator picker is filtered by
+   the chosen activity type and the methodology picker by the chosen
+   indicator, via shape2form `optionSource` constraints served from the CCTS
+   registers (`ui/serve-options-demo.md`).
+2. **Per-type corpora** — every corpus is defined per activity type, so a
+   workflow has one compile step per type, applicable by the activity's class
+   (`cctsshp:check-is-tree-planting`, `cctsshp:check-is-clean-up`), and each
+   activity is held only to the requirements of its own type without any
+   branching inside a shape.
 3. **Methodology-derived reviewer eligibility** — which knowledge domains a
    review seat requires depends on the methodology the reviewed project
-   applies (`vvr/review-requirements.ttl` + the seat-eligibility smart
-   function in the process graphs).
+   applies. The workflows realise it as one bounty-anchored review step per
+   methodology, each applicable only to an activity applying that methodology
+   — an `iiplat:applicabilityTest`, which is a different question from the
+   step's readiness — and carrying the bounty template whose reputation
+   requirements are that methodology's knowledge domains (the templates are
+   authored in JSON-LD beside the workflows, `*-bounty-templates.jsonld`, and
+   nested in their steps at publication — ii-backend TS-0001 "Bounty
+   templates"). A step that does not apply is neither offered nor required.
 
-The canonical consistency conditionals (methodology ↔ indicator ↔ activity
-type ↔ class) are SPARQL constraints in
-`dataRequirements/contribution-design-shapes.ttl`, proven by the fixture
-matrix in `tests/test_conditional_logic.py`.
+The consistency conditionals (methodology ↔ indicator ↔ activity type ↔
+class) and the monitoring rules are SPARQL constraints in
+`informationCorpora/corpus-constraints.ttl`, proven in
+`tests/test_corpus_shapes.py`.
+
+**The UI layer is derived, not authored.** `tooling/generate_ui.py` projects
+the standard onto shape2form forms — one bundle per information corpus (UI
+shapes, overlay, annotations) and one workflow YAML per process graph — from
+the corpora, the instruments, the actions and the value shapes, under one
+rule: _a form is the shape of what the agent submits_. A design corpus, whose
+statements the projector unwraps, is one form on the activity with a site
+subform — the projection of the corpus's completeness shape; a claim, which
+carries evidence, and a review, which carries a finding, are each submitted as
+a node of their own and get a form of their own — the projection of the
+generated `<local>-claim` and `<core>-review` wrappers (value + evidence
+subform; finding subform + outcome), one review form being one bounty task.
+Labels and help are the questions' `schema:name`, `schema:text` and
+`skos:note`; the register-backed pickers (indicator, methodology) take their
+cascade bindings from `ui/option-sources.ttl`. `--check` is the drift gate
+(`tests/test_ui_projection.py`).
 
 ## Layout
 
-| Path | Component |
-|---|---|
-| `docs/` | Ecosystem status, the minimum-viable-standard specification, and the platform assumptions register |
-| `ontology/` | The CCTS OWL extension — only the predicates unique to its two activity types, plus the choice-wiring properties |
-| `glossary/` | SKOS concept schemes: glossary (incl. the two activity types), land cover, disposal routes, approval status |
-| `indicators/` | Approved indicator register (2 concepts, each linked to its activity type) |
-| `methodologies/` | Approved methodology register (2, each linked to its indicator and activity type), applicability conditions (SHACL), variable registries |
-| `knowledgeDomains/` | Knowledge-domain concept scheme (3 concepts) |
-| `reputationRequirements/` | KSR ruleset: required / gained / lost reputation per action per domain |
-| `vvr/` | Validation and verification requirements: review mandates, outcomes, seat policy |
-| `dataRequirements/` | Canonical SHACL data requirements, artifact identity contract, platform binding profile, UI projection (shape2form), workflows, process graphs, Fluree bootstrap, release package |
-| `catalog/` | DCAT catalog entry for the whole standard |
-| `questionRegister/` | **Generated** — derived question register (one `aiao:Instrument` per property shape). Do not hand-edit. |
-| `tooling/` | Generators (question register) |
-| `tests/` | Conformance test suite |
-| `check-standard.sh` | Single verification entry point |
+| Path                      | Component                                                                                                                                                                                                                                                                                                                                                                                                              |
+| ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `docs/`                   | Ecosystem status, the minimum-viable-standard specification, the platform assumptions register, and the Fluree bootstrap order (`bootstrap-order.md`)                                                                                                                                                                                                                                                                  |
+| `ontology/`               | The CCTS OWL extension — the subclasses CCTS governs and one property per piece of information per lifecycle stage (design → implementation → impact monitoring), each substantive one with a review counterpart; plus the choice-wiring properties                                                                                                                                                                    |
+| `glossary/`               | SKOS concept schemes: the glossary (incl. the two activity types), land cover, disposal routes, evidence kinds, approval status, certificates; and the knowledge-domain scheme (`knowledge-domains.ttl`, the `ccts-kd:` namespace)                                                                                                                                                                                     |
+| `indicators/`             | Approved indicator register (2 concepts, each linked to its activity type)                                                                                                                                                                                                                                                                                                                                             |
+| `methodologies/`          | Approved methodology register (2, each linked to its indicator and activity type), applicability conditions (SHACL), variable registries                                                                                                                                                                                                                                                                               |
+| `reputationRequirements/` | KSR ruleset: the requirement every review action carries, and the events and adjustment rules kept as later-phase design                                                                                                                                                                                                                                                                                               |
+| `actions/`                | The information actions (`iiplat:ProvideValue`, `iiplat:ReviewValue`): one per corpus member and one per reviewed property — the link from a core property to its review, the carrier of the reputation requirements, and what a workflow step requires and a bounty task performs                                                                                                                                     |
+| `informationCorpora/`     | The information corpora (`iiplat:InformationCorpus`), one per workflow step and activity type, with everything that constrains them: the authored value shape per member (`property-value-shapes.ttl`), the authored cross-member constraints (`corpus-constraints.ttl`) and the generated corpus shapes (`corpus-shapes.ttl` — wrappers, completeness shapes, review completion tests). The backbone of the workflows |
+| `instruments/`            | The instrument register: one question per corpus member (the review predicates aside), each an `aiao:Instrument` and `schema:Question` with `schema:name`, `schema:text` and `iiplat:measurand`. Authored — the question text is the standards body's own — and held to the corpora by `tests/test_instruments.py`                                                                                                     |
+| `workflows/`              | The workflows: the shared applicability tests (`applicability-tests.ttl`) and one directory per workflow holding its `iiplat:Workflow` definition (ii-backend TS-0003, one step per corpus, each review step with its own reputation rule) and the bounty templates of its review steps (one task per review action)                                                                                                   |
+| `ui/`                     | The UI projection, generated by `tooling/generate_ui.py`: one shape2form bundle per information corpus (`<corpus>-ui-shapes.ttl`, `<corpus>.overlay.json`, `<corpus>-annotations.ttl`) and one workflow YAML per process graph (`workflows/*.yaml`: steps → corpus → forms → actions); authored beside them, the serve-options registry (`option-sources.ttl`, with the cascade's sibling bindings), the build scripts and the live-cascade demo recipe |
+| `releases/`               | Release manifests (`0.2.0`, `0.3.0`, `0.4.0`): every artifact with its role and load order; only the current release's manifest describes the working tree, the earlier ones are frozen snapshots (`releases/README.md`)                                                                                                                                                                                                                                                                                                                             |
+| `catalog/`                | DCAT catalog entry for the whole standard                                                                                                                                                                                                                                                                                                                                                                               |
+| `tooling/`                | Generators: the corpus shapes (`generate_shapes.py`), the UI projection (`generate_ui.py`) — `--check` is the drift gate of both — and the workflow publication payloads (`emit_workflow_payload.py` — the standard's repository carries no platform UUIDs, II assigns them at the first draft save) |
+| `tests/`                  | Conformance test suite                                                                                                                                                                                                                                                                                                                                                                                                 |
+| `check-standard.sh`       | Single verification entry point                                                                                                                                                                                                                                                                                                                                                                                        |
+
+Shape and test IRIs live in the `cctsshp:` namespace whatever directory
+authors them (`informationCorpora/` for the corpus shapes, `workflows/` for the
+applicability tests): a namespace is a publication concept, a directory an
+authoring one.
 
 ## Verification
 
@@ -68,10 +105,18 @@ matrix in `tests/test_conditional_logic.py`.
 ./check-standard.sh
 ```
 
-runs: Turtle validation (`riot --validate`) over every RDF file, the Python
-test suite (including the pyshacl conditional-logic fixture matrix and the
-cascade wiring checks), the question-register regeneration drift check, and
-the shape2form lint/emit/build pipeline for all five UI bundles.
+runs: Turtle validation (`riot --validate`) over every RDF file, the
+question-register completeness check, the Python test suite (including the
+pyshacl conditional-logic fixture matrix and the cascade wiring checks), and
+the shape2form lint/emit/build pipeline for every UI bundle (one per corpus).
+
+## Conventions shared with ii-namespace
+
+CCTS is written to the conventions of the platform vocabulary it extends (ii-namespace `ns/vocab/README.md`, 2026-12-06): OWL + RDFS rather than OWL 2 DL; every class an `owl:Class`, every property an `owl:ObjectProperty` or `owl:DatatypeProperty` with XSD datatypes; `rdfs:label "…"@en` on every term; `rdfs:domain`/`rdfs:range` where a side is exactly one named class or datatype, `schema:domainIncludes`/`schema:rangeIncludes` where it is a union or open (`ccts:photoLatitude` serves sites and evidence alike); and on every artefact's `owl:Ontology` header `owl:versionInfo` (the release, `0.4.0`) and `dcterms:license`.
+
+## License
+
+Apache-2.0 ([`LICENSE`](LICENSE)), as the platform vocabulary and the Bhash Core Ontology are licensed (Nova Institute NPC) — decided 2026-11-15, file added 2026-12-06. Every artefact declares it with `dcterms:license <https://www.apache.org/licenses/LICENSE-2.0>`, the IRI ii-backend's bootstrap catalog uses.
 
 ## Provenance of the design
 
