@@ -19,8 +19,8 @@
 # ---------------------------------------------------------------------------
 
 # The standard's node is an iiplat:ImpactAccountingStandard — it prescribes
-# a workflow whose subject is an impact (workflows/monitoring-verification/
-# monitoring-verification-process.ttl; ii-namespace, ii-backend TS-0003
+# a workflow whose subject is an impact (workflows/tree-planting-monitoring-
+# verification/tree-planting-monitoring-verification-process.ttl; ii-namespace, ii-backend TS-0003
 # "Impacts"; typed so 2026-12-18, when the platform's rule of exactly one
 # kind per standard was lifted, TS-0013 §11.1) — and also the
 # iiplat:ExpertiseStandard that carries the KSR rules and the

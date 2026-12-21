@@ -39,7 +39,7 @@ ccts-ui:TreePlantingMonitoring-hasTemporalLocation-claim-support a sh:PropertySh
     sh:description "The statements about this claim that support it: one per supporting action, 1 in all — Provide the count photograph."@en .
 
 ccts-ui:TreePlantingMonitoring-hasIndicatorValueDelta-claim-form a sh:NodeShape ;
-    rdfs:label "Provide the change in living trees"@en ;
+    rdfs:label "Provide the change in the number of living trees"@en ;
     sh:targetClass claimont:Claim ;
     sh:property ccts-ui:TreePlantingMonitoring-hasIndicatorValueDelta-claim-object ,
         ccts-ui:TreePlantingMonitoring-hasIndicatorValueDelta-claim-support .

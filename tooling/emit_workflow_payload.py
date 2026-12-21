@@ -149,7 +149,7 @@ NESTED = {IIBOUNT.hasTask, IIBOUNT.hasSeat, IIBOUNT.hasReward, IIPLAT.hasReputat
 
 # The steps whose work is done under a bounty instantiated from the step's
 # template (workflows/*/*-process.ttl, the review steps).
-BOUNTY_ANCHORED_STEPS = {"reg-s2-m001", "reg-s2-m002", "impl-s2-m001", "impl-s2-m002", "mv-s2-m001", "cumv-s2-m002"}
+BOUNTY_ANCHORED_STEPS = {"reg-s2-m001", "reg-s2-m002", "impl-s2-m001", "impl-s2-m002", "tpmv-s2-m001", "cumv-s2-m002"}
 
 
 def compact(iri):

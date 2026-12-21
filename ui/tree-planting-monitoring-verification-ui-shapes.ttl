@@ -72,7 +72,7 @@ ccts-ui:TreePlantingMonitoringVerification-hasTemporalLocation-reviewFinding-sta
     sh:description "Free text, about the statement reviewed; it motivates the outcome."@en .
 
 ccts-ui:TreePlantingMonitoringVerification-hasIndicatorValueDelta-reviewFinding-statement-form a sh:NodeShape ;
-    rdfs:label "State a finding on the change in living trees"@en ;
+    rdfs:label "State a finding on the change in the number of living trees"@en ;
     sh:targetClass rdf:Statement ;
     sh:property ccts-ui:TreePlantingMonitoringVerification-hasIndicatorValueDelta-reviewFinding-statement-object .
 

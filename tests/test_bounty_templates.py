@@ -47,7 +47,7 @@ REVIEW_STEPS = {
     "reg-s2-m002": ("validation", "ccts-m002"),
     "impl-s2-m001": ("verification", "ccts-m001"),
     "impl-s2-m002": ("verification", "ccts-m002"),
-    "mv-s2-m001": ("verification", "ccts-m001"),
+    "tpmv-s2-m001": ("verification", "ccts-m001"),
     "cumv-s2-m002": ("verification", "ccts-m002"),
 }
 SEAT_EXCLUSION = URIRef("https://independentimpact.org/ns/config/bounty-seat-exclusions#WORKFLOW_SUBJECT_AUTHOR")

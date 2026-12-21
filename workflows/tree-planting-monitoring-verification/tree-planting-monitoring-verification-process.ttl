@@ -12,13 +12,13 @@
 @prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
 
-ccts-wf:MonitoringVerificationProcess a owl:Ontology ;
+ccts-wf:TreePlantingMonitoringVerificationProcess a owl:Ontology ;
     dcterms:license <https://www.apache.org/licenses/LICENSE-2.0> ;
     owl:versionInfo "0.4.0" ;
-    dcterms:title "Community Contribution Test Standard — Monitoring and Verification Workflow"@en ;
-    dcterms:description "The monitoring and verification workflow of CCTS as an iiplat:Workflow (ii-backend TS-0003 \"Workflow Definition\"), run for an IMPACT (iiplat:forSubjectClass impact:Impact; TS-0003 \"Impacts\"; decided 2026-12-16): the subject is an impact:Impact in the living-trees indicator that the owner of a tree planting activity creates on the platform with the activity as its provenance, one per monitoring period, so that each period is its own run and nothing limits an activity to one survival check. An ordered list of iiplat:WorkflowStep nodes, each producing one information corpus, gated by readiness tests and decided by completion tests, every test reaching the activity through impact:hasProvenance: one step per activity type to compile the stage's corpus — applicable by the class of the impact's activity — and one review step per methodology to review it — applicable by the methodology that activity applies, because which knowledge domains the reviewer must hold reputation in is derived from that methodology and a bounty template is fixed per step. The tree planting type is the one type accounted this way so far; the community clean-up type's monitoring is still run for the activity, in the clean-up monitoring and verification workflow split off this one on 2026-12-18 (workflows/clean-up-monitoring-verification/), to follow when it is remodelled. Sequence is a property of the tests, not of a counter: each step's completion test is the next step's readiness test."@en ;
+    dcterms:title "Community Contribution Test Standard — Tree Planting Monitoring and Verification Workflow"@en ;
+    dcterms:description "The tree planting monitoring and verification workflow of CCTS as an iiplat:Workflow (ii-backend TS-0003 \"Workflow Definition\"), run for an IMPACT (iiplat:forSubjectClass impact:Impact; TS-0003 \"Impacts\"; decided 2026-12-16): the subject is an impact:Impact in the living-trees indicator that the owner of a tree planting activity creates on the platform with the activity as its provenance, one per monitoring period, so that each period is its own run and nothing limits an activity to one survival check. An ordered list of iiplat:WorkflowStep nodes, each producing one information corpus, gated by readiness tests and decided by completion tests, every test reaching the activity through impact:hasProvenance: one step per activity type to compile the stage's corpus — applicable by the class of the impact's activity — and one review step per methodology to review it — applicable by the methodology that activity applies, because which knowledge domains the reviewer must hold reputation in is derived from that methodology and a bounty template is fixed per step. The tree planting type is the one type accounted this way so far; the community clean-up type's monitoring is still run for the activity, in the clean-up monitoring and verification workflow split off this one on 2026-12-18 (workflows/clean-up-monitoring-verification/), to follow when it is remodelled. Until that split this was the monitoring and verification workflow of both types (ccts-wf:tree-planting-monitoring-verification, steps mv-s1-tree and mv-s2-m001); renamed for the one type it now serves on 2026-12-21. Sequence is a property of the tests, not of a counter: each step's completion test is the next step's readiness test."@en ;
     dcterms:issued "2026-08-07"^^xsd:date ;
-    dcterms:modified "2026-12-18"^^xsd:date ;
+    dcterms:modified "2026-12-21"^^xsd:date ;
     owl:imports <https://independentimpact.org/standards/ccts/> ;
     owl:imports <https://independentimpact.org/standards/ccts/informationCorpora/> .
 
@@ -81,18 +81,18 @@ ccts-wf:MonitoringVerificationProcess a owl:Ontology ;
 # ---------------------------------------------------------------------------
 
 # The standard prescribes the workflow — the standard's own edge.
-<https://independentimpact.org/standards/ccts/> iiplat:prescribesWorkflow ccts-wf:monitoring-verification .
+<https://independentimpact.org/standards/ccts/> iiplat:prescribesWorkflow ccts-wf:tree-planting-monitoring-verification .
 
-ccts-wf:monitoring-verification a iiplat:Workflow ;
-    dcterms:title "CCTS Monitoring and Verification Workflow"@en ;
+ccts-wf:tree-planting-monitoring-verification a iiplat:Workflow ;
+    dcterms:title "CCTS Tree Planting Monitoring and Verification Workflow"@en ;
     dcterms:description "From validated design to verified impact, one monitoring period at a time: for an impact of a validated tree planting activity — created by the owner in the living-trees indicator with the activity as its provenance, its period beginning no earlier than twelve months after planting — the owner claims the monitoring period and the change in living trees over it, the latter supported by the geotagged photograph the trees were counted from; a KSR-qualified verifier, qualified in field verification and in the knowledge domain the applied methodology demands, reviews each claim — one iiplat:Review under ccts:hasVerificationReviewOutcome, motivated by a finding on how it was verified. The verification step completes when the latest review of every claim is verified; that completes the run, merging the impact's values onto its node, and the standards body issues the impact verification certificate for the impact. Monitoring may begin while implementation is still in progress (decided 2026-12-17): what the run requires of the activity is a validated design, not a verified implementation."@en ;
     iiplat:workflowTarget <https://independentimpact.org/standards/ccts/> ;
     iiplat:forSubjectClass impact:Impact ;
     iiplat:applicabilityTest cctsshp:check-impact-governed-by-ccts ;
-    iiplat:hasWorkflowStep ( ccts-wf:mv-s1-tree ccts-wf:mv-s2-m001 ) ;
+    iiplat:hasWorkflowStep ( ccts-wf:tpmv-s1-tree ccts-wf:tpmv-s2-m001 ) ;
     iiplat:issuesCredentialType ccts-cs:impact-verification-certificate .
 
-ccts-wf:mv-s1-tree a iiplat:WorkflowStep ;
+ccts-wf:tpmv-s1-tree a iiplat:WorkflowStep ;
     dcterms:title "Compile tree planting monitoring report"@en ;
     dcterms:description "Applies to an impact of a tree planting activity; ready once that activity's design is validated (the registration workflow's final completion test asked of the impact's provenance, cctsshp:TreePlantingDesignValidation-approved-of-provenance) — not once its implementation is verified, since monitoring may begin while implementation is in progress. The owner answers the questions of ccts-ic:TreePlantingMonitoring for the impact (instruments/instruments.ttl); complete when the corpus is complete — every member present, well-formed and consistent, and the impact complete as the platform requires (cctsshp:TreePlantingMonitoring-complete)."@en ;
     iiplat:applicabilityTest cctsshp:check-impact-of-tree-planting ;
@@ -100,19 +100,19 @@ ccts-wf:mv-s1-tree a iiplat:WorkflowStep ;
     iiplat:producesCorpus ccts-ic:TreePlantingMonitoring ;
     iiplat:completionTest cctsshp:TreePlantingMonitoring-complete .
 
-ccts-wf:mv-s2-m001 a iiplat:WorkflowStep ;
+ccts-wf:tpmv-s2-m001 a iiplat:WorkflowStep ;
     dcterms:title "Verification review (CCTS-M001)"@en ;
     dcterms:description "Bounty-anchored. Applies only to an impact of an activity applying CCTS-M001; ready once ccts-ic:TreePlantingMonitoring is complete. Its bounty template holds one task per claimed property of the impact — the review-value action for it: the monitoring period, the change in living trees — so the verifier delivers one iiplat:Review under ccts:hasVerificationReviewOutcome per claim, each motivated by a finding on how it was verified, into ccts-ic:TreePlantingMonitoringVerification; every review action requires KSR in field verification, and this step adds the tree planting practice CCTS-M001 demands; its seat excludes the activity's author. Complete when the latest review of every claim is verified (cctsshp:TreePlantingMonitoringVerification-approved)."@en ;
     iiplat:applicabilityTest cctsshp:check-impact-applies-m001 ;
     iiplat:readinessTest cctsshp:TreePlantingMonitoring-complete ;
     iiplat:producesCorpus ccts-ic:TreePlantingMonitoringVerification ;
     iiplat:completionTest cctsshp:TreePlantingMonitoringVerification-approved ;
-    iiplat:hasReputationRule <https://independentimpact.org/standards/ccts/workflows/mv-s2-m001/rules/1> ;
-    iiplat:bountyTemplate <https://independentimpact.org/standards/ccts/workflows/mv-s2-m001/bounty-template> .
+    iiplat:hasReputationRule <https://independentimpact.org/standards/ccts/workflows/tpmv-s2-m001/rules/1> ;
+    iiplat:bountyTemplate <https://independentimpact.org/standards/ccts/workflows/tpmv-s2-m001/bounty-template> .
 
 # The step's own requirement: the knowledge domain CCTS-M001 demands of its
 # reviewers besides field verification, added to the review actions'.
-<https://independentimpact.org/standards/ccts/workflows/mv-s2-m001/rules/1> a iiplat:ReputationRule , iiplat:ReputationRequirement ;
+<https://independentimpact.org/standards/ccts/workflows/tpmv-s2-m001/rules/1> a iiplat:ReputationRule , iiplat:ReputationRequirement ;
     rdfs:label "CCTS-M001's reviewers hold KSR in tree planting practice"@en ;
     iiplat:reputationDomain ccts-kd:tree-planting-practice ;
     iiplat:minimumReputationScore 10 .

@@ -112,7 +112,7 @@ WORKFLOWS_DIR = UI_DIR / "workflows"
 PROCESS_GRAPHS = {
     "registration": REPO_ROOT / "workflows" / "registration" / "registration-process.ttl",
     "implementation": REPO_ROOT / "workflows" / "implementation" / "implementation-process.ttl",
-    "monitoring-verification": REPO_ROOT / "workflows" / "monitoring-verification" / "monitoring-verification-process.ttl",
+    "tree-planting-monitoring-verification": REPO_ROOT / "workflows" / "tree-planting-monitoring-verification" / "tree-planting-monitoring-verification-process.ttl",
     "clean-up-monitoring-verification": REPO_ROOT / "workflows" / "clean-up-monitoring-verification" / "clean-up-monitoring-verification-process.ttl",
 }
 # The sources every form is a projection of, named in each workflow YAML.
