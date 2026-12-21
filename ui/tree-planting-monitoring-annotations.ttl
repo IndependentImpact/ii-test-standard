@@ -13,18 +13,19 @@
 
 <https://independentimpact.org/standards/ccts/shape2form/TreePlantingMonitoring-hasIndicatorValueDelta-claim-support>
   ui:label "Supports" ;
-  ui:help "The statements about this claim that support it: one per supporting action, 3 in all — Provide the count photograph's latitude, Provide the count photograph's longitude, Provide the count photograph." ;
+  ui:help "The statements about this claim that support it: at least one per supporting action, 1 in all — Provide the count photograph — and as many photographs as support the claim." ;
   ui:order 2 ;
   ui:widget <https://shape2form.dev/vocab/ui#subform> .
 
 <https://independentimpact.org/standards/ccts/shape2form/TreePlantingMonitoring-hasIndicatorValueDelta-support-object>
-  ui:label "Value" ;
-  ui:help "ccts:photoLatitude — What is the latitude at which the count photograph was taken? Answered about the claim it supports. From the photograph's geotag; must fall on the site. ccts:photoLongitude — What is the longitude at which the count photograph was taken? Answered about the claim it supports. From the photograph's geotag; must fall on the site. ccts:supportingPhotoCid — What is the content ID of the geotagged photograph from which the surviving trees were counted? Answered about the claim it supports — the period's and the delta's alike, the same photograph supporting both. A photograph taken on the site on the day of the count, the period's end, from which the surviving planted trees can be counted." ;
-  ui:order 2 .
+  ui:label "Count photograph" ;
+  ui:help "Provide the geotagged photograph from which the surviving trees were counted. Answered about the claim it supports, once per photograph — a claim may be supported by several. The period's and the delta's alike, the same photograph supporting both. Taken on the site on the day of the count, the period's end, from which the surviving planted trees can be counted. The photograph is a node of its own (schema:ImageObject, dcmitype:Image) whose IRI is its IPFS URI; the parts are its metadata — the content URL and where it was taken." ;
+  ui:order 2 ;
+  ui:widget <https://shape2form.dev/vocab/ui#subform> .
 
 <https://independentimpact.org/standards/ccts/shape2form/TreePlantingMonitoring-hasIndicatorValueDelta-support-predicate>
   ui:label "Support" ;
-  ui:help "Which support this statement is: Provide the count photograph's latitude (ccts:photoLatitude); Provide the count photograph's longitude (ccts:photoLongitude); Provide the count photograph (ccts:supportingPhotoCid)." ;
+  ui:help "Which support this statement is: Provide the count photograph (ccts:supportingPhoto)." ;
   ui:order 1 ;
   ui:widget <https://shape2form.dev/vocab/ui#radio> .
 
@@ -41,7 +42,7 @@
 
 <https://independentimpact.org/standards/ccts/shape2form/TreePlantingMonitoring-hasTemporalLocation-claim-support>
   ui:label "Supports" ;
-  ui:help "The statements about this claim that support it: one per supporting action, 1 in all — Provide the count photograph." ;
+  ui:help "The statements about this claim that support it: at least one per supporting action, 1 in all — Provide the count photograph — and as many photographs as support the claim." ;
   ui:order 2 ;
   ui:widget <https://shape2form.dev/vocab/ui#subform> .
 
@@ -68,12 +69,35 @@
   ui:order 1 .
 
 <https://independentimpact.org/standards/ccts/shape2form/TreePlantingMonitoring-hasTemporalLocation-support-object>
-  ui:label "Value" ;
-  ui:help "ccts:supportingPhotoCid — What is the content ID of the geotagged photograph from which the surviving trees were counted? Answered about the claim it supports — the period's and the delta's alike, the same photograph supporting both. A photograph taken on the site on the day of the count, the period's end, from which the surviving planted trees can be counted." ;
-  ui:order 2 .
+  ui:label "Count photograph" ;
+  ui:help "Provide the geotagged photograph from which the surviving trees were counted. Answered about the claim it supports, once per photograph — a claim may be supported by several. The period's and the delta's alike, the same photograph supporting both. Taken on the site on the day of the count, the period's end, from which the surviving planted trees can be counted. The photograph is a node of its own (schema:ImageObject, dcmitype:Image) whose IRI is its IPFS URI; the parts are its metadata — the content URL and where it was taken." ;
+  ui:order 2 ;
+  ui:widget <https://shape2form.dev/vocab/ui#subform> .
 
 <https://independentimpact.org/standards/ccts/shape2form/TreePlantingMonitoring-hasTemporalLocation-support-predicate>
   ui:label "Support" ;
-  ui:help "Which support this statement is: Provide the count photograph (ccts:supportingPhotoCid)." ;
+  ui:help "Which support this statement is: Provide the count photograph (ccts:supportingPhoto)." ;
   ui:order 1 ;
   ui:widget <https://shape2form.dev/vocab/ui#radio> .
+
+<https://independentimpact.org/standards/ccts/shape2form/TreePlantingMonitoring-supportingPhoto-contentUrl>
+  ui:label "Photograph" ;
+  ui:help "The photograph itself: its IPFS URI (ipfs://<CID>), which is also the node's IRI." ;
+  ui:order 1 ;
+  ui:widget <https://shape2form.dev/vocab/ui#imageCapture> .
+
+<https://independentimpact.org/standards/ccts/shape2form/TreePlantingMonitoring-supportingPhoto-locationCreated>
+  ui:label "Where taken" ;
+  ui:help "Where was the count photograph taken? From its geotag. A place (schema:Place) with the geotag's coordinates; must fall on the site." ;
+  ui:order 2 ;
+  ui:widget <https://shape2form.dev/vocab/ui#subform> .
+
+<https://independentimpact.org/standards/ccts/shape2form/TreePlantingMonitoring-supportingPhoto-locationCreated-latitude>
+  ui:label "Latitude" ;
+  ui:help "What is the latitude at which the count photograph was taken? Decimal degrees, WGS84." ;
+  ui:order 1 .
+
+<https://independentimpact.org/standards/ccts/shape2form/TreePlantingMonitoring-supportingPhoto-locationCreated-longitude>
+  ui:label "Longitude" ;
+  ui:help "What is the longitude at which the count photograph was taken? Decimal degrees, WGS84." ;
+  ui:order 2 .

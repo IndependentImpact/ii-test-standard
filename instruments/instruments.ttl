@@ -20,7 +20,7 @@ ccts-inst: a owl:Ontology ;
     dcterms:license <https://www.apache.org/licenses/LICENSE-2.0> ;
     owl:versionInfo "0.4.0" ;
     dcterms:title "Community Contribution Test Standard — Question Register"@en ;
-    dcterms:description "The questions by which the values of CCTS's properties are obtained from an agent: one question per member of an information corpus (informationCorpora/information-corpora.ttl), the owner's questions and the reviewer's alike. Each question is an aiao:Instrument that is also a schema:Question: schema:name is its short title, schema:text the question put to the agent, iiplat:measurand the property the answer supplies, and skos:note optional guidance. A question carries nothing else — not the shape its answer must satisfy, which is the property shape whose sh:path is the measurand (informationCorpora/corpus-shapes.ttl), and not the corpus it belongs to, which is said by the corpus (dcterms:hasPart) — so a question that serves several corpora, as the common design questions do, is defined once. The register is authored, not generated: the question text is the standards body's own. The form in which an answer is submitted (a plain statement, a supported claim) is the corpus's iiplat:answerType, which is why an implementation question asks for a supporting photograph or receipt. A review question asks the reviewer for a finding on the owner's statement or claim of one property: its answer is a statement about that reviewed statement — never about the activity — which motivates the reviewer's iiplat:Review of it (iiplat:motivation); the judgement itself is the review's outcome, not an answer to a question. The action of answering each question, and who may perform it, is said in actions/actions.ttl (iiplat:performWithInstrument). A question may be composite (impact:comprises; ii-backend platform shapes, iishape:CompositeQuestion; decided 2026-12-16): its measurand is the action's property and its parts' measurands are properties of the answer's object, as the monitoring period question's parts are the period's beginning and end. A question answered about a claim rather than about the activity — a support question, named by the claim's action under iiplat:supportWith — is defined like any other; which subject it is answered on is the action's (iiplat:forSubjectClass)."@en ;
+    dcterms:description "The questions by which the values of CCTS's properties are obtained from an agent: one question per member of an information corpus (informationCorpora/information-corpora.ttl), the owner's questions and the reviewer's alike. Each question is an aiao:Instrument that is also a schema:Question: schema:name is its short title, schema:text the question put to the agent, iiplat:measurand the property the answer supplies, and skos:note optional guidance. A question carries nothing else — not the shape its answer must satisfy, which is the property shape whose sh:path is the measurand (informationCorpora/corpus-shapes.ttl), and not the corpus it belongs to, which is said by the corpus (dcterms:hasPart) — so a question that serves several corpora, as the common design questions do, is defined once. The register is authored, not generated: the question text is the standards body's own. The form in which an answer is submitted (a plain statement, a supported claim) is the corpus's iiplat:answerType, which is why an implementation question asks for a supporting photograph or receipt. A review question asks the reviewer for a finding on the owner's statement or claim of one property: its answer is a statement about that reviewed statement — never about the activity — which motivates the reviewer's iiplat:Review of it (iiplat:motivation); the judgement itself is the review's outcome, not an answer to a question. The action of answering each question, and who may perform it, is said in actions/actions.ttl (iiplat:performWithInstrument). A question may be composite (impact:comprises; ii-backend platform shapes, iishape:CompositeQuestion; decided 2026-12-16): its measurand is the action's property and its parts' measurands are properties of the answer's object, as the monitoring period question's parts are the period's beginning and end. A question answered about a claim rather than about the activity — a support question, named by the claim's action under iiplat:supportWith — is defined like any other; which subject it is answered on is the action's (iiplat:forSubjectClass). A photograph's question — the site's, a supporting one — is composite: its answer is the photograph's node (schema:ImageObject and dcmitype:Image, its IRI its IPFS URI) and its parts are the node's metadata — the content URL, and where it was taken (schema:locationCreated), itself composite: the place's latitude and longitude (2026-12-21)."@en ;
     dcterms:issued "2026-08-07"^^xsd:date ;
     dcterms:modified "2026-12-21"^^xsd:date ;
     owl:imports <https://independentimpact.org/standards/ccts/> .
@@ -61,22 +61,35 @@ ccts-inst:site a aiao:Instrument , schema:Question ;
     iiplat:measurand ccts:site ;
     skos:note "The site is an entity of its own: create it (a planting site or a clean-up site) and answer the site questions on it."@en .
 
-ccts-inst:sitePhotoCid a aiao:Instrument , schema:Question ;
+ccts-inst:sitePhoto a aiao:Instrument , schema:Question ;
     schema:name "Site photograph"@en ;
     schema:text "Provide a geotagged photograph that identifies the site."@en ;
-    iiplat:measurand ccts:sitePhotoCid ;
-    skos:note "The content address of the photograph. Its geotag supplies the next two answers."@en .
+    iiplat:measurand ccts:sitePhoto ;
+    impact:comprises ccts-inst:sitePhoto-contentUrl , ccts-inst:sitePhoto-location ;
+    skos:note "Answered on the site. The photograph is a node of its own (schema:ImageObject, dcmitype:Image) whose IRI is its IPFS URI; the parts are its metadata — the content URL and where it was taken."@en .
 
-ccts-inst:photoLatitude a aiao:Instrument , schema:Question ;
-    schema:name "Photo latitude"@en ;
-    schema:text "What latitude does the site photograph's geotag record?"@en ;
-    iiplat:measurand ccts:photoLatitude ;
+ccts-inst:sitePhoto-contentUrl a aiao:Instrument , schema:Question ;
+    schema:name "Photograph"@en ;
+    schema:text "The photograph itself: its IPFS URI (ipfs://<CID>), which is also the node's IRI."@en ;
+    iiplat:measurand schema:contentUrl .
+
+ccts-inst:sitePhoto-location a aiao:Instrument , schema:Question ;
+    schema:name "Where taken"@en ;
+    schema:text "Where was the site photograph taken? From its geotag."@en ;
+    iiplat:measurand schema:locationCreated ;
+    impact:comprises ccts-inst:sitePhoto-location-latitude , ccts-inst:sitePhoto-location-longitude ;
+    skos:note "A place (schema:Place) with the geotag's coordinates; must fall on the site."@en .
+
+ccts-inst:sitePhoto-location-latitude a aiao:Instrument , schema:Question ;
+    schema:name "Latitude"@en ;
+    schema:text "What is the latitude at which the site photograph was taken?"@en ;
+    iiplat:measurand schema:latitude ;
     skos:note "Decimal degrees, WGS84."@en .
 
-ccts-inst:photoLongitude a aiao:Instrument , schema:Question ;
-    schema:name "Photo longitude"@en ;
-    schema:text "What longitude does the site photograph's geotag record?"@en ;
-    iiplat:measurand ccts:photoLongitude ;
+ccts-inst:sitePhoto-location-longitude a aiao:Instrument , schema:Question ;
+    schema:name "Longitude"@en ;
+    schema:text "What is the longitude at which the site photograph was taken?"@en ;
+    iiplat:measurand schema:longitude ;
     skos:note "Decimal degrees, WGS84."@en .
 
 # ---------------------------------------------------------------------------
@@ -169,44 +182,57 @@ ccts-inst:priorLandCover-reviewFinding a aiao:Instrument , schema:Question ;
 
 # ---------------------------------------------------------------------------
 # Tree planting — implementation (ccts-ic:TreePlantingImplementation).
-# Answered by the owner as claimont:Claims, each supported by the planting
-# photograph stated about the claim (the support questions below, named by
+# Answered by the owner as claimont:Claims, each supported by one or more
+# planting photographs stated about the claim (the support question below, named by
 # the claims' actions under iiplat:supportWith; until 2026-12-21 a
 # ccts:Evidence node).
 # ---------------------------------------------------------------------------
 
 ccts-inst:treeSpecies-implemented a aiao:Instrument , schema:Question ;
     schema:name "Tree species planted"@en ;
-    schema:text "What species of trees did the activity plant? Provide a geotagged photograph in which the species can be recognised to support your claim."@en ;
+    schema:text "What species of trees did the activity plant? Provide one or more geotagged photographs in which the species can be recognised to support your claim."@en ;
     iiplat:measurand ccts:treeSpecies-implemented .
 
 ccts-inst:treesNumber-implemented a aiao:Instrument , schema:Question ;
     schema:name "Number of trees planted"@en ;
-    schema:text "How many trees did the activity plant? Provide a geotagged photograph from which the planted trees can be counted to support your claim."@en ;
+    schema:text "How many trees did the activity plant? Provide one or more geotagged photographs from which the planted trees can be counted to support your claim."@en ;
     iiplat:measurand ccts:treesNumber-implemented .
 
 ccts-inst:plantingDate-implemented a aiao:Instrument , schema:Question ;
     schema:name "Planting date"@en ;
-    schema:text "On what date was planting completed? Provide a geotagged photograph taken on that day to support your claim."@en ;
+    schema:text "On what date was planting completed? Provide one or more geotagged photographs taken on that day to support your claim."@en ;
     iiplat:measurand ccts:plantingDate-implemented .
 
-ccts-inst:planting-photoCid a aiao:Instrument , schema:Question ;
+ccts-inst:planting-photo a aiao:Instrument , schema:Question ;
     schema:name "Planting photograph"@en ;
-    schema:text "What is the content ID of the geotagged photograph that supports this claim?"@en ;
-    iiplat:measurand ccts:supportingPhotoCid ;
-    skos:note "Answered about the claim it supports. A photograph taken on the site: for the species, one in which the species can be recognised; for the number of trees, one from which the planted trees can be counted; for the planting date, one taken on the day planting was completed. One photograph may support all three claims."@en .
+    schema:text "Provide a geotagged photograph of the planting that supports this claim."@en ;
+    iiplat:measurand ccts:supportingPhoto ;
+    impact:comprises ccts-inst:planting-photo-contentUrl , ccts-inst:planting-photo-location ;
+    skos:note "Answered about the claim it supports, once per photograph — a claim may be supported by several. A photograph taken on the site: for the species, one in which the species can be recognised; for the number of trees, one from which the planted trees can be counted; for the planting date, one taken on the day planting was completed. One photograph may support all three claims. The photograph is a node of its own (schema:ImageObject, dcmitype:Image) whose IRI is its IPFS URI; the parts are its metadata — the content URL and where it was taken."@en .
 
-ccts-inst:planting-photoLatitude a aiao:Instrument , schema:Question ;
-    schema:name "Planting photograph latitude"@en ;
+ccts-inst:planting-photo-contentUrl a aiao:Instrument , schema:Question ;
+    schema:name "Photograph"@en ;
+    schema:text "The photograph itself: its IPFS URI (ipfs://<CID>), which is also the node's IRI."@en ;
+    iiplat:measurand schema:contentUrl .
+
+ccts-inst:planting-photo-location a aiao:Instrument , schema:Question ;
+    schema:name "Where taken"@en ;
+    schema:text "Where was the planting photograph taken? From its geotag."@en ;
+    iiplat:measurand schema:locationCreated ;
+    impact:comprises ccts-inst:planting-photo-location-latitude , ccts-inst:planting-photo-location-longitude ;
+    skos:note "A place (schema:Place) with the geotag's coordinates; must fall on the site."@en .
+
+ccts-inst:planting-photo-location-latitude a aiao:Instrument , schema:Question ;
+    schema:name "Latitude"@en ;
     schema:text "What is the latitude at which the planting photograph was taken?"@en ;
-    iiplat:measurand ccts:photoLatitude ;
-    skos:note "Answered about the claim it supports. From the photograph's geotag; must fall on the site."@en .
+    iiplat:measurand schema:latitude ;
+    skos:note "Decimal degrees, WGS84."@en .
 
-ccts-inst:planting-photoLongitude a aiao:Instrument , schema:Question ;
-    schema:name "Planting photograph longitude"@en ;
+ccts-inst:planting-photo-location-longitude a aiao:Instrument , schema:Question ;
+    schema:name "Longitude"@en ;
     schema:text "What is the longitude at which the planting photograph was taken?"@en ;
-    iiplat:measurand ccts:photoLongitude ;
-    skos:note "Answered about the claim it supports. From the photograph's geotag; must fall on the site."@en .
+    iiplat:measurand schema:longitude ;
+    skos:note "Decimal degrees, WGS84."@en .
 
 # ---------------------------------------------------------------------------
 # Tree planting — implementation verification
@@ -215,12 +241,12 @@ ccts-inst:planting-photoLongitude a aiao:Instrument , schema:Question ;
 
 ccts-inst:treeSpecies-implemented-reviewFinding a aiao:Instrument , schema:Question ;
     schema:name "Tree species — verification finding"@en ;
-    schema:text "Were you able to verify, from the photograph that supports it, that the activity planted the species of trees it claims? State how you verified the claim and what you found."@en ;
+    schema:text "Were you able to verify, from the photographs that support it, that the activity planted the species of trees it claims? State how you verified the claim and what you found."@en ;
     iiplat:measurand ccts:treeSpecies-implemented-reviewFinding .
 
 ccts-inst:treesNumber-implemented-reviewFinding a aiao:Instrument , schema:Question ;
     schema:name "Number of trees — verification finding"@en ;
-    schema:text "Were you able to verify, from the photograph that supports it, that the activity planted the number of trees it claims? State how you verified the claim and what you found."@en ;
+    schema:text "Were you able to verify, from the photographs that support it, that the activity planted the number of trees it claims? State how you verified the claim and what you found."@en ;
     iiplat:measurand ccts:treesNumber-implemented-reviewFinding .
 
 ccts-inst:plantingDate-implemented-reviewFinding a aiao:Instrument , schema:Question ;
@@ -233,7 +259,7 @@ ccts-inst:plantingDate-implemented-reviewFinding a aiao:Instrument , schema:Ques
 # Answered by the owner for the impact — an impact:Impact in the
 # living-trees indicator, one per monitoring period, created with the
 # activity as its provenance — as claims: the monitoring period and the
-# change in living trees over it, the latter supported by the geotagged
+# change in living trees over it, both supported by the geotagged
 # photograph from which the trees were counted, stated about the claim.
 # ---------------------------------------------------------------------------
 
@@ -262,23 +288,36 @@ ccts-inst:livingTrees-number a aiao:Instrument , schema:Question ;
     iiplat:measurand impact:hasIndicatorValueDelta ;
     skos:note "The activity's impact in the living-trees indicator over the period: under CCTS-M001 the surviving planted count is the change attributable to the planting. At most the number of trees planted."@en .
 
-ccts-inst:livingTrees-photoCid a aiao:Instrument , schema:Question ;
+ccts-inst:livingTrees-photo a aiao:Instrument , schema:Question ;
     schema:name "Count photograph"@en ;
-    schema:text "What is the content ID of the geotagged photograph from which the surviving trees were counted?"@en ;
-    iiplat:measurand ccts:supportingPhotoCid ;
-    skos:note "Answered about the claim it supports — the period's and the delta's alike, the same photograph supporting both. A photograph taken on the site on the day of the count, the period's end, from which the surviving planted trees can be counted."@en .
+    schema:text "Provide the geotagged photograph from which the surviving trees were counted."@en ;
+    iiplat:measurand ccts:supportingPhoto ;
+    impact:comprises ccts-inst:livingTrees-photo-contentUrl , ccts-inst:livingTrees-photo-location ;
+    skos:note "Answered about the claim it supports, once per photograph — a claim may be supported by several. The period's and the delta's alike, the same photograph supporting both. Taken on the site on the day of the count, the period's end, from which the surviving planted trees can be counted. The photograph is a node of its own (schema:ImageObject, dcmitype:Image) whose IRI is its IPFS URI; the parts are its metadata — the content URL and where it was taken."@en .
 
-ccts-inst:livingTrees-photoLatitude a aiao:Instrument , schema:Question ;
-    schema:name "Count photograph latitude"@en ;
+ccts-inst:livingTrees-photo-contentUrl a aiao:Instrument , schema:Question ;
+    schema:name "Photograph"@en ;
+    schema:text "The photograph itself: its IPFS URI (ipfs://<CID>), which is also the node's IRI."@en ;
+    iiplat:measurand schema:contentUrl .
+
+ccts-inst:livingTrees-photo-location a aiao:Instrument , schema:Question ;
+    schema:name "Where taken"@en ;
+    schema:text "Where was the count photograph taken? From its geotag."@en ;
+    iiplat:measurand schema:locationCreated ;
+    impact:comprises ccts-inst:livingTrees-photo-location-latitude , ccts-inst:livingTrees-photo-location-longitude ;
+    skos:note "A place (schema:Place) with the geotag's coordinates; must fall on the site."@en .
+
+ccts-inst:livingTrees-photo-location-latitude a aiao:Instrument , schema:Question ;
+    schema:name "Latitude"@en ;
     schema:text "What is the latitude at which the count photograph was taken?"@en ;
-    iiplat:measurand ccts:photoLatitude ;
-    skos:note "Answered about the claim it supports. From the photograph's geotag; must fall on the site."@en .
+    iiplat:measurand schema:latitude ;
+    skos:note "Decimal degrees, WGS84."@en .
 
-ccts-inst:livingTrees-photoLongitude a aiao:Instrument , schema:Question ;
-    schema:name "Count photograph longitude"@en ;
+ccts-inst:livingTrees-photo-location-longitude a aiao:Instrument , schema:Question ;
+    schema:name "Longitude"@en ;
     schema:text "What is the longitude at which the count photograph was taken?"@en ;
-    iiplat:measurand ccts:photoLongitude ;
-    skos:note "Answered about the claim it supports. From the photograph's geotag; must fall on the site."@en .
+    iiplat:measurand schema:longitude ;
+    skos:note "Decimal degrees, WGS84."@en .
 
 # ---------------------------------------------------------------------------
 # Tree planting — monitoring verification
@@ -340,7 +379,7 @@ ccts-inst:disposalRoute-proposed-reviewFinding a aiao:Instrument , schema:Questi
 # CCTS-M002's collection and disposal stages; answered by the owner as
 # claims, each supported by statements about the claim (the support
 # questions below, named by the claims' actions under iiplat:supportWith;
-# until 2026-12-21 a ccts:Evidence node): the collection photograph for the
+# until 2026-12-21 a ccts:Evidence node): the collection photographs for the
 # bags, the disposal receipt for the route and the date.
 # ---------------------------------------------------------------------------
 
@@ -351,7 +390,7 @@ ccts-inst:cleanUpDate-implemented a aiao:Instrument , schema:Question ;
 
 ccts-inst:bagsCollected a aiao:Instrument , schema:Question ;
     schema:name "Bags collected"@en ;
-    schema:text "How many bags of waste did the activity collect? Provide a geotagged photograph of the collected bags to support your claim."@en ;
+    schema:text "How many bags of waste did the activity collect? Provide one or more geotagged photographs of the collected bags to support your claim."@en ;
     iiplat:measurand ccts:bagsCollected .
 
 ccts-inst:disposalRoute-implemented a aiao:Instrument , schema:Question ;
@@ -359,23 +398,36 @@ ccts-inst:disposalRoute-implemented a aiao:Instrument , schema:Question ;
     schema:text "How was the collected waste disposed of? Provide the recycling or landfill receipt to support your claim."@en ;
     iiplat:measurand ccts:disposalRoute-implemented .
 
-ccts-inst:collection-photoCid a aiao:Instrument , schema:Question ;
+ccts-inst:collection-photo a aiao:Instrument , schema:Question ;
     schema:name "Collection photograph"@en ;
-    schema:text "What is the content ID of the geotagged photograph of the collected bags?"@en ;
-    iiplat:measurand ccts:supportingPhotoCid ;
-    skos:note "Answered about the claim it supports. A photograph taken on the site from which the collected bags can be counted."@en .
+    schema:text "Provide a geotagged photograph of the collected bags."@en ;
+    iiplat:measurand ccts:supportingPhoto ;
+    impact:comprises ccts-inst:collection-photo-contentUrl , ccts-inst:collection-photo-location ;
+    skos:note "Answered about the claim it supports, once per photograph — a claim may be supported by several. A photograph taken on the site from which the collected bags can be counted. The photograph is a node of its own (schema:ImageObject, dcmitype:Image) whose IRI is its IPFS URI; the parts are its metadata — the content URL and where it was taken."@en .
 
-ccts-inst:collection-photoLatitude a aiao:Instrument , schema:Question ;
-    schema:name "Collection photograph latitude"@en ;
+ccts-inst:collection-photo-contentUrl a aiao:Instrument , schema:Question ;
+    schema:name "Photograph"@en ;
+    schema:text "The photograph itself: its IPFS URI (ipfs://<CID>), which is also the node's IRI."@en ;
+    iiplat:measurand schema:contentUrl .
+
+ccts-inst:collection-photo-location a aiao:Instrument , schema:Question ;
+    schema:name "Where taken"@en ;
+    schema:text "Where was the collection photograph taken? From its geotag."@en ;
+    iiplat:measurand schema:locationCreated ;
+    impact:comprises ccts-inst:collection-photo-location-latitude , ccts-inst:collection-photo-location-longitude ;
+    skos:note "A place (schema:Place) with the geotag's coordinates; must fall on the site."@en .
+
+ccts-inst:collection-photo-location-latitude a aiao:Instrument , schema:Question ;
+    schema:name "Latitude"@en ;
     schema:text "What is the latitude at which the collection photograph was taken?"@en ;
-    iiplat:measurand ccts:photoLatitude ;
-    skos:note "Answered about the claim it supports. From the photograph's geotag; must fall on the site."@en .
+    iiplat:measurand schema:latitude ;
+    skos:note "Decimal degrees, WGS84."@en .
 
-ccts-inst:collection-photoLongitude a aiao:Instrument , schema:Question ;
-    schema:name "Collection photograph longitude"@en ;
+ccts-inst:collection-photo-location-longitude a aiao:Instrument , schema:Question ;
+    schema:name "Longitude"@en ;
     schema:text "What is the longitude at which the collection photograph was taken?"@en ;
-    iiplat:measurand ccts:photoLongitude ;
-    skos:note "Answered about the claim it supports. From the photograph's geotag; must fall on the site."@en .
+    iiplat:measurand schema:longitude ;
+    skos:note "Decimal degrees, WGS84."@en .
 
 ccts-inst:disposal-receiptCid a aiao:Instrument , schema:Question ;
     schema:name "Disposal receipt"@en ;
@@ -409,27 +461,40 @@ ccts-inst:disposalRoute-implemented-reviewFinding a aiao:Instrument , schema:Que
 
 ccts-inst:areaCleanedSqm a aiao:Instrument , schema:Question ;
     schema:name "Area cleaned"@en ;
-    schema:text "What area did the activity clean, in square metres? Provide a geotagged photograph of the cleaned area to support your claim."@en ;
+    schema:text "What area did the activity clean, in square metres? Provide one or more geotagged photographs of the cleaned area to support your claim."@en ;
     iiplat:measurand ccts:areaCleanedSqm ;
     skos:note "At most the waste area identified on the site."@en .
 
-ccts-inst:cleanedArea-photoCid a aiao:Instrument , schema:Question ;
+ccts-inst:cleanedArea-photo a aiao:Instrument , schema:Question ;
     schema:name "Cleaned-area photograph"@en ;
-    schema:text "What is the content ID of the geotagged photograph of the cleaned area?"@en ;
-    iiplat:measurand ccts:supportingPhotoCid ;
-    skos:note "Answered about the claim it supports. A photograph taken on the site showing the area cleaned."@en .
+    schema:text "Provide a geotagged photograph of the cleaned area."@en ;
+    iiplat:measurand ccts:supportingPhoto ;
+    impact:comprises ccts-inst:cleanedArea-photo-contentUrl , ccts-inst:cleanedArea-photo-location ;
+    skos:note "Answered about the claim it supports, once per photograph — a claim may be supported by several. A photograph taken on the site showing the area cleaned. The photograph is a node of its own (schema:ImageObject, dcmitype:Image) whose IRI is its IPFS URI; the parts are its metadata — the content URL and where it was taken."@en .
 
-ccts-inst:cleanedArea-photoLatitude a aiao:Instrument , schema:Question ;
-    schema:name "Cleaned-area photograph latitude"@en ;
+ccts-inst:cleanedArea-photo-contentUrl a aiao:Instrument , schema:Question ;
+    schema:name "Photograph"@en ;
+    schema:text "The photograph itself: its IPFS URI (ipfs://<CID>), which is also the node's IRI."@en ;
+    iiplat:measurand schema:contentUrl .
+
+ccts-inst:cleanedArea-photo-location a aiao:Instrument , schema:Question ;
+    schema:name "Where taken"@en ;
+    schema:text "Where was the cleaned-area photograph taken? From its geotag."@en ;
+    iiplat:measurand schema:locationCreated ;
+    impact:comprises ccts-inst:cleanedArea-photo-location-latitude , ccts-inst:cleanedArea-photo-location-longitude ;
+    skos:note "A place (schema:Place) with the geotag's coordinates; must fall on the site."@en .
+
+ccts-inst:cleanedArea-photo-location-latitude a aiao:Instrument , schema:Question ;
+    schema:name "Latitude"@en ;
     schema:text "What is the latitude at which the cleaned-area photograph was taken?"@en ;
-    iiplat:measurand ccts:photoLatitude ;
-    skos:note "Answered about the claim it supports. From the photograph's geotag; must fall on the site."@en .
+    iiplat:measurand schema:latitude ;
+    skos:note "Decimal degrees, WGS84."@en .
 
-ccts-inst:cleanedArea-photoLongitude a aiao:Instrument , schema:Question ;
-    schema:name "Cleaned-area photograph longitude"@en ;
+ccts-inst:cleanedArea-photo-location-longitude a aiao:Instrument , schema:Question ;
+    schema:name "Longitude"@en ;
     schema:text "What is the longitude at which the cleaned-area photograph was taken?"@en ;
-    iiplat:measurand ccts:photoLongitude ;
-    skos:note "Answered about the claim it supports. From the photograph's geotag; must fall on the site."@en .
+    iiplat:measurand schema:longitude ;
+    skos:note "Decimal degrees, WGS84."@en .
 
 # ---------------------------------------------------------------------------
 # Community clean-up — monitoring verification
@@ -438,5 +503,5 @@ ccts-inst:cleanedArea-photoLongitude a aiao:Instrument , schema:Question ;
 
 ccts-inst:areaCleanedSqm-reviewFinding a aiao:Instrument , schema:Question ;
     schema:name "Area cleaned — verification finding"@en ;
-    schema:text "Were you able to verify, from the photograph that supports it, the area the activity claims to have cleaned? State how you verified the claim and what you found."@en ;
+    schema:text "Were you able to verify, from the photographs that support it, the area the activity claims to have cleaned? State how you verified the claim and what you found."@en ;
     iiplat:measurand ccts:areaCleanedSqm-reviewFinding .

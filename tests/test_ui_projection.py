@@ -138,6 +138,10 @@ class UiProjectionTest(unittest.TestCase):
                 shape = CCTSSHP[f"{local}-value"]
                 if path in register_backed or (shape, RDF.type, SH.NodeShape) not in values or path == CCTS.site:
                     continue
+                if graph.value(ps, SH.node) is not None:
+                    # A subform (a node value — a photograph, a period): its
+                    # value shape's constraints are on the node, not the field.
+                    continue
                 expected = projected(shape)
                 actual = {}
                 for p in PROJECTED:

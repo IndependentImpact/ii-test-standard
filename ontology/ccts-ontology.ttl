@@ -3,6 +3,7 @@
 @prefix ccts-cs:  <https://independentimpact.org/standards/ccts/concepts/> .
 @prefix ccts-ic:  <https://independentimpact.org/standards/ccts/informationCorpora/> .
 @prefix claimont: <http://w3id.org/claimont#> .
+@prefix dcmitype: <http://purl.org/dc/dcmitype/> .
 @prefix dcterms:  <http://purl.org/dc/terms/> .
 @prefix iiplat:   <https://independentimpact.org/ns/vocab/> .
 @prefix impact:   <http://w3id.org/impactont#> .
@@ -48,10 +49,14 @@ ccts: a owl:Ontology , iiplat:Standard , iiplat:ImpactAccountingStandard , iipla
 # "-proposed"; the property that describes what was in fact done carries
 # "-implemented". The two are distinct properties: a proposed value is a
 # plain rdf:Statement by the owner, an implemented value a claimont:Claim
-# that must be supported: by statements about the claim — the content ID of
-# a geotagged photograph or of a receipt, a photograph's coordinates — each
-# the output of a supporting action the claim's action names under
-# iiplat:supportWith (actions/actions.ttl). What impact monitoring measures is not
+# that must be supported: by statements about the claim — a geotagged
+# photograph, a receipt's content ID — each the output of a supporting
+# action the claim's action names under iiplat:supportWith
+# (actions/actions.ttl). A photograph — a supporting one, or the site's at
+# design time — is a node of its own (schema:ImageObject and
+# dcmitype:Image), its IRI its IPFS URI, carrying its metadata: its
+# content URL and where it was taken (schema:locationCreated, a
+# schema:Place with schema:latitude and schema:longitude). What impact monitoring measures is not
 # a property of the activity at all but of an impact — an impact:Impact,
 # an entity of its own on the platform, one per indicator and monitoring
 # period, whose provenance is the activity (ii-backend TS-0003 "Impacts";
@@ -90,8 +95,16 @@ ccts: a owl:Ontology , iiplat:Standard , iiplat:ImpactAccountingStandard , iipla
 # claim to supporting actions (2026-12-21), ccts:Evidence,
 # ccts:evidenceContentCid and ccts:evidenceKind with the evidence kind scheme
 # ccts-cs:EvidenceKinds (glossary) — a claim's support is no longer a node of
-# its own but statements about the claim, under ccts:supportingPhotoCid,
-# ccts:supportingReceiptCid, ccts:photoLatitude and ccts:photoLongitude.
+# its own but statements about the claim, under ccts:supportingPhoto and
+# ccts:supportingReceiptCid; ccts:supportingPhotoCid (2026-12-21, the same
+# day it was minted) — a supporting photograph is a node of its own,
+# ccts:supportingPhoto, carrying its metadata, not a content ID stated
+# about the claim with the coordinates stated beside it; and, the same
+# day, ccts:sitePhotoCid, ccts:photoLatitude and ccts:photoLongitude — the
+# site photograph is such a node too (ccts:sitePhoto), and a photograph's
+# coordinates are those of the schema:Place where it was taken
+# (schema:locationCreated, schema:latitude, schema:longitude), not
+# properties of CCTS's own.
 #
 # Retired in 0.3.0 (do not reuse): ccts:treeSpecies, ccts:treesNumber,
 # ccts:plantingDate (split into their -proposed / -implemented pairs);
@@ -167,18 +180,18 @@ ccts:site a owl:ObjectProperty ;
     rdfs:range ccts:Site ;
     rdfs:isDefinedBy ccts: .
 
-ccts:sitePhotoCid a owl:DatatypeProperty ;
-    rdfs:label "site photo content ID"@en ;
-    rdfs:comment "Content address (CID) of the geotagged photograph by which the site is identified at design time. The anchor syntax is fixed by the platform binding profile in force."@en ;
+ccts:sitePhoto a owl:ObjectProperty ;
+    rdfs:label "site photograph"@en ;
+    rdfs:comment "The geotagged photograph by which the site is identified at design time: the photograph's own node — a schema:ImageObject and dcmitype:Image whose IRI is the photograph's IPFS URI (ipfs://<CID>, ii-backend TS-0028) and which carries the photograph's metadata: that URI again as its schema:contentUrl and where it was taken (schema:locationCreated, a schema:Place with schema:latitude and schema:longitude, decimal degrees WGS84). The node travels with the statement that cites it (its types and metadata inline), since the platform resolves a node a publication carries as the publication's own but a bare ipfs: reference under no catalogued namespace (TS-0030). Decided 2026-12-21, replacing ccts:sitePhotoCid with ccts:photoLatitude and ccts:photoLongitude on the site."@en ;
     rdfs:domain ccts:Site ;
-    rdfs:range xsd:string ;
+    rdfs:range schema:ImageObject ;
     rdfs:isDefinedBy ccts: .
 
-ccts:supportingPhotoCid a owl:DatatypeProperty ;
-    rdfs:label "supporting photo content ID"@en ;
-    rdfs:comment "Content address (CID) of a geotagged photograph stated in support of a claim: the subject is the claimont:Claim it supports, the statement being the output of a supporting action the claim's action names under iiplat:supportWith (actions/actions.ttl; added 2026-12-18 for the living-trees count photograph, and since 2026-12-21 the support of every photographed claim — the planting, the collected bags, the cleaned area — in place of the retired ccts:Evidence node). The anchor syntax is fixed by the platform binding profile in force."@en ;
+ccts:supportingPhoto a owl:ObjectProperty ;
+    rdfs:label "supporting photograph"@en ;
+    rdfs:comment "A geotagged photograph stated in support of a claim: the subject is the claimont:Claim it supports, the object the photograph's own node — a schema:ImageObject and dcmitype:Image whose IRI is the photograph's IPFS URI (ipfs://<CID>, ii-backend TS-0028) and which carries the photograph's metadata: that URI again as its schema:contentUrl and where it was taken (schema:locationCreated, a schema:Place with schema:latitude and schema:longitude, decimal degrees WGS84). The statement is the output of a supporting action the claim's action names under iiplat:supportWith (actions/actions.ttl); a claim may be supported by several photographs, one statement each. The node travels with the statement that cites it (its type and metadata inline), since the platform resolves a node a publication carries as the publication's own but a bare ipfs: reference under no catalogued namespace (TS-0030). Decided 2026-12-21, replacing ccts:supportingPhotoCid: the coordinates are the photograph's, not the claim's, and stated beside a content ID they could not be paired to a second photograph."@en ;
     rdfs:domain claimont:Claim ;
-    rdfs:range xsd:string ;
+    rdfs:range schema:ImageObject ;
     rdfs:isDefinedBy ccts: .
 
 ccts:supportingReceiptCid a owl:DatatypeProperty ;
@@ -186,20 +199,6 @@ ccts:supportingReceiptCid a owl:DatatypeProperty ;
     rdfs:comment "Content address (CID) of a disposal receipt — from a recycling facility or a registered landfill — stated in support of a claim: the subject is the claimont:Claim it supports, the statement being the output of a supporting action the claim's action names under iiplat:supportWith (actions/actions.ttl; added 2026-12-21, when the clean-up date and disposal route claims switched from the retired ccts:Evidence node to supporting actions). The anchor syntax is fixed by the platform binding profile in force."@en ;
     rdfs:domain claimont:Claim ;
     rdfs:range xsd:string ;
-    rdfs:isDefinedBy ccts: .
-
-ccts:photoLatitude a owl:DatatypeProperty ;
-    rdfs:label "photo latitude"@en ;
-    rdfs:comment "Latitude in decimal degrees (WGS84) recorded in the geotag of a photograph: of the site photograph on a ccts:Site, of a supporting photograph (ccts:supportingPhotoCid) on the claimont:Claim it supports. Its domain is the union of the two, stated as schema:domainIncludes rather than rdfs:domain, whose two triples would mean the intersection (ii-namespace ns/vocab/README.md \"Domains and ranges\")."@en ;
-    schema:domainIncludes ccts:Site , claimont:Claim ;
-    rdfs:range xsd:decimal ;
-    rdfs:isDefinedBy ccts: .
-
-ccts:photoLongitude a owl:DatatypeProperty ;
-    rdfs:label "photo longitude"@en ;
-    rdfs:comment "Longitude in decimal degrees (WGS84) recorded in the geotag of a photograph: of the site photograph on a ccts:Site, of a supporting photograph (ccts:supportingPhotoCid) on the claimont:Claim it supports. Its domain is the union of the two, stated as schema:domainIncludes rather than rdfs:domain, whose two triples would mean the intersection (ii-namespace ns/vocab/README.md \"Domains and ranges\")."@en ;
-    schema:domainIncludes ccts:Site , claimont:Claim ;
-    rdfs:range xsd:decimal ;
     rdfs:isDefinedBy ccts: .
 
 # ---------------------------------------------------------------------------
@@ -274,29 +273,29 @@ ccts:priorLandCover a owl:ObjectProperty ;
 # ---------------------------------------------------------------------------
 # Tree planting — implementation stage (corpus ccts-ic:TreePlantingImplementation)
 #
-# Each value is claimed (claimont:Claim) and must be supported by the
-# planting photograph stated about the claim — its content ID and its
-# geotag's coordinates, the outputs of the supporting actions the claim's
-# action names under iiplat:supportWith (actions/actions.ttl).
+# Each value is claimed (claimont:Claim) and must be supported by one or
+# more planting photographs stated about the claim (ccts:supportingPhoto),
+# the output of the supporting action the claim's action names under
+# iiplat:supportWith (actions/actions.ttl).
 # ---------------------------------------------------------------------------
 
 ccts:treeSpecies-implemented a owl:DatatypeProperty ;
     rdfs:label "tree species (implemented)"@en ;
-    rdfs:comment "The botanical or common name of the tree species the activity in fact planted. Claimed with a geotagged photograph in which the species can be recognised, stated about the claim."@en ;
+    rdfs:comment "The botanical or common name of the tree species the activity in fact planted. Claimed with one or more geotagged photographs in which the species can be recognised, stated about the claim."@en ;
     rdfs:domain ccts:TreePlantingActivity ;
     rdfs:range xsd:string ;
     rdfs:isDefinedBy ccts: .
 
 ccts:treesNumber-implemented a owl:DatatypeProperty ;
     rdfs:label "trees planted (implemented)"@en ;
-    rdfs:comment "The number of trees the activity in fact planted. Claimed with a geotagged photograph from which the planted trees can be counted, stated about the claim."@en ;
+    rdfs:comment "The number of trees the activity in fact planted. Claimed with one or more geotagged photographs from which the planted trees can be counted, stated about the claim."@en ;
     rdfs:domain ccts:TreePlantingActivity ;
     rdfs:range xsd:integer ;
     rdfs:isDefinedBy ccts: .
 
 ccts:plantingDate-implemented a owl:DatatypeProperty ;
     rdfs:label "planting date (implemented)"@en ;
-    rdfs:comment "The date on which planting was in fact completed. Claimed with a geotagged photograph taken on that day, stated about the claim."@en ;
+    rdfs:comment "The date on which planting was in fact completed. Claimed with one or more geotagged photographs taken on that day, stated about the claim."@en ;
     rdfs:domain ccts:TreePlantingActivity ;
     rdfs:range xsd:date ;
     rdfs:isDefinedBy ccts: .
@@ -349,8 +348,8 @@ ccts:disposalRoute-proposed a owl:ObjectProperty ;
 # Community clean-up — implementation stage (corpus ccts-ic:CleanUpImplementation)
 #
 # CCTS-M002's collection and disposal stages. Each value is claimed and must
-# be supported by statements about the claim (iiplat:supportWith): the
-# geotagged photograph of the collected bags for the collection, the
+# be supported by statements about the claim (iiplat:supportWith): one or
+# more geotagged photographs of the collected bags for the collection, the
 # recycling or landfill receipt for the disposal and its date.
 # ---------------------------------------------------------------------------
 
@@ -363,7 +362,7 @@ ccts:cleanUpDate-implemented a owl:DatatypeProperty ;
 
 ccts:bagsCollected a owl:DatatypeProperty ;
     rdfs:label "bags collected"@en ;
-    rdfs:comment "The number of waste bags collected. Claimed with a geotagged photograph of the collected bags, stated about the claim. Has no proposed counterpart: CCTS does not ask for a bag estimate at design time."@en ;
+    rdfs:comment "The number of waste bags collected. Claimed with one or more geotagged photographs of the collected bags, stated about the claim. Has no proposed counterpart: CCTS does not ask for a bag estimate at design time."@en ;
     rdfs:domain ccts:CommunityCleanUpActivity ;
     rdfs:range xsd:integer ;
     rdfs:isDefinedBy ccts: .
@@ -381,7 +380,7 @@ ccts:disposalRoute-implemented a owl:ObjectProperty ;
 
 ccts:areaCleanedSqm a owl:DatatypeProperty ;
     rdfs:label "area cleaned (square metres)"@en ;
-    rdfs:comment "The area actually cleaned, in square metres, against the area-cleaned indicator. Cannot exceed the site's waste area. Claimed with a geotagged photograph of the cleaned area, stated about the claim."@en ;
+    rdfs:comment "The area actually cleaned, in square metres, against the area-cleaned indicator. Cannot exceed the site's waste area. Claimed with one or more geotagged photographs of the cleaned area, stated about the claim."@en ;
     rdfs:domain ccts:CommunityCleanUpActivity ;
     rdfs:range xsd:decimal ;
     rdfs:isDefinedBy ccts: .
@@ -515,14 +514,14 @@ ccts:disposalRoute-proposed-reviewFinding a owl:DatatypeProperty ;
 
 ccts:treeSpecies-implemented-reviewFinding a owl:DatatypeProperty ;
     rdfs:label "implemented tree species — verifier's finding"@en ;
-    rdfs:comment "The verifier's finding on the claimed species: how, and whether, the claim that the activity planted that species was verified from the photograph that supports it. A statement about the claim reviewed, motivating its verification review."@en ;
+    rdfs:comment "The verifier's finding on the claimed species: how, and whether, the claim that the activity planted that species was verified from the photographs that support it. A statement about the claim reviewed, motivating its verification review."@en ;
     rdfs:domain claimont:Claim ;
     rdfs:range xsd:string ;
     rdfs:isDefinedBy ccts: .
 
 ccts:treesNumber-implemented-reviewFinding a owl:DatatypeProperty ;
     rdfs:label "implemented number of trees — verifier's finding"@en ;
-    rdfs:comment "The verifier's finding on the claimed number of trees planted: how, and whether, it was verified from the photograph that supports it."@en ;
+    rdfs:comment "The verifier's finding on the claimed number of trees planted: how, and whether, it was verified from the photographs that support it."@en ;
     rdfs:domain claimont:Claim ;
     rdfs:range xsd:string ;
     rdfs:isDefinedBy ccts: .
@@ -581,7 +580,7 @@ ccts:hasIndicatorValueDelta-reviewFinding a owl:DatatypeProperty ;
 
 ccts:areaCleanedSqm-reviewFinding a owl:DatatypeProperty ;
     rdfs:label "area cleaned — verifier's finding"@en ;
-    rdfs:comment "The verifier's finding on the claimed area cleaned: how, and whether, it was verified from the photograph that supports it."@en ;
+    rdfs:comment "The verifier's finding on the claimed area cleaned: how, and whether, it was verified from the photographs that support it."@en ;
     rdfs:domain claimont:Claim ;
     rdfs:range xsd:string ;
     rdfs:isDefinedBy ccts: .

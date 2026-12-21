@@ -2,12 +2,14 @@
 @prefix ccts-cs:  <https://independentimpact.org/standards/ccts/concepts/> .
 @prefix ccts-ui:  <https://independentimpact.org/standards/ccts/shape2form/> .
 @prefix claimont: <http://w3id.org/claimont#> .
+@prefix dcmitype: <http://purl.org/dc/dcmitype/> .
 @prefix dcterms:  <http://purl.org/dc/terms/> .
 @prefix iiplat:   <https://independentimpact.org/ns/vocab/> .
 @prefix impact:   <http://w3id.org/impactont#> .
 @prefix owl:      <http://www.w3.org/2002/07/owl#> .
 @prefix rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs:     <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema:   <https://schema.org/> .
 @prefix sh:       <http://www.w3.org/ns/shacl#> .
 @prefix time:     <http://www.w3.org/2006/time#> .
 @prefix xsd:      <http://www.w3.org/2001/XMLSchema#> .
@@ -29,7 +31,7 @@ ccts-ui:TreePlantingImplementationVerification-treeSpecies-implemented-review-mo
     sh:node ccts-ui:TreePlantingImplementationVerification-treeSpecies-implemented-reviewFinding-statement-form ;
     sh:minCount 1 ;
     sh:maxCount 1 ;
-    sh:description "Were you able to verify, from the photograph that supports it, that the activity planted the species of trees it claims? State how you verified the claim and what you found."@en .
+    sh:description "Were you able to verify, from the photographs that support it, that the activity planted the species of trees it claims? State how you verified the claim and what you found."@en .
 
 ccts-ui:TreePlantingImplementationVerification-treeSpecies-implemented-review-object a sh:PropertyShape ;
     sh:path rdf:object ;
@@ -49,7 +51,7 @@ ccts-ui:TreePlantingImplementationVerification-treesNumber-implemented-review-mo
     sh:node ccts-ui:TreePlantingImplementationVerification-treesNumber-implemented-reviewFinding-statement-form ;
     sh:minCount 1 ;
     sh:maxCount 1 ;
-    sh:description "Were you able to verify, from the photograph that supports it, that the activity planted the number of trees it claims? State how you verified the claim and what you found."@en .
+    sh:description "Were you able to verify, from the photographs that support it, that the activity planted the number of trees it claims? State how you verified the claim and what you found."@en .
 
 ccts-ui:TreePlantingImplementationVerification-treesNumber-implemented-review-object a sh:PropertyShape ;
     sh:path rdf:object ;

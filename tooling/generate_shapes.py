@@ -44,11 +44,17 @@ For every corpus member it emits, in the cctsshp: namespace:
                        (iiplat:supportWith; every claim's action names at
                        least one):
                        a statement about the claim under the supporting
-                       action's property, conforming to that property's
-                       -statement wrapper (the predicate set as a sh:in, and
-                       one SPARQL constraint per support,
-                       <local>-claim-supported-by-<support>, since SHACL Core
-                       cannot say "one of each" without qualified shapes).
+                       action's property — at least one per supporting
+                       action; a claim may carry several photographs —
+                       conforming to that property's -statement wrapper:
+                       named outright (sh:node) where the claim has one
+                       supporting action, which reaches the support's value
+                       shape — a photograph's node shape — and, where it has
+                       several, as the predicate set (sh:in) with one SPARQL
+                       constraint per support, <local>-claim-supported-by-
+                       <support>, the value then held only by the supporting
+                       action's own output test, since SHACL Core cannot say
+                       "one of each" without qualified shapes.
                        A support property that is a member of no corpus gets
                        its -statement wrapper here too.
 
@@ -144,9 +150,6 @@ PREFIXES = {
     "rdfs": str(RDFS), "sh": str(SH), "time": "http://www.w3.org/2006/time#", "xsd": str(XSD),
 }
 SITE_CLASSES = {CCTS.Site, CCTS.PlantingSite, CCTS.CleanUpSite}
-# Properties with no rdfs:domain (they serve both the site and, as supports,
-# a claim) that are site members when a corpus lists them.
-UNDOMAINED_SITE_MEMBERS = {CCTS.photoLatitude, CCTS.photoLongitude}
 # The accepted outcome of each review predicate: what a review step's
 # completion test asks of every latest review (glossary/ccts-glossary.ttl).
 ACCEPTED = {
@@ -263,8 +266,7 @@ class Sources:
         return prop in ACCEPTED
 
     def is_site_member(self, prop):
-        domain = self.ont.value(prop, RDFS.domain)
-        return domain in SITE_CLASSES or prop in UNDOMAINED_SITE_MEMBERS
+        return self.ont.value(prop, RDFS.domain) in SITE_CLASSES
 
     def claimed(self, prop):
         """Whether the property's values are claimed (a claimont:Claim) rather
@@ -413,16 +415,68 @@ def claim_wrapper(src, prop):
     return supported_claim_wrapper(src, prop, src.supports(prop))
 
 
+def single_support_claim_wrapper(src, prop, support):
+    l, n = local(prop), local(support)
+    return f'''
+cctsshp:{l}-claim a sh:NodeShape ;
+    rdfs:comment "A claimont:Claim answering the {src.label(prop)} question, supported by at least one statement about the claim under {qname(support)} (iiplat:supportWith), each conforming to that property's -statement wrapper."@en ;
+    sh:class claimont:Claim ;
+    sh:property cctsshp:{l}-claim-subject , cctsshp:{l}-claim-predicate , cctsshp:{l}-claim-object , cctsshp:{l}-claim-support ;
+    sh:sparql cctsshp:{l}-claim-supported-by-{n} .
+
+cctsshp:{l}-claim-subject a sh:PropertyShape ;
+    sh:path rdf:subject ;
+    sh:nodeKind sh:IRI ;
+    sh:minCount 1 ; sh:maxCount 1 .
+
+cctsshp:{l}-claim-predicate a sh:PropertyShape ;
+    sh:path rdf:predicate ;
+    sh:hasValue {qname(prop)} ;
+    sh:minCount 1 ; sh:maxCount 1 .
+
+cctsshp:{l}-claim-object a sh:PropertyShape ;
+    sh:path rdf:object ;
+    sh:node cctsshp:{local(src.value_shape(prop))} ;
+    sh:minCount 1 ; sh:maxCount 1 .
+
+cctsshp:{l}-claim-support a sh:PropertyShape ;
+    sh:path claimont:isSupportedBy ;
+    sh:node cctsshp:{n}-statement ;
+    sh:minCount 1 ;
+    sh:message "The claim must be supported by at least one {src.label(support)} statement about it."@en .
+
+cctsshp:{l}-claim-supported-by-{n} a sh:SPARQLConstraint ;
+    sh:message "The claim is not supported by a {src.label(support)} stated about it."@en ;
+    sh:select """
+{SPARQL_PREFIXES}
+        SELECT $this WHERE {{
+          FILTER NOT EXISTS {{
+            $this claimont:isSupportedBy ?support .
+            ?support rdf:subject $this ;
+                     rdf:predicate {qname(support)} ;
+                     rdf:object ?value .
+          }}
+        }}
+    """ .
+'''
+
+
 def supported_claim_wrapper(src, prop, supports):
     """The claim wrapper of a property whose provide-value action names
-    supporting actions: claimont:isSupportedBy holds one statement per
-    support — an rdf:Statement about the claim under the support's
-    property. SHACL Core without qualified value shapes cannot say "one of
-    each", so the property shape holds every support to the set of
-    predicates and the count, and one SPARQL constraint per support asks
-    for that support."""
+    supporting actions: claimont:isSupportedBy holds at least one statement
+    per support — an rdf:Statement about the claim under the support's
+    property (several under one, where a claim is supported by several
+    photographs). SHACL Core without qualified value shapes cannot say "one
+    of each", so the property shape holds every support to the set of
+    predicates and the minimum count, and one SPARQL constraint per support
+    asks for that support (and that its subject is the claim). Where the
+    claim has one supporting action — every claim today — the property
+    shape points at that support's -statement wrapper instead, which
+    reaches the support's value shape (a photograph's node shape)."""
     l = local(prop)
     names = [local(p) for p in supports]
+    if len(supports) == 1:
+        return single_support_claim_wrapper(src, prop, supports[0])
     cells = []
     for i, p in enumerate(supports):
         cell = f"cctsshp:{l}-claim-support-in" + ("" if i == 0 else f"-{i}")
@@ -447,7 +501,7 @@ cctsshp:{l}-claim-supported-by-{n} a sh:SPARQLConstraint ;
 ''' for n, p in zip(names, supports))
     return f'''
 cctsshp:{l}-claim a sh:NodeShape ;
-    rdfs:comment "A claimont:Claim answering the {src.label(prop)} question, supported by one statement about the claim per supporting action ({", ".join(qname(p) for p in supports)}; iiplat:supportWith)."@en ;
+    rdfs:comment "A claimont:Claim answering the {src.label(prop)} question, supported by at least one statement about the claim per supporting action ({", ".join(qname(p) for p in supports)}; iiplat:supportWith)."@en ;
     sh:class claimont:Claim ;
     sh:property cctsshp:{l}-claim-subject , cctsshp:{l}-claim-predicate , cctsshp:{l}-claim-object , cctsshp:{l}-claim-support ;
     sh:sparql {" , ".join(f"cctsshp:{l}-claim-supported-by-{n}" for n in names)} .
@@ -471,7 +525,7 @@ cctsshp:{l}-claim-support a sh:PropertyShape ;
     sh:path claimont:isSupportedBy ;
     sh:node cctsshp:{l}-claim-support-statement ;
     sh:minCount {len(supports)} ;
-    sh:message "The claim must be supported by a statement about it for each of its {len(supports)} supporting actions."@en .
+    sh:message "The claim must be supported by at least one statement about it for each of its {len(supports)} supporting actions."@en .
 
 cctsshp:{l}-claim-support-statement a sh:NodeShape ;
     rdfs:comment "A support of the {src.label(prop)} claim: an rdf:Statement about the claim under one of its support properties, conforming to that property's -statement wrapper."@en ;

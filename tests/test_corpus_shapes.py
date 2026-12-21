@@ -60,6 +60,8 @@ IMPACT = Namespace("http://w3id.org/impactont#")
 AIAO = Namespace("http://w3id.org/aiao#")
 TIME = Namespace("http://www.w3.org/2006/time#")
 DATA = Namespace("https://jellyfiiish.xyz/ns/")
+SCHEMA = Namespace("https://schema.org/")
+DCMITYPE = Namespace("http://purl.org/dc/dcmitype/")
 EX = Namespace("https://example.org/run/")
 
 ACTIVITY, SITE, IMPACT_NODE = EX.activity, EX.site, EX.impact
@@ -122,9 +124,7 @@ def design_data():
           Literal("2027-03-01", datatype=XSD.date)))
     g.add((SITE, RDF.type, CCTS.PlantingSite))
     g.add((SITE, RDF.type, CCTS.Site))
-    g.add((SITE, CCTS.sitePhotoCid, Literal("bafy-site")))
-    g.add((SITE, CCTS.photoLatitude, Literal("-20.1", datatype=XSD.decimal)))
-    g.add((SITE, CCTS.photoLongitude, Literal("57.5", datatype=XSD.decimal)))
+    g.add((SITE, CCTS.sitePhoto, photograph(g, "bafy-site")))
     g.add((SITE, CCTS.siteAreaHectares, Literal("2.5", datatype=XSD.decimal)))
     g.add((SITE, CCTS.priorLandCover, CCTS_CS.grassland))
     return g
@@ -228,20 +228,39 @@ def impact_claim(g, prop, value, supports):
     return c
 
 
-PHOTO_SUPPORTS = [
-    (CCTS.supportingPhotoCid, Literal("bafy-count")),
-    (CCTS.photoLatitude, Literal("-20.1", datatype=XSD.decimal)),
-    (CCTS.photoLongitude, Literal("57.5", datatype=XSD.decimal)),
-]
+def photograph(g, cid, geotag=True, both_types=True):
+    """A photograph's node — the site's or a supporting one: a
+    schema:ImageObject and dcmitype:Image named by its IPFS URI, carrying
+    that URI as its content URL and, unless told otherwise, the place it
+    was taken (a schema:Place with the geotag's coordinates)."""
+    node = URIRef(f"ipfs://{cid}")
+    g.add((node, RDF.type, SCHEMA.ImageObject))
+    if both_types:
+        g.add((node, RDF.type, DCMITYPE.Image))
+    g.add((node, SCHEMA.contentUrl, Literal(str(node), datatype=XSD.anyURI)))
+    if geotag:
+        place = BNode()
+        g.add((node, SCHEMA.locationCreated, place))
+        g.add((place, RDF.type, SCHEMA.Place))
+        g.add((place, SCHEMA.latitude, Literal("-20.1", datatype=XSD.decimal)))
+        g.add((place, SCHEMA.longitude, Literal("57.5", datatype=XSD.decimal)))
+    return node
+
+
+def photo_supports(g, *cids, geotag=True):
+    """(property, value) pairs: one ccts:supportingPhoto per photograph."""
+    return [(CCTS.supportingPhoto, photograph(g, cid, geotag)) for cid in (cids or ("bafy-count",))]
 
 
 RECEIPT_SUPPORTS = [(CCTS.supportingReceiptCid, Literal("bafy-receipt"))]
 
 
-def claim(g, prop, value, supports=PHOTO_SUPPORTS):
+def claim(g, prop, value, supports=None):
     """The owner's claim about the activity, supported by one statement
-    about the claim per support property given: (property, value) pairs —
-    by default the planting photograph's content ID and coordinates."""
+    about the claim per (property, value) pair given — by default one
+    planting photograph."""
+    if supports is None:
+        supports = photo_supports(g)
     c = URIRef(f"{EX}claim/{prop}")
     g.add((c, RDF.type, CLAIMONT.Claim))
     g.add((c, RDF.subject, ACTIVITY))
@@ -318,9 +337,18 @@ class CorpusShapesTest(unittest.TestCase):
         bare = registers()
         self.assertFalse(conforms(bare, shape, claim(bare, "treesNumber-implemented", Literal(118), []))[0],
                          "an unsupported claim does not conform")
-        short = registers()
-        self.assertFalse(conforms(short, shape, claim(short, "treesNumber-implemented", Literal(118), PHOTO_SUPPORTS[:2]))[0],
-                         "a claim missing the photograph's longitude does not conform")
+        two = registers()
+        ok, report = conforms(two, shape, claim(two, "treesNumber-implemented", Literal(118),
+                                               photo_supports(two, "bafy-one", "bafy-two")))
+        self.assertTrue(ok, "a claim supported by two photographs conforms")
+        untagged = registers()
+        self.assertFalse(conforms(untagged, shape, claim(untagged, "treesNumber-implemented", Literal(118),
+                                                         photo_supports(untagged, geotag=False)))[0],
+                         "a photograph without the place it was taken does not conform")
+        half = registers()
+        self.assertFalse(conforms(half, shape, claim(half, "treesNumber-implemented", Literal(118),
+                                                     [(CCTS.supportingPhoto, photograph(half, "bafy-x", both_types=False))]))[0],
+                         "a photograph typed schema:ImageObject alone does not conform")
         wrong = registers()
         self.assertFalse(conforms(wrong, shape, claim(wrong, "treesNumber-implemented", Literal(118), RECEIPT_SUPPORTS))[0],
                          "a receipt does not support a planting claim")
@@ -418,20 +446,24 @@ class CorpusShapesTest(unittest.TestCase):
     def test_impact_claim_wrapper_requires_one_support_per_supporting_action(self):
         shape = CCTSSHP["hasIndicatorValueDelta-claim"]
         data = registers()
-        good = impact_claim(data, IMPACT.hasIndicatorValueDelta, delta(data, 100), PHOTO_SUPPORTS)
+        good = impact_claim(data, IMPACT.hasIndicatorValueDelta, delta(data, 100), photo_supports(data))
         ok, report = conforms(data, shape, good)
         self.assertTrue(ok, report)
-        short = registers()
-        c = impact_claim(short, IMPACT.hasIndicatorValueDelta, delta(short, 100), PHOTO_SUPPORTS[:2])
-        self.assertFalse(conforms(short, shape, c)[0], "a claim missing a support does not conform")
+        bare = registers()
+        c = impact_claim(bare, IMPACT.hasIndicatorValueDelta, delta(bare, 100), [])
+        self.assertFalse(conforms(bare, shape, c)[0], "a claim missing its support does not conform")
         stranger = registers()
         c = impact_claim(stranger, IMPACT.hasIndicatorValueDelta, delta(stranger, 100),
-                         PHOTO_SUPPORTS[:2] + [(CCTS.sitePhotoCid, Literal("bafy-site"))])
+                         [(CCTS.sitePhoto, photograph(stranger, "bafy-site"))])
         self.assertFalse(conforms(stranger, shape, c)[0], "a support under another property does not conform")
+        literal = registers()
+        c = impact_claim(literal, IMPACT.hasIndicatorValueDelta, delta(literal, 100),
+                         [(CCTS.supportingPhoto, Literal("bafy-count"))])
+        self.assertFalse(conforms(literal, shape, c)[0], "a photograph given as a bare content ID does not conform")
         period_shape = CCTSSHP["hasTemporalLocation-claim"]
         data = registers()
         good = impact_claim(data, IMPACT.hasTemporalLocation, period(data, "2028-03-06T00:00:00Z", "2028-03-20T00:00:00Z"),
-                            PHOTO_SUPPORTS[:1])
+                            photo_supports(data))
         ok, report = conforms(data, period_shape, good)
         self.assertTrue(ok, report)
         bare = registers()

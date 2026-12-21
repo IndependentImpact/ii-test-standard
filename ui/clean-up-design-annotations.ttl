@@ -35,26 +35,38 @@
   ui:order 5 ;
   ui:widget <https://shape2form.dev/vocab/ui#subform> .
 
-<https://independentimpact.org/standards/ccts/shape2form/CleanUpDesign-site-photoLatitude>
-  ui:label "Photo latitude" ;
-  ui:help "What latitude does the site photograph's geotag record? Decimal degrees, WGS84." ;
-  ui:order 2 .
-
-<https://independentimpact.org/standards/ccts/shape2form/CleanUpDesign-site-photoLongitude>
-  ui:label "Photo longitude" ;
-  ui:help "What longitude does the site photograph's geotag record? Decimal degrees, WGS84." ;
-  ui:order 3 .
-
-<https://independentimpact.org/standards/ccts/shape2form/CleanUpDesign-site-sitePhotoCid>
+<https://independentimpact.org/standards/ccts/shape2form/CleanUpDesign-site-sitePhoto>
   ui:label "Site photograph" ;
-  ui:help "Provide a geotagged photograph that identifies the site. The content address of the photograph. Its geotag supplies the next two answers." ;
+  ui:help "Provide a geotagged photograph that identifies the site. Answered on the site. The photograph is a node of its own (schema:ImageObject, dcmitype:Image) whose IRI is its IPFS URI; the parts are its metadata — the content URL and where it was taken." ;
+  ui:order 1 ;
+  ui:widget <https://shape2form.dev/vocab/ui#subform> .
+
+<https://independentimpact.org/standards/ccts/shape2form/CleanUpDesign-site-sitePhoto-contentUrl>
+  ui:label "Photograph" ;
+  ui:help "The photograph itself: its IPFS URI (ipfs://<CID>), which is also the node's IRI." ;
   ui:order 1 ;
   ui:widget <https://shape2form.dev/vocab/ui#imageCapture> .
+
+<https://independentimpact.org/standards/ccts/shape2form/CleanUpDesign-site-sitePhoto-locationCreated>
+  ui:label "Where taken" ;
+  ui:help "Where was the site photograph taken? From its geotag. A place (schema:Place) with the geotag's coordinates; must fall on the site." ;
+  ui:order 2 ;
+  ui:widget <https://shape2form.dev/vocab/ui#subform> .
+
+<https://independentimpact.org/standards/ccts/shape2form/CleanUpDesign-site-sitePhoto-locationCreated-latitude>
+  ui:label "Latitude" ;
+  ui:help "What is the latitude at which the site photograph was taken? Decimal degrees, WGS84." ;
+  ui:order 1 .
+
+<https://independentimpact.org/standards/ccts/shape2form/CleanUpDesign-site-sitePhoto-locationCreated-longitude>
+  ui:label "Longitude" ;
+  ui:help "What is the longitude at which the site photograph was taken? Decimal degrees, WGS84." ;
+  ui:order 2 .
 
 <https://independentimpact.org/standards/ccts/shape2form/CleanUpDesign-site-wasteAreaSqm>
   ui:label "Waste area" ;
   ui:help "What is the area identified as containing waste, in square metres? Answered on the site. CCTS-M002's identification stage: the area the site photograph shows." ;
-  ui:order 4 .
+  ui:order 2 .
 
 <https://independentimpact.org/standards/ccts/shape2form/CleanUpDesign-targetsIndicator>
   ui:label "Indicator" ;

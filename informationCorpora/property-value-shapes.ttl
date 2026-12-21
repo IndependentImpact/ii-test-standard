@@ -2,6 +2,7 @@
 @prefix ccts-cs:  <https://independentimpact.org/standards/ccts/concepts/> .
 @prefix ccts-m:   <https://independentimpact.org/standards/ccts/methodologies/> .
 @prefix cctsshp:  <https://independentimpact.org/ns/shapes/standards/ccts/> .
+@prefix dcmitype: <http://purl.org/dc/dcmitype/> .
 @prefix dcterms:  <http://purl.org/dc/terms/> .
 @prefix ii:       <https://data.independentimpact.org/> .
 @prefix iishape:  <https://independentimpact.org/ns/shapes/> .
@@ -9,6 +10,7 @@
 @prefix owl:      <http://www.w3.org/2002/07/owl#> .
 @prefix rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs:     <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema:   <https://schema.org/> .
 @prefix sh:       <http://www.w3.org/ns/shacl#> .
 @prefix skos:     <http://www.w3.org/2004/02/skos/core#> .
 @prefix xsd:      <http://www.w3.org/2001/XMLSchema#> .
@@ -102,15 +104,9 @@ cctsshp:site-value a sh:NodeShape ;
     sh:class ccts:Site ;
     sh:message "The site must be a ccts:Site entity."@en .
 
-cctsshp:sitePhotoCid-value a sh:NodeShape ;
-    sh:node cctsshp:content-id-value ;
-    sh:message "The site photograph is identified by its content ID."@en .
-
-cctsshp:photoLatitude-value a sh:NodeShape ;
-    sh:node cctsshp:latitude-value .
-
-cctsshp:photoLongitude-value a sh:NodeShape ;
-    sh:node cctsshp:longitude-value .
+cctsshp:sitePhoto-value a sh:NodeShape ;
+    rdfs:comment "The site photograph: a photograph node (cctsshp:Photograph, under \"Photographs\" below), the same as a supporting photograph's."@en ;
+    sh:node cctsshp:Photograph .
 
 # ---------------------------------------------------------------------------
 # Tree planting — design
@@ -231,17 +227,70 @@ cctsshp:areaCleanedSqm-value a sh:NodeShape ;
 
 # ---------------------------------------------------------------------------
 # Supports — the value shapes of the properties under which a statement
-# about a claim supports it (ccts:supportingPhotoCid,
-# ccts:supportingReceiptCid; ccts:photoLatitude and ccts:photoLongitude
-# have theirs above, as site members). What a claim's supports must be is
-# said by its action (iiplat:supportWith), from which the generator derives
-# the claim wrapper; until 2026-12-21 the implementation claims pointed at
-# a ccts:Evidence node conforming to the PhotographicEvidence and
-# ReceiptEvidence shapes that stood here.
+# about a claim supports it (ccts:supportingPhoto, ccts:supportingReceiptCid).
+# What a claim's supports must be is said by its action
+# (iiplat:supportWith), from which the generator derives the claim wrapper;
+# until 2026-12-21 the implementation claims pointed at a ccts:Evidence
+# node conforming to the PhotographicEvidence and ReceiptEvidence shapes
+# that stood here.
 # ---------------------------------------------------------------------------
 
-cctsshp:supportingPhotoCid-value a sh:NodeShape ;
-    sh:node cctsshp:content-id-value .
+cctsshp:supportingPhoto-value a sh:NodeShape ;
+    sh:node cctsshp:Photograph .
 
 cctsshp:supportingReceiptCid-value a sh:NodeShape ;
     sh:node cctsshp:content-id-value .
+
+# ---------------------------------------------------------------------------
+# Photographs — the site's at design time (ccts:sitePhoto) and a claim's
+# supporting ones (ccts:supportingPhoto) are nodes of their own: a
+# schema:ImageObject and dcmitype:Image whose IRI is its IPFS URI, carrying
+# that URI as its content URL and where it was taken, a schema:Place with
+# the geotag's coordinates — the metadata the photograph questions' parts
+# ask for (instruments/instruments.ttl). The parts' value shapes are the
+# part properties' (<local>-value: contentUrl, locationCreated, latitude,
+# longitude), which the generators look up by the part's local name.
+# ---------------------------------------------------------------------------
+
+cctsshp:Photograph a sh:NodeShape ;
+    rdfs:comment "A photograph: a schema:ImageObject and dcmitype:Image named by its IPFS URI (ipfs://<CID>; ii-backend TS-0028), carrying that URI as its schema:contentUrl and, under schema:locationCreated, the place it was taken. The node travels inline with the statement that cites it."@en ;
+    sh:class schema:ImageObject , dcmitype:Image ;
+    sh:nodeKind sh:IRI ;
+    sh:pattern "^ipfs://\\S+$" ;
+    sh:message "A photograph is a node typed schema:ImageObject and dcmitype:Image whose IRI is its IPFS URI (ipfs://<CID>)."@en ;
+    sh:property cctsshp:Photograph-contentUrl , cctsshp:Photograph-location .
+
+cctsshp:Photograph-contentUrl a sh:PropertyShape ;
+    sh:path schema:contentUrl ;
+    sh:node cctsshp:contentUrl-value ;
+    sh:minCount 1 ; sh:maxCount 1 ;
+    sh:message "A photograph carries exactly one content URL: its IPFS URI, the same as its IRI."@en .
+
+cctsshp:Photograph-location a sh:PropertyShape ;
+    sh:path schema:locationCreated ;
+    sh:node cctsshp:locationCreated-value ;
+    sh:minCount 1 ; sh:maxCount 1 ;
+    sh:message "A photograph carries exactly one place it was taken, from its geotag."@en .
+
+cctsshp:locationCreated-value a sh:NodeShape ;
+    rdfs:comment "Where a photograph was taken: a schema:Place with the geotag's latitude and longitude."@en ;
+    sh:class schema:Place ;
+    sh:property cctsshp:PhotoLocation-latitude , cctsshp:PhotoLocation-longitude .
+
+cctsshp:PhotoLocation-latitude a sh:PropertyShape ;
+    sh:path schema:latitude ;
+    sh:node cctsshp:latitude-value ;
+    sh:minCount 1 ; sh:maxCount 1 ;
+    sh:message "The place a photograph was taken carries its latitude."@en .
+
+cctsshp:PhotoLocation-longitude a sh:PropertyShape ;
+    sh:path schema:longitude ;
+    sh:node cctsshp:longitude-value ;
+    sh:minCount 1 ; sh:maxCount 1 ;
+    sh:message "The place a photograph was taken carries its longitude."@en .
+
+cctsshp:contentUrl-value a sh:NodeShape ;
+    rdfs:comment "A photograph's content URL: its IPFS URI as an xsd:anyURI literal (a literal, not an IRI, so that the platform's resolution check does not look it up under a namespace; TS-0030). The anchor syntax is fixed by the platform binding profile in force (TS-0028)."@en ;
+    sh:datatype xsd:anyURI ;
+    sh:pattern "^ipfs://\\S+$" ;
+    sh:message "A content URL is an IPFS URI (ipfs://<CID>)."@en .

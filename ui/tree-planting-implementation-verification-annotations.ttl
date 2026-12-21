@@ -24,7 +24,7 @@
 
 <https://independentimpact.org/standards/ccts/shape2form/TreePlantingImplementationVerification-treeSpecies-implemented-review-motivation>
   ui:label "Tree species — verification finding" ;
-  ui:help "Were you able to verify, from the photograph that supports it, that the activity planted the species of trees it claims? State how you verified the claim and what you found." ;
+  ui:help "Were you able to verify, from the photographs that support it, that the activity planted the species of trees it claims? State how you verified the claim and what you found." ;
   ui:order 1 ;
   ui:widget <https://shape2form.dev/vocab/ui#subform> .
 
@@ -41,7 +41,7 @@
 
 <https://independentimpact.org/standards/ccts/shape2form/TreePlantingImplementationVerification-treesNumber-implemented-review-motivation>
   ui:label "Number of trees — verification finding" ;
-  ui:help "Were you able to verify, from the photograph that supports it, that the activity planted the number of trees it claims? State how you verified the claim and what you found." ;
+  ui:help "Were you able to verify, from the photographs that support it, that the activity planted the number of trees it claims? State how you verified the claim and what you found." ;
   ui:order 1 ;
   ui:widget <https://shape2form.dev/vocab/ui#subform> .
 

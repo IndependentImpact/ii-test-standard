@@ -19,8 +19,10 @@ HTML_DIR="$OUT_ROOT/html"
 # rdf:object and claimont:isSupportedBy, a review form's rdf:object
 # and iiplat:motivation), and time: (a monitoring period's beginning and
 # end and their instants' timestamps, the parts of an impact corpus's
-# period claim; added 2026-12-18).
-ALLOWED_PREFIXES="https://independentimpact.org/standards/ccts/,https://independentimpact.org/ns/vocab/,http://www.w3.org/1999/02/22-rdf-syntax-ns#,http://w3id.org/claimont#,http://www.w3.org/2006/time#"
+# period claim; added 2026-12-18), and schema: (a supporting photograph's
+# schema:contentUrl, a field of the photograph node's subform; added
+# 2026-12-21).
+ALLOWED_PREFIXES="https://independentimpact.org/standards/ccts/,https://independentimpact.org/ns/vocab/,http://www.w3.org/1999/02/22-rdf-syntax-ns#,http://w3id.org/claimont#,http://www.w3.org/2006/time#,https://schema.org/"
 
 mkdir -p "$SCHEMA_DIR" "$HTML_DIR"
 

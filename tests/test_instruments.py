@@ -70,7 +70,8 @@ class QuestionRegisterTest(unittest.TestCase):
         """A support question is performed with by exactly one supporting
         action and measures that action's property; a part is a part of
         exactly one composite question and measures a property of the
-        answer's object, not a corpus member."""
+        answer's object — never the question's own measurand (a part may
+        itself be composite: where a photograph was taken)."""
         for q in self.support_questions:
             with self.subTest(question=str(q)):
                 actions = list(self.actions.subjects(IIPLAT.performWithInstrument, q))
@@ -79,8 +80,10 @@ class QuestionRegisterTest(unittest.TestCase):
                                  self.register.value(q, IIPLAT.measurand))
         for q in self.part_questions:
             with self.subTest(question=str(q)):
-                self.assertEqual(len(list(self.register.subjects(IMPACT.comprises, q))), 1)
-                self.assertNotIn(self.register.value(q, IIPLAT.measurand), self.members)
+                wholes = list(self.register.subjects(IMPACT.comprises, q))
+                self.assertEqual(len(wholes), 1)
+                self.assertNotEqual(self.register.value(q, IIPLAT.measurand),
+                                    self.register.value(wholes[0], IIPLAT.measurand))
         self.assertEqual(self.support_questions & self.part_questions, set())
 
     def test_every_question_is_well_formed(self):

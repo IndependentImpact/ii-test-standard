@@ -101,20 +101,6 @@ cctsshp:hasTemporalLocation a sh:PropertyShape ;
     sh:maxCount 1 ;
     sh:message "Exactly one monitoring period must be stated and conform to its value shape."@en .
 
-cctsshp:photoLatitude a sh:PropertyShape ;
-    sh:path ccts:photoLatitude ;
-    sh:node cctsshp:photoLatitude-value ;
-    sh:minCount 1 ;
-    sh:maxCount 1 ;
-    sh:message "Exactly one photo latitude must be stated and conform to its value shape."@en .
-
-cctsshp:photoLongitude a sh:PropertyShape ;
-    sh:path ccts:photoLongitude ;
-    sh:node cctsshp:photoLongitude-value ;
-    sh:minCount 1 ;
-    sh:maxCount 1 ;
-    sh:message "Exactly one photo longitude must be stated and conform to its value shape."@en .
-
 cctsshp:plantingDate-implemented a sh:PropertyShape ;
     sh:path ccts:plantingDate-implemented ;
     sh:node cctsshp:plantingDate-implemented-value ;
@@ -150,12 +136,12 @@ cctsshp:siteAreaHectares a sh:PropertyShape ;
     sh:maxCount 1 ;
     sh:message "Exactly one site area (hectares) must be stated and conform to its value shape."@en .
 
-cctsshp:sitePhotoCid a sh:PropertyShape ;
-    sh:path ccts:sitePhotoCid ;
-    sh:node cctsshp:sitePhotoCid-value ;
+cctsshp:sitePhoto a sh:PropertyShape ;
+    sh:path ccts:sitePhoto ;
+    sh:node cctsshp:sitePhoto-value ;
     sh:minCount 1 ;
     sh:maxCount 1 ;
-    sh:message "Exactly one site photo content ID must be stated and conform to its value shape."@en .
+    sh:message "Exactly one site photograph must be stated and conform to its value shape."@en .
 
 cctsshp:targetsIndicator a sh:PropertyShape ;
     sh:path ccts:targetsIndicator ;
@@ -251,10 +237,10 @@ cctsshp:appliesMethodology-statement-object a sh:PropertyShape ;
     sh:minCount 1 ; sh:maxCount 1 .
 
 cctsshp:areaCleanedSqm-claim a sh:NodeShape ;
-    rdfs:comment "A claimont:Claim answering the area cleaned (square metres) question, supported by one statement about the claim per supporting action (ccts:photoLatitude, ccts:photoLongitude, ccts:supportingPhotoCid; iiplat:supportWith)."@en ;
+    rdfs:comment "A claimont:Claim answering the area cleaned (square metres) question, supported by at least one statement about the claim under ccts:supportingPhoto (iiplat:supportWith), each conforming to that property's -statement wrapper."@en ;
     sh:class claimont:Claim ;
     sh:property cctsshp:areaCleanedSqm-claim-subject , cctsshp:areaCleanedSqm-claim-predicate , cctsshp:areaCleanedSqm-claim-object , cctsshp:areaCleanedSqm-claim-support ;
-    sh:sparql cctsshp:areaCleanedSqm-claim-supported-by-photoLatitude , cctsshp:areaCleanedSqm-claim-supported-by-photoLongitude , cctsshp:areaCleanedSqm-claim-supported-by-supportingPhotoCid .
+    sh:sparql cctsshp:areaCleanedSqm-claim-supported-by-supportingPhoto .
 
 cctsshp:areaCleanedSqm-claim-subject a sh:PropertyShape ;
     sh:path rdf:subject ;
@@ -273,34 +259,12 @@ cctsshp:areaCleanedSqm-claim-object a sh:PropertyShape ;
 
 cctsshp:areaCleanedSqm-claim-support a sh:PropertyShape ;
     sh:path claimont:isSupportedBy ;
-    sh:node cctsshp:areaCleanedSqm-claim-support-statement ;
-    sh:minCount 3 ;
-    sh:message "The claim must be supported by a statement about it for each of its 3 supporting actions."@en .
+    sh:node cctsshp:supportingPhoto-statement ;
+    sh:minCount 1 ;
+    sh:message "The claim must be supported by at least one supporting photograph statement about it."@en .
 
-cctsshp:areaCleanedSqm-claim-support-statement a sh:NodeShape ;
-    rdfs:comment "A support of the area cleaned (square metres) claim: an rdf:Statement about the claim under one of its support properties, conforming to that property's -statement wrapper."@en ;
-    sh:class rdf:Statement ;
-    sh:property cctsshp:areaCleanedSqm-claim-support-subject , cctsshp:areaCleanedSqm-claim-support-predicate , cctsshp:areaCleanedSqm-claim-support-object .
-
-cctsshp:areaCleanedSqm-claim-support-subject a sh:PropertyShape ;
-    sh:path rdf:subject ;
-    sh:nodeKind sh:IRI ;
-    sh:minCount 1 ; sh:maxCount 1 .
-
-cctsshp:areaCleanedSqm-claim-support-predicate a sh:PropertyShape ;
-    sh:path rdf:predicate ;
-    sh:in cctsshp:areaCleanedSqm-claim-support-in ;
-    sh:minCount 1 ; sh:maxCount 1 .
-cctsshp:areaCleanedSqm-claim-support-in rdf:first ccts:photoLatitude ; rdf:rest cctsshp:areaCleanedSqm-claim-support-in-1 .
-cctsshp:areaCleanedSqm-claim-support-in-1 rdf:first ccts:photoLongitude ; rdf:rest cctsshp:areaCleanedSqm-claim-support-in-2 .
-cctsshp:areaCleanedSqm-claim-support-in-2 rdf:first ccts:supportingPhotoCid ; rdf:rest rdf:nil .
-
-cctsshp:areaCleanedSqm-claim-support-object a sh:PropertyShape ;
-    sh:path rdf:object ;
-    sh:minCount 1 ; sh:maxCount 1 .
-
-cctsshp:areaCleanedSqm-claim-supported-by-photoLatitude a sh:SPARQLConstraint ;
-    sh:message "The claim is not supported by a photo latitude stated about it."@en ;
+cctsshp:areaCleanedSqm-claim-supported-by-supportingPhoto a sh:SPARQLConstraint ;
+    sh:message "The claim is not supported by a supporting photograph stated about it."@en ;
     sh:select """
         PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
         PREFIX dcterms:  <http://purl.org/dc/terms/>
@@ -315,61 +279,17 @@ cctsshp:areaCleanedSqm-claim-supported-by-photoLatitude a sh:SPARQLConstraint ;
           FILTER NOT EXISTS {
             $this claimont:isSupportedBy ?support .
             ?support rdf:subject $this ;
-                     rdf:predicate ccts:photoLatitude ;
-                     rdf:object ?value .
-          }
-        }
-    """ .
-
-cctsshp:areaCleanedSqm-claim-supported-by-photoLongitude a sh:SPARQLConstraint ;
-    sh:message "The claim is not supported by a photo longitude stated about it."@en ;
-    sh:select """
-        PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
-        PREFIX dcterms:  <http://purl.org/dc/terms/>
-        PREFIX hgo:      <https://hashgraphontology.xyz/core/>
-        PREFIX claimont: <http://w3id.org/claimont#>
-        PREFIX iiplat:   <https://independentimpact.org/ns/vocab/>
-        PREFIX iibount:  <https://independentimpact.org/ns/vocab/bounties/>
-        PREFIX impact:   <http://w3id.org/impactont#>
-        PREFIX ccts:     <https://independentimpact.org/standards/ccts/>
-        PREFIX ccts-cs:  <https://independentimpact.org/standards/ccts/concepts/>
-        SELECT $this WHERE {
-          FILTER NOT EXISTS {
-            $this claimont:isSupportedBy ?support .
-            ?support rdf:subject $this ;
-                     rdf:predicate ccts:photoLongitude ;
-                     rdf:object ?value .
-          }
-        }
-    """ .
-
-cctsshp:areaCleanedSqm-claim-supported-by-supportingPhotoCid a sh:SPARQLConstraint ;
-    sh:message "The claim is not supported by a supporting photo content ID stated about it."@en ;
-    sh:select """
-        PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
-        PREFIX dcterms:  <http://purl.org/dc/terms/>
-        PREFIX hgo:      <https://hashgraphontology.xyz/core/>
-        PREFIX claimont: <http://w3id.org/claimont#>
-        PREFIX iiplat:   <https://independentimpact.org/ns/vocab/>
-        PREFIX iibount:  <https://independentimpact.org/ns/vocab/bounties/>
-        PREFIX impact:   <http://w3id.org/impactont#>
-        PREFIX ccts:     <https://independentimpact.org/standards/ccts/>
-        PREFIX ccts-cs:  <https://independentimpact.org/standards/ccts/concepts/>
-        SELECT $this WHERE {
-          FILTER NOT EXISTS {
-            $this claimont:isSupportedBy ?support .
-            ?support rdf:subject $this ;
-                     rdf:predicate ccts:supportingPhotoCid ;
+                     rdf:predicate ccts:supportingPhoto ;
                      rdf:object ?value .
           }
         }
     """ .
 
 cctsshp:bagsCollected-claim a sh:NodeShape ;
-    rdfs:comment "A claimont:Claim answering the bags collected question, supported by one statement about the claim per supporting action (ccts:photoLatitude, ccts:photoLongitude, ccts:supportingPhotoCid; iiplat:supportWith)."@en ;
+    rdfs:comment "A claimont:Claim answering the bags collected question, supported by at least one statement about the claim under ccts:supportingPhoto (iiplat:supportWith), each conforming to that property's -statement wrapper."@en ;
     sh:class claimont:Claim ;
     sh:property cctsshp:bagsCollected-claim-subject , cctsshp:bagsCollected-claim-predicate , cctsshp:bagsCollected-claim-object , cctsshp:bagsCollected-claim-support ;
-    sh:sparql cctsshp:bagsCollected-claim-supported-by-photoLatitude , cctsshp:bagsCollected-claim-supported-by-photoLongitude , cctsshp:bagsCollected-claim-supported-by-supportingPhotoCid .
+    sh:sparql cctsshp:bagsCollected-claim-supported-by-supportingPhoto .
 
 cctsshp:bagsCollected-claim-subject a sh:PropertyShape ;
     sh:path rdf:subject ;
@@ -388,34 +308,12 @@ cctsshp:bagsCollected-claim-object a sh:PropertyShape ;
 
 cctsshp:bagsCollected-claim-support a sh:PropertyShape ;
     sh:path claimont:isSupportedBy ;
-    sh:node cctsshp:bagsCollected-claim-support-statement ;
-    sh:minCount 3 ;
-    sh:message "The claim must be supported by a statement about it for each of its 3 supporting actions."@en .
+    sh:node cctsshp:supportingPhoto-statement ;
+    sh:minCount 1 ;
+    sh:message "The claim must be supported by at least one supporting photograph statement about it."@en .
 
-cctsshp:bagsCollected-claim-support-statement a sh:NodeShape ;
-    rdfs:comment "A support of the bags collected claim: an rdf:Statement about the claim under one of its support properties, conforming to that property's -statement wrapper."@en ;
-    sh:class rdf:Statement ;
-    sh:property cctsshp:bagsCollected-claim-support-subject , cctsshp:bagsCollected-claim-support-predicate , cctsshp:bagsCollected-claim-support-object .
-
-cctsshp:bagsCollected-claim-support-subject a sh:PropertyShape ;
-    sh:path rdf:subject ;
-    sh:nodeKind sh:IRI ;
-    sh:minCount 1 ; sh:maxCount 1 .
-
-cctsshp:bagsCollected-claim-support-predicate a sh:PropertyShape ;
-    sh:path rdf:predicate ;
-    sh:in cctsshp:bagsCollected-claim-support-in ;
-    sh:minCount 1 ; sh:maxCount 1 .
-cctsshp:bagsCollected-claim-support-in rdf:first ccts:photoLatitude ; rdf:rest cctsshp:bagsCollected-claim-support-in-1 .
-cctsshp:bagsCollected-claim-support-in-1 rdf:first ccts:photoLongitude ; rdf:rest cctsshp:bagsCollected-claim-support-in-2 .
-cctsshp:bagsCollected-claim-support-in-2 rdf:first ccts:supportingPhotoCid ; rdf:rest rdf:nil .
-
-cctsshp:bagsCollected-claim-support-object a sh:PropertyShape ;
-    sh:path rdf:object ;
-    sh:minCount 1 ; sh:maxCount 1 .
-
-cctsshp:bagsCollected-claim-supported-by-photoLatitude a sh:SPARQLConstraint ;
-    sh:message "The claim is not supported by a photo latitude stated about it."@en ;
+cctsshp:bagsCollected-claim-supported-by-supportingPhoto a sh:SPARQLConstraint ;
+    sh:message "The claim is not supported by a supporting photograph stated about it."@en ;
     sh:select """
         PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
         PREFIX dcterms:  <http://purl.org/dc/terms/>
@@ -430,58 +328,14 @@ cctsshp:bagsCollected-claim-supported-by-photoLatitude a sh:SPARQLConstraint ;
           FILTER NOT EXISTS {
             $this claimont:isSupportedBy ?support .
             ?support rdf:subject $this ;
-                     rdf:predicate ccts:photoLatitude ;
-                     rdf:object ?value .
-          }
-        }
-    """ .
-
-cctsshp:bagsCollected-claim-supported-by-photoLongitude a sh:SPARQLConstraint ;
-    sh:message "The claim is not supported by a photo longitude stated about it."@en ;
-    sh:select """
-        PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
-        PREFIX dcterms:  <http://purl.org/dc/terms/>
-        PREFIX hgo:      <https://hashgraphontology.xyz/core/>
-        PREFIX claimont: <http://w3id.org/claimont#>
-        PREFIX iiplat:   <https://independentimpact.org/ns/vocab/>
-        PREFIX iibount:  <https://independentimpact.org/ns/vocab/bounties/>
-        PREFIX impact:   <http://w3id.org/impactont#>
-        PREFIX ccts:     <https://independentimpact.org/standards/ccts/>
-        PREFIX ccts-cs:  <https://independentimpact.org/standards/ccts/concepts/>
-        SELECT $this WHERE {
-          FILTER NOT EXISTS {
-            $this claimont:isSupportedBy ?support .
-            ?support rdf:subject $this ;
-                     rdf:predicate ccts:photoLongitude ;
-                     rdf:object ?value .
-          }
-        }
-    """ .
-
-cctsshp:bagsCollected-claim-supported-by-supportingPhotoCid a sh:SPARQLConstraint ;
-    sh:message "The claim is not supported by a supporting photo content ID stated about it."@en ;
-    sh:select """
-        PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
-        PREFIX dcterms:  <http://purl.org/dc/terms/>
-        PREFIX hgo:      <https://hashgraphontology.xyz/core/>
-        PREFIX claimont: <http://w3id.org/claimont#>
-        PREFIX iiplat:   <https://independentimpact.org/ns/vocab/>
-        PREFIX iibount:  <https://independentimpact.org/ns/vocab/bounties/>
-        PREFIX impact:   <http://w3id.org/impactont#>
-        PREFIX ccts:     <https://independentimpact.org/standards/ccts/>
-        PREFIX ccts-cs:  <https://independentimpact.org/standards/ccts/concepts/>
-        SELECT $this WHERE {
-          FILTER NOT EXISTS {
-            $this claimont:isSupportedBy ?support .
-            ?support rdf:subject $this ;
-                     rdf:predicate ccts:supportingPhotoCid ;
+                     rdf:predicate ccts:supportingPhoto ;
                      rdf:object ?value .
           }
         }
     """ .
 
 cctsshp:cleanUpDate-implemented-claim a sh:NodeShape ;
-    rdfs:comment "A claimont:Claim answering the clean-up date (implemented) question, supported by one statement about the claim per supporting action (ccts:supportingReceiptCid; iiplat:supportWith)."@en ;
+    rdfs:comment "A claimont:Claim answering the clean-up date (implemented) question, supported by at least one statement about the claim under ccts:supportingReceiptCid (iiplat:supportWith), each conforming to that property's -statement wrapper."@en ;
     sh:class claimont:Claim ;
     sh:property cctsshp:cleanUpDate-implemented-claim-subject , cctsshp:cleanUpDate-implemented-claim-predicate , cctsshp:cleanUpDate-implemented-claim-object , cctsshp:cleanUpDate-implemented-claim-support ;
     sh:sparql cctsshp:cleanUpDate-implemented-claim-supported-by-supportingReceiptCid .
@@ -503,29 +357,9 @@ cctsshp:cleanUpDate-implemented-claim-object a sh:PropertyShape ;
 
 cctsshp:cleanUpDate-implemented-claim-support a sh:PropertyShape ;
     sh:path claimont:isSupportedBy ;
-    sh:node cctsshp:cleanUpDate-implemented-claim-support-statement ;
+    sh:node cctsshp:supportingReceiptCid-statement ;
     sh:minCount 1 ;
-    sh:message "The claim must be supported by a statement about it for each of its 1 supporting actions."@en .
-
-cctsshp:cleanUpDate-implemented-claim-support-statement a sh:NodeShape ;
-    rdfs:comment "A support of the clean-up date (implemented) claim: an rdf:Statement about the claim under one of its support properties, conforming to that property's -statement wrapper."@en ;
-    sh:class rdf:Statement ;
-    sh:property cctsshp:cleanUpDate-implemented-claim-support-subject , cctsshp:cleanUpDate-implemented-claim-support-predicate , cctsshp:cleanUpDate-implemented-claim-support-object .
-
-cctsshp:cleanUpDate-implemented-claim-support-subject a sh:PropertyShape ;
-    sh:path rdf:subject ;
-    sh:nodeKind sh:IRI ;
-    sh:minCount 1 ; sh:maxCount 1 .
-
-cctsshp:cleanUpDate-implemented-claim-support-predicate a sh:PropertyShape ;
-    sh:path rdf:predicate ;
-    sh:in cctsshp:cleanUpDate-implemented-claim-support-in ;
-    sh:minCount 1 ; sh:maxCount 1 .
-cctsshp:cleanUpDate-implemented-claim-support-in rdf:first ccts:supportingReceiptCid ; rdf:rest rdf:nil .
-
-cctsshp:cleanUpDate-implemented-claim-support-object a sh:PropertyShape ;
-    sh:path rdf:object ;
-    sh:minCount 1 ; sh:maxCount 1 .
+    sh:message "The claim must be supported by at least one supporting receipt content ID statement about it."@en .
 
 cctsshp:cleanUpDate-implemented-claim-supported-by-supportingReceiptCid a sh:SPARQLConstraint ;
     sh:message "The claim is not supported by a supporting receipt content ID stated about it."@en ;
@@ -570,7 +404,7 @@ cctsshp:cleanUpDate-proposed-statement-object a sh:PropertyShape ;
     sh:minCount 1 ; sh:maxCount 1 .
 
 cctsshp:disposalRoute-implemented-claim a sh:NodeShape ;
-    rdfs:comment "A claimont:Claim answering the disposal route (implemented) question, supported by one statement about the claim per supporting action (ccts:supportingReceiptCid; iiplat:supportWith)."@en ;
+    rdfs:comment "A claimont:Claim answering the disposal route (implemented) question, supported by at least one statement about the claim under ccts:supportingReceiptCid (iiplat:supportWith), each conforming to that property's -statement wrapper."@en ;
     sh:class claimont:Claim ;
     sh:property cctsshp:disposalRoute-implemented-claim-subject , cctsshp:disposalRoute-implemented-claim-predicate , cctsshp:disposalRoute-implemented-claim-object , cctsshp:disposalRoute-implemented-claim-support ;
     sh:sparql cctsshp:disposalRoute-implemented-claim-supported-by-supportingReceiptCid .
@@ -592,29 +426,9 @@ cctsshp:disposalRoute-implemented-claim-object a sh:PropertyShape ;
 
 cctsshp:disposalRoute-implemented-claim-support a sh:PropertyShape ;
     sh:path claimont:isSupportedBy ;
-    sh:node cctsshp:disposalRoute-implemented-claim-support-statement ;
+    sh:node cctsshp:supportingReceiptCid-statement ;
     sh:minCount 1 ;
-    sh:message "The claim must be supported by a statement about it for each of its 1 supporting actions."@en .
-
-cctsshp:disposalRoute-implemented-claim-support-statement a sh:NodeShape ;
-    rdfs:comment "A support of the disposal route (implemented) claim: an rdf:Statement about the claim under one of its support properties, conforming to that property's -statement wrapper."@en ;
-    sh:class rdf:Statement ;
-    sh:property cctsshp:disposalRoute-implemented-claim-support-subject , cctsshp:disposalRoute-implemented-claim-support-predicate , cctsshp:disposalRoute-implemented-claim-support-object .
-
-cctsshp:disposalRoute-implemented-claim-support-subject a sh:PropertyShape ;
-    sh:path rdf:subject ;
-    sh:nodeKind sh:IRI ;
-    sh:minCount 1 ; sh:maxCount 1 .
-
-cctsshp:disposalRoute-implemented-claim-support-predicate a sh:PropertyShape ;
-    sh:path rdf:predicate ;
-    sh:in cctsshp:disposalRoute-implemented-claim-support-in ;
-    sh:minCount 1 ; sh:maxCount 1 .
-cctsshp:disposalRoute-implemented-claim-support-in rdf:first ccts:supportingReceiptCid ; rdf:rest rdf:nil .
-
-cctsshp:disposalRoute-implemented-claim-support-object a sh:PropertyShape ;
-    sh:path rdf:object ;
-    sh:minCount 1 ; sh:maxCount 1 .
+    sh:message "The claim must be supported by at least one supporting receipt content ID statement about it."@en .
 
 cctsshp:disposalRoute-implemented-claim-supported-by-supportingReceiptCid a sh:SPARQLConstraint ;
     sh:message "The claim is not supported by a supporting receipt content ID stated about it."@en ;
@@ -659,10 +473,10 @@ cctsshp:disposalRoute-proposed-statement-object a sh:PropertyShape ;
     sh:minCount 1 ; sh:maxCount 1 .
 
 cctsshp:hasIndicatorValueDelta-claim a sh:NodeShape ;
-    rdfs:comment "A claimont:Claim answering the change in the indicator's value question, supported by one statement about the claim per supporting action (ccts:photoLatitude, ccts:photoLongitude, ccts:supportingPhotoCid; iiplat:supportWith)."@en ;
+    rdfs:comment "A claimont:Claim answering the change in the indicator's value question, supported by at least one statement about the claim under ccts:supportingPhoto (iiplat:supportWith), each conforming to that property's -statement wrapper."@en ;
     sh:class claimont:Claim ;
     sh:property cctsshp:hasIndicatorValueDelta-claim-subject , cctsshp:hasIndicatorValueDelta-claim-predicate , cctsshp:hasIndicatorValueDelta-claim-object , cctsshp:hasIndicatorValueDelta-claim-support ;
-    sh:sparql cctsshp:hasIndicatorValueDelta-claim-supported-by-photoLatitude , cctsshp:hasIndicatorValueDelta-claim-supported-by-photoLongitude , cctsshp:hasIndicatorValueDelta-claim-supported-by-supportingPhotoCid .
+    sh:sparql cctsshp:hasIndicatorValueDelta-claim-supported-by-supportingPhoto .
 
 cctsshp:hasIndicatorValueDelta-claim-subject a sh:PropertyShape ;
     sh:path rdf:subject ;
@@ -681,34 +495,12 @@ cctsshp:hasIndicatorValueDelta-claim-object a sh:PropertyShape ;
 
 cctsshp:hasIndicatorValueDelta-claim-support a sh:PropertyShape ;
     sh:path claimont:isSupportedBy ;
-    sh:node cctsshp:hasIndicatorValueDelta-claim-support-statement ;
-    sh:minCount 3 ;
-    sh:message "The claim must be supported by a statement about it for each of its 3 supporting actions."@en .
+    sh:node cctsshp:supportingPhoto-statement ;
+    sh:minCount 1 ;
+    sh:message "The claim must be supported by at least one supporting photograph statement about it."@en .
 
-cctsshp:hasIndicatorValueDelta-claim-support-statement a sh:NodeShape ;
-    rdfs:comment "A support of the change in the indicator's value claim: an rdf:Statement about the claim under one of its support properties, conforming to that property's -statement wrapper."@en ;
-    sh:class rdf:Statement ;
-    sh:property cctsshp:hasIndicatorValueDelta-claim-support-subject , cctsshp:hasIndicatorValueDelta-claim-support-predicate , cctsshp:hasIndicatorValueDelta-claim-support-object .
-
-cctsshp:hasIndicatorValueDelta-claim-support-subject a sh:PropertyShape ;
-    sh:path rdf:subject ;
-    sh:nodeKind sh:IRI ;
-    sh:minCount 1 ; sh:maxCount 1 .
-
-cctsshp:hasIndicatorValueDelta-claim-support-predicate a sh:PropertyShape ;
-    sh:path rdf:predicate ;
-    sh:in cctsshp:hasIndicatorValueDelta-claim-support-in ;
-    sh:minCount 1 ; sh:maxCount 1 .
-cctsshp:hasIndicatorValueDelta-claim-support-in rdf:first ccts:photoLatitude ; rdf:rest cctsshp:hasIndicatorValueDelta-claim-support-in-1 .
-cctsshp:hasIndicatorValueDelta-claim-support-in-1 rdf:first ccts:photoLongitude ; rdf:rest cctsshp:hasIndicatorValueDelta-claim-support-in-2 .
-cctsshp:hasIndicatorValueDelta-claim-support-in-2 rdf:first ccts:supportingPhotoCid ; rdf:rest rdf:nil .
-
-cctsshp:hasIndicatorValueDelta-claim-support-object a sh:PropertyShape ;
-    sh:path rdf:object ;
-    sh:minCount 1 ; sh:maxCount 1 .
-
-cctsshp:hasIndicatorValueDelta-claim-supported-by-photoLatitude a sh:SPARQLConstraint ;
-    sh:message "The claim is not supported by a photo latitude stated about it."@en ;
+cctsshp:hasIndicatorValueDelta-claim-supported-by-supportingPhoto a sh:SPARQLConstraint ;
+    sh:message "The claim is not supported by a supporting photograph stated about it."@en ;
     sh:select """
         PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
         PREFIX dcterms:  <http://purl.org/dc/terms/>
@@ -723,61 +515,17 @@ cctsshp:hasIndicatorValueDelta-claim-supported-by-photoLatitude a sh:SPARQLConst
           FILTER NOT EXISTS {
             $this claimont:isSupportedBy ?support .
             ?support rdf:subject $this ;
-                     rdf:predicate ccts:photoLatitude ;
-                     rdf:object ?value .
-          }
-        }
-    """ .
-
-cctsshp:hasIndicatorValueDelta-claim-supported-by-photoLongitude a sh:SPARQLConstraint ;
-    sh:message "The claim is not supported by a photo longitude stated about it."@en ;
-    sh:select """
-        PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
-        PREFIX dcterms:  <http://purl.org/dc/terms/>
-        PREFIX hgo:      <https://hashgraphontology.xyz/core/>
-        PREFIX claimont: <http://w3id.org/claimont#>
-        PREFIX iiplat:   <https://independentimpact.org/ns/vocab/>
-        PREFIX iibount:  <https://independentimpact.org/ns/vocab/bounties/>
-        PREFIX impact:   <http://w3id.org/impactont#>
-        PREFIX ccts:     <https://independentimpact.org/standards/ccts/>
-        PREFIX ccts-cs:  <https://independentimpact.org/standards/ccts/concepts/>
-        SELECT $this WHERE {
-          FILTER NOT EXISTS {
-            $this claimont:isSupportedBy ?support .
-            ?support rdf:subject $this ;
-                     rdf:predicate ccts:photoLongitude ;
-                     rdf:object ?value .
-          }
-        }
-    """ .
-
-cctsshp:hasIndicatorValueDelta-claim-supported-by-supportingPhotoCid a sh:SPARQLConstraint ;
-    sh:message "The claim is not supported by a supporting photo content ID stated about it."@en ;
-    sh:select """
-        PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
-        PREFIX dcterms:  <http://purl.org/dc/terms/>
-        PREFIX hgo:      <https://hashgraphontology.xyz/core/>
-        PREFIX claimont: <http://w3id.org/claimont#>
-        PREFIX iiplat:   <https://independentimpact.org/ns/vocab/>
-        PREFIX iibount:  <https://independentimpact.org/ns/vocab/bounties/>
-        PREFIX impact:   <http://w3id.org/impactont#>
-        PREFIX ccts:     <https://independentimpact.org/standards/ccts/>
-        PREFIX ccts-cs:  <https://independentimpact.org/standards/ccts/concepts/>
-        SELECT $this WHERE {
-          FILTER NOT EXISTS {
-            $this claimont:isSupportedBy ?support .
-            ?support rdf:subject $this ;
-                     rdf:predicate ccts:supportingPhotoCid ;
+                     rdf:predicate ccts:supportingPhoto ;
                      rdf:object ?value .
           }
         }
     """ .
 
 cctsshp:hasTemporalLocation-claim a sh:NodeShape ;
-    rdfs:comment "A claimont:Claim answering the monitoring period question, supported by one statement about the claim per supporting action (ccts:supportingPhotoCid; iiplat:supportWith)."@en ;
+    rdfs:comment "A claimont:Claim answering the monitoring period question, supported by at least one statement about the claim under ccts:supportingPhoto (iiplat:supportWith), each conforming to that property's -statement wrapper."@en ;
     sh:class claimont:Claim ;
     sh:property cctsshp:hasTemporalLocation-claim-subject , cctsshp:hasTemporalLocation-claim-predicate , cctsshp:hasTemporalLocation-claim-object , cctsshp:hasTemporalLocation-claim-support ;
-    sh:sparql cctsshp:hasTemporalLocation-claim-supported-by-supportingPhotoCid .
+    sh:sparql cctsshp:hasTemporalLocation-claim-supported-by-supportingPhoto .
 
 cctsshp:hasTemporalLocation-claim-subject a sh:PropertyShape ;
     sh:path rdf:subject ;
@@ -796,32 +544,12 @@ cctsshp:hasTemporalLocation-claim-object a sh:PropertyShape ;
 
 cctsshp:hasTemporalLocation-claim-support a sh:PropertyShape ;
     sh:path claimont:isSupportedBy ;
-    sh:node cctsshp:hasTemporalLocation-claim-support-statement ;
+    sh:node cctsshp:supportingPhoto-statement ;
     sh:minCount 1 ;
-    sh:message "The claim must be supported by a statement about it for each of its 1 supporting actions."@en .
+    sh:message "The claim must be supported by at least one supporting photograph statement about it."@en .
 
-cctsshp:hasTemporalLocation-claim-support-statement a sh:NodeShape ;
-    rdfs:comment "A support of the monitoring period claim: an rdf:Statement about the claim under one of its support properties, conforming to that property's -statement wrapper."@en ;
-    sh:class rdf:Statement ;
-    sh:property cctsshp:hasTemporalLocation-claim-support-subject , cctsshp:hasTemporalLocation-claim-support-predicate , cctsshp:hasTemporalLocation-claim-support-object .
-
-cctsshp:hasTemporalLocation-claim-support-subject a sh:PropertyShape ;
-    sh:path rdf:subject ;
-    sh:nodeKind sh:IRI ;
-    sh:minCount 1 ; sh:maxCount 1 .
-
-cctsshp:hasTemporalLocation-claim-support-predicate a sh:PropertyShape ;
-    sh:path rdf:predicate ;
-    sh:in cctsshp:hasTemporalLocation-claim-support-in ;
-    sh:minCount 1 ; sh:maxCount 1 .
-cctsshp:hasTemporalLocation-claim-support-in rdf:first ccts:supportingPhotoCid ; rdf:rest rdf:nil .
-
-cctsshp:hasTemporalLocation-claim-support-object a sh:PropertyShape ;
-    sh:path rdf:object ;
-    sh:minCount 1 ; sh:maxCount 1 .
-
-cctsshp:hasTemporalLocation-claim-supported-by-supportingPhotoCid a sh:SPARQLConstraint ;
-    sh:message "The claim is not supported by a supporting photo content ID stated about it."@en ;
+cctsshp:hasTemporalLocation-claim-supported-by-supportingPhoto a sh:SPARQLConstraint ;
+    sh:message "The claim is not supported by a supporting photograph stated about it."@en ;
     sh:select """
         PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
         PREFIX dcterms:  <http://purl.org/dc/terms/>
@@ -836,57 +564,17 @@ cctsshp:hasTemporalLocation-claim-supported-by-supportingPhotoCid a sh:SPARQLCon
           FILTER NOT EXISTS {
             $this claimont:isSupportedBy ?support .
             ?support rdf:subject $this ;
-                     rdf:predicate ccts:supportingPhotoCid ;
+                     rdf:predicate ccts:supportingPhoto ;
                      rdf:object ?value .
           }
         }
     """ .
 
-cctsshp:photoLatitude-statement a sh:NodeShape ;
-    rdfs:comment "An rdf:Statement answering the photo latitude question."@en ;
-    sh:class rdf:Statement ;
-    sh:property cctsshp:photoLatitude-statement-subject , cctsshp:photoLatitude-statement-predicate , cctsshp:photoLatitude-statement-object .
-
-cctsshp:photoLatitude-statement-subject a sh:PropertyShape ;
-    sh:path rdf:subject ;
-    sh:nodeKind sh:IRI ;
-    sh:minCount 1 ; sh:maxCount 1 .
-
-cctsshp:photoLatitude-statement-predicate a sh:PropertyShape ;
-    sh:path rdf:predicate ;
-    sh:hasValue ccts:photoLatitude ;
-    sh:minCount 1 ; sh:maxCount 1 .
-
-cctsshp:photoLatitude-statement-object a sh:PropertyShape ;
-    sh:path rdf:object ;
-    sh:node cctsshp:photoLatitude-value ;
-    sh:minCount 1 ; sh:maxCount 1 .
-
-cctsshp:photoLongitude-statement a sh:NodeShape ;
-    rdfs:comment "An rdf:Statement answering the photo longitude question."@en ;
-    sh:class rdf:Statement ;
-    sh:property cctsshp:photoLongitude-statement-subject , cctsshp:photoLongitude-statement-predicate , cctsshp:photoLongitude-statement-object .
-
-cctsshp:photoLongitude-statement-subject a sh:PropertyShape ;
-    sh:path rdf:subject ;
-    sh:nodeKind sh:IRI ;
-    sh:minCount 1 ; sh:maxCount 1 .
-
-cctsshp:photoLongitude-statement-predicate a sh:PropertyShape ;
-    sh:path rdf:predicate ;
-    sh:hasValue ccts:photoLongitude ;
-    sh:minCount 1 ; sh:maxCount 1 .
-
-cctsshp:photoLongitude-statement-object a sh:PropertyShape ;
-    sh:path rdf:object ;
-    sh:node cctsshp:photoLongitude-value ;
-    sh:minCount 1 ; sh:maxCount 1 .
-
 cctsshp:plantingDate-implemented-claim a sh:NodeShape ;
-    rdfs:comment "A claimont:Claim answering the planting date (implemented) question, supported by one statement about the claim per supporting action (ccts:photoLatitude, ccts:photoLongitude, ccts:supportingPhotoCid; iiplat:supportWith)."@en ;
+    rdfs:comment "A claimont:Claim answering the planting date (implemented) question, supported by at least one statement about the claim under ccts:supportingPhoto (iiplat:supportWith), each conforming to that property's -statement wrapper."@en ;
     sh:class claimont:Claim ;
     sh:property cctsshp:plantingDate-implemented-claim-subject , cctsshp:plantingDate-implemented-claim-predicate , cctsshp:plantingDate-implemented-claim-object , cctsshp:plantingDate-implemented-claim-support ;
-    sh:sparql cctsshp:plantingDate-implemented-claim-supported-by-photoLatitude , cctsshp:plantingDate-implemented-claim-supported-by-photoLongitude , cctsshp:plantingDate-implemented-claim-supported-by-supportingPhotoCid .
+    sh:sparql cctsshp:plantingDate-implemented-claim-supported-by-supportingPhoto .
 
 cctsshp:plantingDate-implemented-claim-subject a sh:PropertyShape ;
     sh:path rdf:subject ;
@@ -905,34 +593,12 @@ cctsshp:plantingDate-implemented-claim-object a sh:PropertyShape ;
 
 cctsshp:plantingDate-implemented-claim-support a sh:PropertyShape ;
     sh:path claimont:isSupportedBy ;
-    sh:node cctsshp:plantingDate-implemented-claim-support-statement ;
-    sh:minCount 3 ;
-    sh:message "The claim must be supported by a statement about it for each of its 3 supporting actions."@en .
+    sh:node cctsshp:supportingPhoto-statement ;
+    sh:minCount 1 ;
+    sh:message "The claim must be supported by at least one supporting photograph statement about it."@en .
 
-cctsshp:plantingDate-implemented-claim-support-statement a sh:NodeShape ;
-    rdfs:comment "A support of the planting date (implemented) claim: an rdf:Statement about the claim under one of its support properties, conforming to that property's -statement wrapper."@en ;
-    sh:class rdf:Statement ;
-    sh:property cctsshp:plantingDate-implemented-claim-support-subject , cctsshp:plantingDate-implemented-claim-support-predicate , cctsshp:plantingDate-implemented-claim-support-object .
-
-cctsshp:plantingDate-implemented-claim-support-subject a sh:PropertyShape ;
-    sh:path rdf:subject ;
-    sh:nodeKind sh:IRI ;
-    sh:minCount 1 ; sh:maxCount 1 .
-
-cctsshp:plantingDate-implemented-claim-support-predicate a sh:PropertyShape ;
-    sh:path rdf:predicate ;
-    sh:in cctsshp:plantingDate-implemented-claim-support-in ;
-    sh:minCount 1 ; sh:maxCount 1 .
-cctsshp:plantingDate-implemented-claim-support-in rdf:first ccts:photoLatitude ; rdf:rest cctsshp:plantingDate-implemented-claim-support-in-1 .
-cctsshp:plantingDate-implemented-claim-support-in-1 rdf:first ccts:photoLongitude ; rdf:rest cctsshp:plantingDate-implemented-claim-support-in-2 .
-cctsshp:plantingDate-implemented-claim-support-in-2 rdf:first ccts:supportingPhotoCid ; rdf:rest rdf:nil .
-
-cctsshp:plantingDate-implemented-claim-support-object a sh:PropertyShape ;
-    sh:path rdf:object ;
-    sh:minCount 1 ; sh:maxCount 1 .
-
-cctsshp:plantingDate-implemented-claim-supported-by-photoLatitude a sh:SPARQLConstraint ;
-    sh:message "The claim is not supported by a photo latitude stated about it."@en ;
+cctsshp:plantingDate-implemented-claim-supported-by-supportingPhoto a sh:SPARQLConstraint ;
+    sh:message "The claim is not supported by a supporting photograph stated about it."@en ;
     sh:select """
         PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
         PREFIX dcterms:  <http://purl.org/dc/terms/>
@@ -947,51 +613,7 @@ cctsshp:plantingDate-implemented-claim-supported-by-photoLatitude a sh:SPARQLCon
           FILTER NOT EXISTS {
             $this claimont:isSupportedBy ?support .
             ?support rdf:subject $this ;
-                     rdf:predicate ccts:photoLatitude ;
-                     rdf:object ?value .
-          }
-        }
-    """ .
-
-cctsshp:plantingDate-implemented-claim-supported-by-photoLongitude a sh:SPARQLConstraint ;
-    sh:message "The claim is not supported by a photo longitude stated about it."@en ;
-    sh:select """
-        PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
-        PREFIX dcterms:  <http://purl.org/dc/terms/>
-        PREFIX hgo:      <https://hashgraphontology.xyz/core/>
-        PREFIX claimont: <http://w3id.org/claimont#>
-        PREFIX iiplat:   <https://independentimpact.org/ns/vocab/>
-        PREFIX iibount:  <https://independentimpact.org/ns/vocab/bounties/>
-        PREFIX impact:   <http://w3id.org/impactont#>
-        PREFIX ccts:     <https://independentimpact.org/standards/ccts/>
-        PREFIX ccts-cs:  <https://independentimpact.org/standards/ccts/concepts/>
-        SELECT $this WHERE {
-          FILTER NOT EXISTS {
-            $this claimont:isSupportedBy ?support .
-            ?support rdf:subject $this ;
-                     rdf:predicate ccts:photoLongitude ;
-                     rdf:object ?value .
-          }
-        }
-    """ .
-
-cctsshp:plantingDate-implemented-claim-supported-by-supportingPhotoCid a sh:SPARQLConstraint ;
-    sh:message "The claim is not supported by a supporting photo content ID stated about it."@en ;
-    sh:select """
-        PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
-        PREFIX dcterms:  <http://purl.org/dc/terms/>
-        PREFIX hgo:      <https://hashgraphontology.xyz/core/>
-        PREFIX claimont: <http://w3id.org/claimont#>
-        PREFIX iiplat:   <https://independentimpact.org/ns/vocab/>
-        PREFIX iibount:  <https://independentimpact.org/ns/vocab/bounties/>
-        PREFIX impact:   <http://w3id.org/impactont#>
-        PREFIX ccts:     <https://independentimpact.org/standards/ccts/>
-        PREFIX ccts-cs:  <https://independentimpact.org/standards/ccts/concepts/>
-        SELECT $this WHERE {
-          FILTER NOT EXISTS {
-            $this claimont:isSupportedBy ?support .
-            ?support rdf:subject $this ;
-                     rdf:predicate ccts:supportingPhotoCid ;
+                     rdf:predicate ccts:supportingPhoto ;
                      rdf:object ?value .
           }
         }
@@ -1077,24 +699,24 @@ cctsshp:siteAreaHectares-statement-object a sh:PropertyShape ;
     sh:node cctsshp:siteAreaHectares-value ;
     sh:minCount 1 ; sh:maxCount 1 .
 
-cctsshp:sitePhotoCid-statement a sh:NodeShape ;
-    rdfs:comment "An rdf:Statement answering the site photo content ID question."@en ;
+cctsshp:sitePhoto-statement a sh:NodeShape ;
+    rdfs:comment "An rdf:Statement answering the site photograph question."@en ;
     sh:class rdf:Statement ;
-    sh:property cctsshp:sitePhotoCid-statement-subject , cctsshp:sitePhotoCid-statement-predicate , cctsshp:sitePhotoCid-statement-object .
+    sh:property cctsshp:sitePhoto-statement-subject , cctsshp:sitePhoto-statement-predicate , cctsshp:sitePhoto-statement-object .
 
-cctsshp:sitePhotoCid-statement-subject a sh:PropertyShape ;
+cctsshp:sitePhoto-statement-subject a sh:PropertyShape ;
     sh:path rdf:subject ;
     sh:nodeKind sh:IRI ;
     sh:minCount 1 ; sh:maxCount 1 .
 
-cctsshp:sitePhotoCid-statement-predicate a sh:PropertyShape ;
+cctsshp:sitePhoto-statement-predicate a sh:PropertyShape ;
     sh:path rdf:predicate ;
-    sh:hasValue ccts:sitePhotoCid ;
+    sh:hasValue ccts:sitePhoto ;
     sh:minCount 1 ; sh:maxCount 1 .
 
-cctsshp:sitePhotoCid-statement-object a sh:PropertyShape ;
+cctsshp:sitePhoto-statement-object a sh:PropertyShape ;
     sh:path rdf:object ;
-    sh:node cctsshp:sitePhotoCid-value ;
+    sh:node cctsshp:sitePhoto-value ;
     sh:minCount 1 ; sh:maxCount 1 .
 
 cctsshp:targetsIndicator-statement a sh:NodeShape ;
@@ -1138,10 +760,10 @@ cctsshp:title-statement-object a sh:PropertyShape ;
     sh:minCount 1 ; sh:maxCount 1 .
 
 cctsshp:treeSpecies-implemented-claim a sh:NodeShape ;
-    rdfs:comment "A claimont:Claim answering the tree species (implemented) question, supported by one statement about the claim per supporting action (ccts:photoLatitude, ccts:photoLongitude, ccts:supportingPhotoCid; iiplat:supportWith)."@en ;
+    rdfs:comment "A claimont:Claim answering the tree species (implemented) question, supported by at least one statement about the claim under ccts:supportingPhoto (iiplat:supportWith), each conforming to that property's -statement wrapper."@en ;
     sh:class claimont:Claim ;
     sh:property cctsshp:treeSpecies-implemented-claim-subject , cctsshp:treeSpecies-implemented-claim-predicate , cctsshp:treeSpecies-implemented-claim-object , cctsshp:treeSpecies-implemented-claim-support ;
-    sh:sparql cctsshp:treeSpecies-implemented-claim-supported-by-photoLatitude , cctsshp:treeSpecies-implemented-claim-supported-by-photoLongitude , cctsshp:treeSpecies-implemented-claim-supported-by-supportingPhotoCid .
+    sh:sparql cctsshp:treeSpecies-implemented-claim-supported-by-supportingPhoto .
 
 cctsshp:treeSpecies-implemented-claim-subject a sh:PropertyShape ;
     sh:path rdf:subject ;
@@ -1160,34 +782,12 @@ cctsshp:treeSpecies-implemented-claim-object a sh:PropertyShape ;
 
 cctsshp:treeSpecies-implemented-claim-support a sh:PropertyShape ;
     sh:path claimont:isSupportedBy ;
-    sh:node cctsshp:treeSpecies-implemented-claim-support-statement ;
-    sh:minCount 3 ;
-    sh:message "The claim must be supported by a statement about it for each of its 3 supporting actions."@en .
+    sh:node cctsshp:supportingPhoto-statement ;
+    sh:minCount 1 ;
+    sh:message "The claim must be supported by at least one supporting photograph statement about it."@en .
 
-cctsshp:treeSpecies-implemented-claim-support-statement a sh:NodeShape ;
-    rdfs:comment "A support of the tree species (implemented) claim: an rdf:Statement about the claim under one of its support properties, conforming to that property's -statement wrapper."@en ;
-    sh:class rdf:Statement ;
-    sh:property cctsshp:treeSpecies-implemented-claim-support-subject , cctsshp:treeSpecies-implemented-claim-support-predicate , cctsshp:treeSpecies-implemented-claim-support-object .
-
-cctsshp:treeSpecies-implemented-claim-support-subject a sh:PropertyShape ;
-    sh:path rdf:subject ;
-    sh:nodeKind sh:IRI ;
-    sh:minCount 1 ; sh:maxCount 1 .
-
-cctsshp:treeSpecies-implemented-claim-support-predicate a sh:PropertyShape ;
-    sh:path rdf:predicate ;
-    sh:in cctsshp:treeSpecies-implemented-claim-support-in ;
-    sh:minCount 1 ; sh:maxCount 1 .
-cctsshp:treeSpecies-implemented-claim-support-in rdf:first ccts:photoLatitude ; rdf:rest cctsshp:treeSpecies-implemented-claim-support-in-1 .
-cctsshp:treeSpecies-implemented-claim-support-in-1 rdf:first ccts:photoLongitude ; rdf:rest cctsshp:treeSpecies-implemented-claim-support-in-2 .
-cctsshp:treeSpecies-implemented-claim-support-in-2 rdf:first ccts:supportingPhotoCid ; rdf:rest rdf:nil .
-
-cctsshp:treeSpecies-implemented-claim-support-object a sh:PropertyShape ;
-    sh:path rdf:object ;
-    sh:minCount 1 ; sh:maxCount 1 .
-
-cctsshp:treeSpecies-implemented-claim-supported-by-photoLatitude a sh:SPARQLConstraint ;
-    sh:message "The claim is not supported by a photo latitude stated about it."@en ;
+cctsshp:treeSpecies-implemented-claim-supported-by-supportingPhoto a sh:SPARQLConstraint ;
+    sh:message "The claim is not supported by a supporting photograph stated about it."@en ;
     sh:select """
         PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
         PREFIX dcterms:  <http://purl.org/dc/terms/>
@@ -1202,51 +802,7 @@ cctsshp:treeSpecies-implemented-claim-supported-by-photoLatitude a sh:SPARQLCons
           FILTER NOT EXISTS {
             $this claimont:isSupportedBy ?support .
             ?support rdf:subject $this ;
-                     rdf:predicate ccts:photoLatitude ;
-                     rdf:object ?value .
-          }
-        }
-    """ .
-
-cctsshp:treeSpecies-implemented-claim-supported-by-photoLongitude a sh:SPARQLConstraint ;
-    sh:message "The claim is not supported by a photo longitude stated about it."@en ;
-    sh:select """
-        PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
-        PREFIX dcterms:  <http://purl.org/dc/terms/>
-        PREFIX hgo:      <https://hashgraphontology.xyz/core/>
-        PREFIX claimont: <http://w3id.org/claimont#>
-        PREFIX iiplat:   <https://independentimpact.org/ns/vocab/>
-        PREFIX iibount:  <https://independentimpact.org/ns/vocab/bounties/>
-        PREFIX impact:   <http://w3id.org/impactont#>
-        PREFIX ccts:     <https://independentimpact.org/standards/ccts/>
-        PREFIX ccts-cs:  <https://independentimpact.org/standards/ccts/concepts/>
-        SELECT $this WHERE {
-          FILTER NOT EXISTS {
-            $this claimont:isSupportedBy ?support .
-            ?support rdf:subject $this ;
-                     rdf:predicate ccts:photoLongitude ;
-                     rdf:object ?value .
-          }
-        }
-    """ .
-
-cctsshp:treeSpecies-implemented-claim-supported-by-supportingPhotoCid a sh:SPARQLConstraint ;
-    sh:message "The claim is not supported by a supporting photo content ID stated about it."@en ;
-    sh:select """
-        PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
-        PREFIX dcterms:  <http://purl.org/dc/terms/>
-        PREFIX hgo:      <https://hashgraphontology.xyz/core/>
-        PREFIX claimont: <http://w3id.org/claimont#>
-        PREFIX iiplat:   <https://independentimpact.org/ns/vocab/>
-        PREFIX iibount:  <https://independentimpact.org/ns/vocab/bounties/>
-        PREFIX impact:   <http://w3id.org/impactont#>
-        PREFIX ccts:     <https://independentimpact.org/standards/ccts/>
-        PREFIX ccts-cs:  <https://independentimpact.org/standards/ccts/concepts/>
-        SELECT $this WHERE {
-          FILTER NOT EXISTS {
-            $this claimont:isSupportedBy ?support .
-            ?support rdf:subject $this ;
-                     rdf:predicate ccts:supportingPhotoCid ;
+                     rdf:predicate ccts:supportingPhoto ;
                      rdf:object ?value .
           }
         }
@@ -1273,10 +829,10 @@ cctsshp:treeSpecies-proposed-statement-object a sh:PropertyShape ;
     sh:minCount 1 ; sh:maxCount 1 .
 
 cctsshp:treesNumber-implemented-claim a sh:NodeShape ;
-    rdfs:comment "A claimont:Claim answering the trees planted (implemented) question, supported by one statement about the claim per supporting action (ccts:photoLatitude, ccts:photoLongitude, ccts:supportingPhotoCid; iiplat:supportWith)."@en ;
+    rdfs:comment "A claimont:Claim answering the trees planted (implemented) question, supported by at least one statement about the claim under ccts:supportingPhoto (iiplat:supportWith), each conforming to that property's -statement wrapper."@en ;
     sh:class claimont:Claim ;
     sh:property cctsshp:treesNumber-implemented-claim-subject , cctsshp:treesNumber-implemented-claim-predicate , cctsshp:treesNumber-implemented-claim-object , cctsshp:treesNumber-implemented-claim-support ;
-    sh:sparql cctsshp:treesNumber-implemented-claim-supported-by-photoLatitude , cctsshp:treesNumber-implemented-claim-supported-by-photoLongitude , cctsshp:treesNumber-implemented-claim-supported-by-supportingPhotoCid .
+    sh:sparql cctsshp:treesNumber-implemented-claim-supported-by-supportingPhoto .
 
 cctsshp:treesNumber-implemented-claim-subject a sh:PropertyShape ;
     sh:path rdf:subject ;
@@ -1295,34 +851,12 @@ cctsshp:treesNumber-implemented-claim-object a sh:PropertyShape ;
 
 cctsshp:treesNumber-implemented-claim-support a sh:PropertyShape ;
     sh:path claimont:isSupportedBy ;
-    sh:node cctsshp:treesNumber-implemented-claim-support-statement ;
-    sh:minCount 3 ;
-    sh:message "The claim must be supported by a statement about it for each of its 3 supporting actions."@en .
+    sh:node cctsshp:supportingPhoto-statement ;
+    sh:minCount 1 ;
+    sh:message "The claim must be supported by at least one supporting photograph statement about it."@en .
 
-cctsshp:treesNumber-implemented-claim-support-statement a sh:NodeShape ;
-    rdfs:comment "A support of the trees planted (implemented) claim: an rdf:Statement about the claim under one of its support properties, conforming to that property's -statement wrapper."@en ;
-    sh:class rdf:Statement ;
-    sh:property cctsshp:treesNumber-implemented-claim-support-subject , cctsshp:treesNumber-implemented-claim-support-predicate , cctsshp:treesNumber-implemented-claim-support-object .
-
-cctsshp:treesNumber-implemented-claim-support-subject a sh:PropertyShape ;
-    sh:path rdf:subject ;
-    sh:nodeKind sh:IRI ;
-    sh:minCount 1 ; sh:maxCount 1 .
-
-cctsshp:treesNumber-implemented-claim-support-predicate a sh:PropertyShape ;
-    sh:path rdf:predicate ;
-    sh:in cctsshp:treesNumber-implemented-claim-support-in ;
-    sh:minCount 1 ; sh:maxCount 1 .
-cctsshp:treesNumber-implemented-claim-support-in rdf:first ccts:photoLatitude ; rdf:rest cctsshp:treesNumber-implemented-claim-support-in-1 .
-cctsshp:treesNumber-implemented-claim-support-in-1 rdf:first ccts:photoLongitude ; rdf:rest cctsshp:treesNumber-implemented-claim-support-in-2 .
-cctsshp:treesNumber-implemented-claim-support-in-2 rdf:first ccts:supportingPhotoCid ; rdf:rest rdf:nil .
-
-cctsshp:treesNumber-implemented-claim-support-object a sh:PropertyShape ;
-    sh:path rdf:object ;
-    sh:minCount 1 ; sh:maxCount 1 .
-
-cctsshp:treesNumber-implemented-claim-supported-by-photoLatitude a sh:SPARQLConstraint ;
-    sh:message "The claim is not supported by a photo latitude stated about it."@en ;
+cctsshp:treesNumber-implemented-claim-supported-by-supportingPhoto a sh:SPARQLConstraint ;
+    sh:message "The claim is not supported by a supporting photograph stated about it."@en ;
     sh:select """
         PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
         PREFIX dcterms:  <http://purl.org/dc/terms/>
@@ -1337,51 +871,7 @@ cctsshp:treesNumber-implemented-claim-supported-by-photoLatitude a sh:SPARQLCons
           FILTER NOT EXISTS {
             $this claimont:isSupportedBy ?support .
             ?support rdf:subject $this ;
-                     rdf:predicate ccts:photoLatitude ;
-                     rdf:object ?value .
-          }
-        }
-    """ .
-
-cctsshp:treesNumber-implemented-claim-supported-by-photoLongitude a sh:SPARQLConstraint ;
-    sh:message "The claim is not supported by a photo longitude stated about it."@en ;
-    sh:select """
-        PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
-        PREFIX dcterms:  <http://purl.org/dc/terms/>
-        PREFIX hgo:      <https://hashgraphontology.xyz/core/>
-        PREFIX claimont: <http://w3id.org/claimont#>
-        PREFIX iiplat:   <https://independentimpact.org/ns/vocab/>
-        PREFIX iibount:  <https://independentimpact.org/ns/vocab/bounties/>
-        PREFIX impact:   <http://w3id.org/impactont#>
-        PREFIX ccts:     <https://independentimpact.org/standards/ccts/>
-        PREFIX ccts-cs:  <https://independentimpact.org/standards/ccts/concepts/>
-        SELECT $this WHERE {
-          FILTER NOT EXISTS {
-            $this claimont:isSupportedBy ?support .
-            ?support rdf:subject $this ;
-                     rdf:predicate ccts:photoLongitude ;
-                     rdf:object ?value .
-          }
-        }
-    """ .
-
-cctsshp:treesNumber-implemented-claim-supported-by-supportingPhotoCid a sh:SPARQLConstraint ;
-    sh:message "The claim is not supported by a supporting photo content ID stated about it."@en ;
-    sh:select """
-        PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
-        PREFIX dcterms:  <http://purl.org/dc/terms/>
-        PREFIX hgo:      <https://hashgraphontology.xyz/core/>
-        PREFIX claimont: <http://w3id.org/claimont#>
-        PREFIX iiplat:   <https://independentimpact.org/ns/vocab/>
-        PREFIX iibount:  <https://independentimpact.org/ns/vocab/bounties/>
-        PREFIX impact:   <http://w3id.org/impactont#>
-        PREFIX ccts:     <https://independentimpact.org/standards/ccts/>
-        PREFIX ccts-cs:  <https://independentimpact.org/standards/ccts/concepts/>
-        SELECT $this WHERE {
-          FILTER NOT EXISTS {
-            $this claimont:isSupportedBy ?support .
-            ?support rdf:subject $this ;
-                     rdf:predicate ccts:supportingPhotoCid ;
+                     rdf:predicate ccts:supportingPhoto ;
                      rdf:object ?value .
           }
         }
@@ -1851,24 +1341,24 @@ cctsshp:wasteAreaSqm-reviewFinding-statement-object a sh:PropertyShape ;
 # Support wrappers — the statements about a claim that support it (iiplat:supportWith), for support properties that are members of no corpus
 # ---------------------------------------------------------------------------
 
-cctsshp:supportingPhotoCid-statement a sh:NodeShape ;
-    rdfs:comment "An rdf:Statement answering the supporting photo content ID question."@en ;
+cctsshp:supportingPhoto-statement a sh:NodeShape ;
+    rdfs:comment "An rdf:Statement answering the supporting photograph question."@en ;
     sh:class rdf:Statement ;
-    sh:property cctsshp:supportingPhotoCid-statement-subject , cctsshp:supportingPhotoCid-statement-predicate , cctsshp:supportingPhotoCid-statement-object .
+    sh:property cctsshp:supportingPhoto-statement-subject , cctsshp:supportingPhoto-statement-predicate , cctsshp:supportingPhoto-statement-object .
 
-cctsshp:supportingPhotoCid-statement-subject a sh:PropertyShape ;
+cctsshp:supportingPhoto-statement-subject a sh:PropertyShape ;
     sh:path rdf:subject ;
     sh:nodeKind sh:IRI ;
     sh:minCount 1 ; sh:maxCount 1 .
 
-cctsshp:supportingPhotoCid-statement-predicate a sh:PropertyShape ;
+cctsshp:supportingPhoto-statement-predicate a sh:PropertyShape ;
     sh:path rdf:predicate ;
-    sh:hasValue ccts:supportingPhotoCid ;
+    sh:hasValue ccts:supportingPhoto ;
     sh:minCount 1 ; sh:maxCount 1 .
 
-cctsshp:supportingPhotoCid-statement-object a sh:PropertyShape ;
+cctsshp:supportingPhoto-statement-object a sh:PropertyShape ;
     sh:path rdf:object ;
-    sh:node cctsshp:supportingPhotoCid-value ;
+    sh:node cctsshp:supportingPhoto-value ;
     sh:minCount 1 ; sh:maxCount 1 .
 
 cctsshp:supportingReceiptCid-statement a sh:NodeShape ;
@@ -3184,7 +2674,7 @@ cctsshp:CleanUpDesign-site a sh:PropertyShape ;
 
 cctsshp:CleanUpDesign-site-complete a sh:NodeShape ;
     rdfs:comment "The site members of ccts-ic:CleanUpDesign, on the site's node."@en ;
-    sh:property cctsshp:sitePhotoCid , cctsshp:photoLatitude , cctsshp:photoLongitude , cctsshp:wasteAreaSqm .
+    sh:property cctsshp:sitePhoto , cctsshp:wasteAreaSqm .
 
 cctsshp:CleanUpDesignValidation-complete a sh:NodeShape ;
     rdfs:comment "Community clean-up design validation is complete for the subject: every statement of the corpus it reviews has a registered review naming a finding."@en ;
@@ -3244,7 +2734,7 @@ cctsshp:TreePlantingDesign-site a sh:PropertyShape ;
 
 cctsshp:TreePlantingDesign-site-complete a sh:NodeShape ;
     rdfs:comment "The site members of ccts-ic:TreePlantingDesign, on the site's node."@en ;
-    sh:property cctsshp:sitePhotoCid , cctsshp:photoLatitude , cctsshp:photoLongitude , cctsshp:siteAreaHectares , cctsshp:priorLandCover .
+    sh:property cctsshp:sitePhoto , cctsshp:siteAreaHectares , cctsshp:priorLandCover .
 
 cctsshp:TreePlantingDesignValidation-complete a sh:NodeShape ;
     rdfs:comment "Tree planting design validation is complete for the subject: every statement of the corpus it reviews has a registered review naming a finding."@en ;

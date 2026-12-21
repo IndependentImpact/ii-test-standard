@@ -2,12 +2,14 @@
 @prefix ccts-cs:  <https://independentimpact.org/standards/ccts/concepts/> .
 @prefix ccts-ui:  <https://independentimpact.org/standards/ccts/shape2form/> .
 @prefix claimont: <http://w3id.org/claimont#> .
+@prefix dcmitype: <http://purl.org/dc/dcmitype/> .
 @prefix dcterms:  <http://purl.org/dc/terms/> .
 @prefix iiplat:   <https://independentimpact.org/ns/vocab/> .
 @prefix impact:   <http://w3id.org/impactont#> .
 @prefix owl:      <http://www.w3.org/2002/07/owl#> .
 @prefix rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs:     <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema:   <https://schema.org/> .
 @prefix sh:       <http://www.w3.org/ns/shacl#> .
 @prefix time:     <http://www.w3.org/2006/time#> .
 @prefix xsd:      <http://www.w3.org/2001/XMLSchema#> .
@@ -82,36 +84,15 @@ ccts-ui:CleanUpDesign-disposalRoute-proposed a sh:PropertyShape ;
 ccts-ui:CleanUpDesign-site-form a sh:NodeShape ;
     rdfs:label "Community clean-up design — site"@en ;
     sh:targetClass ccts:CleanUpSite ;
-    sh:property ccts-ui:CleanUpDesign-site-sitePhotoCid ,
-        ccts-ui:CleanUpDesign-site-photoLatitude ,
-        ccts-ui:CleanUpDesign-site-photoLongitude ,
+    sh:property ccts-ui:CleanUpDesign-site-sitePhoto ,
         ccts-ui:CleanUpDesign-site-wasteAreaSqm .
 
-ccts-ui:CleanUpDesign-site-sitePhotoCid a sh:PropertyShape ;
-    sh:path ccts:sitePhotoCid ;
-    sh:datatype xsd:string ;
-    sh:pattern "^\\S+$" ;
+ccts-ui:CleanUpDesign-site-sitePhoto a sh:PropertyShape ;
+    sh:path ccts:sitePhoto ;
+    sh:node ccts-ui:CleanUpDesign-site-sitePhoto-object-form ;
     sh:minCount 1 ;
     sh:maxCount 1 ;
-    sh:description "Provide a geotagged photograph that identifies the site. The content address of the photograph. Its geotag supplies the next two answers."@en .
-
-ccts-ui:CleanUpDesign-site-photoLatitude a sh:PropertyShape ;
-    sh:path ccts:photoLatitude ;
-    sh:datatype xsd:decimal ;
-    sh:minInclusive -90 ;
-    sh:maxInclusive 90 ;
-    sh:minCount 1 ;
-    sh:maxCount 1 ;
-    sh:description "What latitude does the site photograph's geotag record? Decimal degrees, WGS84."@en .
-
-ccts-ui:CleanUpDesign-site-photoLongitude a sh:PropertyShape ;
-    sh:path ccts:photoLongitude ;
-    sh:datatype xsd:decimal ;
-    sh:minInclusive -180 ;
-    sh:maxInclusive 180 ;
-    sh:minCount 1 ;
-    sh:maxCount 1 ;
-    sh:description "What longitude does the site photograph's geotag record? Decimal degrees, WGS84."@en .
+    sh:description "Provide a geotagged photograph that identifies the site. Answered on the site. The photograph is a node of its own (schema:ImageObject, dcmitype:Image) whose IRI is its IPFS URI; the parts are its metadata — the content URL and where it was taken."@en .
 
 ccts-ui:CleanUpDesign-site-wasteAreaSqm a sh:PropertyShape ;
     sh:path ccts:wasteAreaSqm ;
@@ -120,3 +101,48 @@ ccts-ui:CleanUpDesign-site-wasteAreaSqm a sh:PropertyShape ;
     sh:minCount 1 ;
     sh:maxCount 1 ;
     sh:description "What is the area identified as containing waste, in square metres? Answered on the site. CCTS-M002's identification stage: the area the site photograph shows."@en .
+
+ccts-ui:CleanUpDesign-site-sitePhoto-object-form a sh:NodeShape ;
+    rdfs:label "Site photograph"@en ;
+    sh:targetClass schema:ImageObject , dcmitype:Image ;
+    sh:property ccts-ui:CleanUpDesign-site-sitePhoto-contentUrl ,
+        ccts-ui:CleanUpDesign-site-sitePhoto-locationCreated .
+
+ccts-ui:CleanUpDesign-site-sitePhoto-contentUrl a sh:PropertyShape ;
+    sh:path schema:contentUrl ;
+    sh:datatype xsd:anyURI ;
+    sh:pattern "^ipfs://\\S+$" ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:description "The photograph itself: its IPFS URI (ipfs://<CID>), which is also the node's IRI."@en .
+
+ccts-ui:CleanUpDesign-site-sitePhoto-locationCreated a sh:PropertyShape ;
+    sh:path schema:locationCreated ;
+    sh:node ccts-ui:CleanUpDesign-site-sitePhoto-locationCreated-object-form ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:description "Where was the site photograph taken? From its geotag. A place (schema:Place) with the geotag's coordinates; must fall on the site."@en .
+
+ccts-ui:CleanUpDesign-site-sitePhoto-locationCreated-object-form a sh:NodeShape ;
+    rdfs:label "Where taken"@en ;
+    sh:targetClass schema:Place ;
+    sh:property ccts-ui:CleanUpDesign-site-sitePhoto-locationCreated-latitude ,
+        ccts-ui:CleanUpDesign-site-sitePhoto-locationCreated-longitude .
+
+ccts-ui:CleanUpDesign-site-sitePhoto-locationCreated-latitude a sh:PropertyShape ;
+    sh:path schema:latitude ;
+    sh:datatype xsd:decimal ;
+    sh:minInclusive -90 ;
+    sh:maxInclusive 90 ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:description "What is the latitude at which the site photograph was taken? Decimal degrees, WGS84."@en .
+
+ccts-ui:CleanUpDesign-site-sitePhoto-locationCreated-longitude a sh:PropertyShape ;
+    sh:path schema:longitude ;
+    sh:datatype xsd:decimal ;
+    sh:minInclusive -180 ;
+    sh:maxInclusive 180 ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:description "What is the longitude at which the site photograph was taken? Decimal degrees, WGS84."@en .

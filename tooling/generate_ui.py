@@ -46,10 +46,16 @@ The projection rule: A FORM IS THE SHAPE OF WHAT THE AGENT SUBMITS.
   the supporting actions the claim's action names (iiplat:supportWith;
   every claim's action names some — until 2026-12-21 the implementation
   claims carried a ccts:Evidence node, projected as an evidence subform):
-  one subform, entered once per supporting action — the support statement,
-  its rdf:predicate chosen among the supports' properties and its
-  rdf:object the value — since a form has one field per path and every
-  support travels under claimont:isSupportedBy. A plain field cannot carry
+  one subform, entered at least once per supporting action — the support
+  statement, its rdf:predicate chosen among the supports' properties and
+  its rdf:object the value: a literal (a receipt's content ID), or, for a
+  photograph, a subform of the photograph's node (schema:ImageObject and
+  dcmitype:Image, its IRI the IPFS URI the client assigns from the
+  captured image; the fields are its metadata — the content URL, the same
+  URI, and where it was taken, a schema:Place subform with the geotag's
+  coordinates — the parts of the photograph question) — since a
+  form has one field per path and every support travels under
+  claimont:isSupportedBy. A plain field cannot carry
   supports, so a claim is submitted as a node of its own and gets a form
   of its own; rdf:subject (the activity, or the impact) and
   rdf:predicate (the property) are not fields — the step and the action
@@ -148,6 +154,7 @@ IMPACT = Namespace("http://w3id.org/impactont#")
 TIME = Namespace("http://www.w3.org/2006/time#")
 DATA = Namespace("https://jellyfiiish.xyz/ns/")
 SCHEMA = Namespace("https://schema.org/")
+DCMITYPE = Namespace("http://purl.org/dc/dcmitype/")
 SH = Namespace("http://www.w3.org/ns/shacl#")
 UI = Namespace("https://shape2form.dev/vocab/ui#")
 XSD = Namespace("http://www.w3.org/2001/XMLSchema#")
@@ -157,14 +164,14 @@ PREFIXES = {
     "ccts-inst": str(CCTS_INST), "ccts-act": str(CCTS_ACT), "ccts-wf": str(CCTS_WF),
     "ccts-ui": str(CCTS_UI), "cctsshp": str(CCTSSHP), "claimont": str(CLAIMONT),
     "dcterms": str(DCTERMS), "iiplat": str(IIPLAT), "iibount": str(IIBOUNT),
-    "impact": str(IMPACT), "time": str(TIME), "data": str(DATA),
+    "impact": str(IMPACT), "time": str(TIME), "data": str(DATA), "dcmitype": str(DCMITYPE),
     "owl": "http://www.w3.org/2002/07/owl#", "rdf": str(RDF), "rdfs": str(RDFS),
-    "sh": str(SH), "xsd": str(XSD),
+    "schema": str(SCHEMA), "sh": str(SH), "xsd": str(XSD),
 }
 # The prefixes a bundle's Turtle declares (every bundle the same, for
 # stable diffs).
-BUNDLE_PREFIXES = ["ccts", "ccts-cs", "ccts-ui", "claimont", "dcterms", "iiplat", "impact", "owl", "rdf", "rdfs",
-                   "sh", "time", "xsd"]
+BUNDLE_PREFIXES = ["ccts", "ccts-cs", "ccts-ui", "claimont", "dcmitype", "dcterms", "iiplat", "impact", "owl", "rdf",
+                   "rdfs", "schema", "sh", "time", "xsd"]
 # The classes of the node values an impact corpus's claims carry, fixed by
 # the platform's shapes (ii-backend platform-shapes.ttl: iishape:Period,
 # iishape:IndicatorValueDelta, iishape:UtcInstant), which are not among
@@ -172,12 +179,20 @@ BUNDLE_PREFIXES = ["ccts", "ccts-cs", "ccts-ui", "claimont", "dcterms", "iiplat"
 OBJECT_CLASSES = {
     CCTSSHP["hasTemporalLocation-value"]: TIME.ProperInterval,
     CCTSSHP["hasIndicatorValueDelta-value"]: IMPACT.IndicatorValueDelta,
+    # A photograph's node (cctsshp:Photograph — the site's, a supporting
+    # one; its classes are authored there, but stated here too, with the
+    # others, for one rule) and the place it was taken.
+    CCTSSHP["supportingPhoto-value"]: (SCHEMA.ImageObject, DCMITYPE.Image),
+    CCTSSHP["sitePhoto-value"]: (SCHEMA.ImageObject, DCMITYPE.Image),
+    CCTSSHP["locationCreated-value"]: SCHEMA.Place,
 }
+# The value shapes whose literal is a content-addressed artefact, entered
+# by capturing an image: a content ID, or a photograph's IPFS URI.
+IMAGE_SHAPES = {CCTSSHP["content-id-value"], CCTSSHP["contentUrl-value"]}
 # The parts of a composite question whose answer is an instant: a
 # time:Instant with one time:inXSDDateTimeStamp.
 INSTANT_PARTS = {TIME.hasBeginning, TIME.hasEnd}
 SITE_CLASSES = {CCTS.Site, CCTS.PlantingSite, CCTS.CleanUpSite}
-UNDOMAINED_SITE_MEMBERS = {CCTS.photoLatitude, CCTS.photoLongitude}
 # The value constraints shape2form parses, in the order a field states them.
 PROJECTED = [SH.datatype, SH["in"], SH.minInclusive, SH.maxInclusive, SH.minExclusive,
              SH.maxExclusive, SH.minLength, SH.maxLength, SH.pattern]
@@ -256,7 +271,7 @@ class Sources:
         return self.answer_type(corpus) == CLAIMONT.Claim
 
     def is_site_member(self, prop):
-        return self.ont.value(prop, RDFS.domain) in SITE_CLASSES or prop in UNDOMAINED_SITE_MEMBERS
+        return self.ont.value(prop, RDFS.domain) in SITE_CLASSES
 
     def site_class(self, corpus):
         """The class of the site a corpus's site members describe: the most
@@ -364,10 +379,10 @@ class Sources:
     def project(self, shape):
         """The constraints of a value shape in shape2form's subset, following
         sh:node to the shared shapes; sh:in as a list of IRIs. Also whether
-        the chain reaches cctsshp:content-id-value (an image capture)."""
+        the chain reaches an IMAGE_SHAPES member (an image capture)."""
         constraints, image = {}, False
         while shape is not None:
-            if shape == CCTSSHP["content-id-value"]:
+            if shape in IMAGE_SHAPES:
                 image = True
             for p in PROJECTED:
                 v = self.val.value(shape, p)
@@ -441,12 +456,17 @@ class Bundle:
         self.performs = {}    # form IRI -> [actions] the form performs
 
     def all_forms(self):
-        """The top-level forms, then every subform once, in first-use order."""
+        """The top-level forms, then every subform once, in first-use order
+        — once by IRI: a subform several forms share (the planting
+        photograph's, under each of the three claims) is built per form
+        and emitted once."""
         out = list(self.forms)
+        seen = {f.iri for f in out}
         queue = list(self.forms)
         while queue:
             for sub in queue.pop(0).subforms():
-                if sub not in out:
+                if sub.iri not in seen:
+                    seen.add(sub.iri)
                     out.append(sub)
                     queue.append(sub)
         return out
@@ -482,6 +502,10 @@ def member_field(src, prefix, prop):
     the value shape's, its label and help the question's. A register-backed
     field offers no fixed options: the register, filtered by the sibling the
     registry names, supplies them."""
+    node = object_form(src, prefix, prop, None)
+    if node is not None:
+        return Field(CCTS_UI[f"{prefix}-{local(prop)}"], prop, src.question_label(prop), src.question_help(prop),
+                     node=node, widget=WIDGET_SUBFORM)
     constraints, image = src.project(src.value_shape(prop))
     option_source = src.registry.get(prop)
     if option_source is not None:
@@ -518,9 +542,10 @@ def statement_bundle(src, corpus):
 
 
 def object_form(src, name, prop, action):
-    """The subform of a claimed value that is a node: the parts of the
-    action's composite question, or the value shape's own property shapes;
-    None where the value is a literal (no parts, no property shapes)."""
+    """The subform of a value that is a node — a claimed value, a design
+    member, a support: the parts of the composite question, or the value
+    shape's own property shapes; None where the value is a literal (no
+    parts, no property shapes)."""
     l = local(prop)
     value_shape = src.value_shape(prop)
     parts = src.parts(src.instrument(prop, action))
@@ -529,25 +554,45 @@ def object_form(src, name, prop, action):
         return None
     cls = OBJECT_CLASSES.get(value_shape)
     if cls is None:
-        raise SystemExit(f"{qname(prop)}: the claimed value is a node but its class is not known (OBJECT_CLASSES)")
+        raise SystemExit(f"{qname(prop)}: the value is a node but its class is not known (OBJECT_CLASSES)")
     form = Form(CCTS_UI[f"{name}-{l}-object-form"], src.question_label(prop, action), cls)
-    for measurand, question in parts:
-        label, help_ = text(src.ins, question, SCHEMA.name), " ".join(
-            t for t in (text(src.ins, question, SCHEMA.text), text(src.ins, question, SKOS.note)) if t)
-        m = local(measurand)
-        if measurand in INSTANT_PARTS:
-            instant = Form(CCTS_UI[f"{name}-{l}-{m}-instant-form"], label, TIME.Instant)
-            instant.fields.append(Field(CCTS_UI[f"{name}-{l}-{m}-instant-timestamp"], TIME.inXSDDateTimeStamp,
-                                        label, help_ + " A UTC timestamp.", {SH.datatype: XSD.dateTimeStamp}))
-            form.fields.append(Field(CCTS_UI[f"{name}-{l}-{m}"], measurand, label, help_, node=instant,
-                                     widget=WIDGET_SUBFORM))
-        else:
-            raise SystemExit(f"{qname(question)}: a composite question's part {qname(measurand)} is of no known form")
+    part_fields(src, form, f"{name}-{l}", parts)
     for path, constraints, image in properties:
         form.fields.append(Field(CCTS_UI[f"{name}-{l}-{local(path)}"], path, src.question_label(prop, action),
                                  src.question_help(prop, action), constraints,
                                  widget=widget_for(constraints, image, None, None)))
     return form
+
+
+def part_fields(src, form, prefix, parts):
+    """The fields of a composite question's parts, on the form of its
+    answer: an instant part is an instant subform; a part that is itself
+    composite (where a photograph was taken: a place with its coordinates)
+    is a subform of its own parts, its class the part's value shape's
+    (OBJECT_CLASSES); any other part is a field constrained by the part
+    property's own value shape."""
+    for measurand, question in parts:
+        label, help_ = text(src.ins, question, SCHEMA.name), " ".join(
+            t for t in (text(src.ins, question, SCHEMA.text), text(src.ins, question, SKOS.note)) if t)
+        m = local(measurand)
+        subparts = src.parts(question)
+        if measurand in INSTANT_PARTS:
+            instant = Form(CCTS_UI[f"{prefix}-{m}-instant-form"], label, TIME.Instant)
+            instant.fields.append(Field(CCTS_UI[f"{prefix}-{m}-instant-timestamp"], TIME.inXSDDateTimeStamp,
+                                        label, help_ + " A UTC timestamp.", {SH.datatype: XSD.dateTimeStamp}))
+            form.fields.append(Field(CCTS_UI[f"{prefix}-{m}"], measurand, label, help_, node=instant,
+                                     widget=WIDGET_SUBFORM))
+        elif subparts:
+            cls = OBJECT_CLASSES.get(src.value_shape(measurand))
+            if cls is None:
+                raise SystemExit(f"{qname(question)}: the part's value is a node but its class is not known (OBJECT_CLASSES)")
+            sub = Form(CCTS_UI[f"{prefix}-{m}-object-form"], label, cls)
+            part_fields(src, sub, f"{prefix}-{m}", subparts)
+            form.fields.append(Field(CCTS_UI[f"{prefix}-{m}"], measurand, label, help_, node=sub, widget=WIDGET_SUBFORM))
+        else:
+            constraints, image = src.project(src.value_shape(measurand))
+            form.fields.append(Field(CCTS_UI[f"{prefix}-{m}"], measurand, label, help_, constraints,
+                                     widget=widget_for(constraints, image, None, None)))
 
 
 def support_form(src, name, prop, supports):
@@ -567,7 +612,21 @@ def support_form(src, name, prop, supports):
                              "Which support this statement is: " + "; ".join(
                                  f"{src.action_label(a)} ({qname(p)})" for p, a in zip(props, supports)) + ".",
                              {SH["in"]: props}, widget=widget_for({SH["in"]: props}, False, None, None)))
-    form.fields.append(Field(CCTS_UI[f"{name}-{local(prop)}-support-object"], RDF.object, "Value", help_))
+    # A support whose value is a node — a photograph, the parts of its
+    # question being the node's metadata — is a subform under rdf:object;
+    # this is only possible where the claim has one supporting action,
+    # since a form has one field per path.
+    nodes = [(p, a) for p, a in zip(props, supports) if src.parts(src.instrument(p, a))]
+    if nodes and len(supports) > 1:
+        raise SystemExit(f"{qname(prop)}: a node-valued support ({qname(nodes[0][0])}) beside other supports "
+                         "cannot be projected (one rdf:object field per form)")
+    if nodes:
+        p, a = nodes[0]
+        node = object_form(src, name, p, a)
+        form.fields.append(Field(CCTS_UI[f"{name}-{local(prop)}-support-object"], RDF.object,
+                                 src.question_label(p, a), src.question_help(p, a), node=node, widget=WIDGET_SUBFORM))
+    else:
+        form.fields.append(Field(CCTS_UI[f"{name}-{local(prop)}-support-object"], RDF.object, "Value", help_))
     return form
 
 
@@ -594,10 +653,11 @@ def claim_bundle(src, corpus):
         if not supports:
             raise SystemExit(f"{qname(action)} names no supporting action (iiplat:supportWith): a claim must be supported")
         form.fields.append(Field(CCTS_UI[f"{name}-{l}-claim-support"], CLAIMONT.isSupportedBy, "Supports",
-                                 f"The statements about this claim that support it: one per supporting action, "
-                                 f"{len(supports)} in all — " + ", ".join(src.action_label(a) for a in supports) + ".",
+                                 f"The statements about this claim that support it: at least one per supporting "
+                                 f"action, {len(supports)} in all — " + ", ".join(src.action_label(a) for a in supports)
+                                 + " — and as many photographs as support the claim.",
                                  node=support_form(src, name, prop, supports), min_count=len(supports),
-                                 max_count=len(supports), widget=WIDGET_SUBFORM))
+                                 max_count=None, widget=WIDGET_SUBFORM))
         b.forms.append(form)
         b.performs[form.iri] = [action]
     return b
@@ -653,21 +713,27 @@ def bundle_description(src, b):
         kind = ("One form per provide-value action of the corpus — the projection of the generated <local>-claim "
                 "shape — for a claim about the impact the workflow is run for: the claimed value (rdf:object, a "
                 "subform where the value is a node — the period's beginning and end, each an instant; the "
-                "delta's count) and the supports (claimont:isSupportedBy, a subform entered once per supporting "
-                "action: a statement about the claim whose rdf:predicate is the support's property, chosen among "
-                "the supports, and whose rdf:object is its value). The claim's subject (the impact) and predicate "
+                "delta's count) and the supports (claimont:isSupportedBy, a subform entered at least once per "
+                "supporting action: a statement about the claim whose rdf:predicate is the support's property, "
+                "chosen among the supports, and whose rdf:object is its value — here the count photograph: a "
+                "subform of the photograph's node, a schema:ImageObject whose IRI is its IPFS URI, with its content "
+                "URL and where it was taken — a place with its coordinates — as fields). The claim's subject (the impact) and predicate "
                 "(the property) are fixed by the step and the action, not entered, and so is each support's "
-                "subject (the claim). The delta's data:lineage stub — a node typed "
+                "subject (the claim); a photograph node's IRI is the IPFS URI of the captured image, assigned by "
+                "the client, and the node travels inline with the statement. The delta's data:lineage stub — a node typed "
                 "data:DataAction and nothing else, until the Jellyfish integration — is added by the client, not "
                 "entered.")
     elif src.is_claimed(corpus):
         kind = ("One form per provide-value action of the corpus — the projection of the generated <local>-claim "
                 "shape: the claimed value (rdf:object) and the supports (claimont:isSupportedBy, a subform entered "
-                "once per supporting action: a statement about the claim whose rdf:predicate is the support's "
-                "property, chosen among the supports, and whose rdf:object is its value — a photograph's or a "
-                "receipt's content ID, a photograph's coordinates). The claim's subject (the activity) and "
-                "predicate (the property) are fixed by the step and the action, not entered, and so is each "
-                "support's subject (the claim).")
+                "at least once per supporting action: a statement about the claim whose rdf:predicate is the "
+                "support's property, chosen among the supports, and whose rdf:object is its value — a receipt's "
+                "content ID, or a photograph: a subform of the photograph's node, a schema:ImageObject whose IRI "
+                "is its IPFS URI, with its content URL and where it was taken — a place with its coordinates — as fields; one statement per "
+                "photograph, a claim admitting several). The claim's subject (the activity) and predicate (the "
+                "property) are fixed by the step and the action, not entered, and so is each support's subject "
+                "(the claim); a photograph node's IRI is the IPFS URI of the captured image, assigned by the "
+                "client, and the node travels inline with the statement.")
     else:
         kind = ("One form on the activity — the projection of the corpus's completeness shape: one field per "
                 "member, the site members in a subform under ccts:site. Each value is submitted as the "
@@ -692,7 +758,8 @@ def emit_shapes(src, b):
         lines.append("")
         lines.append(f"{qname(form.iri)} a sh:NodeShape ;")
         lines.append(f"    rdfs:label {ttl_str(form.label)}@en ;")
-        lines.append(f"    sh:targetClass {qname(form.target_class)} ;")
+        classes = form.target_class if isinstance(form.target_class, tuple) else (form.target_class,)
+        lines.append("    sh:targetClass " + " , ".join(qname(c) for c in classes) + " ;")
         lines.append("    sh:property " + " ,\n        ".join(qname(f.iri) for f in form.fields) + " .")
         for f in form.fields:
             lines.append("")

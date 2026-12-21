@@ -23,7 +23,7 @@ ccts-act: a owl:Ontology ;
     dcterms:license <https://www.apache.org/licenses/LICENSE-2.0> ;
     owl:versionInfo "0.4.0" ;
     dcterms:title "Community Contribution Test Standard — Information Actions"@en ;
-    dcterms:description "The information actions of the Community Contribution Test Standard (ii-backend TS-0003 \"Information actions\"; ii-namespace iiplat:ProvideValue, iiplat:ReviewValue): for every property that is a member of an information corpus (informationCorpora/information-corpora.ttl), the action of providing a value for it — an iiplat:ProvideValue naming the property (iiplat:forProperty), the question it is performed with (iiplat:performWithInstrument, instruments/instruments.ttl) and the form its output takes (iiplat:expectedOutputType: an rdf:Statement for a design value or a finding, a claimont:Claim for an implementation or a monitoring value) — and, for every property CCTS reviews, the action of reviewing a value of it: an iiplat:ReviewValue naming the reviewed property, the review predicate its reviews carry (iiplat:reviewPredicate: ccts:hasValidationReviewOutcome for a design, ccts:hasVerificationReviewOutcome for an implementation or a monitoring value), the finding that motivates each review (iiplat:motivateWith: the action of answering the review question for that property), its output (an iiplat:Review) and the shape that output must conform to (iiplat:outputValidityTest: the generated <core>-review shape of informationCorpora/corpus-shapes.ttl, which holds the review to its predicate, its outcome scheme and its finding). A provide-value action whose output is a claim names, under iiplat:supportWith, the actions whose outputs support the claim — statements about the claim, by the owner, each the output of a supporting action performed on the claim (iiplat:forSubjectClass claimont:Claim): a photograph's content ID and coordinates (ccts:supportingPhotoCid, ccts:photoLatitude, ccts:photoLongitude) for the planting, the collected bags, the cleaned area and the change in living trees; a receipt's content ID (ccts:supportingReceiptCid) for the disposal route and the clean-up date (decided 2026-12-16 for the monitoring claims about an impact; extended to every claim on 2026-12-21, retiring the ccts:Evidence node the implementation claims carried under claimont:isSupportedBy). The actions are the explicit link from a core property to its review. Each is an iiplat:Action and a concept of the standard's own reputation scheme (reputationRequirements/ksr-rules.ttl), carrying under iiplat:hasReputationRule the KSR an agent must hold to perform it: providing a value is open to anyone — an owner's actions carry no rule, and neither does stating a finding — while every review action requires KSR in field verification, one rule they all share (ccts-rr:req-review-field-verification — a rule may be carried by any number of actions), and a few require more: reviewing the tree species or the prior land cover takes some tree planting practice, reviewing a disposal route some local area knowledge, whatever the methodology (ccts-rr:req-review-tree-planting-practice, ccts-rr:req-review-local-area-knowledge — an action carries any number of rules); the knowledge domain the applied methodology demands besides is added by the review step of the workflow that requires the action (workflows/, iiplat:hasReputationRule on the step), since which domain that is depends on the methodology, not on the property. A workflow step names the actions it requires or the corpus it produces, from which the actions are derived; a review step's bounty template names one task per review action (iibount:taskAction), filled at instantiation with the reviewed statement and the derived requirements (TS-0001 \"Instantiation\")."@en ;
+    dcterms:description "The information actions of the Community Contribution Test Standard (ii-backend TS-0003 \"Information actions\"; ii-namespace iiplat:ProvideValue, iiplat:ReviewValue): for every property that is a member of an information corpus (informationCorpora/information-corpora.ttl), the action of providing a value for it — an iiplat:ProvideValue naming the property (iiplat:forProperty), the question it is performed with (iiplat:performWithInstrument, instruments/instruments.ttl) and the form its output takes (iiplat:expectedOutputType: an rdf:Statement for a design value or a finding, a claimont:Claim for an implementation or a monitoring value) — and, for every property CCTS reviews, the action of reviewing a value of it: an iiplat:ReviewValue naming the reviewed property, the review predicate its reviews carry (iiplat:reviewPredicate: ccts:hasValidationReviewOutcome for a design, ccts:hasVerificationReviewOutcome for an implementation or a monitoring value), the finding that motivates each review (iiplat:motivateWith: the action of answering the review question for that property), its output (an iiplat:Review) and the shape that output must conform to (iiplat:outputValidityTest: the generated <core>-review shape of informationCorpora/corpus-shapes.ttl, which holds the review to its predicate, its outcome scheme and its finding). A provide-value action whose output is a claim names, under iiplat:supportWith, the actions whose outputs support the claim — statements about the claim, by the owner, each the output of a supporting action performed on the claim (iiplat:forSubjectClass claimont:Claim): a geotagged photograph (ccts:supportingPhoto — the photograph's own node, carrying its content URL and coordinates; one statement per photograph, a claim admitting several) for the planting, the collected bags, the cleaned area and the change in living trees; a receipt's content ID (ccts:supportingReceiptCid) for the disposal route and the clean-up date (decided 2026-12-16 for the monitoring claims about an impact; extended to every claim on 2026-12-21, retiring the ccts:Evidence node the implementation claims carried under claimont:isSupportedBy, and the photograph made a node of its own the same day). The actions are the explicit link from a core property to its review. Each is an iiplat:Action and a concept of the standard's own reputation scheme (reputationRequirements/ksr-rules.ttl), carrying under iiplat:hasReputationRule the KSR an agent must hold to perform it: providing a value is open to anyone — an owner's actions carry no rule, and neither does stating a finding — while every review action requires KSR in field verification, one rule they all share (ccts-rr:req-review-field-verification — a rule may be carried by any number of actions), and a few require more: reviewing the tree species or the prior land cover takes some tree planting practice, reviewing a disposal route some local area knowledge, whatever the methodology (ccts-rr:req-review-tree-planting-practice, ccts-rr:req-review-local-area-knowledge — an action carries any number of rules); the knowledge domain the applied methodology demands besides is added by the review step of the workflow that requires the action (workflows/, iiplat:hasReputationRule on the step), since which domain that is depends on the methodology, not on the property. A workflow step names the actions it requires or the corpus it produces, from which the actions are derived; a review step's bounty template names one task per review action (iibount:taskAction), filled at instantiation with the reviewed statement and the derived requirements (TS-0001 \"Instantiation\")."@en ;
     dcterms:issued "2026-12-04"^^xsd:date ;
     dcterms:modified "2026-12-21"^^xsd:date ;
     owl:imports <https://independentimpact.org/standards/ccts/> ,
@@ -84,25 +84,11 @@ ccts-act:provideValueFor-disposalRoute-proposed a iiplat:ProvideValue , iiplat:A
     iiplat:performWithInstrument ccts-inst:disposalRoute-proposed ;
     iiplat:expectedOutputType rdf:Statement .
 
-ccts-act:provideValueFor-sitePhotoCid a iiplat:ProvideValue , iiplat:Action , skos:Concept ;
+ccts-act:provideValueFor-sitePhoto a iiplat:ProvideValue , iiplat:Action , skos:Concept ;
     skos:inScheme ccts: ;
     skos:prefLabel "Provide the site photograph"@en ;
-    iiplat:forProperty ccts:sitePhotoCid ;
-    iiplat:performWithInstrument ccts-inst:sitePhotoCid ;
-    iiplat:expectedOutputType rdf:Statement .
-
-ccts-act:provideValueFor-photoLatitude a iiplat:ProvideValue , iiplat:Action , skos:Concept ;
-    skos:inScheme ccts: ;
-    skos:prefLabel "Provide the photo latitude"@en ;
-    iiplat:forProperty ccts:photoLatitude ;
-    iiplat:performWithInstrument ccts-inst:photoLatitude ;
-    iiplat:expectedOutputType rdf:Statement .
-
-ccts-act:provideValueFor-photoLongitude a iiplat:ProvideValue , iiplat:Action , skos:Concept ;
-    skos:inScheme ccts: ;
-    skos:prefLabel "Provide the photo longitude"@en ;
-    iiplat:forProperty ccts:photoLongitude ;
-    iiplat:performWithInstrument ccts-inst:photoLongitude ;
+    iiplat:forProperty ccts:sitePhoto ;
+    iiplat:performWithInstrument ccts-inst:sitePhoto ;
     iiplat:expectedOutputType rdf:Statement .
 
 ccts-act:provideValueFor-wasteAreaSqm a iiplat:ProvideValue , iiplat:Action , skos:Concept ;
@@ -237,10 +223,9 @@ ccts-act:reviewValueFor-disposalRoute-proposed a iiplat:ReviewValue , iiplat:Act
 
 # ---------------------------------------------------------------------------
 # Providing the values of ccts-ic:CleanUpImplementation: claims, each
-# supported by statements about the claim (iiplat:supportWith): the
-# collection photograph's content ID and coordinates for the bags, the
-# disposal receipt's content ID for the route and the date (the same
-# receipt supporting both). Until 2026-12-21 the claims carried a
+# supported by statements about the claim (iiplat:supportWith): one or
+# more collection photographs for the bags, the disposal receipt's content
+# ID for the route and the date (the same receipt supporting both). Until 2026-12-21 the claims carried a
 # ccts:Evidence node instead.
 # ---------------------------------------------------------------------------
 
@@ -258,9 +243,7 @@ ccts-act:provideValueFor-bagsCollected a iiplat:ProvideValue , iiplat:Action , s
     iiplat:forProperty ccts:bagsCollected ;
     iiplat:performWithInstrument ccts-inst:bagsCollected ;
     iiplat:expectedOutputType claimont:Claim ;
-    iiplat:supportWith ccts-act:provideValueFor-collection-supportingPhotoCid ,
-        ccts-act:provideValueFor-collection-photoLatitude ,
-        ccts-act:provideValueFor-collection-photoLongitude .
+    iiplat:supportWith ccts-act:provideValueFor-collection-supportingPhoto .
 
 ccts-act:provideValueFor-disposalRoute-implemented a iiplat:ProvideValue , iiplat:Action , skos:Concept ;
     skos:inScheme ccts: ;
@@ -270,28 +253,12 @@ ccts-act:provideValueFor-disposalRoute-implemented a iiplat:ProvideValue , iipla
     iiplat:expectedOutputType claimont:Claim ;
     iiplat:supportWith ccts-act:provideValueFor-disposal-supportingReceiptCid .
 
-ccts-act:provideValueFor-collection-supportingPhotoCid a iiplat:ProvideValue , iiplat:Action , skos:Concept ;
+ccts-act:provideValueFor-collection-supportingPhoto a iiplat:ProvideValue , iiplat:Action , skos:Concept ;
     skos:inScheme ccts: ;
-    skos:prefLabel "Provide the collection photograph"@en ;
-    iiplat:forProperty ccts:supportingPhotoCid ;
+    skos:prefLabel "Provide a collection photograph"@en ;
+    iiplat:forProperty ccts:supportingPhoto ;
     iiplat:forSubjectClass claimont:Claim ;
-    iiplat:performWithInstrument ccts-inst:collection-photoCid ;
-    iiplat:expectedOutputType rdf:Statement .
-
-ccts-act:provideValueFor-collection-photoLatitude a iiplat:ProvideValue , iiplat:Action , skos:Concept ;
-    skos:inScheme ccts: ;
-    skos:prefLabel "Provide the collection photograph's latitude"@en ;
-    iiplat:forProperty ccts:photoLatitude ;
-    iiplat:forSubjectClass claimont:Claim ;
-    iiplat:performWithInstrument ccts-inst:collection-photoLatitude ;
-    iiplat:expectedOutputType rdf:Statement .
-
-ccts-act:provideValueFor-collection-photoLongitude a iiplat:ProvideValue , iiplat:Action , skos:Concept ;
-    skos:inScheme ccts: ;
-    skos:prefLabel "Provide the collection photograph's longitude"@en ;
-    iiplat:forProperty ccts:photoLongitude ;
-    iiplat:forSubjectClass claimont:Claim ;
-    iiplat:performWithInstrument ccts-inst:collection-photoLongitude ;
+    iiplat:performWithInstrument ccts-inst:collection-photo ;
     iiplat:expectedOutputType rdf:Statement .
 
 ccts-act:provideValueFor-disposal-supportingReceiptCid a iiplat:ProvideValue , iiplat:Action , skos:Concept ;
@@ -359,8 +326,8 @@ ccts-act:reviewValueFor-disposalRoute-implemented a iiplat:ReviewValue , iiplat:
 
 # ---------------------------------------------------------------------------
 # Providing the values of ccts-ic:CleanUpMonitoring: a claim supported by
-# statements about it (iiplat:supportWith): the cleaned-area photograph's
-# content ID and coordinates. Until 2026-12-21 the claim carried a
+# statements about it (iiplat:supportWith): one or more cleaned-area
+# photographs. Until 2026-12-21 the claim carried a
 # ccts:Evidence node instead.
 # ---------------------------------------------------------------------------
 
@@ -370,32 +337,14 @@ ccts-act:provideValueFor-areaCleanedSqm a iiplat:ProvideValue , iiplat:Action , 
     iiplat:forProperty ccts:areaCleanedSqm ;
     iiplat:performWithInstrument ccts-inst:areaCleanedSqm ;
     iiplat:expectedOutputType claimont:Claim ;
-    iiplat:supportWith ccts-act:provideValueFor-cleanedArea-supportingPhotoCid ,
-        ccts-act:provideValueFor-cleanedArea-photoLatitude ,
-        ccts-act:provideValueFor-cleanedArea-photoLongitude .
+    iiplat:supportWith ccts-act:provideValueFor-cleanedArea-supportingPhoto .
 
-ccts-act:provideValueFor-cleanedArea-supportingPhotoCid a iiplat:ProvideValue , iiplat:Action , skos:Concept ;
+ccts-act:provideValueFor-cleanedArea-supportingPhoto a iiplat:ProvideValue , iiplat:Action , skos:Concept ;
     skos:inScheme ccts: ;
-    skos:prefLabel "Provide the cleaned-area photograph"@en ;
-    iiplat:forProperty ccts:supportingPhotoCid ;
+    skos:prefLabel "Provide a cleaned-area photograph"@en ;
+    iiplat:forProperty ccts:supportingPhoto ;
     iiplat:forSubjectClass claimont:Claim ;
-    iiplat:performWithInstrument ccts-inst:cleanedArea-photoCid ;
-    iiplat:expectedOutputType rdf:Statement .
-
-ccts-act:provideValueFor-cleanedArea-photoLatitude a iiplat:ProvideValue , iiplat:Action , skos:Concept ;
-    skos:inScheme ccts: ;
-    skos:prefLabel "Provide the cleaned-area photograph's latitude"@en ;
-    iiplat:forProperty ccts:photoLatitude ;
-    iiplat:forSubjectClass claimont:Claim ;
-    iiplat:performWithInstrument ccts-inst:cleanedArea-photoLatitude ;
-    iiplat:expectedOutputType rdf:Statement .
-
-ccts-act:provideValueFor-cleanedArea-photoLongitude a iiplat:ProvideValue , iiplat:Action , skos:Concept ;
-    skos:inScheme ccts: ;
-    skos:prefLabel "Provide the cleaned-area photograph's longitude"@en ;
-    iiplat:forProperty ccts:photoLongitude ;
-    iiplat:forSubjectClass claimont:Claim ;
-    iiplat:performWithInstrument ccts-inst:cleanedArea-photoLongitude ;
+    iiplat:performWithInstrument ccts-inst:cleanedArea-photo ;
     iiplat:expectedOutputType rdf:Statement .
 
 # ---------------------------------------------------------------------------
@@ -448,9 +397,7 @@ ccts-act:provideValueFor-plantingDate-proposed a iiplat:ProvideValue , iiplat:Ac
     iiplat:forProperty ccts:plantingDate-proposed ;
     iiplat:performWithInstrument ccts-inst:plantingDate-proposed ;
     iiplat:expectedOutputType rdf:Statement .
-# ccts-act:provideValueFor-sitePhotoCid — defined above, a member of this corpus too.
-# ccts-act:provideValueFor-photoLatitude — defined above, a member of this corpus too.
-# ccts-act:provideValueFor-photoLongitude — defined above, a member of this corpus too.
+# ccts-act:provideValueFor-sitePhoto — defined above, a member of this corpus too.
 
 ccts-act:provideValueFor-siteAreaHectares a iiplat:ProvideValue , iiplat:Action , skos:Concept ;
     skos:inScheme ccts: ;
@@ -561,10 +508,10 @@ ccts-act:reviewValueFor-priorLandCover a iiplat:ReviewValue , iiplat:Action , sk
 
 # ---------------------------------------------------------------------------
 # Providing the values of ccts-ic:TreePlantingImplementation: claims, each
-# supported by statements about the claim (iiplat:supportWith): the
-# planting photograph's content ID and coordinates — one set of supporting
-# actions, named by all three claims, since one photograph may support
-# them all; each claim carries its own statements. Until 2026-12-21 the
+# supported by statements about the claim (iiplat:supportWith): one or
+# more planting photographs — one supporting action, named by all three
+# claims, since one photograph may support them all; each claim carries
+# its own statements. Until 2026-12-21 the
 # claims carried a ccts:Evidence node instead.
 # ---------------------------------------------------------------------------
 
@@ -574,9 +521,7 @@ ccts-act:provideValueFor-treeSpecies-implemented a iiplat:ProvideValue , iiplat:
     iiplat:forProperty ccts:treeSpecies-implemented ;
     iiplat:performWithInstrument ccts-inst:treeSpecies-implemented ;
     iiplat:expectedOutputType claimont:Claim ;
-    iiplat:supportWith ccts-act:provideValueFor-planting-supportingPhotoCid ,
-        ccts-act:provideValueFor-planting-photoLatitude ,
-        ccts-act:provideValueFor-planting-photoLongitude .
+    iiplat:supportWith ccts-act:provideValueFor-planting-supportingPhoto .
 
 ccts-act:provideValueFor-treesNumber-implemented a iiplat:ProvideValue , iiplat:Action , skos:Concept ;
     skos:inScheme ccts: ;
@@ -584,9 +529,7 @@ ccts-act:provideValueFor-treesNumber-implemented a iiplat:ProvideValue , iiplat:
     iiplat:forProperty ccts:treesNumber-implemented ;
     iiplat:performWithInstrument ccts-inst:treesNumber-implemented ;
     iiplat:expectedOutputType claimont:Claim ;
-    iiplat:supportWith ccts-act:provideValueFor-planting-supportingPhotoCid ,
-        ccts-act:provideValueFor-planting-photoLatitude ,
-        ccts-act:provideValueFor-planting-photoLongitude .
+    iiplat:supportWith ccts-act:provideValueFor-planting-supportingPhoto .
 
 ccts-act:provideValueFor-plantingDate-implemented a iiplat:ProvideValue , iiplat:Action , skos:Concept ;
     skos:inScheme ccts: ;
@@ -594,32 +537,14 @@ ccts-act:provideValueFor-plantingDate-implemented a iiplat:ProvideValue , iiplat
     iiplat:forProperty ccts:plantingDate-implemented ;
     iiplat:performWithInstrument ccts-inst:plantingDate-implemented ;
     iiplat:expectedOutputType claimont:Claim ;
-    iiplat:supportWith ccts-act:provideValueFor-planting-supportingPhotoCid ,
-        ccts-act:provideValueFor-planting-photoLatitude ,
-        ccts-act:provideValueFor-planting-photoLongitude .
+    iiplat:supportWith ccts-act:provideValueFor-planting-supportingPhoto .
 
-ccts-act:provideValueFor-planting-supportingPhotoCid a iiplat:ProvideValue , iiplat:Action , skos:Concept ;
+ccts-act:provideValueFor-planting-supportingPhoto a iiplat:ProvideValue , iiplat:Action , skos:Concept ;
     skos:inScheme ccts: ;
-    skos:prefLabel "Provide the planting photograph"@en ;
-    iiplat:forProperty ccts:supportingPhotoCid ;
+    skos:prefLabel "Provide a planting photograph"@en ;
+    iiplat:forProperty ccts:supportingPhoto ;
     iiplat:forSubjectClass claimont:Claim ;
-    iiplat:performWithInstrument ccts-inst:planting-photoCid ;
-    iiplat:expectedOutputType rdf:Statement .
-
-ccts-act:provideValueFor-planting-photoLatitude a iiplat:ProvideValue , iiplat:Action , skos:Concept ;
-    skos:inScheme ccts: ;
-    skos:prefLabel "Provide the planting photograph's latitude"@en ;
-    iiplat:forProperty ccts:photoLatitude ;
-    iiplat:forSubjectClass claimont:Claim ;
-    iiplat:performWithInstrument ccts-inst:planting-photoLatitude ;
-    iiplat:expectedOutputType rdf:Statement .
-
-ccts-act:provideValueFor-planting-photoLongitude a iiplat:ProvideValue , iiplat:Action , skos:Concept ;
-    skos:inScheme ccts: ;
-    skos:prefLabel "Provide the planting photograph's longitude"@en ;
-    iiplat:forProperty ccts:photoLongitude ;
-    iiplat:forSubjectClass claimont:Claim ;
-    iiplat:performWithInstrument ccts-inst:planting-photoLongitude ;
+    iiplat:performWithInstrument ccts-inst:planting-photo ;
     iiplat:expectedOutputType rdf:Statement .
 
 # ---------------------------------------------------------------------------
@@ -682,10 +607,11 @@ ccts-act:reviewValueFor-plantingDate-implemented a iiplat:ReviewValue , iiplat:A
 # impact (impact:Impact, iiplat:forSubjectClass — impactont's properties
 # have the event as their domain, and these actions cover the impact alone),
 # each supported by statements about the claim (iiplat:supportWith;
-# ii-namespace; decided 2026-12-16): the count photograph's content ID
-# supports both the period (the photograph is taken on the day of the
-# count, the period's end) and the delta, and the photograph's coordinates
-# the delta besides. A supporting action's subject is the claim it supports
+# ii-namespace; decided 2026-12-16): the count photograph — a node of its
+# own carrying its content URL and coordinates (ccts:supportingPhoto; since
+# 2026-12-21, until then its content ID and coordinates stated separately)
+# — supports both the period (the photograph is taken on the day of the
+# count, the period's end) and the delta. A supporting action's subject is the claim it supports
 # (iiplat:forSubjectClass claimont:Claim); one supporting action may be
 # named by several claim actions, as one motivating action by several
 # review actions.
@@ -698,7 +624,7 @@ ccts-act:provideValueFor-livingTreesImpact-hasTemporalLocation a iiplat:ProvideV
     iiplat:forSubjectClass impact:Impact ;
     iiplat:performWithInstrument ccts-inst:livingTreesImpact-monPer ;
     iiplat:expectedOutputType claimont:Claim ;
-    iiplat:supportWith ccts-act:provideValueFor-livingTrees-supportingPhotoCid .
+    iiplat:supportWith ccts-act:provideValueFor-livingTrees-supportingPhoto .
 
 ccts-act:provideValueFor-livingTreesImpact-hasIndicatorValueDelta a iiplat:ProvideValue , iiplat:Action , skos:Concept ;
     skos:inScheme ccts: ;
@@ -707,32 +633,14 @@ ccts-act:provideValueFor-livingTreesImpact-hasIndicatorValueDelta a iiplat:Provi
     iiplat:forSubjectClass impact:Impact ;
     iiplat:performWithInstrument ccts-inst:livingTrees-number ;
     iiplat:expectedOutputType claimont:Claim ;
-    iiplat:supportWith ccts-act:provideValueFor-livingTrees-supportingPhotoCid ,
-        ccts-act:provideValueFor-livingTrees-photoLatitude ,
-        ccts-act:provideValueFor-livingTrees-photoLongitude .
+    iiplat:supportWith ccts-act:provideValueFor-livingTrees-supportingPhoto .
 
-ccts-act:provideValueFor-livingTrees-supportingPhotoCid a iiplat:ProvideValue , iiplat:Action , skos:Concept ;
+ccts-act:provideValueFor-livingTrees-supportingPhoto a iiplat:ProvideValue , iiplat:Action , skos:Concept ;
     skos:inScheme ccts: ;
     skos:prefLabel "Provide the count photograph"@en ;
-    iiplat:forProperty ccts:supportingPhotoCid ;
+    iiplat:forProperty ccts:supportingPhoto ;
     iiplat:forSubjectClass claimont:Claim ;
-    iiplat:performWithInstrument ccts-inst:livingTrees-photoCid ;
-    iiplat:expectedOutputType rdf:Statement .
-
-ccts-act:provideValueFor-livingTrees-photoLatitude a iiplat:ProvideValue , iiplat:Action , skos:Concept ;
-    skos:inScheme ccts: ;
-    skos:prefLabel "Provide the count photograph's latitude"@en ;
-    iiplat:forProperty ccts:photoLatitude ;
-    iiplat:forSubjectClass claimont:Claim ;
-    iiplat:performWithInstrument ccts-inst:livingTrees-photoLatitude ;
-    iiplat:expectedOutputType rdf:Statement .
-
-ccts-act:provideValueFor-livingTrees-photoLongitude a iiplat:ProvideValue , iiplat:Action , skos:Concept ;
-    skos:inScheme ccts: ;
-    skos:prefLabel "Provide the count photograph's longitude"@en ;
-    iiplat:forProperty ccts:photoLongitude ;
-    iiplat:forSubjectClass claimont:Claim ;
-    iiplat:performWithInstrument ccts-inst:livingTrees-photoLongitude ;
+    iiplat:performWithInstrument ccts-inst:livingTrees-photo ;
     iiplat:expectedOutputType rdf:Statement .
 
 # ---------------------------------------------------------------------------

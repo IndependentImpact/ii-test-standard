@@ -58,9 +58,7 @@ steps:
     - ccts-act:provideValueFor-treeSpecies-proposed
     - ccts-act:provideValueFor-treesNumber-proposed
     - ccts-act:provideValueFor-plantingDate-proposed
-    - ccts-act:provideValueFor-sitePhotoCid
-    - ccts-act:provideValueFor-photoLatitude
-    - ccts-act:provideValueFor-photoLongitude
+    - ccts-act:provideValueFor-sitePhoto
     - ccts-act:provideValueFor-siteAreaHectares
     - ccts-act:provideValueFor-priorLandCover
 - id: ccts-wf:reg-s2-m001
@@ -115,9 +113,7 @@ steps:
     - ccts-act:provideValueFor-site
     - ccts-act:provideValueFor-cleanUpDate-proposed
     - ccts-act:provideValueFor-disposalRoute-proposed
-    - ccts-act:provideValueFor-sitePhotoCid
-    - ccts-act:provideValueFor-photoLatitude
-    - ccts-act:provideValueFor-photoLongitude
+    - ccts-act:provideValueFor-sitePhoto
     - ccts-act:provideValueFor-wasteAreaSqm
 - id: ccts-wf:reg-s2-m002
   title: Validation review (CCTS-M002)

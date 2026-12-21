@@ -38,9 +38,7 @@ ccts-ic:TreePlantingDesign a iiplat:InformationCorpus ;
         ccts:treeSpecies-proposed ,
         ccts:treesNumber-proposed ,
         ccts:plantingDate-proposed ,
-        ccts:sitePhotoCid ,
-        ccts:photoLatitude ,
-        ccts:photoLongitude ,
+        ccts:sitePhoto ,
         ccts:siteAreaHectares ,
         ccts:priorLandCover ;
     iiplat:corpusShape cctsshp:TreePlantingDesign-complete ;
@@ -59,7 +57,7 @@ ccts-ic:TreePlantingDesign a iiplat:InformationCorpus ;
           }
           UNION
           {
-            VALUES ?predicate { ccts:sitePhotoCid ccts:photoLatitude ccts:photoLongitude ccts:siteAreaHectares ccts:priorLandCover }
+            VALUES ?predicate { ccts:sitePhoto ccts:siteAreaHectares ccts:priorLandCover }
             $this ccts:site ?subject .
             ?subject ?predicate ?object .
           }
@@ -145,7 +143,7 @@ ccts-ic:TreePlantingDesignValidation a iiplat:InformationCorpus ;
 ccts-ic:TreePlantingImplementation a iiplat:InformationCorpus ;
     rdfs:label "Tree planting implementation"@en ;
     dcterms:title "Tree planting implementation"@en ;
-    dcterms:description "What the owner claims the activity in fact did: the species planted, the number of trees planted and the date planting was completed, each claim supported by the planting photograph stated about it — its content ID and its geotag's coordinates (actions/actions.ttl, iiplat:supportWith). Produced by the implementation workflow's implementation step; verified through ccts-ic:TreePlantingImplementationVerification."@en ;
+    dcterms:description "What the owner claims the activity in fact did: the species planted, the number of trees planted and the date planting was completed, each claim supported by one or more planting photographs stated about it (ccts:supportingPhoto, the photograph's own node with its content URL and geotag; actions/actions.ttl, iiplat:supportWith). Produced by the implementation workflow's implementation step; verified through ccts-ic:TreePlantingImplementationVerification."@en ;
     iiplat:forSubjectClass ccts:TreePlantingActivity ;
     iiplat:answerType claimont:Claim ;
     dcterms:hasPart
@@ -244,7 +242,7 @@ ccts-ic:TreePlantingImplementationVerification a iiplat:InformationCorpus ;
 ccts-ic:TreePlantingMonitoring a iiplat:ImpactInformationCorpus , iiplat:InformationCorpus ;
     rdfs:label "Tree planting monitoring"@en ;
     dcterms:title "Tree planting monitoring"@en ;
-    dcterms:description "The survival check CCTS-M001 requires, as an impact: for one impact of a tree planting activity in the living-trees indicator (ccts-ind:livingTrees), the monitoring period — a time:ProperInterval beginning no earlier than twelve months after the implemented planting date — and the change in living trees over it — an impact:IndicatorValueDelta whose value is the count of planted trees found alive at the period's end, under CCTS-M001's folded counterfactual, naming under data:lineage the data action that produced it (a stub until the Jellyfish integration) — each claimed by the owner for the impact, the delta's claim supported by the geotagged count photograph stated about the claim (actions/actions.ttl, iiplat:supportWith). The subject is the impact ($this), which the owner creates on the platform with the activity as its provenance before starting the run; one impact, one run, one period — a later period is a further impact. Produced by the monitoring and verification workflow's monitoring step; verified through ccts-ic:TreePlantingMonitoringVerification. Until 2026-12-18 the corpus took the activity as its subject and so admitted one survival check per activity."@en ;
+    dcterms:description "The survival check CCTS-M001 requires, as an impact: for one impact of a tree planting activity in the living-trees indicator (ccts-ind:livingTrees), the monitoring period — a time:ProperInterval beginning no earlier than twelve months after the implemented planting date — and the change in living trees over it — an impact:IndicatorValueDelta whose value is the count of planted trees found alive at the period's end, under CCTS-M001's folded counterfactual, naming under data:lineage the data action that produced it (a stub until the Jellyfish integration) — each claimed by the owner for the impact, both claims supported by the geotagged count photograph stated about the claim (ccts:supportingPhoto, the photograph's own node; actions/actions.ttl, iiplat:supportWith). The subject is the impact ($this), which the owner creates on the platform with the activity as its provenance before starting the run; one impact, one run, one period — a later period is a further impact. Produced by the monitoring and verification workflow's monitoring step; verified through ccts-ic:TreePlantingMonitoringVerification. Until 2026-12-18 the corpus took the activity as its subject and so admitted one survival check per activity."@en ;
     iiplat:forSubjectClass impact:Impact ;
     iiplat:answerType claimont:Claim ;
     dcterms:hasPart
@@ -358,9 +356,7 @@ ccts-ic:CleanUpDesign a iiplat:InformationCorpus ;
         ccts:site ,
         ccts:cleanUpDate-proposed ,
         ccts:disposalRoute-proposed ,
-        ccts:sitePhotoCid ,
-        ccts:photoLatitude ,
-        ccts:photoLongitude ,
+        ccts:sitePhoto ,
         ccts:wasteAreaSqm ;
     iiplat:corpusShape cctsshp:CleanUpDesign-complete ;
     iiplat:sparqlQueryText """
@@ -378,7 +374,7 @@ ccts-ic:CleanUpDesign a iiplat:InformationCorpus ;
           }
           UNION
           {
-            VALUES ?predicate { ccts:sitePhotoCid ccts:photoLatitude ccts:photoLongitude ccts:wasteAreaSqm }
+            VALUES ?predicate { ccts:sitePhoto ccts:wasteAreaSqm }
             $this ccts:site ?subject .
             ?subject ?predicate ?object .
           }
@@ -462,7 +458,7 @@ ccts-ic:CleanUpDesignValidation a iiplat:InformationCorpus ;
 ccts-ic:CleanUpImplementation a iiplat:InformationCorpus ;
     rdfs:label "Community clean-up implementation"@en ;
     dcterms:title "Community clean-up implementation"@en ;
-    dcterms:description "CCTS-M002's collection and disposal stages as the owner claims them: the date the work was completed, the bags collected (supported by the collection photograph stated about the claim — content ID and coordinates) and the disposal route taken (supported, as the date is, by the recycling or landfill receipt stated about the claim; actions/actions.ttl, iiplat:supportWith). Produced by the implementation workflow's implementation step; verified through ccts-ic:CleanUpImplementationVerification."@en ;
+    dcterms:description "CCTS-M002's collection and disposal stages as the owner claims them: the date the work was completed, the bags collected (supported by one or more collection photographs stated about the claim, ccts:supportingPhoto) and the disposal route taken (supported, as the date is, by the recycling or landfill receipt stated about the claim; actions/actions.ttl, iiplat:supportWith). Produced by the implementation workflow's implementation step; verified through ccts-ic:CleanUpImplementationVerification."@en ;
     iiplat:forSubjectClass ccts:CommunityCleanUpActivity ;
     iiplat:answerType claimont:Claim ;
     dcterms:hasPart
@@ -561,7 +557,7 @@ ccts-ic:CleanUpImplementationVerification a iiplat:InformationCorpus ;
 ccts-ic:CleanUpMonitoring a iiplat:InformationCorpus ;
     rdfs:label "Community clean-up monitoring"@en ;
     dcterms:title "Community clean-up monitoring"@en ;
-    dcterms:description "The area cleaned, against the area-cleaned indicator, as the owner claims it, supported by the cleaned-area photograph stated about the claim — its content ID and its geotag's coordinates (actions/actions.ttl, iiplat:supportWith). Produced by the monitoring and verification workflow's monitoring step; verified through ccts-ic:CleanUpMonitoringVerification."@en ;
+    dcterms:description "The area cleaned, against the area-cleaned indicator, as the owner claims it, supported by one or more cleaned-area photographs stated about the claim (ccts:supportingPhoto; actions/actions.ttl, iiplat:supportWith). Produced by the monitoring and verification workflow's monitoring step; verified through ccts-ic:CleanUpMonitoringVerification."@en ;
     iiplat:forSubjectClass ccts:CommunityCleanUpActivity ;
     iiplat:answerType claimont:Claim ;
     dcterms:hasPart

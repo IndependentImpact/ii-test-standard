@@ -1,7 +1,7 @@
 {
   "https://independentimpact.org/standards/ccts/shape2form/CleanUpMonitoringVerification-areaCleanedSqm-review-form|https://independentimpact.org/ns/vocab/motivation": {
     "label": "Area cleaned — verification finding",
-    "help": "Were you able to verify, from the photograph that supports it, the area the activity claims to have cleaned? State how you verified the claim and what you found.",
+    "help": "Were you able to verify, from the photographs that support it, the area the activity claims to have cleaned? State how you verified the claim and what you found.",
     "order": 1,
     "widget": "https://shape2form.dev/vocab/ui#subform"
   },
