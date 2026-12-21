@@ -29,14 +29,14 @@ ccts-ui:CleanUpMonitoringVerification-areaCleanedSqm-review-motivation a sh:Prop
     sh:node ccts-ui:CleanUpMonitoringVerification-areaCleanedSqm-reviewFinding-statement-form ;
     sh:minCount 1 ;
     sh:maxCount 1 ;
-    sh:description "Were you able to verify, from its evidence, the area the activity claims to have cleaned? State how you verified the claim and what you found."@en .
+    sh:description "Were you able to verify, from the photograph that supports it, the area the activity claims to have cleaned? State how you verified the claim and what you found."@en .
 
 ccts-ui:CleanUpMonitoringVerification-areaCleanedSqm-review-object a sh:PropertyShape ;
     sh:path rdf:object ;
     sh:in ( ccts-cs:verified ccts-cs:not-verified ) ;
     sh:minCount 1 ;
     sh:maxCount 1 ;
-    sh:description "Verified — The reviewed claim was verified from its evidence; the accepted outcome of a verification review. Not verified — The reviewed claim could not be verified from its evidence; the owner revises the claim or its evidence and a fresh review follows."@en .
+    sh:description "Verified — The reviewed claim was verified from its supports; the accepted outcome of a verification review. Not verified — The reviewed claim could not be verified from its supports; the owner revises the claim or its supports and a fresh review follows."@en .
 
 ccts-ui:CleanUpMonitoringVerification-areaCleanedSqm-reviewFinding-statement-form a sh:NodeShape ;
     rdfs:label "State a finding on the area cleaned"@en ;

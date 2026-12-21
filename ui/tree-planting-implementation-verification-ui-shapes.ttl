@@ -29,14 +29,14 @@ ccts-ui:TreePlantingImplementationVerification-treeSpecies-implemented-review-mo
     sh:node ccts-ui:TreePlantingImplementationVerification-treeSpecies-implemented-reviewFinding-statement-form ;
     sh:minCount 1 ;
     sh:maxCount 1 ;
-    sh:description "Were you able to verify, from its evidence, that the activity planted the species of trees it claims? State how you verified the claim and what you found."@en .
+    sh:description "Were you able to verify, from the photograph that supports it, that the activity planted the species of trees it claims? State how you verified the claim and what you found."@en .
 
 ccts-ui:TreePlantingImplementationVerification-treeSpecies-implemented-review-object a sh:PropertyShape ;
     sh:path rdf:object ;
     sh:in ( ccts-cs:verified ccts-cs:not-verified ) ;
     sh:minCount 1 ;
     sh:maxCount 1 ;
-    sh:description "Verified — The reviewed claim was verified from its evidence; the accepted outcome of a verification review. Not verified — The reviewed claim could not be verified from its evidence; the owner revises the claim or its evidence and a fresh review follows."@en .
+    sh:description "Verified — The reviewed claim was verified from its supports; the accepted outcome of a verification review. Not verified — The reviewed claim could not be verified from its supports; the owner revises the claim or its supports and a fresh review follows."@en .
 
 ccts-ui:TreePlantingImplementationVerification-treesNumber-implemented-review-form a sh:NodeShape ;
     rdfs:label "Verify the number of trees planted"@en ;
@@ -49,14 +49,14 @@ ccts-ui:TreePlantingImplementationVerification-treesNumber-implemented-review-mo
     sh:node ccts-ui:TreePlantingImplementationVerification-treesNumber-implemented-reviewFinding-statement-form ;
     sh:minCount 1 ;
     sh:maxCount 1 ;
-    sh:description "Were you able to verify, from its evidence, that the activity planted the number of trees it claims? State how you verified the claim and what you found."@en .
+    sh:description "Were you able to verify, from the photograph that supports it, that the activity planted the number of trees it claims? State how you verified the claim and what you found."@en .
 
 ccts-ui:TreePlantingImplementationVerification-treesNumber-implemented-review-object a sh:PropertyShape ;
     sh:path rdf:object ;
     sh:in ( ccts-cs:verified ccts-cs:not-verified ) ;
     sh:minCount 1 ;
     sh:maxCount 1 ;
-    sh:description "Verified — The reviewed claim was verified from its evidence; the accepted outcome of a verification review. Not verified — The reviewed claim could not be verified from its evidence; the owner revises the claim or its evidence and a fresh review follows."@en .
+    sh:description "Verified — The reviewed claim was verified from its supports; the accepted outcome of a verification review. Not verified — The reviewed claim could not be verified from its supports; the owner revises the claim or its supports and a fresh review follows."@en .
 
 ccts-ui:TreePlantingImplementationVerification-plantingDate-implemented-review-form a sh:NodeShape ;
     rdfs:label "Verify the planting date"@en ;
@@ -76,7 +76,7 @@ ccts-ui:TreePlantingImplementationVerification-plantingDate-implemented-review-o
     sh:in ( ccts-cs:verified ccts-cs:not-verified ) ;
     sh:minCount 1 ;
     sh:maxCount 1 ;
-    sh:description "Verified — The reviewed claim was verified from its evidence; the accepted outcome of a verification review. Not verified — The reviewed claim could not be verified from its evidence; the owner revises the claim or its evidence and a fresh review follows."@en .
+    sh:description "Verified — The reviewed claim was verified from its supports; the accepted outcome of a verification review. Not verified — The reviewed claim could not be verified from its supports; the owner revises the claim or its supports and a fresh review follows."@en .
 
 ccts-ui:TreePlantingImplementationVerification-treeSpecies-implemented-reviewFinding-statement-form a sh:NodeShape ;
     rdfs:label "State a finding on the tree species planted"@en ;

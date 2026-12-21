@@ -5,70 +5,69 @@
 
 @prefix ui: <https://shape2form.dev/vocab/ui#> .
 
-<https://independentimpact.org/standards/ccts/shape2form/CleanUpImplementation-bagsCollected-claim-evidence>
-  ui:label "Evidence" ;
-  ui:help "A geotagged photograph as evidence: a ccts:Evidence of kind ccts-cs:geotagged-photograph with a content ID and the geotag's coordinates." ;
-  ui:order 2 ;
-  ui:widget <https://shape2form.dev/vocab/ui#subform> .
-
 <https://independentimpact.org/standards/ccts/shape2form/CleanUpImplementation-bagsCollected-claim-object>
   ui:label "Bags collected" ;
-  ui:help "How many bags of waste did the activity collect? Provide evidence to support your claim. Evidence: a geotagged photograph of the collected bags." ;
+  ui:help "How many bags of waste did the activity collect? Provide a geotagged photograph of the collected bags to support your claim." ;
   ui:order 1 .
 
-<https://independentimpact.org/standards/ccts/shape2form/CleanUpImplementation-cleanUpDate-implemented-claim-evidence>
-  ui:label "Evidence" ;
-  ui:help "A disposal receipt as evidence: a ccts:Evidence of kind ccts-cs:disposal-receipt with a content ID." ;
+<https://independentimpact.org/standards/ccts/shape2form/CleanUpImplementation-bagsCollected-claim-support>
+  ui:label "Supports" ;
+  ui:help "The statements about this claim that support it: one per supporting action, 3 in all — Provide the collection photograph's latitude, Provide the collection photograph's longitude, Provide the collection photograph." ;
   ui:order 2 ;
   ui:widget <https://shape2form.dev/vocab/ui#subform> .
+
+<https://independentimpact.org/standards/ccts/shape2form/CleanUpImplementation-bagsCollected-support-object>
+  ui:label "Value" ;
+  ui:help "ccts:photoLatitude — What is the latitude at which the collection photograph was taken? Answered about the claim it supports. From the photograph's geotag; must fall on the site. ccts:photoLongitude — What is the longitude at which the collection photograph was taken? Answered about the claim it supports. From the photograph's geotag; must fall on the site. ccts:supportingPhotoCid — What is the content ID of the geotagged photograph of the collected bags? Answered about the claim it supports. A photograph taken on the site from which the collected bags can be counted." ;
+  ui:order 2 .
+
+<https://independentimpact.org/standards/ccts/shape2form/CleanUpImplementation-bagsCollected-support-predicate>
+  ui:label "Support" ;
+  ui:help "Which support this statement is: Provide the collection photograph's latitude (ccts:photoLatitude); Provide the collection photograph's longitude (ccts:photoLongitude); Provide the collection photograph (ccts:supportingPhotoCid)." ;
+  ui:order 1 ;
+  ui:widget <https://shape2form.dev/vocab/ui#radio> .
 
 <https://independentimpact.org/standards/ccts/shape2form/CleanUpImplementation-cleanUpDate-implemented-claim-object>
   ui:label "Clean-up date" ;
-  ui:help "On what date were the collection and disposal of the waste completed? Provide evidence to support your claim. Evidence: the disposal receipt, which is dated." ;
+  ui:help "On what date were the collection and disposal of the waste completed? Provide the disposal receipt, which is dated, to support your claim." ;
   ui:order 1 .
 
-<https://independentimpact.org/standards/ccts/shape2form/CleanUpImplementation-disposalRoute-implemented-claim-evidence>
-  ui:label "Evidence" ;
-  ui:help "A disposal receipt as evidence: a ccts:Evidence of kind ccts-cs:disposal-receipt with a content ID." ;
+<https://independentimpact.org/standards/ccts/shape2form/CleanUpImplementation-cleanUpDate-implemented-claim-support>
+  ui:label "Supports" ;
+  ui:help "The statements about this claim that support it: one per supporting action, 1 in all — Provide the disposal receipt." ;
   ui:order 2 ;
   ui:widget <https://shape2form.dev/vocab/ui#subform> .
 
+<https://independentimpact.org/standards/ccts/shape2form/CleanUpImplementation-cleanUpDate-implemented-support-object>
+  ui:label "Value" ;
+  ui:help "ccts:supportingReceiptCid — What is the content ID of the receipt for the disposal of the collected waste? Answered about the claim it supports — the disposal route's and the clean-up date's alike, the same receipt supporting both. The receipt of the recycling facility or the registered landfill, which names the route and is dated." ;
+  ui:order 2 .
+
+<https://independentimpact.org/standards/ccts/shape2form/CleanUpImplementation-cleanUpDate-implemented-support-predicate>
+  ui:label "Support" ;
+  ui:help "Which support this statement is: Provide the disposal receipt (ccts:supportingReceiptCid)." ;
+  ui:order 1 ;
+  ui:widget <https://shape2form.dev/vocab/ui#radio> .
+
 <https://independentimpact.org/standards/ccts/shape2form/CleanUpImplementation-disposalRoute-implemented-claim-object>
   ui:label "Disposal route taken" ;
-  ui:help "How was the collected waste disposed of? Provide evidence to support your claim. Evidence: the recycling or landfill receipt." ;
+  ui:help "How was the collected waste disposed of? Provide the recycling or landfill receipt to support your claim." ;
   ui:order 1 ;
   ui:widget <https://shape2form.dev/vocab/ui#radio> .
 
-<https://independentimpact.org/standards/ccts/shape2form/CleanUpImplementation-photographic-evidence-evidenceContentCid>
-  ui:label "Evidence content ID" ;
-  ui:help "Content address (CID) of the evidence artefact." ;
+<https://independentimpact.org/standards/ccts/shape2form/CleanUpImplementation-disposalRoute-implemented-claim-support>
+  ui:label "Supports" ;
+  ui:help "The statements about this claim that support it: one per supporting action, 1 in all — Provide the disposal receipt." ;
   ui:order 2 ;
-  ui:widget <https://shape2form.dev/vocab/ui#imageCapture> .
+  ui:widget <https://shape2form.dev/vocab/ui#subform> .
 
-<https://independentimpact.org/standards/ccts/shape2form/CleanUpImplementation-photographic-evidence-evidenceKind>
-  ui:label "Evidence kind" ;
-  ui:help "What the evidence artefact is, from the CCTS evidence kind scheme (geotagged photograph, disposal receipt). Fixed by the standard for this claim: Geotagged photograph." ;
-  ui:order 1 ;
-  ui:widget <https://shape2form.dev/vocab/ui#radio> .
+<https://independentimpact.org/standards/ccts/shape2form/CleanUpImplementation-disposalRoute-implemented-support-object>
+  ui:label "Value" ;
+  ui:help "ccts:supportingReceiptCid — What is the content ID of the receipt for the disposal of the collected waste? Answered about the claim it supports — the disposal route's and the clean-up date's alike, the same receipt supporting both. The receipt of the recycling facility or the registered landfill, which names the route and is dated." ;
+  ui:order 2 .
 
-<https://independentimpact.org/standards/ccts/shape2form/CleanUpImplementation-photographic-evidence-photoLatitude>
-  ui:label "Photo latitude" ;
-  ui:help "Latitude in decimal degrees (WGS84) recorded in the geotag of a photograph." ;
-  ui:order 3 .
-
-<https://independentimpact.org/standards/ccts/shape2form/CleanUpImplementation-photographic-evidence-photoLongitude>
-  ui:label "Photo longitude" ;
-  ui:help "Longitude in decimal degrees (WGS84) recorded in the geotag of a photograph." ;
-  ui:order 4 .
-
-<https://independentimpact.org/standards/ccts/shape2form/CleanUpImplementation-receipt-evidence-evidenceContentCid>
-  ui:label "Evidence content ID" ;
-  ui:help "Content address (CID) of the evidence artefact." ;
-  ui:order 2 ;
-  ui:widget <https://shape2form.dev/vocab/ui#imageCapture> .
-
-<https://independentimpact.org/standards/ccts/shape2form/CleanUpImplementation-receipt-evidence-evidenceKind>
-  ui:label "Evidence kind" ;
-  ui:help "What the evidence artefact is, from the CCTS evidence kind scheme (geotagged photograph, disposal receipt). Fixed by the standard for this claim: Disposal receipt." ;
+<https://independentimpact.org/standards/ccts/shape2form/CleanUpImplementation-disposalRoute-implemented-support-predicate>
+  ui:label "Support" ;
+  ui:help "Which support this statement is: Provide the disposal receipt (ccts:supportingReceiptCid)." ;
   ui:order 1 ;
   ui:widget <https://shape2form.dev/vocab/ui#radio> .

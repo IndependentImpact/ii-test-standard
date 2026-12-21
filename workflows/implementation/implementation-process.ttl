@@ -17,7 +17,7 @@ ccts-wf:ImplementationProcess a owl:Ontology ;
     dcterms:title "Community Contribution Test Standard — Implementation Workflow"@en ;
     dcterms:description "The implementation workflow of CCTS as an iiplat:Workflow (ii-backend TS-0003 \"Workflow Definition\"): an ordered list of iiplat:WorkflowStep nodes, each producing one information corpus, gated by readiness tests and decided by completion tests. One step per activity type to compile the stage's corpus — applicable by the activity's class — and one review step per methodology to review it — applicable by the methodology the activity applies, because which knowledge domains the reviewer must hold reputation in is derived from that methodology and a bounty template is fixed per step. A step that does not apply is neither offered nor required, so each activity sees exactly one compile step and one review step. Sequence is a property of the tests, not of a counter: each step's completion test is the next step's readiness test."@en ;
     dcterms:issued "2026-08-07"^^xsd:date ;
-    dcterms:modified "2026-12-04"^^xsd:date ;
+    dcterms:modified "2026-12-21"^^xsd:date ;
     owl:imports <https://independentimpact.org/standards/ccts/> ;
     owl:imports <https://independentimpact.org/standards/ccts/informationCorpora/> .
 
@@ -84,7 +84,7 @@ ccts-wf:ImplementationProcess a owl:Ontology ;
 
 ccts-wf:implementation a iiplat:Workflow ;
     dcterms:title "CCTS Implementation Workflow"@en ;
-    dcterms:description "From registered design to verified implementation: once the activity is registered, the owner answers the implementation questions of the activity's type as claims, each supported by evidence (geotagged photographs of the planting; the photograph of the collected bags and the disposal receipt for a clean-up); a KSR-qualified verifier, qualified in field verification and in the knowledge domain the applied methodology demands, reviews each claim — one iiplat:Review under ccts:hasVerificationReviewOutcome, motivated by a finding on how it was verified. The verification step completes when the latest review of every claim is verified; that completes the run and the implementation verification certificate is issued."@en ;
+    dcterms:description "From registered design to verified implementation: once the activity is registered, the owner answers the implementation questions of the activity's type as claims, each supported by statements about it (actions/actions.ttl, iiplat:supportWith): the geotagged planting photograph for tree planting; the photograph of the collected bags and the disposal receipt for a clean-up; a KSR-qualified verifier, qualified in field verification and in the knowledge domain the applied methodology demands, reviews each claim — one iiplat:Review under ccts:hasVerificationReviewOutcome, motivated by a finding on how it was verified. The verification step completes when the latest review of every claim is verified; that completes the run and the implementation verification certificate is issued."@en ;
     iiplat:workflowTarget <https://independentimpact.org/standards/ccts/> ;
     iiplat:forSubjectClass aiao:Activity ;
     iiplat:applicabilityTest cctsshp:check-governed-by-ccts ;

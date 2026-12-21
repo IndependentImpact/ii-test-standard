@@ -25,7 +25,7 @@
 
 <https://independentimpact.org/standards/ccts/shape2form/CleanUpDesign-disposalRoute-proposed>
   ui:label "Proposed disposal route" ;
-  ui:help "How will the collected waste be disposed of? Recycled or landfilled, from the CCTS disposal route scheme. Each route requires a receipt as evidence at implementation." ;
+  ui:help "How will the collected waste be disposed of? Recycled or landfilled, from the CCTS disposal route scheme. Each route requires the facility's receipt in support of the implementation claim." ;
   ui:order 7 ;
   ui:widget <https://shape2form.dev/vocab/ui#radio> .
 

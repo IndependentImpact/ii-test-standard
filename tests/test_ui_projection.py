@@ -147,7 +147,10 @@ class UiProjectionTest(unittest.TestCase):
                 with self.subTest(bundle=slug, path=str(path)):
                     self.assertEqual(actual, expected, f"{ps}: constraints differ from {shape}")
                     checked += 1
-        self.assertGreater(checked, 20)
+        # The design members and the claimed values; a support's value is
+        # entered in the support subform, whose object carries no constraints
+        # (they are per predicate, the support wrappers'), so it is not here.
+        self.assertGreater(checked, 15)
 
 
 if __name__ == "__main__":

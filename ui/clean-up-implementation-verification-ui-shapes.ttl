@@ -36,7 +36,7 @@ ccts-ui:CleanUpImplementationVerification-cleanUpDate-implemented-review-object 
     sh:in ( ccts-cs:verified ccts-cs:not-verified ) ;
     sh:minCount 1 ;
     sh:maxCount 1 ;
-    sh:description "Verified — The reviewed claim was verified from its evidence; the accepted outcome of a verification review. Not verified — The reviewed claim could not be verified from its evidence; the owner revises the claim or its evidence and a fresh review follows."@en .
+    sh:description "Verified — The reviewed claim was verified from its supports; the accepted outcome of a verification review. Not verified — The reviewed claim could not be verified from its supports; the owner revises the claim or its supports and a fresh review follows."@en .
 
 ccts-ui:CleanUpImplementationVerification-bagsCollected-review-form a sh:NodeShape ;
     rdfs:label "Verify the bags collected"@en ;
@@ -56,7 +56,7 @@ ccts-ui:CleanUpImplementationVerification-bagsCollected-review-object a sh:Prope
     sh:in ( ccts-cs:verified ccts-cs:not-verified ) ;
     sh:minCount 1 ;
     sh:maxCount 1 ;
-    sh:description "Verified — The reviewed claim was verified from its evidence; the accepted outcome of a verification review. Not verified — The reviewed claim could not be verified from its evidence; the owner revises the claim or its evidence and a fresh review follows."@en .
+    sh:description "Verified — The reviewed claim was verified from its supports; the accepted outcome of a verification review. Not verified — The reviewed claim could not be verified from its supports; the owner revises the claim or its supports and a fresh review follows."@en .
 
 ccts-ui:CleanUpImplementationVerification-disposalRoute-implemented-review-form a sh:NodeShape ;
     rdfs:label "Verify the disposal route taken"@en ;
@@ -76,7 +76,7 @@ ccts-ui:CleanUpImplementationVerification-disposalRoute-implemented-review-objec
     sh:in ( ccts-cs:verified ccts-cs:not-verified ) ;
     sh:minCount 1 ;
     sh:maxCount 1 ;
-    sh:description "Verified — The reviewed claim was verified from its evidence; the accepted outcome of a verification review. Not verified — The reviewed claim could not be verified from its evidence; the owner revises the claim or its evidence and a fresh review follows."@en .
+    sh:description "Verified — The reviewed claim was verified from its supports; the accepted outcome of a verification review. Not verified — The reviewed claim could not be verified from its supports; the owner revises the claim or its supports and a fresh review follows."@en .
 
 ccts-ui:CleanUpImplementationVerification-cleanUpDate-implemented-reviewFinding-statement-form a sh:NodeShape ;
     rdfs:label "State a finding on the clean-up date"@en ;

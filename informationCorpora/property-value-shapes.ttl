@@ -17,9 +17,9 @@ cctsshp:PropertyValueShapes a owl:Ontology ;
     dcterms:license <https://www.apache.org/licenses/LICENSE-2.0> ;
     owl:versionInfo "0.4.0" ;
     dcterms:title "Community Contribution Test Standard — Property Value Shapes"@en ;
-    dcterms:description "The standards-body-authored half of CCTS's data requirements: for every property that is a member of an information corpus (informationCorpora/information-corpora.ttl), one value shape — a target-less sh:NodeShape, named <property local name>-value in the cctsshp: namespace, that the property's value must conform to (datatype, bounds, pattern, allowed concepts, class). The value shape is written once and reused twice by the generated half (informationCorpora/corpus-shapes.ttl, from tooling/generate_shapes.py): in the dereified wrapper, the sh:PropertyShape whose sh:path is the property, which the corpus completeness shape applies to the activity once the Fluree projector has unwrapped the owner's statements; and in the reified wrapper, the shape of the rdf:Statement or claimont:Claim node as the agent submits it, whose rdf:object must conform to the same value shape. A review question's value is the reviewer's finding, free text: every -reviewFinding property shares cctsshp:review-finding-value, which the generator applies to any such member that has no value shape of its own; a review predicate's value is an outcome concept of its scheme (cctsshp:hasValidationReviewOutcome-value, cctsshp:hasVerificationReviewOutcome-value), which the generator applies to the rdf:object of an iiplat:Review under it. A claim property whose claims carry a ccts:Evidence node also names the evidence its claim must carry: <property local name>-evidence, a node shape the generator attaches to claimont:isSupportedBy; a claim property whose action names supporting actions instead (iiplat:supportWith — the tree planting monitoring claims, about the impact) has no -evidence shape, the generator holding claimont:isSupportedBy to the supporting actions' statement wrappers (decided 2026-12-16). A member of an impact corpus is one of impactont's properties, and its value shape builds on the platform's shape for it (iishape:). Every node here carries an explicit IRI — property shapes, list cells included — because Fluree accepts no anonymous node inside a named graph (ii-backend TS-0024 Addendum A, finding 6a); the cctsshp: namespace is catalogued as ledger-authored under CCTS's authority and these shapes are written into its graph at the standard's publication."@en ;
+    dcterms:description "The standards-body-authored half of CCTS's data requirements: for every property that is a member of an information corpus (informationCorpora/information-corpora.ttl), one value shape — a target-less sh:NodeShape, named <property local name>-value in the cctsshp: namespace, that the property's value must conform to (datatype, bounds, pattern, allowed concepts, class). The value shape is written once and reused twice by the generated half (informationCorpora/corpus-shapes.ttl, from tooling/generate_shapes.py): in the dereified wrapper, the sh:PropertyShape whose sh:path is the property, which the corpus completeness shape applies to the activity once the Fluree projector has unwrapped the owner's statements; and in the reified wrapper, the shape of the rdf:Statement or claimont:Claim node as the agent submits it, whose rdf:object must conform to the same value shape. A review question's value is the reviewer's finding, free text: every -reviewFinding property shares cctsshp:review-finding-value, which the generator applies to any such member that has no value shape of its own; a review predicate's value is an outcome concept of its scheme (cctsshp:hasValidationReviewOutcome-value, cctsshp:hasVerificationReviewOutcome-value), which the generator applies to the rdf:object of an iiplat:Review under it. A claim property has no shape of its own for its supports: its action names the supporting actions (iiplat:supportWith; actions/actions.ttl), and the generator holds claimont:isSupportedBy to one statement per supporting action, conforming to the support property's statement wrapper, whose value shape is here (decided 2026-12-16 for the monitoring claims about an impact; every claim since 2026-12-21, when the <property local name>-evidence shapes and the ccts:Evidence node they described were retired). A member of an impact corpus is one of impactont's properties, and its value shape builds on the platform's shape for it (iishape:). Every node here carries an explicit IRI — property shapes, list cells included — because Fluree accepts no anonymous node inside a named graph (ii-backend TS-0024 Addendum A, finding 6a); the cctsshp: namespace is catalogued as ledger-authored under CCTS's authority and these shapes are written into its graph at the standard's publication."@en ;
     dcterms:issued "2026-11-30"^^xsd:date ;
-    dcterms:modified "2026-12-18"^^xsd:date ;
+    dcterms:modified "2026-12-21"^^xsd:date ;
     owl:imports <https://independentimpact.org/standards/ccts/> ;
     owl:imports <https://independentimpact.org/standards/ccts/concepts/> .
 
@@ -66,57 +66,6 @@ cctsshp:longitude-value a sh:NodeShape ;
 
 cctsshp:date-value a sh:NodeShape ;
     sh:datatype xsd:date .
-
-# ---------------------------------------------------------------------------
-# Evidence shapes — what a claim's claimont:isSupportedBy must point at
-# ---------------------------------------------------------------------------
-
-cctsshp:PhotographicEvidence a sh:NodeShape ;
-    rdfs:comment "A geotagged photograph as evidence: a ccts:Evidence of kind ccts-cs:geotagged-photograph with a content ID and the geotag's coordinates."@en ;
-    sh:class ccts:Evidence ;
-    sh:property cctsshp:PhotographicEvidence-kind , cctsshp:PhotographicEvidence-cid ,
-        cctsshp:PhotographicEvidence-latitude , cctsshp:PhotographicEvidence-longitude .
-
-cctsshp:PhotographicEvidence-kind a sh:PropertyShape ;
-    sh:path ccts:evidenceKind ;
-    sh:hasValue ccts-cs:geotagged-photograph ;
-    sh:minCount 1 ; sh:maxCount 1 ;
-    sh:message "Photographic evidence must be of kind geotagged photograph."@en .
-
-cctsshp:PhotographicEvidence-cid a sh:PropertyShape ;
-    sh:path ccts:evidenceContentCid ;
-    sh:node cctsshp:content-id-value ;
-    sh:minCount 1 ; sh:maxCount 1 ;
-    sh:message "Photographic evidence must carry exactly one content ID."@en .
-
-cctsshp:PhotographicEvidence-latitude a sh:PropertyShape ;
-    sh:path ccts:photoLatitude ;
-    sh:node cctsshp:latitude-value ;
-    sh:minCount 1 ; sh:maxCount 1 ;
-    sh:message "Photographic evidence must carry its geotag's latitude."@en .
-
-cctsshp:PhotographicEvidence-longitude a sh:PropertyShape ;
-    sh:path ccts:photoLongitude ;
-    sh:node cctsshp:longitude-value ;
-    sh:minCount 1 ; sh:maxCount 1 ;
-    sh:message "Photographic evidence must carry its geotag's longitude."@en .
-
-cctsshp:ReceiptEvidence a sh:NodeShape ;
-    rdfs:comment "A disposal receipt as evidence: a ccts:Evidence of kind ccts-cs:disposal-receipt with a content ID."@en ;
-    sh:class ccts:Evidence ;
-    sh:property cctsshp:ReceiptEvidence-kind , cctsshp:ReceiptEvidence-cid .
-
-cctsshp:ReceiptEvidence-kind a sh:PropertyShape ;
-    sh:path ccts:evidenceKind ;
-    sh:hasValue ccts-cs:disposal-receipt ;
-    sh:minCount 1 ; sh:maxCount 1 ;
-    sh:message "Receipt evidence must be of kind disposal receipt."@en .
-
-cctsshp:ReceiptEvidence-cid a sh:PropertyShape ;
-    sh:path ccts:evidenceContentCid ;
-    sh:node cctsshp:content-id-value ;
-    sh:minCount 1 ; sh:maxCount 1 ;
-    sh:message "Receipt evidence must carry exactly one content ID."@en .
 
 # ---------------------------------------------------------------------------
 # Common design members
@@ -194,25 +143,21 @@ cctsshp:priorLandCover-value-in-2 rdf:first ccts-cs:cropland ; rdf:rest cctsshp:
 cctsshp:priorLandCover-value-in-3 rdf:first ccts-cs:degraded-land ; rdf:rest rdf:nil .
 
 # ---------------------------------------------------------------------------
-# Tree planting — implementation (claims; each names its evidence)
+# Tree planting — implementation (claims, each supported by statements
+# about the claim — actions/actions.ttl, iiplat:supportWith — whose value
+# shapes are the support properties' below and under "Supports")
 # ---------------------------------------------------------------------------
 
 cctsshp:treeSpecies-implemented-value a sh:NodeShape ;
     sh:datatype xsd:string ;
     sh:minLength 1 .
-cctsshp:treeSpecies-implemented-evidence a sh:NodeShape ;
-    sh:node cctsshp:PhotographicEvidence .
 
 cctsshp:treesNumber-implemented-value a sh:NodeShape ;
     sh:datatype xsd:integer ;
     sh:minInclusive 1 .
-cctsshp:treesNumber-implemented-evidence a sh:NodeShape ;
-    sh:node cctsshp:PhotographicEvidence .
 
 cctsshp:plantingDate-implemented-value a sh:NodeShape ;
     sh:node cctsshp:date-value .
-cctsshp:plantingDate-implemented-evidence a sh:NodeShape ;
-    sh:node cctsshp:PhotographicEvidence .
 
 # ---------------------------------------------------------------------------
 # Tree planting — impact monitoring (claims about the impact). The members
@@ -221,10 +166,9 @@ cctsshp:plantingDate-implemented-evidence a sh:NodeShape ;
 # the platform resolves as any catalogued namespace's) and adds what CCTS
 # requires besides. The cross-property rules — the period begins twelve
 # months after planting, the delta is at most the number planted — are the
-# corpus constraints (corpus-constraints.ttl). The delta's claim is
-# supported by statements about the claim (actions/actions.ttl,
-# iiplat:supportWith), whose value shapes are below; it carries no
-# ccts:Evidence, so no -evidence shape.
+# corpus constraints (corpus-constraints.ttl). The claims are supported by
+# statements about the claim (actions/actions.ttl, iiplat:supportWith),
+# whose value shapes are under "Supports".
 # ---------------------------------------------------------------------------
 
 cctsshp:hasTemporalLocation-value a sh:NodeShape ;
@@ -241,9 +185,6 @@ cctsshp:hasIndicatorValueDelta-value-count a sh:PropertyShape ;
     sh:datatype xsd:integer ;
     sh:minInclusive 0 ;
     sh:message "The change in living trees is a count: an integer of at least 0."@en .
-
-cctsshp:supportingPhotoCid-value a sh:NodeShape ;
-    sh:node cctsshp:content-id-value .
 
 # ---------------------------------------------------------------------------
 # Community clean-up — design
@@ -264,34 +205,43 @@ cctsshp:disposalRoute-value-in rdf:first ccts-cs:recycled ; rdf:rest cctsshp:dis
 cctsshp:disposalRoute-value-in-1 rdf:first ccts-cs:landfilled ; rdf:rest rdf:nil .
 
 # ---------------------------------------------------------------------------
-# Community clean-up — implementation (claims)
+# Community clean-up — implementation (claims, supported as above)
 # ---------------------------------------------------------------------------
 
 cctsshp:cleanUpDate-implemented-value a sh:NodeShape ;
     sh:node cctsshp:date-value .
-cctsshp:cleanUpDate-implemented-evidence a sh:NodeShape ;
-    sh:node cctsshp:ReceiptEvidence .
 
 cctsshp:bagsCollected-value a sh:NodeShape ;
     sh:datatype xsd:integer ;
     sh:minInclusive 0 ;
     sh:message "The number of bags collected is an integer of at least 0."@en .
-cctsshp:bagsCollected-evidence a sh:NodeShape ;
-    sh:node cctsshp:PhotographicEvidence .
 
 cctsshp:disposalRoute-implemented-value a sh:NodeShape ;
     sh:in cctsshp:disposalRoute-value-in ;
     sh:message "The disposal route must be recycled or landfilled."@en .
-cctsshp:disposalRoute-implemented-evidence a sh:NodeShape ;
-    sh:node cctsshp:ReceiptEvidence .
 
 # ---------------------------------------------------------------------------
-# Community clean-up — impact monitoring (claims)
+# Community clean-up — impact monitoring (a claim, supported as above)
 # ---------------------------------------------------------------------------
 
 cctsshp:areaCleanedSqm-value a sh:NodeShape ;
     sh:datatype xsd:decimal ;
     sh:minExclusive 0 ;
     sh:message "The area cleaned is a positive decimal number of square metres."@en .
-cctsshp:areaCleanedSqm-evidence a sh:NodeShape ;
-    sh:node cctsshp:PhotographicEvidence .
+
+# ---------------------------------------------------------------------------
+# Supports — the value shapes of the properties under which a statement
+# about a claim supports it (ccts:supportingPhotoCid,
+# ccts:supportingReceiptCid; ccts:photoLatitude and ccts:photoLongitude
+# have theirs above, as site members). What a claim's supports must be is
+# said by its action (iiplat:supportWith), from which the generator derives
+# the claim wrapper; until 2026-12-21 the implementation claims pointed at
+# a ccts:Evidence node conforming to the PhotographicEvidence and
+# ReceiptEvidence shapes that stood here.
+# ---------------------------------------------------------------------------
+
+cctsshp:supportingPhotoCid-value a sh:NodeShape ;
+    sh:node cctsshp:content-id-value .
+
+cctsshp:supportingReceiptCid-value a sh:NodeShape ;
+    sh:node cctsshp:content-id-value .

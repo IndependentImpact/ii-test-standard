@@ -47,7 +47,7 @@
   },
   "https://independentimpact.org/standards/ccts/shape2form/CleanUpDesign-form|https://independentimpact.org/standards/ccts/disposalRoute-proposed": {
     "label": "Proposed disposal route",
-    "help": "How will the collected waste be disposed of? Recycled or landfilled, from the CCTS disposal route scheme. Each route requires a receipt as evidence at implementation.",
+    "help": "How will the collected waste be disposed of? Recycled or landfilled, from the CCTS disposal route scheme. Each route requires the facility's receipt in support of the implementation claim.",
     "order": 7,
     "widget": "https://shape2form.dev/vocab/ui#radio"
   },

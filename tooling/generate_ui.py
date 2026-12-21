@@ -14,15 +14,15 @@ the workflow YAMLs — from the authored sources:
                                         reviews which property under which
                                         predicate, motivated by which finding;
 - informationCorpora/property-value-shapes.ttl
-                                        one value shape per member, the
-                                        evidence shape of a claim property,
-                                        the outcome shape of a review
+                                        one value shape per member and per
+                                        support property, the outcome shape
+                                        of a review
                                         predicate — the constraints a field
                                         carries;
 - ontology/ccts-ontology.ttl, glossary/ccts-glossary.ttl
                                         labels and comments for the fields
-                                        that are not questions (evidence,
-                                        outcomes), the site classes;
+                                        that are not questions (outcomes),
+                                        the site classes;
 - workflows/*/<name>-process.ttl         the workflows: which step produces
                                         which corpus, gated and decided by
                                         which tests, anchored on which bounty;
@@ -42,15 +42,16 @@ The projection rule: A FORM IS THE SHAPE OF WHAT THE AGENT SUBMITS.
 - A corpus answered by claims (claimont:Claim — implementation and
   monitoring) is one form PER PROVIDE-VALUE ACTION, the projection of the
   reified wrapper <local>-claim (informationCorpora/corpus-shapes.ttl): the
-  value under rdf:object and, under claimont:isSupportedBy, the evidence —
-  as a subform, where the property's claims carry a ccts:Evidence node — or
-  the supports, where the claim's action names supporting actions
-  (iiplat:supportWith): one subform, entered once per supporting action —
-  the support statement, its rdf:predicate chosen among the supports'
-  properties and its rdf:object the value — since a form has one field
-  per path and every support travels under claimont:isSupportedBy. A plain field
-  cannot carry evidence, so a claim is submitted as a node of its own and
-  gets a form of its own; rdf:subject (the activity, or the impact) and
+  value under rdf:object and, under claimont:isSupportedBy, the supports —
+  the supporting actions the claim's action names (iiplat:supportWith;
+  every claim's action names some — until 2026-12-21 the implementation
+  claims carried a ccts:Evidence node, projected as an evidence subform):
+  one subform, entered once per supporting action — the support statement,
+  its rdf:predicate chosen among the supports' properties and its
+  rdf:object the value — since a form has one field per path and every
+  support travels under claimont:isSupportedBy. A plain field cannot carry
+  supports, so a claim is submitted as a node of its own and gets a form
+  of its own; rdf:subject (the activity, or the impact) and
   rdf:predicate (the property) are not fields — the step and the action
   fix them. A claimed value that is a node rather than a literal — the
   members of an impact corpus — is a subform under rdf:object: a composite
@@ -72,7 +73,7 @@ The projection rule: A FORM IS THE SHAPE OF WHAT THE AGENT SUBMITS.
 Every bundle is one corpus: ui/<corpus-slug>-ui-shapes.ttl (structure, in
 shape2form's parsed subset — no sh:class, sh:nodeKind, sh:or, sh:hasValue,
 sh:qualified*, sh:sparql; sh:hasValue projects to a one-member sh:in, the
-site's and the evidence's sh:class to a subform), ui/<corpus-slug>.overlay.json
+site's sh:class to a subform), ui/<corpus-slug>.overlay.json
 (presentation: a label and help text for every field, from the instruments;
 the widget by rule; the cascade's optionSource bindings from the registry)
 and ui/<corpus-slug>-annotations.ttl (the overlay as the ui: graph shape2form
@@ -360,16 +361,6 @@ class Sources:
             out.append((self.val.value(ps, SH.path), constraints, image))
         return sorted(out, key=lambda e: local(e[0]))
 
-    def evidence_shape(self, prop):
-        """The evidence node shape a claim property's claim must point at
-        (cctsshp:PhotographicEvidence, cctsshp:ReceiptEvidence), through
-        <local>-evidence."""
-        wrapper = CCTSSHP[f"{local(prop)}-evidence"]
-        target = self.val.value(wrapper, SH.node)
-        if target is None:
-            raise SystemExit(f"no evidence shape for claim property {qname(prop)}")
-        return target
-
     def project(self, shape):
         """The constraints of a value shape in shape2form's subset, following
         sh:node to the shared shapes; sh:in as a list of IRIs. Also whether
@@ -384,22 +375,6 @@ class Sources:
                     constraints[p] = list(Collection(self.val, v)) if p == SH["in"] else v
             shape = self.val.value(shape, SH.node)
         return constraints, image
-
-    def evidence_fields(self, evidence_shape):
-        """The property shapes of an evidence node shape, in order, each as
-        (path, constraints): sh:hasValue projects to a one-member sh:in."""
-        out = []
-        for ps in self.val.objects(evidence_shape, SH.property):
-            path = self.val.value(ps, SH.path)
-            fixed = self.val.value(ps, SH.hasValue)
-            if fixed is not None:
-                constraints, image = {SH["in"]: [fixed]}, False
-            else:
-                constraints, image = self.project(self.val.value(ps, SH.node))
-            out.append((path, constraints, image))
-        return out
-
-    # -- labels --
 
     def concept_label(self, concept):
         return text(self.glo, concept, SKOS.prefLabel) or local(concept)
@@ -542,27 +517,6 @@ def statement_bundle(src, corpus):
     return b
 
 
-def evidence_form(src, name, evidence_shape):
-    """The subform of a claim's evidence, the projection of the evidence
-    node shape: its kind (fixed by the shape, so a one-member choice), its
-    content ID and, for a photograph, its geotag."""
-    form_slug = slug(local(evidence_shape))               # photographic-evidence, receipt-evidence
-    fields = src.evidence_fields(evidence_shape)
-    kinds = [c[SH["in"]][0] for p, c, _ in fields if p == CCTS.evidenceKind and SH["in"] in c]
-    label = src.concept_label(kinds[0]) if kinds else local(evidence_shape)
-    form = Form(CCTS_UI[f"{name}-{form_slug}-form"], label, src.val.value(evidence_shape, SH["class"]))
-    for path, constraints, image in fields:
-        # The term's comment, its first sentence, without the clause that
-        # tells the two domains apart ("...of a photograph: of the site
-        # photograph on a ccts:Site, ...").
-        help_ = src.term_comment(path).split(". ")[0].split(": ")[0].rstrip(".") + "."
-        if path == CCTS.evidenceKind and kinds:
-            help_ = f"{help_} Fixed by the standard for this claim: {src.concept_label(kinds[0])}."
-        form.fields.append(Field(CCTS_UI[f"{name}-{form_slug}-{local(path)}"], path, src.term_label(path), help_,
-                                 constraints, widget=widget_for(constraints, image, None, None)))
-    return form
-
-
 def object_form(src, name, prop, action):
     """The subform of a claimed value that is a node: the parts of the
     action's composite question, or the value shape's own property shapes;
@@ -620,10 +574,9 @@ def support_form(src, name, prop, supports):
 def claim_bundle(src, corpus):
     """One form per provide-value action, the projection of <local>-claim:
     the value (a field, or a subform for a node value) and, under
-    claimont:isSupportedBy, the evidence or the supports."""
+    claimont:isSupportedBy, the supports."""
     b = Bundle(corpus, src)
     name = b.name
-    evidence_forms = {}
     for prop in src.members(corpus):
         action = src.provide_action(prop)
         l = local(prop)
@@ -638,19 +591,13 @@ def claim_bundle(src, corpus):
                                      src.question_help(prop, action), constraints,
                                      widget=widget_for(constraints, image, None, None)))
         supports = src.supports(action)
-        if supports:
-            form.fields.append(Field(CCTS_UI[f"{name}-{l}-claim-support"], CLAIMONT.isSupportedBy, "Supports",
-                                     f"The statements about this claim that support it: one per supporting action, "
-                                     f"{len(supports)} in all — " + ", ".join(src.action_label(a) for a in supports) + ".",
-                                     node=support_form(src, name, prop, supports), min_count=len(supports),
-                                     max_count=len(supports), widget=WIDGET_SUBFORM))
-        else:
-            evidence_shape = src.evidence_shape(prop)
-            if evidence_shape not in evidence_forms:
-                evidence_forms[evidence_shape] = evidence_form(src, name, evidence_shape)
-            form.fields.append(Field(CCTS_UI[f"{name}-{l}-claim-evidence"], CLAIMONT.isSupportedBy, "Evidence",
-                                     text(src.val, evidence_shape, RDFS.comment), node=evidence_forms[evidence_shape],
-                                     max_count=None, widget=WIDGET_SUBFORM))
+        if not supports:
+            raise SystemExit(f"{qname(action)} names no supporting action (iiplat:supportWith): a claim must be supported")
+        form.fields.append(Field(CCTS_UI[f"{name}-{l}-claim-support"], CLAIMONT.isSupportedBy, "Supports",
+                                 f"The statements about this claim that support it: one per supporting action, "
+                                 f"{len(supports)} in all — " + ", ".join(src.action_label(a) for a in supports) + ".",
+                                 node=support_form(src, name, prop, supports), min_count=len(supports),
+                                 max_count=len(supports), widget=WIDGET_SUBFORM))
         b.forms.append(form)
         b.performs[form.iri] = [action]
     return b
@@ -715,9 +662,12 @@ def bundle_description(src, b):
                 "entered.")
     elif src.is_claimed(corpus):
         kind = ("One form per provide-value action of the corpus — the projection of the generated <local>-claim "
-                "shape: the claimed value (rdf:object) and the evidence that supports it "
-                "(claimont:isSupportedBy, a subform). The claim's subject (the activity) and predicate (the "
-                "property) are fixed by the step and the action, not entered.")
+                "shape: the claimed value (rdf:object) and the supports (claimont:isSupportedBy, a subform entered "
+                "once per supporting action: a statement about the claim whose rdf:predicate is the support's "
+                "property, chosen among the supports, and whose rdf:object is its value — a photograph's or a "
+                "receipt's content ID, a photograph's coordinates). The claim's subject (the activity) and "
+                "predicate (the property) are fixed by the step and the action, not entered, and so is each "
+                "support's subject (the claim).")
     else:
         kind = ("One form on the activity — the projection of the corpus's completeness shape: one field per "
                 "member, the site members in a subform under ccts:site. Each value is submitted as the "

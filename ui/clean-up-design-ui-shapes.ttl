@@ -77,7 +77,7 @@ ccts-ui:CleanUpDesign-disposalRoute-proposed a sh:PropertyShape ;
     sh:in ( ccts-cs:recycled ccts-cs:landfilled ) ;
     sh:minCount 1 ;
     sh:maxCount 1 ;
-    sh:description "How will the collected waste be disposed of? Recycled or landfilled, from the CCTS disposal route scheme. Each route requires a receipt as evidence at implementation."@en .
+    sh:description "How will the collected waste be disposed of? Recycled or landfilled, from the CCTS disposal route scheme. Each route requires the facility's receipt in support of the implementation claim."@en .
 
 ccts-ui:CleanUpDesign-site-form a sh:NodeShape ;
     rdfs:label "Community clean-up design — site"@en ;

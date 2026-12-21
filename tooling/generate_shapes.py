@@ -15,8 +15,8 @@ data requirements — from the authored sources:
                                         iiplat:motivateWith);
 - informationCorpora/property-value-shapes.ttl
                                         one value shape per member
-                                        (<local>-value), the evidence shape a
-                                        claim property needs (<local>-evidence),
+                                        (<local>-value) and per support
+                                        property,
                                         cctsshp:review-finding-value for every
                                         -reviewFinding property and the
                                         outcome value shape of each review
@@ -39,14 +39,14 @@ For every corpus member it emits, in the cctsshp: namespace:
   <local>-claim        the reified wrapper of a claimont:Claim answer: as above
                        (a Claim is an rdf:Statement, reified with rdf:subject /
                        rdf:predicate / rdf:object), plus claimont:isSupportedBy
-                       — conforming to <local>-evidence where the property's
-                       claims carry a ccts:Evidence node, or, where the
-                       property's provide-value action names supporting
-                       actions (iiplat:supportWith), holding one statement
-                       per supporting action: a statement about the claim
-                       under the supporting action's property, conforming to
-                       that property's -statement wrapper (the predicate set
-                       as a sh:in, and one SPARQL constraint per support,
+                       holding one statement per supporting action the
+                       property's provide-value action names
+                       (iiplat:supportWith; every claim's action names at
+                       least one):
+                       a statement about the claim under the supporting
+                       action's property, conforming to that property's
+                       -statement wrapper (the predicate set as a sh:in, and
+                       one SPARQL constraint per support,
                        <local>-claim-supported-by-<support>, since SHACL Core
                        cannot say "one of each" without qualified shapes).
                        A support property that is a member of no corpus gets
@@ -122,7 +122,8 @@ OUTPUT = REPO_ROOT / "informationCorpora" / "corpus-shapes.ttl"
 
 CCTS = Namespace("https://independentimpact.org/standards/ccts/")
 CCTS_CS = Namespace("https://independentimpact.org/standards/ccts/concepts/")
-CCTS_IC = Namespace("https://independentimpact.org/standards/ccts/informationCorpora/")
+CCTS_IC = Namespace(
+    "https://independentimpact.org/standards/ccts/informationCorpora/")
 CCTS_ACT = Namespace("https://independentimpact.org/standards/ccts/actions/")
 CCTSSHP = Namespace("https://independentimpact.org/ns/shapes/standards/ccts/")
 IIPLAT = Namespace("https://independentimpact.org/ns/vocab/")
@@ -143,8 +144,8 @@ PREFIXES = {
     "rdfs": str(RDFS), "sh": str(SH), "time": "http://www.w3.org/2006/time#", "xsd": str(XSD),
 }
 SITE_CLASSES = {CCTS.Site, CCTS.PlantingSite, CCTS.CleanUpSite}
-# Properties with no rdfs:domain (they serve both the site and evidence
-# nodes) that are site members when a corpus lists them.
+# Properties with no rdfs:domain (they serve both the site and, as supports,
+# a claim) that are site members when a corpus lists them.
 UNDOMAINED_SITE_MEMBERS = {CCTS.photoLatitude, CCTS.photoLongitude}
 # The accepted outcome of each review predicate: what a review step's
 # completion test asks of every latest review (glossary/ccts-glossary.ttl).
@@ -237,12 +238,17 @@ class Sources:
     def supports(self, prop):
         """The support properties of the property's claims: the
         iiplat:forProperty of every action the property's provide-value
-        action names under iiplat:supportWith, sorted; empty where the
-        action names none (its claims then carry a ccts:Evidence node)."""
+        action names under iiplat:supportWith, sorted. Every claim
+        property's action names at least one."""
         action = self.provide_action(prop)
         if action is None:
-            return []
-        out = [self.act.value(a, IIPLAT.forProperty) for a in self.act.objects(action, IIPLAT.supportWith)]
+            raise SystemExit(
+                f"no provide-value action for claim property {qname(prop)} (actions/actions.ttl)")
+        out = [self.act.value(a, IIPLAT.forProperty)
+               for a in self.act.objects(action, IIPLAT.supportWith)]
+        if not out:
+            raise SystemExit(
+                f"{qname(action)} names no supporting action (iiplat:supportWith): a claim must be supported")
         return sorted(out, key=local)
 
     def support_members(self):
@@ -285,11 +291,14 @@ class Sources:
                 continue
             core = self.act.value(action, IIPLAT.forProperty)
             if predicate not in ACCEPTED:
-                raise SystemExit(f"{qname(action)}: no accepted outcome is known for {qname(predicate)}")
-            out.append(Review(action, core, predicate, finding, self.claimed(core)))
+                raise SystemExit(
+                    f"{qname(action)}: no accepted outcome is known for {qname(predicate)}")
+            out.append(Review(action, core, predicate,
+                       finding, self.claimed(core)))
         out.sort(key=lambda r: local(r.core))
         if not out:
-            raise SystemExit(f"{qname(corpus)}: no review-value action reviews into it (actions/actions.ttl)")
+            raise SystemExit(
+                f"{qname(corpus)}: no review-value action reviews into it (actions/actions.ttl)")
         return out
 
     def all_reviews(self):
@@ -309,13 +318,8 @@ class Sources:
             return candidate
         if local(prop).endswith("-reviewFinding"):
             return CCTSSHP["review-finding-value"]
-        raise SystemExit(f"no value shape for {prop}: define {qname(candidate)} in {VALUE_SHAPES.name}")
-
-    def evidence_shape(self, prop):
-        candidate = CCTSSHP[f"{local(prop)}-evidence"]
-        if (candidate, RDF.type, SH.NodeShape) in self.val:
-            return candidate
-        raise SystemExit(f"no evidence shape for claim property {prop}: define {qname(candidate)} in {VALUE_SHAPES.name}")
+        raise SystemExit(
+            f"no value shape for {prop}: define {qname(candidate)} in {VALUE_SHAPES.name}")
 
     def named_of_provenance(self):
         """The review corpora whose -approved-of-provenance variant a step
@@ -328,7 +332,8 @@ class Sources:
                 for test in g.objects(None, predicate):
                     name = local(test)
                     if name.endswith("-approved-of-provenance"):
-                        named.add(CCTS_IC[name[: -len("-approved-of-provenance")]])
+                        named.add(
+                            CCTS_IC[name[: -len("-approved-of-provenance")]])
         return named
 
     def constraints_shape(self, corpus):
@@ -336,7 +341,8 @@ class Sources:
         return candidate if (candidate, RDF.type, SH.NodeShape) in self.con else None
 
     def label(self, iri):
-        value = self.ont.value(iri, RDFS.label) or self.cor.value(iri, RDFS.label)
+        value = self.ont.value(
+            iri, RDFS.label) or self.cor.value(iri, RDFS.label)
         if value is None:
             # A member that is not CCTS's — impactont's — is labelled here.
             value = IMPACT_LABELS.get(iri)
@@ -404,37 +410,7 @@ cctsshp:{l}-statement-object a sh:PropertyShape ;
 
 
 def claim_wrapper(src, prop):
-    supports = src.supports(prop)
-    if supports:
-        return supported_claim_wrapper(src, prop, supports)
-    l = local(prop)
-    return f'''
-cctsshp:{l}-claim a sh:NodeShape ;
-    rdfs:comment "A claimont:Claim answering the {src.label(prop)} question, supported by evidence."@en ;
-    sh:class claimont:Claim ;
-    sh:property cctsshp:{l}-claim-subject , cctsshp:{l}-claim-predicate , cctsshp:{l}-claim-object , cctsshp:{l}-claim-evidence .
-
-cctsshp:{l}-claim-subject a sh:PropertyShape ;
-    sh:path rdf:subject ;
-    sh:nodeKind sh:IRI ;
-    sh:minCount 1 ; sh:maxCount 1 .
-
-cctsshp:{l}-claim-predicate a sh:PropertyShape ;
-    sh:path rdf:predicate ;
-    sh:hasValue {qname(prop)} ;
-    sh:minCount 1 ; sh:maxCount 1 .
-
-cctsshp:{l}-claim-object a sh:PropertyShape ;
-    sh:path rdf:object ;
-    sh:node cctsshp:{local(src.value_shape(prop))} ;
-    sh:minCount 1 ; sh:maxCount 1 .
-
-cctsshp:{l}-claim-evidence a sh:PropertyShape ;
-    sh:path claimont:isSupportedBy ;
-    sh:node cctsshp:{local(src.evidence_shape(prop))} ;
-    sh:minCount 1 ;
-    sh:message "The claim must be supported by at least one piece of evidence of the required kind."@en .
-'''
+    return supported_claim_wrapper(src, prop, src.supports(prop))
 
 
 def supported_claim_wrapper(src, prop, supports):
@@ -450,7 +426,8 @@ def supported_claim_wrapper(src, prop, supports):
     cells = []
     for i, p in enumerate(supports):
         cell = f"cctsshp:{l}-claim-support-in" + ("" if i == 0 else f"-{i}")
-        rest = "rdf:nil" if i == len(supports) - 1 else f"cctsshp:{l}-claim-support-in-{i + 1}"
+        rest = "rdf:nil" if i == len(
+            supports) - 1 else f"cctsshp:{l}-claim-support-in-{i + 1}"
         cells.append(f"{cell} rdf:first {qname(p)} ; rdf:rest {rest} .")
     in_cells = "\n".join(cells)
     sparql = "".join(f'''
@@ -654,7 +631,8 @@ cctsshp:{name}-complete a sh:NodeShape ;
     sh:class {qname(cls)} ;
 '''
     if review:
-        refs = [f"cctsshp:{local(r.core)}-reviewed" for r in src.reviews(corpus)]
+        refs = [
+            f"cctsshp:{local(r.core)}-reviewed" for r in src.reviews(corpus)]
         out += "    sh:sparql " + " ,\n        ".join(refs) + " "
     else:
         act = [p for p in members if not src.is_site_member(p)]
@@ -753,39 +731,48 @@ def generate():
     finding_members.sort(key=local)
     reviews = src.all_reviews()
 
-    out.append(section("Dereified wrappers — core members, one sh:PropertyShape per property"))
+    out.append(
+        section("Dereified wrappers — core members, one sh:PropertyShape per property"))
     for p in core_members:
         out.append(dereified_wrapper(src, p))
     out.append(section("Reified wrappers — the answer as submitted: an rdf:Statement (a design value, a reviewer's finding) or a claimont:Claim (implementation, monitoring)"))
     for p in core_members:
-        out.append(claim_wrapper(src, p) if p in claim_members else statement_wrapper(src, p, finding=False))
+        out.append(claim_wrapper(src, p) if p in claim_members else statement_wrapper(
+            src, p, finding=False))
     for p in finding_members:
         out.append(statement_wrapper(src, p, finding=True))
     support_only = [p for p in src.support_members() if p not in seen]
     if support_only:
-        out.append(section("Support wrappers — the statements about a claim that support it (iiplat:supportWith), for support properties that are members of no corpus"))
+        out.append(section(
+            "Support wrappers — the statements about a claim that support it (iiplat:supportWith), for support properties that are members of no corpus"))
         for p in support_only:
             out.append(statement_wrapper(src, p, finding=False))
-    out.append(section("Review shapes — one per reviewed property: the review-value action's iiplat:outputValidityTest"))
+    out.append(section(
+        "Review shapes — one per reviewed property: the review-value action's iiplat:outputValidityTest"))
     for r in reviews:
         out.append(review_shape(src, r))
-    out.append(section("Reviewed constraints — one per reviewed property: the owner's latest statement has a registered review naming a finding"))
+    out.append(section(
+        "Reviewed constraints — one per reviewed property: the owner's latest statement has a registered review naming a finding"))
     for r in reviews:
         out.append(reviewed_constraint(src, r))
-    out.append(section("Corpus completeness shapes — iiplat:corpusShape of each corpus"))
+    out.append(
+        section("Corpus completeness shapes — iiplat:corpusShape of each corpus"))
     for corpus in src.corpora():
         out.append(complete_shape(src, corpus))
-    out.append(section("Review step completion tests — the latest review of every reviewed statement carries the accepted outcome"))
+    out.append(section(
+        "Review step completion tests — the latest review of every reviewed statement carries the accepted outcome"))
     for corpus in src.corpora():
         if src.is_review(corpus):
             out.append(approved_query(src, corpus))
     named = src.named_of_provenance()
     if named:
-        out.append(section("The same tests asked of an impact's provenance — readiness tests of the steps of a workflow run for an impact"))
+        out.append(section(
+            "The same tests asked of an impact's provenance — readiness tests of the steps of a workflow run for an impact"))
         for corpus in src.corpora():
             if corpus in named:
                 if not (src.is_review(corpus) and src.is_activity_subject(corpus)):
-                    raise SystemExit(f"{qname(corpus)}: a step names its -approved-of-provenance, but it is not a review corpus of an activity")
+                    raise SystemExit(
+                        f"{qname(corpus)}: a step names its -approved-of-provenance, but it is not a review corpus of an activity")
                 out.append(approved_query(src, corpus, via_provenance=True))
     return "".join(out)
 
@@ -795,7 +782,8 @@ def main():
     if "--check" in sys.argv[1:]:
         current = OUTPUT.read_text(encoding="utf-8") if OUTPUT.exists() else ""
         if current != rendered:
-            sys.stderr.write(f"{OUTPUT.relative_to(REPO_ROOT)} is stale; rerun tooling/generate_shapes.py\n")
+            sys.stderr.write(
+                f"{OUTPUT.relative_to(REPO_ROOT)} is stale; rerun tooling/generate_shapes.py\n")
             sys.exit(1)
         return
     OUTPUT.write_text(rendered, encoding="utf-8", newline="\n")

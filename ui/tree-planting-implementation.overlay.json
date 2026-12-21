@@ -1,57 +1,68 @@
 {
   "https://independentimpact.org/standards/ccts/shape2form/TreePlantingImplementation-treeSpecies-implemented-claim-form|http://www.w3.org/1999/02/22-rdf-syntax-ns#object": {
     "label": "Tree species planted",
-    "help": "What species of trees did the activity plant? Provide evidence to support your claim. Evidence: a geotagged photograph in which the species can be recognised.",
+    "help": "What species of trees did the activity plant? Provide a geotagged photograph in which the species can be recognised to support your claim.",
     "order": 1
   },
   "https://independentimpact.org/standards/ccts/shape2form/TreePlantingImplementation-treeSpecies-implemented-claim-form|http://w3id.org/claimont#isSupportedBy": {
-    "label": "Evidence",
-    "help": "A geotagged photograph as evidence: a ccts:Evidence of kind ccts-cs:geotagged-photograph with a content ID and the geotag's coordinates.",
+    "label": "Supports",
+    "help": "The statements about this claim that support it: one per supporting action, 3 in all — Provide the planting photograph's latitude, Provide the planting photograph's longitude, Provide the planting photograph.",
     "order": 2,
     "widget": "https://shape2form.dev/vocab/ui#subform"
   },
   "https://independentimpact.org/standards/ccts/shape2form/TreePlantingImplementation-treesNumber-implemented-claim-form|http://www.w3.org/1999/02/22-rdf-syntax-ns#object": {
     "label": "Number of trees planted",
-    "help": "How many trees did the activity plant? Provide evidence to support your claim. Evidence: geotagged photographs from which the planted trees can be counted.",
+    "help": "How many trees did the activity plant? Provide a geotagged photograph from which the planted trees can be counted to support your claim.",
     "order": 1
   },
   "https://independentimpact.org/standards/ccts/shape2form/TreePlantingImplementation-treesNumber-implemented-claim-form|http://w3id.org/claimont#isSupportedBy": {
-    "label": "Evidence",
-    "help": "A geotagged photograph as evidence: a ccts:Evidence of kind ccts-cs:geotagged-photograph with a content ID and the geotag's coordinates.",
+    "label": "Supports",
+    "help": "The statements about this claim that support it: one per supporting action, 3 in all — Provide the planting photograph's latitude, Provide the planting photograph's longitude, Provide the planting photograph.",
     "order": 2,
     "widget": "https://shape2form.dev/vocab/ui#subform"
   },
   "https://independentimpact.org/standards/ccts/shape2form/TreePlantingImplementation-plantingDate-implemented-claim-form|http://www.w3.org/1999/02/22-rdf-syntax-ns#object": {
     "label": "Planting date",
-    "help": "On what date was planting completed? Provide evidence to support your claim. Evidence: a geotagged photograph taken on the day planting was completed.",
+    "help": "On what date was planting completed? Provide a geotagged photograph taken on that day to support your claim.",
     "order": 1
   },
   "https://independentimpact.org/standards/ccts/shape2form/TreePlantingImplementation-plantingDate-implemented-claim-form|http://w3id.org/claimont#isSupportedBy": {
-    "label": "Evidence",
-    "help": "A geotagged photograph as evidence: a ccts:Evidence of kind ccts-cs:geotagged-photograph with a content ID and the geotag's coordinates.",
+    "label": "Supports",
+    "help": "The statements about this claim that support it: one per supporting action, 3 in all — Provide the planting photograph's latitude, Provide the planting photograph's longitude, Provide the planting photograph.",
     "order": 2,
     "widget": "https://shape2form.dev/vocab/ui#subform"
   },
-  "https://independentimpact.org/standards/ccts/shape2form/TreePlantingImplementation-photographic-evidence-form|https://independentimpact.org/standards/ccts/evidenceKind": {
-    "label": "Evidence kind",
-    "help": "What the evidence artefact is, from the CCTS evidence kind scheme (geotagged photograph, disposal receipt). Fixed by the standard for this claim: Geotagged photograph.",
+  "https://independentimpact.org/standards/ccts/shape2form/TreePlantingImplementation-treeSpecies-implemented-support-form|http://www.w3.org/1999/02/22-rdf-syntax-ns#predicate": {
+    "label": "Support",
+    "help": "Which support this statement is: Provide the planting photograph's latitude (ccts:photoLatitude); Provide the planting photograph's longitude (ccts:photoLongitude); Provide the planting photograph (ccts:supportingPhotoCid).",
     "order": 1,
     "widget": "https://shape2form.dev/vocab/ui#radio"
   },
-  "https://independentimpact.org/standards/ccts/shape2form/TreePlantingImplementation-photographic-evidence-form|https://independentimpact.org/standards/ccts/evidenceContentCid": {
-    "label": "Evidence content ID",
-    "help": "Content address (CID) of the evidence artefact.",
-    "order": 2,
-    "widget": "https://shape2form.dev/vocab/ui#imageCapture"
+  "https://independentimpact.org/standards/ccts/shape2form/TreePlantingImplementation-treeSpecies-implemented-support-form|http://www.w3.org/1999/02/22-rdf-syntax-ns#object": {
+    "label": "Value",
+    "help": "ccts:photoLatitude — What is the latitude at which the planting photograph was taken? Answered about the claim it supports. From the photograph's geotag; must fall on the site. ccts:photoLongitude — What is the longitude at which the planting photograph was taken? Answered about the claim it supports. From the photograph's geotag; must fall on the site. ccts:supportingPhotoCid — What is the content ID of the geotagged photograph that supports this claim? Answered about the claim it supports. A photograph taken on the site: for the species, one in which the species can be recognised; for the number of trees, one from which the planted trees can be counted; for the planting date, one taken on the day planting was completed. One photograph may support all three claims.",
+    "order": 2
   },
-  "https://independentimpact.org/standards/ccts/shape2form/TreePlantingImplementation-photographic-evidence-form|https://independentimpact.org/standards/ccts/photoLatitude": {
-    "label": "Photo latitude",
-    "help": "Latitude in decimal degrees (WGS84) recorded in the geotag of a photograph.",
-    "order": 3
+  "https://independentimpact.org/standards/ccts/shape2form/TreePlantingImplementation-treesNumber-implemented-support-form|http://www.w3.org/1999/02/22-rdf-syntax-ns#predicate": {
+    "label": "Support",
+    "help": "Which support this statement is: Provide the planting photograph's latitude (ccts:photoLatitude); Provide the planting photograph's longitude (ccts:photoLongitude); Provide the planting photograph (ccts:supportingPhotoCid).",
+    "order": 1,
+    "widget": "https://shape2form.dev/vocab/ui#radio"
   },
-  "https://independentimpact.org/standards/ccts/shape2form/TreePlantingImplementation-photographic-evidence-form|https://independentimpact.org/standards/ccts/photoLongitude": {
-    "label": "Photo longitude",
-    "help": "Longitude in decimal degrees (WGS84) recorded in the geotag of a photograph.",
-    "order": 4
+  "https://independentimpact.org/standards/ccts/shape2form/TreePlantingImplementation-treesNumber-implemented-support-form|http://www.w3.org/1999/02/22-rdf-syntax-ns#object": {
+    "label": "Value",
+    "help": "ccts:photoLatitude — What is the latitude at which the planting photograph was taken? Answered about the claim it supports. From the photograph's geotag; must fall on the site. ccts:photoLongitude — What is the longitude at which the planting photograph was taken? Answered about the claim it supports. From the photograph's geotag; must fall on the site. ccts:supportingPhotoCid — What is the content ID of the geotagged photograph that supports this claim? Answered about the claim it supports. A photograph taken on the site: for the species, one in which the species can be recognised; for the number of trees, one from which the planted trees can be counted; for the planting date, one taken on the day planting was completed. One photograph may support all three claims.",
+    "order": 2
+  },
+  "https://independentimpact.org/standards/ccts/shape2form/TreePlantingImplementation-plantingDate-implemented-support-form|http://www.w3.org/1999/02/22-rdf-syntax-ns#predicate": {
+    "label": "Support",
+    "help": "Which support this statement is: Provide the planting photograph's latitude (ccts:photoLatitude); Provide the planting photograph's longitude (ccts:photoLongitude); Provide the planting photograph (ccts:supportingPhotoCid).",
+    "order": 1,
+    "widget": "https://shape2form.dev/vocab/ui#radio"
+  },
+  "https://independentimpact.org/standards/ccts/shape2form/TreePlantingImplementation-plantingDate-implemented-support-form|http://www.w3.org/1999/02/22-rdf-syntax-ns#object": {
+    "label": "Value",
+    "help": "ccts:photoLatitude — What is the latitude at which the planting photograph was taken? Answered about the claim it supports. From the photograph's geotag; must fall on the site. ccts:photoLongitude — What is the longitude at which the planting photograph was taken? Answered about the claim it supports. From the photograph's geotag; must fall on the site. ccts:supportingPhotoCid — What is the content ID of the geotagged photograph that supports this claim? Answered about the claim it supports. A photograph taken on the site: for the species, one in which the species can be recognised; for the number of trees, one from which the planted trees can be counted; for the planting date, one taken on the day planting was completed. One photograph may support all three claims.",
+    "order": 2
   }
 }

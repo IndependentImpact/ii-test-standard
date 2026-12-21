@@ -7,7 +7,7 @@
   },
   "https://independentimpact.org/standards/ccts/shape2form/CleanUpImplementationVerification-cleanUpDate-implemented-review-form|http://www.w3.org/1999/02/22-rdf-syntax-ns#object": {
     "label": "Outcome",
-    "help": "Verified — The reviewed claim was verified from its evidence; the accepted outcome of a verification review. Not verified — The reviewed claim could not be verified from its evidence; the owner revises the claim or its evidence and a fresh review follows.",
+    "help": "Verified — The reviewed claim was verified from its supports; the accepted outcome of a verification review. Not verified — The reviewed claim could not be verified from its supports; the owner revises the claim or its supports and a fresh review follows.",
     "order": 2,
     "widget": "https://shape2form.dev/vocab/ui#radio"
   },
@@ -19,7 +19,7 @@
   },
   "https://independentimpact.org/standards/ccts/shape2form/CleanUpImplementationVerification-bagsCollected-review-form|http://www.w3.org/1999/02/22-rdf-syntax-ns#object": {
     "label": "Outcome",
-    "help": "Verified — The reviewed claim was verified from its evidence; the accepted outcome of a verification review. Not verified — The reviewed claim could not be verified from its evidence; the owner revises the claim or its evidence and a fresh review follows.",
+    "help": "Verified — The reviewed claim was verified from its supports; the accepted outcome of a verification review. Not verified — The reviewed claim could not be verified from its supports; the owner revises the claim or its supports and a fresh review follows.",
     "order": 2,
     "widget": "https://shape2form.dev/vocab/ui#radio"
   },
@@ -31,7 +31,7 @@
   },
   "https://independentimpact.org/standards/ccts/shape2form/CleanUpImplementationVerification-disposalRoute-implemented-review-form|http://www.w3.org/1999/02/22-rdf-syntax-ns#object": {
     "label": "Outcome",
-    "help": "Verified — The reviewed claim was verified from its evidence; the accepted outcome of a verification review. Not verified — The reviewed claim could not be verified from its evidence; the owner revises the claim or its evidence and a fresh review follows.",
+    "help": "Verified — The reviewed claim was verified from its supports; the accepted outcome of a verification review. Not verified — The reviewed claim could not be verified from its supports; the owner revises the claim or its supports and a fresh review follows.",
     "order": 2,
     "widget": "https://shape2form.dev/vocab/ui#radio"
   },

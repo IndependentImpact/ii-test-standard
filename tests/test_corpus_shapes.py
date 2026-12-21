@@ -4,9 +4,10 @@ has unwrapped, the design corpus is complete; drop a member and it is not;
 a review of the owner's latest statement of every reviewed property — an
 iiplat:Review under ccts:hasValidationReviewOutcome naming a finding —
 completes the validation corpus, a review without a finding does not; a
-claim with photographic evidence conforms to its claim wrapper, one without
-evidence does not; a claim about an impact conforms to its claim wrapper
-only with one support statement per supporting action; a review conforms to
+claim — about the activity or about an impact — conforms to its claim
+wrapper only with one support statement per supporting action (the
+planting photograph's content ID and coordinates for an implementation
+claim, the disposal receipt's content ID for the disposal route); a review conforms to
 its review shape (the review-value action's output validity test) only with
 the predicate, an outcome of the scheme and a finding; the review step's ASK
 test is true only when the latest registered review of every latest
@@ -234,20 +235,25 @@ PHOTO_SUPPORTS = [
 ]
 
 
-def claim(g, prop, value, with_evidence=True):
-    c = BNode()
+RECEIPT_SUPPORTS = [(CCTS.supportingReceiptCid, Literal("bafy-receipt"))]
+
+
+def claim(g, prop, value, supports=PHOTO_SUPPORTS):
+    """The owner's claim about the activity, supported by one statement
+    about the claim per support property given: (property, value) pairs —
+    by default the planting photograph's content ID and coordinates."""
+    c = URIRef(f"{EX}claim/{prop}")
     g.add((c, RDF.type, CLAIMONT.Claim))
     g.add((c, RDF.subject, ACTIVITY))
     g.add((c, RDF.predicate, CCTS[prop]))
     g.add((c, RDF.object, value))
-    if with_evidence:
-        e = BNode()
-        g.add((c, CLAIMONT.isSupportedBy, e))
-        g.add((e, RDF.type, CCTS.Evidence))
-        g.add((e, CCTS.evidenceKind, CCTS_CS["geotagged-photograph"]))
-        g.add((e, CCTS.evidenceContentCid, Literal("bafy-photo")))
-        g.add((e, CCTS.photoLatitude, Literal("-20.1", datatype=XSD.decimal)))
-        g.add((e, CCTS.photoLongitude, Literal("57.5", datatype=XSD.decimal)))
+    for i, (support_prop, support_value) in enumerate(supports):
+        st = URIRef(f"{c}/supports/{i}")
+        g.add((c, CLAIMONT.isSupportedBy, st))
+        g.add((st, RDF.type, RDF.Statement))
+        g.add((st, RDF.subject, c))
+        g.add((st, RDF.predicate, support_prop))
+        g.add((st, RDF.object, support_value))
     return c
 
 
@@ -303,15 +309,30 @@ class CorpusShapesTest(unittest.TestCase):
             data, CCTSSHP["TreePlantingDesignValidation-complete"], ACTIVITY)
         self.assertFalse(ok)
 
-    def test_claim_wrapper_requires_evidence(self):
+    def test_claim_wrapper_requires_one_support_per_supporting_action(self):
+        shape = CCTSSHP["treesNumber-implemented-claim"]
         data = registers()
         good = claim(data, "treesNumber-implemented", Literal(118))
-        bad = claim(data, "treesNumber-implemented",
-                    Literal(118), with_evidence=False)
-        self.assertTrue(
-            conforms(data, CCTSSHP["treesNumber-implemented-claim"], good)[0])
-        self.assertFalse(
-            conforms(data, CCTSSHP["treesNumber-implemented-claim"], bad)[0])
+        ok, report = conforms(data, shape, good)
+        self.assertTrue(ok, report)
+        bare = registers()
+        self.assertFalse(conforms(bare, shape, claim(bare, "treesNumber-implemented", Literal(118), []))[0],
+                         "an unsupported claim does not conform")
+        short = registers()
+        self.assertFalse(conforms(short, shape, claim(short, "treesNumber-implemented", Literal(118), PHOTO_SUPPORTS[:2]))[0],
+                         "a claim missing the photograph's longitude does not conform")
+        wrong = registers()
+        self.assertFalse(conforms(wrong, shape, claim(wrong, "treesNumber-implemented", Literal(118), RECEIPT_SUPPORTS))[0],
+                         "a receipt does not support a planting claim")
+        # The disposal route is supported by the receipt alone.
+        shape = CCTSSHP["disposalRoute-implemented-claim"]
+        data = registers()
+        good = claim(data, "disposalRoute-implemented", CCTS_CS.recycled, RECEIPT_SUPPORTS)
+        ok, report = conforms(data, shape, good)
+        self.assertTrue(ok, report)
+        wrong = registers()
+        self.assertFalse(conforms(wrong, shape, claim(wrong, "disposalRoute-implemented", CCTS_CS.recycled))[0],
+                         "a photograph does not support the disposal route")
 
     def test_review_shape_checks_predicate_outcome_and_finding(self):
         shape = CCTSSHP["treeSpecies-proposed-review"]
