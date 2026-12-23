@@ -198,6 +198,7 @@ ccts-act:reviewValueFor-cleanUpDate-proposed a iiplat:ReviewValue , iiplat:Actio
     skos:inScheme ccts: ;
     skos:prefLabel "Validate the proposed clean-up date"@en ;
     iiplat:forProperty ccts:cleanUpDate-proposed ;
+    iiplat:forSubjectClass ccts:CommunityCleanUpActivity ;
     iiplat:reviewPredicate ccts:hasValidationReviewOutcome ;
     iiplat:motivateWith ccts-act:provideValueFor-cleanUpDate-proposed-reviewFinding ;
     iiplat:expectedOutputType iiplat:Review ;
@@ -215,6 +216,7 @@ ccts-act:reviewValueFor-disposalRoute-proposed a iiplat:ReviewValue , iiplat:Act
     skos:inScheme ccts: ;
     skos:prefLabel "Validate the proposed disposal route"@en ;
     iiplat:forProperty ccts:disposalRoute-proposed ;
+    iiplat:forSubjectClass ccts:CommunityCleanUpActivity ;
     iiplat:reviewPredicate ccts:hasValidationReviewOutcome ;
     iiplat:motivateWith ccts-act:provideValueFor-disposalRoute-proposed-reviewFinding ;
     iiplat:expectedOutputType iiplat:Review ;
@@ -284,6 +286,7 @@ ccts-act:reviewValueFor-cleanUpDate-implemented a iiplat:ReviewValue , iiplat:Ac
     skos:inScheme ccts: ;
     skos:prefLabel "Verify the clean-up date"@en ;
     iiplat:forProperty ccts:cleanUpDate-implemented ;
+    iiplat:forSubjectClass ccts:CommunityCleanUpActivity ;
     iiplat:reviewPredicate ccts:hasVerificationReviewOutcome ;
     iiplat:motivateWith ccts-act:provideValueFor-cleanUpDate-implemented-reviewFinding ;
     iiplat:expectedOutputType iiplat:Review ;
@@ -301,6 +304,7 @@ ccts-act:reviewValueFor-bagsCollected a iiplat:ReviewValue , iiplat:Action , sko
     skos:inScheme ccts: ;
     skos:prefLabel "Verify the bags collected"@en ;
     iiplat:forProperty ccts:bagsCollected ;
+    iiplat:forSubjectClass ccts:CommunityCleanUpActivity ;
     iiplat:reviewPredicate ccts:hasVerificationReviewOutcome ;
     iiplat:motivateWith ccts-act:provideValueFor-bagsCollected-reviewFinding ;
     iiplat:expectedOutputType iiplat:Review ;
@@ -318,6 +322,7 @@ ccts-act:reviewValueFor-disposalRoute-implemented a iiplat:ReviewValue , iiplat:
     skos:inScheme ccts: ;
     skos:prefLabel "Verify the disposal route taken"@en ;
     iiplat:forProperty ccts:disposalRoute-implemented ;
+    iiplat:forSubjectClass ccts:CommunityCleanUpActivity ;
     iiplat:reviewPredicate ccts:hasVerificationReviewOutcome ;
     iiplat:motivateWith ccts-act:provideValueFor-disposalRoute-implemented-reviewFinding ;
     iiplat:expectedOutputType iiplat:Review ;
@@ -452,6 +457,7 @@ ccts-act:reviewValueFor-treeSpecies-proposed a iiplat:ReviewValue , iiplat:Actio
     skos:inScheme ccts: ;
     skos:prefLabel "Validate the proposed tree species"@en ;
     iiplat:forProperty ccts:treeSpecies-proposed ;
+    iiplat:forSubjectClass ccts:TreePlantingActivity ;
     iiplat:reviewPredicate ccts:hasValidationReviewOutcome ;
     iiplat:motivateWith ccts-act:provideValueFor-treeSpecies-proposed-reviewFinding ;
     iiplat:expectedOutputType iiplat:Review ;
@@ -469,6 +475,7 @@ ccts-act:reviewValueFor-treesNumber-proposed a iiplat:ReviewValue , iiplat:Actio
     skos:inScheme ccts: ;
     skos:prefLabel "Validate the proposed number of trees"@en ;
     iiplat:forProperty ccts:treesNumber-proposed ;
+    iiplat:forSubjectClass ccts:TreePlantingActivity ;
     iiplat:reviewPredicate ccts:hasValidationReviewOutcome ;
     iiplat:motivateWith ccts-act:provideValueFor-treesNumber-proposed-reviewFinding ;
     iiplat:expectedOutputType iiplat:Review ;
@@ -486,6 +493,7 @@ ccts-act:reviewValueFor-plantingDate-proposed a iiplat:ReviewValue , iiplat:Acti
     skos:inScheme ccts: ;
     skos:prefLabel "Validate the proposed planting date"@en ;
     iiplat:forProperty ccts:plantingDate-proposed ;
+    iiplat:forSubjectClass ccts:TreePlantingActivity ;
     iiplat:reviewPredicate ccts:hasValidationReviewOutcome ;
     iiplat:motivateWith ccts-act:provideValueFor-plantingDate-proposed-reviewFinding ;
     iiplat:expectedOutputType iiplat:Review ;
@@ -582,6 +590,7 @@ ccts-act:reviewValueFor-treeSpecies-implemented a iiplat:ReviewValue , iiplat:Ac
     skos:inScheme ccts: ;
     skos:prefLabel "Verify the tree species planted"@en ;
     iiplat:forProperty ccts:treeSpecies-implemented ;
+    iiplat:forSubjectClass ccts:TreePlantingActivity ;
     iiplat:reviewPredicate ccts:hasVerificationReviewOutcome ;
     iiplat:motivateWith ccts-act:provideValueFor-treeSpecies-implemented-reviewFinding ;
     iiplat:expectedOutputType iiplat:Review ;
@@ -599,6 +608,7 @@ ccts-act:reviewValueFor-treesNumber-implemented a iiplat:ReviewValue , iiplat:Ac
     skos:inScheme ccts: ;
     skos:prefLabel "Verify the number of trees planted"@en ;
     iiplat:forProperty ccts:treesNumber-implemented ;
+    iiplat:forSubjectClass ccts:TreePlantingActivity ;
     iiplat:reviewPredicate ccts:hasVerificationReviewOutcome ;
     iiplat:motivateWith ccts-act:provideValueFor-treesNumber-implemented-reviewFinding ;
     iiplat:expectedOutputType iiplat:Review ;
@@ -616,6 +626,7 @@ ccts-act:reviewValueFor-plantingDate-implemented a iiplat:ReviewValue , iiplat:A
     skos:inScheme ccts: ;
     skos:prefLabel "Verify the planting date"@en ;
     iiplat:forProperty ccts:plantingDate-implemented ;
+    iiplat:forSubjectClass ccts:TreePlantingActivity ;
     iiplat:reviewPredicate ccts:hasVerificationReviewOutcome ;
     iiplat:motivateWith ccts-act:provideValueFor-plantingDate-implemented-reviewFinding ;
     iiplat:expectedOutputType iiplat:Review ;
