@@ -83,7 +83,7 @@ cctsshp:check-applies-m002
 
 cctsshp:check-impact-governed-by-ccts
     a iiplat:SparqlAskQuery ;
-    rdfs:comment "A monitoring and verification workflow applies to an impact of an activity that names CCTS as its governing standard. The subject is the impact; the activity is its provenance. Which type's impact it is — and that its typing, its indicator and its provenance's class agree — is the type's own test (check-impact-of-tree-planting, check-impact-of-clean-up); until 2026-12-21 this test named the living-trees indicator itself."@en ;
+    rdfs:comment "A monitoring and verification workflow applies to an impact of an activity that names CCTS as its governing standard. The subject is the impact; the activity is its provenance. Which indicator's impact it is — and that its typing, its indicator and its provenance's class agree — is that impact subclass's own test (check-impact-of-tree-planting, check-impact-of-clean-up); until 2026-12-21 this test named the living-trees indicator itself."@en ;
     iiplat:askQuery """
         PREFIX aiao:   <http://w3id.org/aiao#>
         PREFIX impact: <http://w3id.org/impactont#>

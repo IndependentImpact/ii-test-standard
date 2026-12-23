@@ -152,7 +152,10 @@ ccts:CommunityCleanUpActivity a owl:Class ;
     ccts:correspondsToActivityType ccts-cs:community-clean-up ;
     rdfs:isDefinedBy ccts: .
 
-# The impacts CCTS accounts: one subclass of impact:Impact per indicator —
+# The impacts CCTS accounts: one subclass of impact:Impact per indicator
+# (an impact is single-indicator, so a standard has one impact corpus, and
+# here one subclass, per indicator it accounts — CCTS accounts one per
+# activity type, an activity measured on several indicators has several) —
 # an impact of a tree planting activity in the living-trees indicator, an
 # impact of a community clean-up in the area-cleaned indicator. The owner
 # types the impact so at creation, beside impact:Impact and impact:Event
@@ -160,9 +163,9 @@ ccts:CommunityCleanUpActivity a owl:Class ;
 # "Impacts"), and the platform admits the extra type since the impact's
 # shape fixes no count on rdf:type. The subclass is what the monitoring
 # workflows, their corpora and their actions name as their subject class
-# (iiplat:forSubjectClass): the two types' impact corpora list the same
-# properties, impactont's, and the subject class is what tells one type's
-# actions from the other's — on the platform (TS-0003 "A step requires
+# (iiplat:forSubjectClass): the two impact corpora list the same
+# properties, impactont's, and the subject class is what tells one
+# indicator's actions from the other's — on the platform (TS-0003 "A step requires
 # actions", since 2026-12-21) as in this repository's tooling. The
 # applicability tests check the typing agrees with the indicator and with
 # the provenance's class (workflows/applicability-tests.ttl). Decided
