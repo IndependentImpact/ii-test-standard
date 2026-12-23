@@ -18,7 +18,7 @@ ccts-ind: a owl:Ontology ;
     dcterms:title "Community Contribution Test Standard — Approved Indicators"@en ;
     dcterms:description "Approved indicator definitions of the Community Contribution Test Standard. Indicators are typed as ind:IndicatorDefinition (Indicator Ontology) and as skos:Concept for catalogue use. The Indicator Ontology namespace is a declared platform assumption (docs/platform-assumptions.md, entry 5)."@en ;
     dcterms:issued "2026-08-07"^^xsd:date ;
-    dcterms:modified "2026-12-18"^^xsd:date ;
+    dcterms:modified "2026-12-21"^^xsd:date ;
     owl:imports <http://independentimpact.org/indicator-owl/> .
 
 # ---------------------------------------------------------------------------
@@ -49,11 +49,11 @@ ccts-ind:livingTrees a ind:IndicatorDefinition, skos:Concept ;
 ccts-ind:area-cleaned-sqm a ind:IndicatorDefinition, skos:Concept ;
     skos:prefLabel "Area cleaned (square metres)"@en ;
     skos:altLabel "area cleaned"@en ;
-    skos:definition "The area from which waste was collected and disposed of by recycling or landfill, in square metres, evidenced by photographs and disposal receipts."@en ;
+    skos:definition "The area of the activity site cleaned of waste, in square metres."@en ;
     ind:hasIndicatorStage ind:ImpactIndicator ;
     ind:hasUnit unit:M2 ;
     ccts:approvalStatus ccts-cs:approved ;
     ccts:forActivityType ccts-cs:community-clean-up ;
-    dcterms:description "The community clean-up indicator of the Community Contribution Test Standard. Reported per clean-up activity in the monitoring report as ccts:areaCleanedSqm, with ccts:bagsCollected as supporting evidence."@en ;
+    dcterms:description "The community clean-up indicator of the Community Contribution Test Standard: a state indicator, the area of the site that is clean of waste at a point in time. A clean-up activity's impact in it is the change in that area over a monitoring period that is attributable to the clean-up (impact:Impact, impact:hasIndicatorValueDelta; typed ccts:AreaCleanedImpact): under CCTS-M002 the counterfactual is that without the clean-up the waste stays, so the delta is the area cleaned, at most the waste area identified on the site at design time, monitored no earlier than the implemented clean-up date and supported by geotagged photographs of the cleaned area. One impact per monitoring period; the owner creates each on the platform with the activity as its provenance and the clean-up monitoring workflow is run for it."@en ;
     skos:inScheme ccts-cs:Indicators ;
     skos:topConceptOf ccts-cs:Indicators .

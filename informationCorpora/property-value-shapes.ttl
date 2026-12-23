@@ -156,31 +156,48 @@ cctsshp:plantingDate-implemented-value a sh:NodeShape ;
     sh:node cctsshp:date-value .
 
 # ---------------------------------------------------------------------------
-# Tree planting — impact monitoring (claims about the impact). The members
-# are impactont's, so each value shape builds on the platform's shape for
-# the member (ii-backend platform-shapes.ttl, the iishape: namespace, which
-# the platform resolves as any catalogued namespace's) and adds what CCTS
-# requires besides. The cross-property rules — the period begins twelve
-# months after planting, the delta is at most the number planted — are the
-# corpus constraints (corpus-constraints.ttl). The claims are supported by
+# Impact monitoring — tree planting and community clean-up (claims about
+# the impact). The members are impactont's, so each value shape builds on
+# the platform's shape for the member (ii-backend platform-shapes.ttl, the
+# iishape: namespace, which the platform resolves as any catalogued
+# namespace's) and adds what CCTS requires besides. The two types' impact
+# corpora share the members; where what CCTS requires differs by type —
+# the delta is a count of trees for one, an area in square metres for the
+# other — the value shape is the corpus's, <Corpus>-<local>-value, which
+# the generators take before <local>-value and name that corpus's wrappers
+# by (2026-12-21). The cross-property rules — the period begins twelve
+# months after planting, or no earlier than the clean-up date; the delta
+# is at most the number planted, or the site's waste area — are the corpus
+# constraints (corpus-constraints.ttl). The claims are supported by
 # statements about the claim (actions/actions.ttl, iiplat:supportWith),
 # whose value shapes are under "Supports".
 # ---------------------------------------------------------------------------
 
 cctsshp:hasTemporalLocation-value a sh:NodeShape ;
-    rdfs:comment "A monitoring period: the platform's period — a time:ProperInterval with one beginning and one end, UTC instants, the end after the beginning."@en ;
+    rdfs:comment "A monitoring period, either type's: the platform's period — a time:ProperInterval with one beginning and one end, UTC instants, the end after the beginning."@en ;
     sh:node iishape:Period .
 
-cctsshp:hasIndicatorValueDelta-value a sh:NodeShape ;
+cctsshp:TreePlantingMonitoring-hasIndicatorValueDelta-value a sh:NodeShape ;
     rdfs:comment "The change in living trees over the period: the platform's indicator-value delta — an impact:IndicatorValueDelta with one rdf:value and the data:DataAction that produced it under data:lineage — whose value under CCTS-M001 is a count, an integer of at least 0 (the surviving planted trees)."@en ;
     sh:node iishape:IndicatorValueDelta ;
-    sh:property cctsshp:hasIndicatorValueDelta-value-count .
+    sh:property cctsshp:TreePlantingMonitoring-hasIndicatorValueDelta-value-count .
 
-cctsshp:hasIndicatorValueDelta-value-count a sh:PropertyShape ;
+cctsshp:TreePlantingMonitoring-hasIndicatorValueDelta-value-count a sh:PropertyShape ;
     sh:path rdf:value ;
     sh:datatype xsd:integer ;
     sh:minInclusive 0 ;
     sh:message "The change in living trees is a count: an integer of at least 0."@en .
+
+cctsshp:CleanUpMonitoring-hasIndicatorValueDelta-value a sh:NodeShape ;
+    rdfs:comment "The area cleaned over the period: the platform's indicator-value delta — an impact:IndicatorValueDelta with one rdf:value and the data:DataAction that produced it under data:lineage — whose value under CCTS-M002 is an area, a positive decimal number of square metres."@en ;
+    sh:node iishape:IndicatorValueDelta ;
+    sh:property cctsshp:CleanUpMonitoring-hasIndicatorValueDelta-value-area .
+
+cctsshp:CleanUpMonitoring-hasIndicatorValueDelta-value-area a sh:PropertyShape ;
+    sh:path rdf:value ;
+    sh:datatype xsd:decimal ;
+    sh:minExclusive 0 ;
+    sh:message "The area cleaned is a positive decimal number of square metres."@en .
 
 # ---------------------------------------------------------------------------
 # Community clean-up — design
@@ -215,15 +232,6 @@ cctsshp:bagsCollected-value a sh:NodeShape ;
 cctsshp:disposalRoute-implemented-value a sh:NodeShape ;
     sh:in cctsshp:disposalRoute-value-in ;
     sh:message "The disposal route must be recycled or landfilled."@en .
-
-# ---------------------------------------------------------------------------
-# Community clean-up — impact monitoring (a claim, supported as above)
-# ---------------------------------------------------------------------------
-
-cctsshp:areaCleanedSqm-value a sh:NodeShape ;
-    sh:datatype xsd:decimal ;
-    sh:minExclusive 0 ;
-    sh:message "The area cleaned is a positive decimal number of square metres."@en .
 
 # ---------------------------------------------------------------------------
 # Supports — the value shapes of the properties under which a statement

@@ -104,7 +104,12 @@ ccts: a owl:Ontology , iiplat:Standard , iiplat:ImpactAccountingStandard , iipla
 # site photograph is such a node too (ccts:sitePhoto), and a photograph's
 # coordinates are those of the schema:Place where it was taken
 # (schema:locationCreated, schema:latitude, schema:longitude), not
-# properties of CCTS's own.
+# properties of CCTS's own; and, with the clean-up type's impact remodel
+# (2026-12-21), ccts:areaCleanedSqm and ccts:areaCleanedSqm-reviewFinding —
+# the area cleaned is an impact in the area-cleaned indicator
+# (ccts:AreaCleanedImpact), its period and delta impactont's properties,
+# reviewed through ccts:hasTemporalLocation-reviewFinding and
+# ccts:hasIndicatorValueDelta-reviewFinding as the living-trees impact is.
 #
 # Retired in 0.3.0 (do not reuse): ccts:treeSpecies, ccts:treesNumber,
 # ccts:plantingDate (split into their -proposed / -implemented pairs);
@@ -145,6 +150,34 @@ ccts:CommunityCleanUpActivity a owl:Class ;
     rdfs:label "Community clean-up activity"@en ;
     rdfs:comment "An activity in which waste is collected from an identified area and disposed of by recycling or landfill. Corresponds to the activity-type concept ccts-cs:community-clean-up."@en ;
     ccts:correspondsToActivityType ccts-cs:community-clean-up ;
+    rdfs:isDefinedBy ccts: .
+
+# The impacts CCTS accounts: one subclass of impact:Impact per indicator —
+# an impact of a tree planting activity in the living-trees indicator, an
+# impact of a community clean-up in the area-cleaned indicator. The owner
+# types the impact so at creation, beside impact:Impact and impact:Event
+# (the platform applies no subclass entailment; ii-backend TS-0003
+# "Impacts"), and the platform admits the extra type since the impact's
+# shape fixes no count on rdf:type. The subclass is what the monitoring
+# workflows, their corpora and their actions name as their subject class
+# (iiplat:forSubjectClass): the two types' impact corpora list the same
+# properties, impactont's, and the subject class is what tells one type's
+# actions from the other's — on the platform (TS-0003 "A step requires
+# actions", since 2026-12-21) as in this repository's tooling. The
+# applicability tests check the typing agrees with the indicator and with
+# the provenance's class (workflows/applicability-tests.ttl). Decided
+# 2026-12-21.
+
+ccts:LivingTreesImpact a owl:Class ;
+    rdfs:subClassOf impact:Impact ;
+    rdfs:label "Living-trees impact"@en ;
+    rdfs:comment "An impact of a tree planting activity in the living-trees indicator (ccts-ind:livingTrees): one monitoring period's change in the number of living trees on the site, created by the activity's owner with the activity as its provenance (impact:hasProvenance) and typed so beside impact:Impact and impact:Event. The subject of the tree planting monitoring and verification workflow."@en ;
+    rdfs:isDefinedBy ccts: .
+
+ccts:AreaCleanedImpact a owl:Class ;
+    rdfs:subClassOf impact:Impact ;
+    rdfs:label "Area-cleaned impact"@en ;
+    rdfs:comment "An impact of a community clean-up activity in the area-cleaned indicator (ccts-ind:area-cleaned-sqm): one monitoring period's change in the area cleaned of waste on the site, created by the activity's owner with the activity as its provenance (impact:hasProvenance) and typed so beside impact:Impact and impact:Event. The subject of the clean-up monitoring and verification workflow (remodelled 2026-12-21; until then the area cleaned was a property of the activity, ccts:areaCleanedSqm)."@en ;
     rdfs:isDefinedBy ccts: .
 
 ccts:Site a owl:Class ;
@@ -303,10 +336,10 @@ ccts:plantingDate-implemented a owl:DatatypeProperty ;
 # ---------------------------------------------------------------------------
 # Tree planting — impact monitoring stage (corpus ccts-ic:TreePlantingMonitoring)
 #
-# The survival check is an impact: an impact:Impact in the living-trees
-# indicator (indicators/indicators.ttl, ccts-ind:livingTrees), created by
-# the activity's owner with the activity as its provenance, for which the
-# monitoring workflow is run. Its members are impactont's — the monitoring
+# The survival check is an impact: a ccts:LivingTreesImpact — an
+# impact:Impact in the living-trees indicator (indicators/indicators.ttl,
+# ccts-ind:livingTrees) — created by the activity's owner with the activity
+# as its provenance, for which the tree planting monitoring workflow is run. Its members are impactont's — the monitoring
 # period, impact:hasTemporalLocation, a time:ProperInterval; and the change
 # in the number of living trees over it, impact:hasIndicatorValueDelta, an
 # impact:IndicatorValueDelta whose rdf:value is the count of surviving
@@ -376,14 +409,21 @@ ccts:disposalRoute-implemented a owl:ObjectProperty ;
 
 # ---------------------------------------------------------------------------
 # Community clean-up — impact monitoring stage (corpus ccts-ic:CleanUpMonitoring)
+#
+# The cleaned area is an impact: a ccts:AreaCleanedImpact — an impact:Impact
+# in the area-cleaned indicator (ccts-ind:area-cleaned-sqm) — created by the
+# activity's owner with the activity as its provenance, for which the
+# clean-up monitoring workflow is run. Its members are impactont's — the
+# monitoring period, beginning no earlier than the implemented clean-up
+# date; and the change in the area cleaned over it, an
+# impact:IndicatorValueDelta whose rdf:value is the area cleaned in square
+# metres, at most the waste area identified on the site (the counterfactual
+# being that without the clean-up the waste stays — CCTS-M002) — so CCTS
+# defines no property here either (ccts:areaCleanedSqm retired
+# 2026-12-21). Each value is claimed and supported by the geotagged
+# photographs of the cleaned area, stated about the claim
+# (iiplat:supportWith; actions/actions.ttl).
 # ---------------------------------------------------------------------------
-
-ccts:areaCleanedSqm a owl:DatatypeProperty ;
-    rdfs:label "area cleaned (square metres)"@en ;
-    rdfs:comment "The area actually cleaned, in square metres, against the area-cleaned indicator. Cannot exceed the site's waste area. Claimed with one or more geotagged photographs of the cleaned area, stated about the claim."@en ;
-    rdfs:domain ccts:CommunityCleanUpActivity ;
-    rdfs:range xsd:decimal ;
-    rdfs:isDefinedBy ccts: .
 
 # ---------------------------------------------------------------------------
 # Review properties
@@ -557,30 +597,23 @@ ccts:disposalRoute-implemented-reviewFinding a owl:DatatypeProperty ;
     rdfs:range xsd:string ;
     rdfs:isDefinedBy ccts: .
 
-# -- Verification of a tree planting monitoring report
-#    (corpus ccts-ic:TreePlantingMonitoringVerification): findings on the
-#    owner's claims about the impact
+# -- Verification of a monitoring report — tree planting
+#    (ccts-ic:TreePlantingMonitoringVerification) and community clean-up
+#    (ccts-ic:CleanUpMonitoringVerification) alike: findings on the owner's
+#    claims about the impact. One finding property per impact property,
+#    shared by the two types, since what is reviewed is impactont's
+#    property either way; the review actions are per type (actions/actions.ttl).
 
 ccts:hasTemporalLocation-reviewFinding a owl:DatatypeProperty ;
     rdfs:label "monitoring period — verifier's finding"@en ;
-    rdfs:comment "The verifier's finding on the claimed monitoring period of a living-trees impact: how, and whether, it was verified to begin no earlier than twelve months after the implemented planting date, and to be the period the count was made in."@en ;
+    rdfs:comment "The verifier's finding on the claimed monitoring period of an impact: how, and whether, it was verified to begin when the standard requires — no earlier than twelve months after the implemented planting date for a living-trees impact, no earlier than the implemented clean-up date for an area-cleaned impact — and to be the period the measurement was made over. A statement about the claim reviewed, motivating its verification review."@en ;
     rdfs:domain claimont:Claim ;
     rdfs:range xsd:string ;
     rdfs:isDefinedBy ccts: .
 
 ccts:hasIndicatorValueDelta-reviewFinding a owl:DatatypeProperty ;
     rdfs:label "indicator value delta — verifier's finding"@en ;
-    rdfs:comment "The verifier's finding on the claimed change in living trees over the monitoring period: how, and whether, the count of surviving planted trees was verified from the supporting photographs, and that it does not exceed the number planted."@en ;
-    rdfs:domain claimont:Claim ;
-    rdfs:range xsd:string ;
-    rdfs:isDefinedBy ccts: .
-
-# -- Verification of a community clean-up monitoring report
-#    (corpus ccts-ic:CleanUpMonitoringVerification)
-
-ccts:areaCleanedSqm-reviewFinding a owl:DatatypeProperty ;
-    rdfs:label "area cleaned — verifier's finding"@en ;
-    rdfs:comment "The verifier's finding on the claimed area cleaned: how, and whether, it was verified from the photographs that support it."@en ;
+    rdfs:comment "The verifier's finding on the claimed change in the indicator's value over the monitoring period — the count of surviving planted trees, the area cleaned: how, and whether, it was verified from the supporting photographs, and that it does not exceed what the activity implemented (the number planted, the site's waste area). A statement about the claim reviewed, motivating its verification review."@en ;
     rdfs:domain claimont:Claim ;
     rdfs:range xsd:string ;
     rdfs:isDefinedBy ccts: .

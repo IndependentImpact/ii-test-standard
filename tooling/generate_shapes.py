@@ -24,7 +24,14 @@ data requirements — from the authored sources:
 - informationCorpora/corpus-constraints.ttl
                                         optional <Corpus>-constraints shapes.
 
-For every corpus member it emits, in the cctsshp: namespace:
+For every corpus member it emits, in the cctsshp: namespace (<local> being
+the member's local name — or <Corpus>-<local> for a corpus that has a value
+shape of its own for the member, <Corpus>-<local>-value, where what CCTS
+requires of a member two corpora share differs between them: the impact
+corpora of the two activity types both list impactont's properties, and the
+delta is a count of trees for one and an area for the other; which type's
+actions are a corpus's is told by their iiplat:forSubjectClass, the corpus's
+own; 2026-12-21):
 
   <local>              the dereified wrapper: a sh:PropertyShape whose sh:path
                        is the property and whose value must conform to the
@@ -228,22 +235,38 @@ class Sources:
         impact through impact:hasProvenance."""
         return not self.is_impact(corpus)
 
-    def provide_action(self, prop):
+    def covers(self, action, corpus):
+        """Whether the action covers the corpus's subject class: it names
+        none (iiplat:forSubjectClass), or names the corpus's own. Two
+        corpora may share a member — the impact corpora of the two activity
+        types both list impactont's properties — and then the subject class
+        is what tells one type's actions from the other's (as on the
+        platform, ii-backend TS-0003 "A step requires actions")."""
+        named = set(self.act.objects(action, IIPLAT.forSubjectClass))
+        return not named or self.subject_class(corpus) in named
+
+    def provide_action(self, prop, corpus=None):
         """The provide-value action for the property that is not a
         supporting action (one named under iiplat:supportWith is for a
-        claim, not for the corpus's subject); None for none."""
+        claim, not for the corpus's subject) and, given the corpus, covers
+        its subject class; None for none, an error for several."""
         supporting = set(self.act.objects(None, IIPLAT.supportWith))
+        found = []
         for action in self.act.subjects(IIPLAT.forProperty, prop):
             if (action, RDF.type, IIPLAT.ProvideValue) in self.act and action not in supporting:
-                return action
-        return None
+                if corpus is None or self.covers(action, corpus):
+                    found.append(action)
+        if len(found) > 1:
+            raise SystemExit(f"{qname(prop)}: several provide-value actions cover "
+                             f"{qname(corpus) if corpus else 'it'}: {', '.join(qname(a) for a in found)}")
+        return found[0] if found else None
 
-    def supports(self, prop):
+    def supports(self, prop, corpus=None):
         """The support properties of the property's claims: the
         iiplat:forProperty of every action the property's provide-value
-        action names under iiplat:supportWith, sorted. Every claim
-        property's action names at least one."""
-        action = self.provide_action(prop)
+        action (for the corpus) names under iiplat:supportWith, sorted.
+        Every claim property's action names at least one."""
+        action = self.provide_action(prop, corpus)
         if action is None:
             raise SystemExit(
                 f"no provide-value action for claim property {qname(prop)} (actions/actions.ttl)")
@@ -286,7 +309,7 @@ class Sources:
         for action in self.act.subjects(RDF.type, IIPLAT.ReviewValue):
             predicate = self.act.value(action, IIPLAT.reviewPredicate)
             motivating = list(self.act.objects(action, IIPLAT.motivateWith))
-            if predicate not in members or len(motivating) != 1:
+            if predicate not in members or len(motivating) != 1 or not self.covers(action, corpus):
                 continue
             finding = self.act.value(motivating[0], IIPLAT.forProperty)
             if finding not in members:
@@ -314,7 +337,22 @@ class Sources:
         out.sort(key=lambda r: local(r.core))
         return out
 
-    def value_shape(self, prop):
+    def overrides(self, prop, corpus):
+        """Whether the corpus has a value shape of its own for the member,
+        <Corpus>-<local>-value — where what CCTS requires of a shared
+        member differs by corpus (the delta: a count of trees for one
+        impact corpus, an area for the other). The corpus's wrappers for the
+        member are then named <Corpus>-<local>… (shape_local)."""
+        return corpus is not None and (CCTSSHP[f"{local(corpus)}-{local(prop)}-value"], RDF.type, SH.NodeShape) in self.val
+
+    def shape_local(self, prop, corpus=None):
+        """The local-name stem of the member's wrappers: <local>, or
+        <Corpus>-<local> where the corpus overrides the value shape."""
+        return f"{local(corpus)}-{local(prop)}" if self.overrides(prop, corpus) else local(prop)
+
+    def value_shape(self, prop, corpus=None):
+        if self.overrides(prop, corpus):
+            return CCTSSHP[f"{local(corpus)}-{local(prop)}-value"]
         candidate = CCTSSHP[f"{local(prop)}-value"]
         if (candidate, RDF.type, SH.NodeShape) in self.val:
             return candidate
@@ -372,20 +410,20 @@ def section(title):
     return f"\n{rule}\n# {title}\n{rule}\n"
 
 
-def dereified_wrapper(src, prop):
-    l = local(prop)
+def dereified_wrapper(src, prop, corpus=None):
+    l = src.shape_local(prop, corpus)
     return f'''
 cctsshp:{l} a sh:PropertyShape ;
     sh:path {qname(prop)} ;
-    sh:node cctsshp:{local(src.value_shape(prop))} ;
+    sh:node cctsshp:{local(src.value_shape(prop, corpus))} ;
     sh:minCount 1 ;
     sh:maxCount 1 ;
     sh:message "Exactly one {src.label(prop)} must be stated and conform to its value shape."@en .
 '''
 
 
-def statement_wrapper(src, prop, finding):
-    l = local(prop)
+def statement_wrapper(src, prop, finding, corpus=None):
+    l = src.shape_local(prop, corpus)
     comment = (f"An rdf:Statement stating the reviewer's {src.label(prop)}, about the statement reviewed."
                if finding else f"An rdf:Statement answering the {src.label(prop)} question.")
     return f'''
@@ -406,17 +444,17 @@ cctsshp:{l}-statement-predicate a sh:PropertyShape ;
 
 cctsshp:{l}-statement-object a sh:PropertyShape ;
     sh:path rdf:object ;
-    sh:node cctsshp:{local(src.value_shape(prop))} ;
+    sh:node cctsshp:{local(src.value_shape(prop, corpus))} ;
     sh:minCount 1 ; sh:maxCount 1 .
 '''
 
 
-def claim_wrapper(src, prop):
-    return supported_claim_wrapper(src, prop, src.supports(prop))
+def claim_wrapper(src, prop, corpus=None):
+    return supported_claim_wrapper(src, prop, src.supports(prop, corpus), corpus)
 
 
-def single_support_claim_wrapper(src, prop, support):
-    l, n = local(prop), local(support)
+def single_support_claim_wrapper(src, prop, support, corpus=None):
+    l, n = src.shape_local(prop, corpus), local(support)
     return f'''
 cctsshp:{l}-claim a sh:NodeShape ;
     rdfs:comment "A claimont:Claim answering the {src.label(prop)} question, supported by at least one statement about the claim under {qname(support)} (iiplat:supportWith), each conforming to that property's -statement wrapper."@en ;
@@ -436,7 +474,7 @@ cctsshp:{l}-claim-predicate a sh:PropertyShape ;
 
 cctsshp:{l}-claim-object a sh:PropertyShape ;
     sh:path rdf:object ;
-    sh:node cctsshp:{local(src.value_shape(prop))} ;
+    sh:node cctsshp:{local(src.value_shape(prop, corpus))} ;
     sh:minCount 1 ; sh:maxCount 1 .
 
 cctsshp:{l}-claim-support a sh:PropertyShape ;
@@ -461,7 +499,7 @@ cctsshp:{l}-claim-supported-by-{n} a sh:SPARQLConstraint ;
 '''
 
 
-def supported_claim_wrapper(src, prop, supports):
+def supported_claim_wrapper(src, prop, supports, corpus=None):
     """The claim wrapper of a property whose provide-value action names
     supporting actions: claimont:isSupportedBy holds at least one statement
     per support — an rdf:Statement about the claim under the support's
@@ -473,10 +511,10 @@ def supported_claim_wrapper(src, prop, supports):
     claim has one supporting action — every claim today — the property
     shape points at that support's -statement wrapper instead, which
     reaches the support's value shape (a photograph's node shape)."""
-    l = local(prop)
+    l = src.shape_local(prop, corpus)
     names = [local(p) for p in supports]
     if len(supports) == 1:
-        return single_support_claim_wrapper(src, prop, supports[0])
+        return single_support_claim_wrapper(src, prop, supports[0], corpus)
     cells = []
     for i, p in enumerate(supports):
         cell = f"cctsshp:{l}-claim-support-in" + ("" if i == 0 else f"-{i}")
@@ -518,7 +556,7 @@ cctsshp:{l}-claim-predicate a sh:PropertyShape ;
 
 cctsshp:{l}-claim-object a sh:PropertyShape ;
     sh:path rdf:object ;
-    sh:node cctsshp:{local(src.value_shape(prop))} ;
+    sh:node cctsshp:{local(src.value_shape(prop, corpus))} ;
     sh:minCount 1 ; sh:maxCount 1 .
 
 cctsshp:{l}-claim-support a sh:PropertyShape ;
@@ -691,7 +729,7 @@ cctsshp:{name}-complete a sh:NodeShape ;
     else:
         act = [p for p in members if not src.is_site_member(p)]
         site = [p for p in members if src.is_site_member(p)]
-        refs = [f"cctsshp:{local(p)}" for p in act]
+        refs = [f"cctsshp:{src.shape_local(p, corpus)}" for p in act]
         if site:
             refs.append(f"cctsshp:{name}-site")
         out += "    sh:property " + " ,\n        ".join(refs) + " "
@@ -769,30 +807,44 @@ cctsshp:{name}-approved a iiplat:SparqlAskQuery ;
 def generate():
     src = Sources()
     out = [header()]
-    core_members, finding_members, claim_members = [], [], []
-    seen = set()
+    # A core member's wrappers are emitted once per (member, corpus that
+    # overrides its value shape) — once in all where none does, after a
+    # check that every corpus listing it would derive the same wrapper.
+    core, finding_members, seen = [], [], set()
+    derived = {}
     for corpus in src.corpora():
         review = src.is_review(corpus)
         claim = src.answer_type(corpus) == CLAIMONT.Claim
         for p in src.members(corpus):
-            if p in seen or src.is_review_predicate(p):
+            if src.is_review_predicate(p):
                 continue
+            if review:
+                if p not in seen:
+                    seen.add(p)
+                    finding_members.append(p)
+                continue
+            key = (p, corpus if src.overrides(p, corpus) else None)
+            text = (dereified_wrapper(src, p, key[1]),
+                    claim_wrapper(src, p, corpus) if claim else statement_wrapper(src, p, False, key[1]))
+            if key in derived:
+                if derived[key] != text:
+                    raise SystemExit(f"{qname(p)}: {qname(corpus)} would derive other wrappers than another corpus "
+                                     f"listing it; give one of them a value shape of its own (<Corpus>-{local(p)}-value)")
+                continue
+            derived[key] = text
             seen.add(p)
-            (finding_members if review else core_members).append(p)
-            if claim:
-                claim_members.append(p)
-    core_members.sort(key=local)
+            core.append(key)
+    core.sort(key=lambda k: (local(k[0]), local(k[1]) if k[1] else ""))
     finding_members.sort(key=local)
     reviews = src.all_reviews()
 
     out.append(
-        section("Dereified wrappers — core members, one sh:PropertyShape per property"))
-    for p in core_members:
-        out.append(dereified_wrapper(src, p))
+        section("Dereified wrappers — core members, one sh:PropertyShape per property (per corpus, where a corpus has a value shape of its own for the member)"))
+    for key in core:
+        out.append(derived[key][0])
     out.append(section("Reified wrappers — the answer as submitted: an rdf:Statement (a design value, a reviewer's finding) or a claimont:Claim (implementation, monitoring)"))
-    for p in core_members:
-        out.append(claim_wrapper(src, p) if p in claim_members else statement_wrapper(
-            src, p, finding=False))
+    for key in core:
+        out.append(derived[key][1])
     for p in finding_members:
         out.append(statement_wrapper(src, p, finding=True))
     support_only = [p for p in src.support_members() if p not in seen]

@@ -217,7 +217,7 @@ ccts-cs:registration-certificate a skos:Concept ;
 ccts-cs:impact-verification-certificate a skos:Concept ;
     skos:prefLabel "CCTS impact verification certificate"@en ;
     skos:notation "CCTS_IMPACT_VERIFICATION_CERT" ;
-    skos:definition "Issued on completion of the CCTS Monitoring and Verification Workflow — to the impact the workflow was run for, one per monitoring period (tree planting), or to the activity (community clean-up, pending its remodel): the project owner has sufficiently demonstrated the impact they claimed — the change in the activity's declared indicator over the monitoring period — as verified by a KSR-qualified reviewer in the applied methodology's knowledge domains."@en ;
+    skos:definition "Issued on completion of a CCTS monitoring and verification workflow — the tree planting one, the clean-up one — to the impact the workflow was run for, one per monitoring period: the project owner has sufficiently demonstrated the impact they claimed — the change in the activity's declared indicator over the monitoring period — as verified by a KSR-qualified reviewer in the applied methodology's knowledge domains."@en ;
     skos:inScheme ccts-cs:Certificates ;
     skos:topConceptOf ccts-cs:Certificates .
 

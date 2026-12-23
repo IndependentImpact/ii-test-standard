@@ -35,6 +35,7 @@ SHAPE_FILES = [
     REPO_ROOT / "informationCorpora" / "property-value-shapes.ttl",
     REPO_ROOT / "informationCorpora" / "corpus-constraints.ttl",
     REPO_ROOT / "methodologies" / "applicability-shapes.ttl",
+    REPO_ROOT / "workflows" / "applicability-tests.ttl",
     # The platform's shapes (iishape:), which the ledger holds: a snapshot.
     REPO_ROOT / "tests" / "fixtures" / "platform-shapes.ttl",
 ]
@@ -67,6 +68,8 @@ EX = Namespace("https://example.org/run/")
 ACTIVITY, SITE, IMPACT_NODE = EX.activity, EX.site, EX.impact
 M001 = II["00000000-0000-4000-8000-000000000011"]
 IND_TREES = II["00000000-0000-4000-8000-000000000021"]
+IND_AREA = II["00000000-0000-4000-8000-000000000022"]
+M002 = II["00000000-0000-4000-8000-000000000012"]
 CCTS_INST = Namespace("https://independentimpact.org/standards/ccts/instruments/")
 VALIDATION = CCTS.hasValidationReviewOutcome
 # The reviewed properties of ccts-ic:TreePlantingDesign, each with the node
@@ -197,12 +200,13 @@ def period(g, start, end):
     return p
 
 
-def delta(g, count, with_lineage=True):
-    """An indicator-value delta: the count, and the stub data:DataAction
-    under data:lineage (a node typed data:DataAction and nothing else)."""
+def delta(g, value, with_lineage=True):
+    """An indicator-value delta: the value (a count, or a decimal area), and
+    the stub data:DataAction under data:lineage (a node typed
+    data:DataAction and nothing else)."""
     d = BNode()
     g.add((d, RDF.type, IMPACT.IndicatorValueDelta))
-    g.add((d, RDF.value, Literal(count)))
+    g.add((d, RDF.value, value if isinstance(value, Literal) else Literal(value)))
     if with_lineage:
         action = BNode()
         g.add((d, DATA.lineage, action))
@@ -412,14 +416,43 @@ class CorpusShapesTest(unittest.TestCase):
         # An activity's node carries aiao:Activity beside its CCTS class
         # (TS-0013 §6.1), the platform's validators doing no subclass reasoning.
         data.add((ACTIVITY, RDF.type, AIAO.Activity))
+        # The owner types the impact with CCTS's subclass beside the
+        # platform's two types (ontology/ccts-ontology.ttl).
         data.add((IMPACT_NODE, RDF.type, IMPACT.Impact))
         data.add((IMPACT_NODE, RDF.type, IMPACT.Event))
+        data.add((IMPACT_NODE, RDF.type, CCTS.LivingTreesImpact))
         data.add((IMPACT_NODE, IMPACT.isDefinedByIndicator, IND_TREES))
         data.add((IMPACT_NODE, IMPACT.hasProvenance, ACTIVITY))
         data.add((IMPACT_NODE, IMPACT.hasTemporalLocation, period(data, start, end)))
         data.add((IMPACT_NODE, IMPACT.hasIndicatorValueDelta, delta(data, count, with_lineage)))
         if modality:
             data.add((IMPACT_NODE, IMPACT.hasModality, IMPACT.Real))
+        return data
+
+    def cleaned_impact(self, start="2027-09-15T00:00:00Z", end="2027-09-16T00:00:00Z", area="350",
+                       waste="400", typed=True):
+        """An area-cleaned impact of an implemented community clean-up
+        activity (cleaned 2027-09-10 on a site with a 400 sqm waste area),
+        as the ledger holds it once the owner's claims are unwrapped."""
+        data = registers()
+        data.add((IND_AREA, RDF.type, IMPACT.Indicator))
+        data.add((ACTIVITY, RDF.type, AIAO.Activity))
+        data.add((ACTIVITY, RDF.type, CCTS.CommunityCleanUpActivity))
+        data.add((ACTIVITY, IIPLAT.appliesMethodology, M002))
+        data.add((ACTIVITY, CCTS.site, SITE))
+        data.add((ACTIVITY, CCTS["cleanUpDate-implemented"], Literal("2027-09-10", datatype=XSD.date)))
+        data.add((SITE, RDF.type, CCTS.CleanUpSite))
+        data.add((SITE, CCTS.wasteAreaSqm, Literal(waste, datatype=XSD.decimal)))
+        data.add((IMPACT_NODE, RDF.type, IMPACT.Impact))
+        data.add((IMPACT_NODE, RDF.type, IMPACT.Event))
+        if typed:
+            data.add((IMPACT_NODE, RDF.type, CCTS.AreaCleanedImpact))
+        data.add((IMPACT_NODE, IMPACT.isDefinedByIndicator, IND_AREA))
+        data.add((IMPACT_NODE, IMPACT.hasProvenance, ACTIVITY))
+        data.add((IMPACT_NODE, IMPACT.hasTemporalLocation, period(data, start, end)))
+        data.add((IMPACT_NODE, IMPACT.hasIndicatorValueDelta,
+                  delta(data, Literal(area, datatype=XSD.decimal))))
+        data.add((IMPACT_NODE, IMPACT.hasModality, IMPACT.Real))
         return data
 
     def test_monitoring_corpus_is_complete_for_a_well_formed_impact(self):
@@ -444,7 +477,7 @@ class CorpusShapesTest(unittest.TestCase):
                          "a delta above the trees planted does not conform")
 
     def test_impact_claim_wrapper_requires_one_support_per_supporting_action(self):
-        shape = CCTSSHP["hasIndicatorValueDelta-claim"]
+        shape = CCTSSHP["TreePlantingMonitoring-hasIndicatorValueDelta-claim"]
         data = registers()
         good = impact_claim(data, IMPACT.hasIndicatorValueDelta, delta(data, 100), photo_supports(data))
         ok, report = conforms(data, shape, good)
@@ -470,21 +503,54 @@ class CorpusShapesTest(unittest.TestCase):
         c = impact_claim(bare, IMPACT.hasTemporalLocation, period(bare, "2028-03-06T00:00:00Z", "2028-03-20T00:00:00Z"), [])
         self.assertFalse(conforms(bare, period_shape, c)[0], "an unsupported period claim does not conform")
 
-    def test_clean_up_monitoring_within_the_waste_area(self):
+    def test_clean_up_monitoring_corpus_is_complete_for_a_well_formed_impact(self):
         shape = CCTSSHP["CleanUpMonitoring-complete"]
-        data = registers()
-        data.add((ACTIVITY, RDF.type, CCTS.CommunityCleanUpActivity))
-        data.add((ACTIVITY, CCTS.site, SITE))
-        data.add((SITE, RDF.type, CCTS.CleanUpSite))
-        data.add((SITE, CCTS.wasteAreaSqm, Literal("400", datatype=XSD.decimal)))
-        data.add((ACTIVITY, CCTS.areaCleanedSqm,
-                 Literal("350", datatype=XSD.decimal)))
-        ok, report = conforms(data, shape, ACTIVITY)
+        ok, report = conforms(self.cleaned_impact(), shape, IMPACT_NODE)
         self.assertTrue(ok, report)
-        data.set((ACTIVITY, CCTS.areaCleanedSqm,
-                 Literal("450", datatype=XSD.decimal)))
-        self.assertFalse(conforms(data, shape, ACTIVITY)[
-                         0], "cleaning more than the identified waste area does not conform")
+        self.assertFalse(conforms(self.cleaned_impact(area="450"), shape, IMPACT_NODE)[0],
+                         "cleaning more than the identified waste area does not conform")
+        self.assertFalse(conforms(self.cleaned_impact(start="2027-09-01T00:00:00Z"), shape, IMPACT_NODE)[0],
+                         "a period beginning before the implemented clean-up date does not conform")
+        self.assertFalse(conforms(self.cleaned_impact(typed=False), shape, IMPACT_NODE)[0],
+                         "an impact not typed ccts:AreaCleanedImpact is not the corpus's subject")
+        integer = self.cleaned_impact()
+        integer.set((integer.value(IMPACT_NODE, IMPACT.hasIndicatorValueDelta), RDF.value, Literal(350)))
+        self.assertFalse(conforms(integer, shape, IMPACT_NODE)[0],
+                         "an area that is not a decimal does not conform (the corpus's own delta shape)")
+        # The tree planting corpus holds its delta to a count: a decimal
+        # area under it does not conform.
+        tree = self.monitored_impact()
+        tree.set((tree.value(IMPACT_NODE, IMPACT.hasIndicatorValueDelta), RDF.value,
+                  Literal("100.5", datatype=XSD.decimal)))
+        self.assertFalse(conforms(tree, CCTSSHP["TreePlantingMonitoring-complete"], IMPACT_NODE)[0],
+                         "a decimal delta does not conform to the tree planting corpus's count")
+
+    def test_clean_up_impact_claim_wrapper(self):
+        shape = CCTSSHP["CleanUpMonitoring-hasIndicatorValueDelta-claim"]
+        data = registers()
+        good = impact_claim(data, IMPACT.hasIndicatorValueDelta,
+                            delta(data, Literal("350", datatype=XSD.decimal)), photo_supports(data))
+        ok, report = conforms(data, shape, good)
+        self.assertTrue(ok, report)
+        count = registers()
+        c = impact_claim(count, IMPACT.hasIndicatorValueDelta, delta(count, 350), photo_supports(count))
+        self.assertFalse(conforms(count, shape, c)[0], "a count is not an area")
+
+    def test_impact_applicability_tests_tell_the_types_apart(self):
+        tree, cleaned = self.monitored_impact(), self.cleaned_impact()
+        for test in ("check-impact-governed-by-ccts",):
+            tree.add((ACTIVITY, AIAO.isGovernedBy, II["00000000-0000-4000-8000-000000000001"]))
+            cleaned.add((ACTIVITY, AIAO.isGovernedBy, II["00000000-0000-4000-8000-000000000001"]))
+            self.assertTrue(self.ask(tree, CCTSSHP[test], IMPACT_NODE))
+            self.assertTrue(self.ask(cleaned, CCTSSHP[test], IMPACT_NODE))
+        self.assertTrue(self.ask(tree, CCTSSHP["check-impact-of-tree-planting"], IMPACT_NODE))
+        self.assertFalse(self.ask(tree, CCTSSHP["check-impact-of-clean-up"], IMPACT_NODE))
+        self.assertTrue(self.ask(cleaned, CCTSSHP["check-impact-of-clean-up"], IMPACT_NODE))
+        self.assertFalse(self.ask(cleaned, CCTSSHP["check-impact-of-tree-planting"], IMPACT_NODE))
+        self.assertFalse(self.ask(self.cleaned_impact(typed=False), CCTSSHP["check-impact-of-clean-up"], IMPACT_NODE),
+                         "an impact not typed with the subclass is not the clean-up workflow's")
+        self.assertTrue(self.ask(cleaned, CCTSSHP["check-impact-applies-m002"], IMPACT_NODE))
+        self.assertFalse(self.ask(tree, CCTSSHP["check-impact-applies-m002"], IMPACT_NODE))
 
     def ask(self, data, test, subject=ACTIVITY):
         shapes = shapes_graph()

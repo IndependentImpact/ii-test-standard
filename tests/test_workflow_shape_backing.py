@@ -56,11 +56,16 @@ class WorkflowShapeBackingTest(unittest.TestCase):
     def field_paths(self, graph, form):
         return {graph.value(ps, SH.path) for ps in graph.objects(form, SH.property)}
 
-    def provide_action(self, prop):
+    def provide_action(self, prop, corpus):
+        """The provide-value action for the member that covers the corpus's
+        subject class (iiplat:forSubjectClass: naming none, or the corpus's
+        own)."""
+        subject_class = self.corpora.value(corpus, IIPLAT.forSubjectClass)
         for a in self.actions.subjects(IIPLAT.forProperty, prop):
-            if (a, RDF.type, IIPLAT.ProvideValue) in self.actions:
+            named = set(self.actions.objects(a, IIPLAT.forSubjectClass))
+            if (a, RDF.type, IIPLAT.ProvideValue) in self.actions and (not named or subject_class in named):
                 return a
-        self.fail(f"no provide-value action for {prop}")
+        self.fail(f"no provide-value action for {prop} covering {corpus}")
 
     def test_canonical_sources_and_process_graphs_exist(self):
         for path, workflow in self.workflows():
@@ -108,7 +113,7 @@ class WorkflowShapeBackingTest(unittest.TestCase):
                     continue
                 corpus = expand(workflow, step["corpus"])
                 members = list(self.corpora.objects(corpus, DCTERMS.hasPart))
-                expected = [self.provide_action(m) for m in members]
+                expected = [self.provide_action(m, corpus) for m in members]
                 performed = [expand(workflow, a) for f in step["forms"] for a in f.get("actions", [f.get("action")])]
                 with self.subTest(workflow=path.name, step=step["id"]):
                     self.assertEqual(sorted(performed), sorted(expected),

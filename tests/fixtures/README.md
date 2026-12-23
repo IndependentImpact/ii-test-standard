@@ -3,9 +3,9 @@
 ## `platform-shapes.ttl` — the platform's SHACL shapes, a snapshot
 
 A copy of ii-backend's `assets/storage-service/shacl-shapes/platform-shapes.ttl`
-(the `iishape:` namespace) as of that repository's working tree on
-2026-12-18 (commit `5495074`, the Impact Handler, plus the lifting of the
-one-kind-per-standard constraint on `iishape:Standard`), taken 2026-12-18. It is a fixture, not an
+(the `iishape:` namespace) as of that repository's commit `9f62e78`
+(2026-12-21, the lifting of the one-kind-per-standard constraint on
+`iishape:Standard` as committed), taken 2026-12-21. It is a fixture, not an
 artefact of the standard: `tests/test_corpus_shapes.py` loads it so that the
 shapes CCTS reaches through `sh:node` — `iishape:ImpactComplete`, on which the
 tree planting monitoring corpus's completeness shape builds, and

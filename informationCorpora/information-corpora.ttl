@@ -242,8 +242,8 @@ ccts-ic:TreePlantingImplementationVerification a iiplat:InformationCorpus ;
 ccts-ic:TreePlantingMonitoring a iiplat:ImpactInformationCorpus , iiplat:InformationCorpus ;
     rdfs:label "Tree planting monitoring"@en ;
     dcterms:title "Tree planting monitoring"@en ;
-    dcterms:description "The survival check CCTS-M001 requires, as an impact: for one impact of a tree planting activity in the living-trees indicator (ccts-ind:livingTrees), the monitoring period — a time:ProperInterval beginning no earlier than twelve months after the implemented planting date — and the change in living trees over it — an impact:IndicatorValueDelta whose value is the count of planted trees found alive at the period's end, under CCTS-M001's folded counterfactual, naming under data:lineage the data action that produced it (a stub until the Jellyfish integration) — each claimed by the owner for the impact, both claims supported by the geotagged count photograph stated about the claim (ccts:supportingPhoto, the photograph's own node; actions/actions.ttl, iiplat:supportWith). The subject is the impact ($this), which the owner creates on the platform with the activity as its provenance before starting the run; one impact, one run, one period — a later period is a further impact. Produced by the monitoring and verification workflow's monitoring step; verified through ccts-ic:TreePlantingMonitoringVerification. Until 2026-12-18 the corpus took the activity as its subject and so admitted one survival check per activity."@en ;
-    iiplat:forSubjectClass impact:Impact ;
+    dcterms:description "The survival check CCTS-M001 requires, as an impact: for one impact of a tree planting activity in the living-trees indicator (ccts-ind:livingTrees), the monitoring period — a time:ProperInterval beginning no earlier than twelve months after the implemented planting date — and the change in living trees over it — an impact:IndicatorValueDelta whose value is the count of planted trees found alive at the period's end, under CCTS-M001's folded counterfactual, naming under data:lineage the data action that produced it (a stub until the Jellyfish integration) — each claimed by the owner for the impact, both claims supported by the geotagged count photograph stated about the claim (ccts:supportingPhoto, the photograph's own node; actions/actions.ttl, iiplat:supportWith). The subject is the impact ($this) — a ccts:LivingTreesImpact, typed so by the owner beside impact:Impact and impact:Event, the subject class that tells this corpus's actions from the area-cleaned impact's (2026-12-21) — which the owner creates on the platform with the activity as its provenance before starting the run; one impact, one run, one period — a later period is a further impact. Produced by the monitoring and verification workflow's monitoring step; verified through ccts-ic:TreePlantingMonitoringVerification. Until 2026-12-18 the corpus took the activity as its subject and so admitted one survival check per activity."@en ;
+    iiplat:forSubjectClass ccts:LivingTreesImpact ;
     iiplat:answerType claimont:Claim ;
     dcterms:hasPart
         impact:hasTemporalLocation ,
@@ -277,7 +277,7 @@ ccts-ic:TreePlantingMonitoringVerification a iiplat:InformationCorpus ;
     rdfs:label "Tree planting monitoring verification"@en ;
     dcterms:title "Tree planting monitoring verification"@en ;
     dcterms:description "A verifier's review of each member of ccts-ic:TreePlantingMonitoring: for the owner's latest claim of each reviewed property of the impact, one iiplat:Review under ccts:hasVerificationReviewOutcome — verified or not verified — motivated by the verifier's finding on that claim (the -reviewFinding members). The subject is the impact, as the reviewed corpus's. Produced by the monitoring and verification workflow's verification review step for CCTS-M001, which completes only when every latest review is verified."@en ;
-    iiplat:forSubjectClass impact:Impact ;
+    iiplat:forSubjectClass ccts:LivingTreesImpact ;
     iiplat:answerType iiplat:Review ;
     dcterms:hasPart
         ccts:hasTemporalLocation-reviewFinding ,
@@ -554,14 +554,15 @@ ccts-ic:CleanUpImplementationVerification a iiplat:InformationCorpus ;
         }
     """ .
 
-ccts-ic:CleanUpMonitoring a iiplat:InformationCorpus ;
+ccts-ic:CleanUpMonitoring a iiplat:ImpactInformationCorpus , iiplat:InformationCorpus ;
     rdfs:label "Community clean-up monitoring"@en ;
     dcterms:title "Community clean-up monitoring"@en ;
-    dcterms:description "The area cleaned, against the area-cleaned indicator, as the owner claims it, supported by one or more cleaned-area photographs stated about the claim (ccts:supportingPhoto; actions/actions.ttl, iiplat:supportWith). Produced by the monitoring and verification workflow's monitoring step; verified through ccts-ic:CleanUpMonitoringVerification."@en ;
-    iiplat:forSubjectClass ccts:CommunityCleanUpActivity ;
+    dcterms:description "The impact CCTS-M002 accounts, remodelled 2026-12-21 (until then one claim on the activity, ccts:areaCleanedSqm): for one impact of a community clean-up activity in the area-cleaned indicator (ccts-ind:area-cleaned-sqm), the monitoring period — a time:ProperInterval beginning no earlier than the implemented clean-up date — and the area cleaned over it — an impact:IndicatorValueDelta whose value is the area cleaned in square metres, at most the waste area identified on the site, under CCTS-M002's folded counterfactual, naming under data:lineage the data action that produced it (a stub until the Jellyfish integration) — each claimed by the owner for the impact, both claims supported by the geotagged photographs of the cleaned area stated about the claim (ccts:supportingPhoto; actions/actions.ttl, iiplat:supportWith). The subject is the impact ($this) — a ccts:AreaCleanedImpact, typed so by the owner beside impact:Impact and impact:Event — which the owner creates on the platform with the activity as its provenance before starting the run; one impact, one run, one period — a later period is a further impact. Produced by the clean-up monitoring and verification workflow's monitoring step; verified through ccts-ic:CleanUpMonitoringVerification."@en ;
+    iiplat:forSubjectClass ccts:AreaCleanedImpact ;
     iiplat:answerType claimont:Claim ;
     dcterms:hasPart
-        ccts:areaCleanedSqm ;
+        impact:hasTemporalLocation ,
+        impact:hasIndicatorValueDelta ;
     iiplat:corpusShape cctsshp:CleanUpMonitoring-complete ;
     iiplat:sparqlQueryText """
         PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
@@ -569,10 +570,11 @@ ccts-ic:CleanUpMonitoring a iiplat:InformationCorpus ;
         PREFIX hgo:      <https://hashgraphontology.xyz/core/>
         PREFIX claimont: <http://w3id.org/claimont#>
         PREFIX iiplat:   <https://independentimpact.org/ns/vocab/>
+        PREFIX impact:   <http://w3id.org/impactont#>
         PREFIX ccts:     <https://independentimpact.org/standards/ccts/>
         SELECT ?subject ?predicate ?object ?support WHERE {
           {
-            VALUES ?predicate { ccts:areaCleanedSqm }
+            VALUES ?predicate { impact:hasTemporalLocation impact:hasIndicatorValueDelta }
             BIND ($this AS ?subject)
             ?subject ?predicate ?object .
             OPTIONAL {
@@ -589,11 +591,12 @@ ccts-ic:CleanUpMonitoring a iiplat:InformationCorpus ;
 ccts-ic:CleanUpMonitoringVerification a iiplat:InformationCorpus ;
     rdfs:label "Community clean-up monitoring verification"@en ;
     dcterms:title "Community clean-up monitoring verification"@en ;
-    dcterms:description "A verifier's review of each member of ccts-ic:CleanUpMonitoring: for the owner's latest claim of each reviewed property, one iiplat:Review under ccts:hasVerificationReviewOutcome — verified or not verified — motivated by the verifier's finding on that claim (the -reviewFinding members). Produced by the monitoring and verification workflow's verification review step for CCTS-M002, which completes only when every latest review is verified."@en ;
-    iiplat:forSubjectClass ccts:CommunityCleanUpActivity ;
+    dcterms:description "A verifier's review of each member of ccts-ic:CleanUpMonitoring: for the owner's latest claim of each reviewed property of the impact, one iiplat:Review under ccts:hasVerificationReviewOutcome — verified or not verified — motivated by the verifier's finding on that claim (the -reviewFinding members, shared with the tree planting monitoring verification: one finding property per impact property). Produced by the clean-up monitoring and verification workflow's verification review step for CCTS-M002, which completes only when every latest review is verified."@en ;
+    iiplat:forSubjectClass ccts:AreaCleanedImpact ;
     iiplat:answerType iiplat:Review ;
     dcterms:hasPart
-        ccts:areaCleanedSqm-reviewFinding ,
+        ccts:hasTemporalLocation-reviewFinding ,
+        ccts:hasIndicatorValueDelta-reviewFinding ,
         ccts:hasVerificationReviewOutcome ;
     iiplat:corpusShape cctsshp:CleanUpMonitoringVerification-complete ;
     iiplat:sparqlQueryText """
@@ -603,10 +606,11 @@ ccts-ic:CleanUpMonitoringVerification a iiplat:InformationCorpus ;
         PREFIX claimont: <http://w3id.org/claimont#>
         PREFIX iiplat:   <https://independentimpact.org/ns/vocab/>
         PREFIX iibount:  <https://independentimpact.org/ns/vocab/bounties/>
+        PREFIX impact:   <http://w3id.org/impactont#>
         PREFIX ccts:     <https://independentimpact.org/standards/ccts/>
         SELECT ?subject ?predicate ?object ?review WHERE {
           {
-            VALUES ?core { ccts:areaCleanedSqm }
+            VALUES ?core { impact:hasTemporalLocation impact:hasIndicatorValueDelta }
             BIND ($this AS ?about)
           }
           ?reviewed a claimont:Claim ;

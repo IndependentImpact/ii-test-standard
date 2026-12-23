@@ -14,7 +14,7 @@ ccts-m:VariableRegistry a owl:Ontology ;
     dcterms:title "Community Contribution Test Standard — Methodology Variable Registry"@en ;
     dcterms:description "The variable registries of methodologies CCTS-M001 and CCTS-M002: the contract between data collection (the monitoring report forms) and each methodology's calculation. Each variable carries the ontology property it is bound to, its role, and its QUDT unit — the GHG_methodologies variable-registry form. meth: terms are a declared platform assumption (docs/platform-assumptions.md entry 4)."@en ;
     dcterms:issued "2026-08-07"^^xsd:date ;
-    dcterms:modified "2026-12-18"^^xsd:date ;
+    dcterms:modified "2026-12-21"^^xsd:date ;
     owl:imports <https://independentimpact.org/standards/ccts/methodologies/> .
 
 # ---------------------------------------------------------------------------
@@ -66,10 +66,10 @@ ccts-m:var-bags-collected a meth:Variable ;
     meth:hasUnit unit:NUM ;
     meth:partOfMethodology ccts-m:ccts-m002 .
 
-ccts-m:var-area-cleaned a meth:Variable ;
+ccts-m:var-area-cleaned-delta a meth:Variable ;
     rdfs:label "Area cleaned (A_cleaned)"@en ;
-    dcterms:description "The area actually cleaned, in square metres. A_cleaned <= A_waste. Reported against the area-cleaned indicator."@en ;
-    meth:boundToProperty ccts:areaCleanedSqm ;
+    dcterms:description "The activity's impact in the area-cleaned indicator over a monitoring period: the area cleaned, in square metres, the change attributable to the clean-up under CCTS-M002's folded counterfactual. A_cleaned <= A_waste. Claimed by the owner for the impact (impact:hasIndicatorValueDelta, the rdf:value of the delta) and verified for it (replaces var-area-cleaned, bound to the retired ccts:areaCleanedSqm, 2026-12-21)."@en ;
+    meth:boundToProperty impact:hasIndicatorValueDelta ;
     meth:hasVariableRole meth:ReportedOutput ;
     meth:hasUnit unit:M2 ;
     meth:partOfMethodology ccts-m:ccts-m002 .
@@ -78,7 +78,7 @@ ccts-m:var-area-cleaned a meth:Variable ;
 # CCTS-M002 monitoring requirement
 # ---------------------------------------------------------------------------
 
-ccts-m:mon-staged-evidence a meth:MonitoringRequirement ;
-    rdfs:label "Staged clean-up evidence"@en ;
-    dcterms:description "Per clean-up activity: the identification-stage geotagged site photograph and waste area; the collection-stage bag count and photograph of the collected bags; and the disposal-stage route with the recycling or landfill receipt. Enforced by the clean-up monitoring data requirement (dataRequirements/monitoring-report-shapes.ttl)."@en ;
+ccts-m:mon-area-cleaned-impact a meth:MonitoringRequirement ;
+    rdfs:label "Area-cleaned impact per monitoring period"@en ;
+    dcterms:description "One impact (ccts:AreaCleanedImpact) in the area-cleaned indicator per monitoring period, created by the activity's owner with the activity as its provenance, its period beginning no earlier than the implemented clean-up date. For each, the owner claims the period (impact:hasTemporalLocation) and the area cleaned over it (impact:hasIndicatorValueDelta), at most the waste area identified at design time, supported by at least one geotagged photograph of the cleaned area whose coordinates fall on the site; a verifier reviews each claim. The implementation stages — the bag count and photograph, the disposal route and receipt — are the implementation corpus's, claimed and verified for the activity. Enforced by the clean-up monitoring corpus's shapes (informationCorpora/corpus-shapes.ttl; replaces mon-staged-evidence, 2026-12-21)."@en ;
     meth:partOfMethodology ccts-m:ccts-m002 .

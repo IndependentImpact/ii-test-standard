@@ -321,17 +321,19 @@ ccts-inst:livingTrees-photo-location-longitude a aiao:Instrument , schema:Questi
 
 # ---------------------------------------------------------------------------
 # Tree planting — monitoring verification
-# (ccts-ic:TreePlantingMonitoringVerification)
+# (ccts-ic:TreePlantingMonitoringVerification). One finding question per
+# impact property, worded for both types' impacts: the clean-up monitoring
+# verification corpus shares them (2026-12-21).
 # ---------------------------------------------------------------------------
 
 ccts-inst:hasTemporalLocation-reviewFinding a aiao:Instrument , schema:Question ;
     schema:name "Monitoring period — verification finding"@en ;
-    schema:text "Were you able to verify that the claimed monitoring period begins at least twelve months after planting and is the period the count was made in? State how you verified the claim and what you found."@en ;
+    schema:text "Were you able to verify that the claimed monitoring period begins when the standard requires — at least twelve months after planting for a living-trees impact, no earlier than the clean-up date for an area-cleaned impact — and is the period the measurement was made in? State how you verified the claim and what you found."@en ;
     iiplat:measurand ccts:hasTemporalLocation-reviewFinding .
 
 ccts-inst:hasIndicatorValueDelta-reviewFinding a aiao:Instrument , schema:Question ;
-    schema:name "Change in living trees — verification finding"@en ;
-    schema:text "Were you able to verify, from the supporting photograph, the number of surviving planted trees the owner claims for the period? State how you verified the claim and what you found."@en ;
+    schema:name "Change in the indicator — verification finding"@en ;
+    schema:text "Were you able to verify, from the supporting photographs, the change the owner claims for the period — the number of surviving planted trees, the area cleaned? State how you verified the claim and what you found."@en ;
     iiplat:measurand ccts:hasIndicatorValueDelta-reviewFinding .
 
 # ---------------------------------------------------------------------------
@@ -456,21 +458,46 @@ ccts-inst:disposalRoute-implemented-reviewFinding a aiao:Instrument , schema:Que
     iiplat:measurand ccts:disposalRoute-implemented-reviewFinding .
 
 # ---------------------------------------------------------------------------
-# Community clean-up — impact monitoring (ccts-ic:CleanUpMonitoring)
+# Community clean-up — impact monitoring (ccts-ic:CleanUpMonitoring).
+# Answered by the owner for the impact — a ccts:AreaCleanedImpact in the
+# area-cleaned indicator, one per monitoring period, created with the
+# activity as its provenance — as claims: the monitoring period and the
+# area cleaned over it, both supported by the geotagged photographs of the
+# cleaned area, stated about the claim (remodelled 2026-12-21; until then
+# one question on the activity, ccts:areaCleanedSqm).
 # ---------------------------------------------------------------------------
 
-ccts-inst:areaCleanedSqm a aiao:Instrument , schema:Question ;
+ccts-inst:areaCleanedImpact-monPer a aiao:Instrument , schema:Question ;
+    schema:name "Monitoring period"@en ;
+    schema:text "Over what period is this impact monitored: from when to when? Provide the geotagged photographs of the cleaned area to support your claim."@en ;
+    iiplat:measurand impact:hasTemporalLocation ;
+    impact:comprises ccts-inst:areaCleanedImpact-monPer-startDate , ccts-inst:areaCleanedImpact-monPer-endDate ;
+    skos:note "A period, never a single date: it begins no earlier than the implemented clean-up date and ends with the inspection of the cleaned area. One impact per period; a later period is a further impact."@en .
+
+ccts-inst:areaCleanedImpact-monPer-startDate a aiao:Instrument , schema:Question ;
+    schema:name "Period start"@en ;
+    schema:text "On what date does the monitoring period begin?"@en ;
+    iiplat:measurand time:hasBeginning ;
+    skos:note "No earlier than the implemented clean-up date."@en .
+
+ccts-inst:areaCleanedImpact-monPer-endDate a aiao:Instrument , schema:Question ;
+    schema:name "Period end"@en ;
+    schema:text "On what date does the monitoring period end — the date the cleaned area was inspected and photographed?"@en ;
+    iiplat:measurand time:hasEnd ;
+    skos:note "After the period's start; the day of the inspection."@en .
+
+ccts-inst:areaCleaned-sqm a aiao:Instrument , schema:Question ;
     schema:name "Area cleaned"@en ;
     schema:text "What area did the activity clean, in square metres? Provide one or more geotagged photographs of the cleaned area to support your claim."@en ;
-    iiplat:measurand ccts:areaCleanedSqm ;
-    skos:note "At most the waste area identified on the site."@en .
+    iiplat:measurand impact:hasIndicatorValueDelta ;
+    skos:note "The activity's impact in the area-cleaned indicator over the period: under CCTS-M002 the area cleaned is the change attributable to the clean-up. At most the waste area identified on the site."@en .
 
 ccts-inst:cleanedArea-photo a aiao:Instrument , schema:Question ;
     schema:name "Cleaned-area photograph"@en ;
     schema:text "Provide a geotagged photograph of the cleaned area."@en ;
     iiplat:measurand ccts:supportingPhoto ;
     impact:comprises ccts-inst:cleanedArea-photo-contentUrl , ccts-inst:cleanedArea-photo-location ;
-    skos:note "Answered about the claim it supports, once per photograph — a claim may be supported by several. A photograph taken on the site showing the area cleaned. The photograph is a node of its own (schema:ImageObject, dcmitype:Image) whose IRI is its IPFS URI; the parts are its metadata — the content URL and where it was taken."@en .
+    skos:note "Answered about the claim it supports, once per photograph — a claim may be supported by several. The period's and the area's alike, the same photographs supporting both. Taken on the site at the inspection, the period's end, showing the area cleaned. The photograph is a node of its own (schema:ImageObject, dcmitype:Image) whose IRI is its IPFS URI; the parts are its metadata — the content URL and where it was taken."@en .
 
 ccts-inst:cleanedArea-photo-contentUrl a aiao:Instrument , schema:Question ;
     schema:name "Photograph"@en ;
@@ -498,10 +525,7 @@ ccts-inst:cleanedArea-photo-location-longitude a aiao:Instrument , schema:Questi
 
 # ---------------------------------------------------------------------------
 # Community clean-up — monitoring verification
-# (ccts-ic:CleanUpMonitoringVerification)
+# (ccts-ic:CleanUpMonitoringVerification): the finding questions on the
+# impact's claims are the ones of the tree planting monitoring verification
+# above, shared — what is reviewed is impactont's property either way.
 # ---------------------------------------------------------------------------
-
-ccts-inst:areaCleanedSqm-reviewFinding a aiao:Instrument , schema:Question ;
-    schema:name "Area cleaned — verification finding"@en ;
-    schema:text "Were you able to verify, from the photographs that support it, the area the activity claims to have cleaned? State how you verified the claim and what you found."@en ;
-    iiplat:measurand ccts:areaCleanedSqm-reviewFinding .

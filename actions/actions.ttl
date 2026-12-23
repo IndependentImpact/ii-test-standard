@@ -325,17 +325,28 @@ ccts-act:reviewValueFor-disposalRoute-implemented a iiplat:ReviewValue , iiplat:
     iiplat:hasReputationRule ccts-rr:req-review-field-verification , ccts-rr:req-review-local-area-knowledge .
 
 # ---------------------------------------------------------------------------
-# Providing the values of ccts-ic:CleanUpMonitoring: a claim supported by
-# statements about it (iiplat:supportWith): one or more cleaned-area
-# photographs. Until 2026-12-21 the claim carried a
-# ccts:Evidence node instead.
+# Providing the values of ccts-ic:CleanUpMonitoring: claims about the
+# impact (ccts:AreaCleanedImpact, iiplat:forSubjectClass; remodelled
+# 2026-12-21 — until then one claim on the activity, ccts:areaCleanedSqm),
+# each supported by statements about the claim (iiplat:supportWith): the
+# cleaned-area photographs, supporting the period and the area alike.
 # ---------------------------------------------------------------------------
 
-ccts-act:provideValueFor-areaCleanedSqm a iiplat:ProvideValue , iiplat:Action , skos:Concept ;
+ccts-act:provideValueFor-areaCleanedImpact-hasTemporalLocation a iiplat:ProvideValue , iiplat:Action , skos:Concept ;
+    skos:inScheme ccts: ;
+    skos:prefLabel "Provide the monitoring period"@en ;
+    iiplat:forProperty impact:hasTemporalLocation ;
+    iiplat:forSubjectClass ccts:AreaCleanedImpact ;
+    iiplat:performWithInstrument ccts-inst:areaCleanedImpact-monPer ;
+    iiplat:expectedOutputType claimont:Claim ;
+    iiplat:supportWith ccts-act:provideValueFor-cleanedArea-supportingPhoto .
+
+ccts-act:provideValueFor-areaCleanedImpact-hasIndicatorValueDelta a iiplat:ProvideValue , iiplat:Action , skos:Concept ;
     skos:inScheme ccts: ;
     skos:prefLabel "Provide the area cleaned"@en ;
-    iiplat:forProperty ccts:areaCleanedSqm ;
-    iiplat:performWithInstrument ccts-inst:areaCleanedSqm ;
+    iiplat:forProperty impact:hasIndicatorValueDelta ;
+    iiplat:forSubjectClass ccts:AreaCleanedImpact ;
+    iiplat:performWithInstrument ccts-inst:areaCleaned-sqm ;
     iiplat:expectedOutputType claimont:Claim ;
     iiplat:supportWith ccts-act:provideValueFor-cleanedArea-supportingPhoto .
 
@@ -348,24 +359,33 @@ ccts-act:provideValueFor-cleanedArea-supportingPhoto a iiplat:ProvideValue , iip
     iiplat:expectedOutputType rdf:Statement .
 
 # ---------------------------------------------------------------------------
-# Compiling ccts-ic:CleanUpMonitoringVerification: stating the findings, and reviewing the values of ccts-ic:CleanUpMonitoring under ccts:hasVerificationReviewOutcome
+# Compiling ccts-ic:CleanUpMonitoringVerification: reviewing the values of ccts-ic:CleanUpMonitoring under ccts:hasVerificationReviewOutcome.
+# The finding actions are the tree planting monitoring verification's,
+# shared (ccts-act:provideValueFor-hasTemporalLocation-reviewFinding,
+# ccts-act:provideValueFor-hasIndicatorValueDelta-reviewFinding, defined
+# below): one finding per impact property, whichever type the impact is.
 # ---------------------------------------------------------------------------
 
-ccts-act:provideValueFor-areaCleanedSqm-reviewFinding a iiplat:ProvideValue , iiplat:Action , skos:Concept ;
+ccts-act:reviewValueFor-areaCleanedImpact-hasTemporalLocation a iiplat:ReviewValue , iiplat:Action , skos:Concept ;
     skos:inScheme ccts: ;
-    skos:prefLabel "State a finding on the area cleaned"@en ;
-    iiplat:forProperty ccts:areaCleanedSqm-reviewFinding ;
-    iiplat:performWithInstrument ccts-inst:areaCleanedSqm-reviewFinding ;
-    iiplat:expectedOutputType rdf:Statement .
+    skos:prefLabel "Verify the monitoring period"@en ;
+    iiplat:forProperty impact:hasTemporalLocation ;
+    iiplat:forSubjectClass ccts:AreaCleanedImpact ;
+    iiplat:reviewPredicate ccts:hasVerificationReviewOutcome ;
+    iiplat:motivateWith ccts-act:provideValueFor-hasTemporalLocation-reviewFinding ;
+    iiplat:expectedOutputType iiplat:Review ;
+    iiplat:outputValidityTest cctsshp:hasTemporalLocation-review ;
+    iiplat:hasReputationRule ccts-rr:req-review-field-verification .
 
-ccts-act:reviewValueFor-areaCleanedSqm a iiplat:ReviewValue , iiplat:Action , skos:Concept ;
+ccts-act:reviewValueFor-areaCleanedImpact-hasIndicatorValueDelta a iiplat:ReviewValue , iiplat:Action , skos:Concept ;
     skos:inScheme ccts: ;
     skos:prefLabel "Verify the area cleaned"@en ;
-    iiplat:forProperty ccts:areaCleanedSqm ;
+    iiplat:forProperty impact:hasIndicatorValueDelta ;
+    iiplat:forSubjectClass ccts:AreaCleanedImpact ;
     iiplat:reviewPredicate ccts:hasVerificationReviewOutcome ;
-    iiplat:motivateWith ccts-act:provideValueFor-areaCleanedSqm-reviewFinding ;
+    iiplat:motivateWith ccts-act:provideValueFor-hasIndicatorValueDelta-reviewFinding ;
     iiplat:expectedOutputType iiplat:Review ;
-    iiplat:outputValidityTest cctsshp:areaCleanedSqm-review ;
+    iiplat:outputValidityTest cctsshp:hasIndicatorValueDelta-review ;
     iiplat:hasReputationRule ccts-rr:req-review-field-verification .
 
 # ---------------------------------------------------------------------------
@@ -604,8 +624,11 @@ ccts-act:reviewValueFor-plantingDate-implemented a iiplat:ReviewValue , iiplat:A
 
 # ---------------------------------------------------------------------------
 # Providing the values of ccts-ic:TreePlantingMonitoring: claims about the
-# impact (impact:Impact, iiplat:forSubjectClass — impactont's properties
-# have the event as their domain, and these actions cover the impact alone),
+# impact (ccts:LivingTreesImpact, iiplat:forSubjectClass — impactont's
+# properties have the event as their domain, and these actions cover the
+# living-trees impact alone: the area-cleaned impact's actions, below, are
+# for the same properties, and the subject class is what tells them apart,
+# on the platform as here; decided 2026-12-21),
 # each supported by statements about the claim (iiplat:supportWith;
 # ii-namespace; decided 2026-12-16): the count photograph — a node of its
 # own carrying its content URL and coordinates (ccts:supportingPhoto; since
@@ -621,7 +644,7 @@ ccts-act:provideValueFor-livingTreesImpact-hasTemporalLocation a iiplat:ProvideV
     skos:inScheme ccts: ;
     skos:prefLabel "Provide the monitoring period"@en ;
     iiplat:forProperty impact:hasTemporalLocation ;
-    iiplat:forSubjectClass impact:Impact ;
+    iiplat:forSubjectClass ccts:LivingTreesImpact ;
     iiplat:performWithInstrument ccts-inst:livingTreesImpact-monPer ;
     iiplat:expectedOutputType claimont:Claim ;
     iiplat:supportWith ccts-act:provideValueFor-livingTrees-supportingPhoto .
@@ -630,7 +653,7 @@ ccts-act:provideValueFor-livingTreesImpact-hasIndicatorValueDelta a iiplat:Provi
     skos:inScheme ccts: ;
     skos:prefLabel "Provide the change in the number of living trees"@en ;
     iiplat:forProperty impact:hasIndicatorValueDelta ;
-    iiplat:forSubjectClass impact:Impact ;
+    iiplat:forSubjectClass ccts:LivingTreesImpact ;
     iiplat:performWithInstrument ccts-inst:livingTrees-number ;
     iiplat:expectedOutputType claimont:Claim ;
     iiplat:supportWith ccts-act:provideValueFor-livingTrees-supportingPhoto .
@@ -658,7 +681,7 @@ ccts-act:reviewValueFor-livingTreesImpact-hasTemporalLocation a iiplat:ReviewVal
     skos:inScheme ccts: ;
     skos:prefLabel "Verify the monitoring period"@en ;
     iiplat:forProperty impact:hasTemporalLocation ;
-    iiplat:forSubjectClass impact:Impact ;
+    iiplat:forSubjectClass ccts:LivingTreesImpact ;
     iiplat:reviewPredicate ccts:hasVerificationReviewOutcome ;
     iiplat:motivateWith ccts-act:provideValueFor-hasTemporalLocation-reviewFinding ;
     iiplat:expectedOutputType iiplat:Review ;
@@ -667,7 +690,7 @@ ccts-act:reviewValueFor-livingTreesImpact-hasTemporalLocation a iiplat:ReviewVal
 
 ccts-act:provideValueFor-hasIndicatorValueDelta-reviewFinding a iiplat:ProvideValue , iiplat:Action , skos:Concept ;
     skos:inScheme ccts: ;
-    skos:prefLabel "State a finding on the change in the number of living trees"@en ;
+    skos:prefLabel "State a finding on the change in the indicator"@en ;
     iiplat:forProperty ccts:hasIndicatorValueDelta-reviewFinding ;
     iiplat:performWithInstrument ccts-inst:hasIndicatorValueDelta-reviewFinding ;
     iiplat:expectedOutputType rdf:Statement .
@@ -676,7 +699,7 @@ ccts-act:reviewValueFor-livingTreesImpact-hasIndicatorValueDelta a iiplat:Review
     skos:inScheme ccts: ;
     skos:prefLabel "Verify the change in living trees"@en ;
     iiplat:forProperty impact:hasIndicatorValueDelta ;
-    iiplat:forSubjectClass impact:Impact ;
+    iiplat:forSubjectClass ccts:LivingTreesImpact ;
     iiplat:reviewPredicate ccts:hasVerificationReviewOutcome ;
     iiplat:motivateWith ccts-act:provideValueFor-hasIndicatorValueDelta-reviewFinding ;
     iiplat:expectedOutputType iiplat:Review ;

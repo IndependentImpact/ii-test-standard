@@ -495,15 +495,13 @@ iishape:State a sh:NodeShape ;
         sh:message "A state comprises no states in the Prototype (ROADMAP \"Impacts\")." ;
     ] .
 
-# A standard is of one or more of four kinds — the subclasses of
+# A standard is one or more of four kinds — the subclasses of
 # iiplat:Standard that ii-namespace declares — and the Standard Handler
 # serves all four (TS-0006 "Reputation standards"; TS-0012 Addendum B
 # "Business logic of the Standard Handler"). A standard may be of several
 # kinds at once — an impact accounting standard that is also the expertise
-# standard for its own knowledge domains, as CCTS is (decided 2026-12-18;
-# until then the constraint below required exactly one kind, an assumption
-# of 2026-10-19 with no reason behind it, and one CCTS's own definition
-# already contradicted). A standard's node is typed BOTH iiplat:Standard AND
+# standard for its own knowledge domains, as CCTS is. A standard's node is 
+# typed BOTH iiplat:Standard AND
 # its subclasses, so that every validator targets it without rdfs:subClassOf
 # entailment (the Prototype's validators have none) and the handler's reads by
 # @type iiplat:Standard find every kind. The SPARQL constraint requires at

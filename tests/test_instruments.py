@@ -58,12 +58,28 @@ class QuestionRegisterTest(unittest.TestCase):
         }
 
     def test_exactly_one_question_per_corpus_member(self):
+        """One member question per (corpus member, subject class the
+        question's action covers): a member two corpora of different
+        subject classes share — impactont's properties, listed by both
+        types' impact corpora — has one question per type."""
         measurands = [
             self.register.value(q, IIPLAT.measurand) for q in self.member_questions
         ]
+        expected = []
+        for corpus in self.corpora.subjects(RDF.type, IIPLAT.InformationCorpus):
+            subject_class = self.corpora.value(corpus, IIPLAT.forSubjectClass)
+            for prop in self.corpora.objects(corpus, DCTERMS.hasPart):
+                if str(prop).endswith("ReviewOutcome"):
+                    continue
+                actions = [a for a in self.actions.subjects(IIPLAT.forProperty, prop)
+                           if (a, RDF.type, IIPLAT.ProvideValue) in self.actions]
+                named = {a: set(self.actions.objects(a, IIPLAT.forSubjectClass)) for a in actions}
+                covering = [a for a in actions if not named[a] or subject_class in named[a]]
+                self.assertEqual(len(covering), 1, f"{prop} in {corpus}: {len(covering)} provide-value actions cover it")
+                expected.append((prop, covering[0]))
         self.assertEqual(
-            sorted(map(str, measurands)), sorted(map(str, self.members)),
-            "the member questions' measurands are not exactly the corpus members, one each",
+            sorted(map(str, measurands)), sorted(str(prop) for prop, _ in set(expected)),
+            "the member questions' measurands are not exactly the corpus members, one each per subject class",
         )
 
     def test_every_other_question_is_a_support_or_a_part(self):

@@ -208,13 +208,20 @@ class BountyTemplateTest(unittest.TestCase):
 
     def review_actions(self, corpus):
         """The review-value actions of a review corpus: those whose review
-        predicate and whose motivating finding's property are members."""
+        predicate and whose motivating finding's property are members, and
+        which cover the corpus's subject class (iiplat:forSubjectClass —
+        naming none, or the corpus's own; the two types' monitoring
+        verification corpora share their members, and the subject class
+        tells their review actions apart)."""
         members = set(self.corpus.objects(corpus, DCTERMS.hasPart))
+        subject_class = self.corpus.value(corpus, IIPLAT.forSubjectClass)
         out = set()
         for action in self.corpus.subjects(RDF.type, IIPLAT.ReviewValue):
             motivating = list(self.corpus.objects(action, IIPLAT.motivateWith))
             finding = self.corpus.value(motivating[0], IIPLAT.forProperty) if len(motivating) == 1 else None
-            if self.corpus.value(action, IIPLAT.reviewPredicate) in members and finding in members:
+            named = set(self.corpus.objects(action, IIPLAT.forSubjectClass))
+            if (self.corpus.value(action, IIPLAT.reviewPredicate) in members and finding in members
+                    and (not named or subject_class in named)):
                 out.add(action)
         return out
 

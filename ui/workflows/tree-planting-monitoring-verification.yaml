@@ -7,7 +7,7 @@ title: CCTS Tree Planting Monitoring and Verification Workflow
 process_graph: workflows/tree-planting-monitoring-verification/tree-planting-monitoring-verification-process.ttl
 bounty_templates: workflows/tree-planting-monitoring-verification/tree-planting-monitoring-verification-bounty-templates.jsonld
 workflow_target: https://independentimpact.org/standards/ccts/
-subject_class: impact:Impact
+subject_class: ccts:LivingTreesImpact
 applicability_test: cctsshp:check-impact-governed-by-ccts
 issues_credential_type: ccts-cs:impact-verification-certificate
 canonical_shape_sources:

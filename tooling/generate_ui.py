@@ -178,7 +178,8 @@ BUNDLE_PREFIXES = ["ccts", "ccts-cs", "ccts-ui", "claimont", "dcmitype", "dcterm
 # the sources here: keyed by the member's value shape.
 OBJECT_CLASSES = {
     CCTSSHP["hasTemporalLocation-value"]: TIME.ProperInterval,
-    CCTSSHP["hasIndicatorValueDelta-value"]: IMPACT.IndicatorValueDelta,
+    CCTSSHP["TreePlantingMonitoring-hasIndicatorValueDelta-value"]: IMPACT.IndicatorValueDelta,
+    CCTSSHP["CleanUpMonitoring-hasIndicatorValueDelta-value"]: IMPACT.IndicatorValueDelta,
     # A photograph's node (cctsshp:Photograph — the site's, a supporting
     # one; its classes are authored there, but stated here too, with the
     # others, for one rule) and the place it was taken.
@@ -261,6 +262,12 @@ class Sources:
     def subject_class(self, corpus):
         return self.cor.value(corpus, IIPLAT.forSubjectClass)
 
+    def is_impact(self, corpus):
+        """Whether the corpus is compiled for an impact (an
+        iiplat:ImpactInformationCorpus; its subject class a subclass of
+        impact:Impact — ccts:LivingTreesImpact, ccts:AreaCleanedImpact)."""
+        return (corpus, RDF.type, IIPLAT.ImpactInformationCorpus) in self.cor
+
     def title(self, corpus):
         return text(self.cor, corpus, DCTERMS.title)
 
@@ -318,12 +325,23 @@ class Sources:
         # A period's beginning before its end; otherwise by the question's name.
         return sorted(out, key=lambda mq: (0 if mq[0] == TIME.hasBeginning else 1, local(mq[1])))
 
-    def provide_action(self, prop):
+    def covers(self, action, corpus):
+        """Whether the action covers the corpus's subject class: it names
+        none (iiplat:forSubjectClass), or the corpus's own — what tells the
+        two activity types' impact actions apart, both types' impact
+        corpora listing impactont's properties (generate_shapes.py)."""
+        named = set(self.act.objects(action, IIPLAT.forSubjectClass))
+        return not named or self.subject_class(corpus) in named
+
+    def provide_action(self, prop, corpus=None):
         supporting = self.supporting_actions()
-        for a in self.act.subjects(IIPLAT.forProperty, prop):
-            if (a, RDF.type, IIPLAT.ProvideValue) in self.act and a not in supporting:
-                return a
-        raise SystemExit(f"no provide-value action for {qname(prop)} (actions/actions.ttl)")
+        found = [a for a in self.act.subjects(IIPLAT.forProperty, prop)
+                 if (a, RDF.type, IIPLAT.ProvideValue) in self.act and a not in supporting
+                 and (corpus is None or self.covers(a, corpus))]
+        if len(found) != 1:
+            raise SystemExit(f"{len(found)} provide-value actions for {qname(prop)}"
+                             f"{' covering ' + qname(corpus) if corpus else ''} (actions/actions.ttl)")
+        return found[0]
 
     def supports(self, action):
         """The supporting actions a claim's action names, in the order of
@@ -342,7 +360,7 @@ class Sources:
         for action in self.act.subjects(RDF.type, IIPLAT.ReviewValue):
             predicate = self.act.value(action, IIPLAT.reviewPredicate)
             motivating = list(self.act.objects(action, IIPLAT.motivateWith))
-            if predicate not in members or len(motivating) != 1:
+            if predicate not in members or len(motivating) != 1 or not self.covers(action, corpus):
                 continue
             finding = self.act.value(motivating[0], IIPLAT.forProperty)
             if finding not in members:
@@ -355,7 +373,14 @@ class Sources:
 
     # -- value shapes --
 
-    def value_shape(self, prop):
+    def value_shape(self, prop, corpus=None):
+        """The member's value shape: the corpus's own, <Corpus>-<local>-value,
+        where it has one (the delta's — a count for one impact corpus, an
+        area for the other), else <local>-value."""
+        if corpus is not None:
+            own = CCTSSHP[f"{local(corpus)}-{local(prop)}-value"]
+            if (own, RDF.type, SH.NodeShape) in self.val:
+                return own
         candidate = CCTSSHP[f"{local(prop)}-value"]
         if (candidate, RDF.type, SH.NodeShape) in self.val:
             return candidate
@@ -497,16 +522,16 @@ def widget_for(constraints, image, option_source, node):
     return None
 
 
-def member_field(src, prefix, prop):
+def member_field(src, prefix, prop, corpus=None):
     """A field answering a question: its path the property, its constraints
     the value shape's, its label and help the question's. A register-backed
     field offers no fixed options: the register, filtered by the sibling the
     registry names, supplies them."""
-    node = object_form(src, prefix, prop, None)
+    node = object_form(src, prefix, prop, None, corpus)
     if node is not None:
         return Field(CCTS_UI[f"{prefix}-{local(prop)}"], prop, src.question_label(prop), src.question_help(prop),
                      node=node, widget=WIDGET_SUBFORM)
-    constraints, image = src.project(src.value_shape(prop))
+    constraints, image = src.project(src.value_shape(prop, corpus))
     option_source = src.registry.get(prop)
     if option_source is not None:
         constraints = {SH.datatype: XSD.anyURI}
@@ -525,29 +550,29 @@ def statement_bundle(src, corpus):
         if src.is_site_member(prop):
             if site_form is None:
                 site_form = Form(CCTS_UI[f"{name}-site-form"], f"{b.title} — site", src.site_class(corpus))
-            site_form.fields.append(member_field(src, f"{name}-site", prop))
+            site_form.fields.append(member_field(src, f"{name}-site", prop, corpus))
         elif prop == CCTS.site:
             form.fields.append(Field(CCTS_UI[f"{name}-site"], CCTS.site, src.question_label(prop),
                                      src.question_help(prop), node=None, widget=WIDGET_SUBFORM))
         else:
-            form.fields.append(member_field(src, name, prop))
+            form.fields.append(member_field(src, name, prop, corpus))
     for f in form.fields:
         if f.path == CCTS.site:
             if site_form is None:
                 raise SystemExit(f"{qname(corpus)}: ccts:site is a member but no site member is")
             f.node = site_form
     b.forms.append(form)
-    b.performs[form.iri] = [src.provide_action(p) for p in src.members(corpus)]
+    b.performs[form.iri] = [src.provide_action(p, corpus) for p in src.members(corpus)]
     return b
 
 
-def object_form(src, name, prop, action):
+def object_form(src, name, prop, action, corpus=None):
     """The subform of a value that is a node — a claimed value, a design
     member, a support: the parts of the composite question, or the value
     shape's own property shapes; None where the value is a literal (no
     parts, no property shapes)."""
     l = local(prop)
-    value_shape = src.value_shape(prop)
+    value_shape = src.value_shape(prop, corpus)
     parts = src.parts(src.instrument(prop, action))
     properties = src.value_properties(value_shape)
     if not parts and not properties:
@@ -637,15 +662,15 @@ def claim_bundle(src, corpus):
     b = Bundle(corpus, src)
     name = b.name
     for prop in src.members(corpus):
-        action = src.provide_action(prop)
+        action = src.provide_action(prop, corpus)
         l = local(prop)
         form = Form(CCTS_UI[f"{name}-{l}-claim-form"], src.action_label(action), CLAIMONT.Claim)
-        node = object_form(src, name, prop, action)
+        node = object_form(src, name, prop, action, corpus)
         if node is not None:
             form.fields.append(Field(CCTS_UI[f"{name}-{l}-claim-object"], RDF.object, src.question_label(prop, action),
                                      src.question_help(prop, action), node=node, widget=WIDGET_SUBFORM))
         else:
-            constraints, image = src.project(src.value_shape(prop))
+            constraints, image = src.project(src.value_shape(prop, corpus))
             form.fields.append(Field(CCTS_UI[f"{name}-{l}-claim-object"], RDF.object, src.question_label(prop, action),
                                      src.question_help(prop, action), constraints,
                                      widget=widget_for(constraints, image, None, None)))
@@ -670,7 +695,7 @@ def review_bundle(src, corpus):
     name = b.name
     for action, core, predicate, finding in src.reviews(corpus):
         c, f = local(core), local(finding)
-        finding_action = src.provide_action(finding)
+        finding_action = src.provide_action(finding, corpus)
         finding_form = Form(CCTS_UI[f"{name}-{f}-statement-form"], src.action_label(finding_action), RDF.Statement)
         constraints, _ = src.project(src.value_shape(finding))
         finding_form.fields.append(Field(CCTS_UI[f"{name}-{f}-statement-object"], RDF.object, "Finding",
@@ -709,7 +734,7 @@ def bundle_description(src, b):
                 "and the outcome (rdf:object). The statement reviewed (rdf:subject) and the review predicate "
                 "(rdf:predicate) are fixed by the bounty task and the action, not entered. One form is one task "
                 "of the review step's bounty.")
-    elif src.is_claimed(corpus) and src.subject_class(corpus) == IMPACT.Impact:
+    elif src.is_claimed(corpus) and src.is_impact(corpus):
         kind = ("One form per provide-value action of the corpus — the projection of the generated <local>-claim "
                 "shape — for a claim about the impact the workflow is run for: the claimed value (rdf:object, a "
                 "subform where the value is a node — the period's beginning and end, each an instant; the "

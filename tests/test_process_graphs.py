@@ -103,7 +103,7 @@ class WorkflowDefinitionTest(unittest.TestCase):
     def test_workflows_carry_the_required_members(self):
         graph = process_graphs()
         workflows = list(graph.subjects(RDF.type, IIPLAT.Workflow))
-        self.assertEqual(len(workflows), 4, "expected exactly four workflows: registration, implementation, monitoring and verification (for an impact), clean-up monitoring and verification (for the activity, pending the clean-up type's remodel)")
+        self.assertEqual(len(workflows), 4, "expected exactly four workflows: registration, implementation, and the two monitoring and verification workflows (each for its type's impact)")
         corpus = corpus_graph()
         for workflow in workflows:
             with self.subTest(workflow=str(workflow)):

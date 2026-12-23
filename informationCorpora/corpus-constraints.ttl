@@ -14,7 +14,7 @@ cctsshp:CorpusConstraints a owl:Ontology ;
     dcterms:title "Community Contribution Test Standard — Corpus Constraints"@en ;
     dcterms:description "The standards-body-authored constraints that hold between the members of an information corpus, or between a corpus and the registers, which no single property's value shape can express: the design consistency conditionals (the applied methodology serves the declared indicator and activity type; the activity's class agrees with its declared type), the applied methodology's applicability conditions on the design, and the cross-property rules of the monitoring corpora (a living-trees impact's period beginning no earlier than twelve months after the planting date of the activity it is the impact of, reached through impact:hasProvenance, and its change in living trees at most the trees that activity planted; the area cleaned at most the waste area identified on the site). One target-less sh:NodeShape per corpus that has such constraints, named <corpus local name>-constraints in the cctsshp: namespace; the generated corpus completeness shape (informationCorpora/corpus-shapes.ttl) reaches it through sh:node, so a corpus is complete only when its members are all present, well-formed and consistent. Evaluated against the dereified data on the run's branch; validation of the SPARQL conditionals requires the CCTS registers (methodologies, indicators) and ontology in the data graph, which the ledger holds. Every node carries an explicit IRI (no anonymous nodes in a named graph)."@en ;
     dcterms:issued "2026-08-07"^^xsd:date ;
-    dcterms:modified "2026-12-18"^^xsd:date ;
+    dcterms:modified "2026-12-21"^^xsd:date ;
     owl:imports <https://independentimpact.org/standards/ccts/> ;
     owl:imports <https://independentimpact.org/standards/ccts/concepts/> ;
     owl:imports <https://independentimpact.org/standards/ccts/methodologies/> .
@@ -143,22 +143,47 @@ cctsshp:TreePlantingMonitoring-constraints-delta-at-most-planted a sh:SPARQLCons
     """ .
 
 # ---------------------------------------------------------------------------
-# Community clean-up monitoring — area cleaned within the identified waste area
+# Community clean-up monitoring — the period after the clean-up, the area
+# cleaned within the identified waste area (the impact's rules, reaching
+# the activity and its site through impact:hasProvenance; remodelled
+# 2026-12-21 — until then one rule on the activity's ccts:areaCleanedSqm)
 # ---------------------------------------------------------------------------
 
 cctsshp:CleanUpMonitoring-constraints a sh:NodeShape ;
-    rdfs:comment "The area cleaned cannot exceed the waste area identified on the site at design time."@en ;
-    sh:sparql cctsshp:CleanUpMonitoring-constraints-within-waste-area .
+    rdfs:comment "An area-cleaned impact's monitoring period begins no earlier than the implemented clean-up date of the activity it is the impact of, and its area cleaned is at most the waste area identified on that activity's site at design time."@en ;
+    sh:sparql cctsshp:CleanUpMonitoring-constraints-after-clean-up ,
+        cctsshp:CleanUpMonitoring-constraints-within-waste-area .
+
+# As for the tree planting rules: the clean-up date is on the activity and
+# an xsd:date, lifted to the dateTime of its midnight (UTC) for the
+# comparison with the period's beginning, an xsd:dateTimeStamp.
+cctsshp:CleanUpMonitoring-constraints-after-clean-up a sh:SPARQLConstraint ;
+    sh:message "The monitoring period must begin no earlier than the implemented clean-up date."@en ;
+    sh:select """
+        PREFIX ccts:   <https://independentimpact.org/standards/ccts/>
+        PREFIX impact: <http://w3id.org/impactont#>
+        PREFIX time:   <http://www.w3.org/2006/time#>
+        PREFIX xsd:    <http://www.w3.org/2001/XMLSchema#>
+        SELECT $this WHERE {
+            $this impact:hasProvenance ?activity ;
+                  impact:hasTemporalLocation/time:hasBeginning/time:inXSDDateTimeStamp ?from .
+            ?activity ccts:cleanUpDate-implemented ?cleaned .
+            FILTER (xsd:dateTime(STR(?from)) < xsd:dateTime(CONCAT(STR(?cleaned), "T00:00:00Z")))
+        }
+    """ .
 
 # sh:lessThanOrEquals only compares values on the same focus node, and the
-# waste area is on the site, so this is a SPARQL constraint.
+# waste area is on the activity's site, so this is a SPARQL constraint.
 cctsshp:CleanUpMonitoring-constraints-within-waste-area a sh:SPARQLConstraint ;
     sh:message "The area cleaned cannot exceed the identified waste area of the site."@en ;
     sh:select """
-        PREFIX ccts: <https://independentimpact.org/standards/ccts/>
+        PREFIX rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+        PREFIX ccts:   <https://independentimpact.org/standards/ccts/>
+        PREFIX impact: <http://w3id.org/impactont#>
         SELECT $this WHERE {
-            $this ccts:areaCleanedSqm ?cleaned ;
-                  ccts:site ?s .
+            $this impact:hasProvenance ?activity ;
+                  impact:hasIndicatorValueDelta/rdf:value ?cleaned .
+            ?activity ccts:site ?s .
             ?s ccts:wasteAreaSqm ?waste .
             FILTER (?cleaned > ?waste)
         }

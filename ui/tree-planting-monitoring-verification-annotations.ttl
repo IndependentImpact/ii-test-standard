@@ -6,8 +6,8 @@
 @prefix ui: <https://shape2form.dev/vocab/ui#> .
 
 <https://independentimpact.org/standards/ccts/shape2form/TreePlantingMonitoringVerification-hasIndicatorValueDelta-review-motivation>
-  ui:label "Change in living trees — verification finding" ;
-  ui:help "Were you able to verify, from the supporting photograph, the number of surviving planted trees the owner claims for the period? State how you verified the claim and what you found." ;
+  ui:label "Change in the indicator — verification finding" ;
+  ui:help "Were you able to verify, from the supporting photographs, the change the owner claims for the period — the number of surviving planted trees, the area cleaned? State how you verified the claim and what you found." ;
   ui:order 1 ;
   ui:widget <https://shape2form.dev/vocab/ui#subform> .
 
@@ -24,7 +24,7 @@
 
 <https://independentimpact.org/standards/ccts/shape2form/TreePlantingMonitoringVerification-hasTemporalLocation-review-motivation>
   ui:label "Monitoring period — verification finding" ;
-  ui:help "Were you able to verify that the claimed monitoring period begins at least twelve months after planting and is the period the count was made in? State how you verified the claim and what you found." ;
+  ui:help "Were you able to verify that the claimed monitoring period begins when the standard requires — at least twelve months after planting for a living-trees impact, no earlier than the clean-up date for an area-cleaned impact — and is the period the measurement was made in? State how you verified the claim and what you found." ;
   ui:order 1 ;
   ui:widget <https://shape2form.dev/vocab/ui#subform> .
 

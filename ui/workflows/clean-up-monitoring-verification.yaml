@@ -7,8 +7,8 @@ title: CCTS Clean-Up Monitoring and Verification Workflow
 process_graph: workflows/clean-up-monitoring-verification/clean-up-monitoring-verification-process.ttl
 bounty_templates: workflows/clean-up-monitoring-verification/clean-up-monitoring-verification-bounty-templates.jsonld
 workflow_target: https://independentimpact.org/standards/ccts/
-subject_class: http://w3id.org/aiao#Activity
-applicability_test: cctsshp:check-governed-by-ccts
+subject_class: ccts:AreaCleanedImpact
+applicability_test: cctsshp:check-impact-governed-by-ccts
 issues_credential_type: ccts-cs:impact-verification-certificate
 canonical_shape_sources:
 - ontology/ccts-ontology.ttl
@@ -39,8 +39,8 @@ prefixes:
 steps:
 - id: ccts-wf:cumv-s1-cleanup
   title: Compile community clean-up monitoring report
-  applicability_test: cctsshp:check-is-clean-up
-  readiness_test: cctsshp:CleanUpImplementationVerification-approved
+  applicability_test: cctsshp:check-impact-of-clean-up
+  readiness_test: cctsshp:CleanUpDesignValidation-approved-of-provenance
   completion_test: cctsshp:CleanUpMonitoring-complete
   performed_by: owner
   corpus: ccts-ic:CleanUpMonitoring
@@ -48,11 +48,13 @@ steps:
   bundle: ui/clean-up-monitoring-ui-shapes.ttl
   overlay: ui/clean-up-monitoring.overlay.json
   forms:
-  - form: CleanUpMonitoring-areaCleanedSqm-claim-form
-    action: ccts-act:provideValueFor-areaCleanedSqm
+  - form: CleanUpMonitoring-hasTemporalLocation-claim-form
+    action: ccts-act:provideValueFor-areaCleanedImpact-hasTemporalLocation
+  - form: CleanUpMonitoring-hasIndicatorValueDelta-claim-form
+    action: ccts-act:provideValueFor-areaCleanedImpact-hasIndicatorValueDelta
 - id: ccts-wf:cumv-s2-m002
   title: Verification review (CCTS-M002)
-  applicability_test: cctsshp:check-applies-m002
+  applicability_test: cctsshp:check-impact-applies-m002
   readiness_test: cctsshp:CleanUpMonitoring-complete
   completion_test: cctsshp:CleanUpMonitoringVerification-approved
   performed_by: bounty-seat
@@ -61,8 +63,10 @@ steps:
   bundle: ui/clean-up-monitoring-verification-ui-shapes.ttl
   overlay: ui/clean-up-monitoring-verification.overlay.json
   forms:
-  - form: CleanUpMonitoringVerification-areaCleanedSqm-review-form
-    action: ccts-act:reviewValueFor-areaCleanedSqm
+  - form: CleanUpMonitoringVerification-hasTemporalLocation-review-form
+    action: ccts-act:reviewValueFor-areaCleanedImpact-hasTemporalLocation
+  - form: CleanUpMonitoringVerification-hasIndicatorValueDelta-review-form
+    action: ccts-act:reviewValueFor-areaCleanedImpact-hasIndicatorValueDelta
   bounty_template: ccts-wf:cumv-s2-m002/bounty-template
   reputation_rules:
   - ccts-wf:cumv-s2-m002/rules/1

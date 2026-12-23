@@ -28,7 +28,7 @@ cctsshp:CorpusShapes a owl:Ontology ;
         cctsshp:PropertyValueShapes , cctsshp:CorpusConstraints .
 
 # ---------------------------------------------------------------------------
-# Dereified wrappers — core members, one sh:PropertyShape per property
+# Dereified wrappers — core members, one sh:PropertyShape per property (per corpus, where a corpus has a value shape of its own for the member)
 # ---------------------------------------------------------------------------
 
 cctsshp:activityType a sh:PropertyShape ;
@@ -44,13 +44,6 @@ cctsshp:appliesMethodology a sh:PropertyShape ;
     sh:minCount 1 ;
     sh:maxCount 1 ;
     sh:message "Exactly one appliesMethodology must be stated and conform to its value shape."@en .
-
-cctsshp:areaCleanedSqm a sh:PropertyShape ;
-    sh:path ccts:areaCleanedSqm ;
-    sh:node cctsshp:areaCleanedSqm-value ;
-    sh:minCount 1 ;
-    sh:maxCount 1 ;
-    sh:message "Exactly one area cleaned (square metres) must be stated and conform to its value shape."@en .
 
 cctsshp:bagsCollected a sh:PropertyShape ;
     sh:path ccts:bagsCollected ;
@@ -87,9 +80,16 @@ cctsshp:disposalRoute-proposed a sh:PropertyShape ;
     sh:maxCount 1 ;
     sh:message "Exactly one disposal route (proposed) must be stated and conform to its value shape."@en .
 
-cctsshp:hasIndicatorValueDelta a sh:PropertyShape ;
+cctsshp:CleanUpMonitoring-hasIndicatorValueDelta a sh:PropertyShape ;
     sh:path impact:hasIndicatorValueDelta ;
-    sh:node cctsshp:hasIndicatorValueDelta-value ;
+    sh:node cctsshp:CleanUpMonitoring-hasIndicatorValueDelta-value ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:message "Exactly one change in the indicator's value must be stated and conform to its value shape."@en .
+
+cctsshp:TreePlantingMonitoring-hasIndicatorValueDelta a sh:PropertyShape ;
+    sh:path impact:hasIndicatorValueDelta ;
+    sh:node cctsshp:TreePlantingMonitoring-hasIndicatorValueDelta-value ;
     sh:minCount 1 ;
     sh:maxCount 1 ;
     sh:message "Exactly one change in the indicator's value must be stated and conform to its value shape."@en .
@@ -235,55 +235,6 @@ cctsshp:appliesMethodology-statement-object a sh:PropertyShape ;
     sh:path rdf:object ;
     sh:node cctsshp:appliesMethodology-value ;
     sh:minCount 1 ; sh:maxCount 1 .
-
-cctsshp:areaCleanedSqm-claim a sh:NodeShape ;
-    rdfs:comment "A claimont:Claim answering the area cleaned (square metres) question, supported by at least one statement about the claim under ccts:supportingPhoto (iiplat:supportWith), each conforming to that property's -statement wrapper."@en ;
-    sh:class claimont:Claim ;
-    sh:property cctsshp:areaCleanedSqm-claim-subject , cctsshp:areaCleanedSqm-claim-predicate , cctsshp:areaCleanedSqm-claim-object , cctsshp:areaCleanedSqm-claim-support ;
-    sh:sparql cctsshp:areaCleanedSqm-claim-supported-by-supportingPhoto .
-
-cctsshp:areaCleanedSqm-claim-subject a sh:PropertyShape ;
-    sh:path rdf:subject ;
-    sh:nodeKind sh:IRI ;
-    sh:minCount 1 ; sh:maxCount 1 .
-
-cctsshp:areaCleanedSqm-claim-predicate a sh:PropertyShape ;
-    sh:path rdf:predicate ;
-    sh:hasValue ccts:areaCleanedSqm ;
-    sh:minCount 1 ; sh:maxCount 1 .
-
-cctsshp:areaCleanedSqm-claim-object a sh:PropertyShape ;
-    sh:path rdf:object ;
-    sh:node cctsshp:areaCleanedSqm-value ;
-    sh:minCount 1 ; sh:maxCount 1 .
-
-cctsshp:areaCleanedSqm-claim-support a sh:PropertyShape ;
-    sh:path claimont:isSupportedBy ;
-    sh:node cctsshp:supportingPhoto-statement ;
-    sh:minCount 1 ;
-    sh:message "The claim must be supported by at least one supporting photograph statement about it."@en .
-
-cctsshp:areaCleanedSqm-claim-supported-by-supportingPhoto a sh:SPARQLConstraint ;
-    sh:message "The claim is not supported by a supporting photograph stated about it."@en ;
-    sh:select """
-        PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
-        PREFIX dcterms:  <http://purl.org/dc/terms/>
-        PREFIX hgo:      <https://hashgraphontology.xyz/core/>
-        PREFIX claimont: <http://w3id.org/claimont#>
-        PREFIX iiplat:   <https://independentimpact.org/ns/vocab/>
-        PREFIX iibount:  <https://independentimpact.org/ns/vocab/bounties/>
-        PREFIX impact:   <http://w3id.org/impactont#>
-        PREFIX ccts:     <https://independentimpact.org/standards/ccts/>
-        PREFIX ccts-cs:  <https://independentimpact.org/standards/ccts/concepts/>
-        SELECT $this WHERE {
-          FILTER NOT EXISTS {
-            $this claimont:isSupportedBy ?support .
-            ?support rdf:subject $this ;
-                     rdf:predicate ccts:supportingPhoto ;
-                     rdf:object ?value .
-          }
-        }
-    """ .
 
 cctsshp:bagsCollected-claim a sh:NodeShape ;
     rdfs:comment "A claimont:Claim answering the bags collected question, supported by at least one statement about the claim under ccts:supportingPhoto (iiplat:supportWith), each conforming to that property's -statement wrapper."@en ;
@@ -472,34 +423,83 @@ cctsshp:disposalRoute-proposed-statement-object a sh:PropertyShape ;
     sh:node cctsshp:disposalRoute-proposed-value ;
     sh:minCount 1 ; sh:maxCount 1 .
 
-cctsshp:hasIndicatorValueDelta-claim a sh:NodeShape ;
+cctsshp:CleanUpMonitoring-hasIndicatorValueDelta-claim a sh:NodeShape ;
     rdfs:comment "A claimont:Claim answering the change in the indicator's value question, supported by at least one statement about the claim under ccts:supportingPhoto (iiplat:supportWith), each conforming to that property's -statement wrapper."@en ;
     sh:class claimont:Claim ;
-    sh:property cctsshp:hasIndicatorValueDelta-claim-subject , cctsshp:hasIndicatorValueDelta-claim-predicate , cctsshp:hasIndicatorValueDelta-claim-object , cctsshp:hasIndicatorValueDelta-claim-support ;
-    sh:sparql cctsshp:hasIndicatorValueDelta-claim-supported-by-supportingPhoto .
+    sh:property cctsshp:CleanUpMonitoring-hasIndicatorValueDelta-claim-subject , cctsshp:CleanUpMonitoring-hasIndicatorValueDelta-claim-predicate , cctsshp:CleanUpMonitoring-hasIndicatorValueDelta-claim-object , cctsshp:CleanUpMonitoring-hasIndicatorValueDelta-claim-support ;
+    sh:sparql cctsshp:CleanUpMonitoring-hasIndicatorValueDelta-claim-supported-by-supportingPhoto .
 
-cctsshp:hasIndicatorValueDelta-claim-subject a sh:PropertyShape ;
+cctsshp:CleanUpMonitoring-hasIndicatorValueDelta-claim-subject a sh:PropertyShape ;
     sh:path rdf:subject ;
     sh:nodeKind sh:IRI ;
     sh:minCount 1 ; sh:maxCount 1 .
 
-cctsshp:hasIndicatorValueDelta-claim-predicate a sh:PropertyShape ;
+cctsshp:CleanUpMonitoring-hasIndicatorValueDelta-claim-predicate a sh:PropertyShape ;
     sh:path rdf:predicate ;
     sh:hasValue impact:hasIndicatorValueDelta ;
     sh:minCount 1 ; sh:maxCount 1 .
 
-cctsshp:hasIndicatorValueDelta-claim-object a sh:PropertyShape ;
+cctsshp:CleanUpMonitoring-hasIndicatorValueDelta-claim-object a sh:PropertyShape ;
     sh:path rdf:object ;
-    sh:node cctsshp:hasIndicatorValueDelta-value ;
+    sh:node cctsshp:CleanUpMonitoring-hasIndicatorValueDelta-value ;
     sh:minCount 1 ; sh:maxCount 1 .
 
-cctsshp:hasIndicatorValueDelta-claim-support a sh:PropertyShape ;
+cctsshp:CleanUpMonitoring-hasIndicatorValueDelta-claim-support a sh:PropertyShape ;
     sh:path claimont:isSupportedBy ;
     sh:node cctsshp:supportingPhoto-statement ;
     sh:minCount 1 ;
     sh:message "The claim must be supported by at least one supporting photograph statement about it."@en .
 
-cctsshp:hasIndicatorValueDelta-claim-supported-by-supportingPhoto a sh:SPARQLConstraint ;
+cctsshp:CleanUpMonitoring-hasIndicatorValueDelta-claim-supported-by-supportingPhoto a sh:SPARQLConstraint ;
+    sh:message "The claim is not supported by a supporting photograph stated about it."@en ;
+    sh:select """
+        PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+        PREFIX dcterms:  <http://purl.org/dc/terms/>
+        PREFIX hgo:      <https://hashgraphontology.xyz/core/>
+        PREFIX claimont: <http://w3id.org/claimont#>
+        PREFIX iiplat:   <https://independentimpact.org/ns/vocab/>
+        PREFIX iibount:  <https://independentimpact.org/ns/vocab/bounties/>
+        PREFIX impact:   <http://w3id.org/impactont#>
+        PREFIX ccts:     <https://independentimpact.org/standards/ccts/>
+        PREFIX ccts-cs:  <https://independentimpact.org/standards/ccts/concepts/>
+        SELECT $this WHERE {
+          FILTER NOT EXISTS {
+            $this claimont:isSupportedBy ?support .
+            ?support rdf:subject $this ;
+                     rdf:predicate ccts:supportingPhoto ;
+                     rdf:object ?value .
+          }
+        }
+    """ .
+
+cctsshp:TreePlantingMonitoring-hasIndicatorValueDelta-claim a sh:NodeShape ;
+    rdfs:comment "A claimont:Claim answering the change in the indicator's value question, supported by at least one statement about the claim under ccts:supportingPhoto (iiplat:supportWith), each conforming to that property's -statement wrapper."@en ;
+    sh:class claimont:Claim ;
+    sh:property cctsshp:TreePlantingMonitoring-hasIndicatorValueDelta-claim-subject , cctsshp:TreePlantingMonitoring-hasIndicatorValueDelta-claim-predicate , cctsshp:TreePlantingMonitoring-hasIndicatorValueDelta-claim-object , cctsshp:TreePlantingMonitoring-hasIndicatorValueDelta-claim-support ;
+    sh:sparql cctsshp:TreePlantingMonitoring-hasIndicatorValueDelta-claim-supported-by-supportingPhoto .
+
+cctsshp:TreePlantingMonitoring-hasIndicatorValueDelta-claim-subject a sh:PropertyShape ;
+    sh:path rdf:subject ;
+    sh:nodeKind sh:IRI ;
+    sh:minCount 1 ; sh:maxCount 1 .
+
+cctsshp:TreePlantingMonitoring-hasIndicatorValueDelta-claim-predicate a sh:PropertyShape ;
+    sh:path rdf:predicate ;
+    sh:hasValue impact:hasIndicatorValueDelta ;
+    sh:minCount 1 ; sh:maxCount 1 .
+
+cctsshp:TreePlantingMonitoring-hasIndicatorValueDelta-claim-object a sh:PropertyShape ;
+    sh:path rdf:object ;
+    sh:node cctsshp:TreePlantingMonitoring-hasIndicatorValueDelta-value ;
+    sh:minCount 1 ; sh:maxCount 1 .
+
+cctsshp:TreePlantingMonitoring-hasIndicatorValueDelta-claim-support a sh:PropertyShape ;
+    sh:path claimont:isSupportedBy ;
+    sh:node cctsshp:supportingPhoto-statement ;
+    sh:minCount 1 ;
+    sh:message "The claim must be supported by at least one supporting photograph statement about it."@en .
+
+cctsshp:TreePlantingMonitoring-hasIndicatorValueDelta-claim-supported-by-supportingPhoto a sh:SPARQLConstraint ;
     sh:message "The claim is not supported by a supporting photograph stated about it."@en ;
     sh:select """
         PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
@@ -953,26 +953,6 @@ cctsshp:appliesMethodology-reviewFinding-statement-predicate a sh:PropertyShape 
     sh:minCount 1 ; sh:maxCount 1 .
 
 cctsshp:appliesMethodology-reviewFinding-statement-object a sh:PropertyShape ;
-    sh:path rdf:object ;
-    sh:node cctsshp:review-finding-value ;
-    sh:minCount 1 ; sh:maxCount 1 .
-
-cctsshp:areaCleanedSqm-reviewFinding-statement a sh:NodeShape ;
-    rdfs:comment "An rdf:Statement stating the reviewer's area cleaned — verifier's finding, about the statement reviewed."@en ;
-    sh:class rdf:Statement ;
-    sh:property cctsshp:areaCleanedSqm-reviewFinding-statement-subject , cctsshp:areaCleanedSqm-reviewFinding-statement-predicate , cctsshp:areaCleanedSqm-reviewFinding-statement-object .
-
-cctsshp:areaCleanedSqm-reviewFinding-statement-subject a sh:PropertyShape ;
-    sh:path rdf:subject ;
-    sh:nodeKind sh:IRI ;
-    sh:minCount 1 ; sh:maxCount 1 .
-
-cctsshp:areaCleanedSqm-reviewFinding-statement-predicate a sh:PropertyShape ;
-    sh:path rdf:predicate ;
-    sh:hasValue ccts:areaCleanedSqm-reviewFinding ;
-    sh:minCount 1 ; sh:maxCount 1 .
-
-cctsshp:areaCleanedSqm-reviewFinding-statement-object a sh:PropertyShape ;
     sh:path rdf:object ;
     sh:node cctsshp:review-finding-value ;
     sh:minCount 1 ; sh:maxCount 1 .
@@ -1439,33 +1419,6 @@ cctsshp:appliesMethodology-review-motivation a sh:PropertyShape ;
     sh:minCount 1 ; sh:maxCount 1 ;
     sh:message "A review of the appliesMethodology is motivated by exactly one methodology — validator's finding."@en .
 
-cctsshp:areaCleanedSqm-review a sh:NodeShape ;
-    rdfs:comment "A review of the area cleaned (square metres): an iiplat:Review of the owner's claim under ccts:hasVerificationReviewOutcome, motivated by the reviewer's area cleaned — verifier's finding. The iiplat:outputValidityTest of ccts-act:reviewValueFor-areaCleanedSqm."@en ;
-    sh:class iiplat:Review ;
-    sh:property cctsshp:areaCleanedSqm-review-subject , cctsshp:areaCleanedSqm-review-predicate , cctsshp:areaCleanedSqm-review-object , cctsshp:areaCleanedSqm-review-motivation .
-
-cctsshp:areaCleanedSqm-review-subject a sh:PropertyShape ;
-    sh:path rdf:subject ;
-    sh:nodeKind sh:IRI ;
-    sh:minCount 1 ; sh:maxCount 1 ;
-    sh:message "A review names the one claim it reviews."@en .
-
-cctsshp:areaCleanedSqm-review-predicate a sh:PropertyShape ;
-    sh:path rdf:predicate ;
-    sh:hasValue ccts:hasVerificationReviewOutcome ;
-    sh:minCount 1 ; sh:maxCount 1 .
-
-cctsshp:areaCleanedSqm-review-object a sh:PropertyShape ;
-    sh:path rdf:object ;
-    sh:node cctsshp:hasVerificationReviewOutcome-value ;
-    sh:minCount 1 ; sh:maxCount 1 .
-
-cctsshp:areaCleanedSqm-review-motivation a sh:PropertyShape ;
-    sh:path iiplat:motivation ;
-    sh:node cctsshp:areaCleanedSqm-reviewFinding-statement ;
-    sh:minCount 1 ; sh:maxCount 1 ;
-    sh:message "A review of the area cleaned (square metres) is motivated by exactly one area cleaned — verifier's finding."@en .
-
 cctsshp:bagsCollected-review a sh:NodeShape ;
     rdfs:comment "A review of the bags collected: an iiplat:Review of the owner's claim under ccts:hasVerificationReviewOutcome, motivated by the reviewer's bags collected — verifier's finding. The iiplat:outputValidityTest of ccts-act:reviewValueFor-bagsCollected."@en ;
     sh:class iiplat:Review ;
@@ -1602,7 +1555,7 @@ cctsshp:disposalRoute-proposed-review-motivation a sh:PropertyShape ;
     sh:message "A review of the disposal route (proposed) is motivated by exactly one proposed disposal route — validator's finding."@en .
 
 cctsshp:hasIndicatorValueDelta-review a sh:NodeShape ;
-    rdfs:comment "A review of the change in the indicator's value: an iiplat:Review of the owner's claim under ccts:hasVerificationReviewOutcome, motivated by the reviewer's indicator value delta — verifier's finding. The iiplat:outputValidityTest of ccts-act:reviewValueFor-livingTreesImpact-hasIndicatorValueDelta."@en ;
+    rdfs:comment "A review of the change in the indicator's value: an iiplat:Review of the owner's claim under ccts:hasVerificationReviewOutcome, motivated by the reviewer's indicator value delta — verifier's finding. The iiplat:outputValidityTest of ccts-act:reviewValueFor-areaCleanedImpact-hasIndicatorValueDelta."@en ;
     sh:class iiplat:Review ;
     sh:property cctsshp:hasIndicatorValueDelta-review-subject , cctsshp:hasIndicatorValueDelta-review-predicate , cctsshp:hasIndicatorValueDelta-review-object , cctsshp:hasIndicatorValueDelta-review-motivation .
 
@@ -1629,7 +1582,7 @@ cctsshp:hasIndicatorValueDelta-review-motivation a sh:PropertyShape ;
     sh:message "A review of the change in the indicator's value is motivated by exactly one indicator value delta — verifier's finding."@en .
 
 cctsshp:hasTemporalLocation-review a sh:NodeShape ;
-    rdfs:comment "A review of the monitoring period: an iiplat:Review of the owner's claim under ccts:hasVerificationReviewOutcome, motivated by the reviewer's monitoring period — verifier's finding. The iiplat:outputValidityTest of ccts-act:reviewValueFor-livingTreesImpact-hasTemporalLocation."@en ;
+    rdfs:comment "A review of the monitoring period: an iiplat:Review of the owner's claim under ccts:hasVerificationReviewOutcome, motivated by the reviewer's monitoring period — verifier's finding. The iiplat:outputValidityTest of ccts-act:reviewValueFor-areaCleanedImpact-hasTemporalLocation."@en ;
     sh:class iiplat:Review ;
     sh:property cctsshp:hasTemporalLocation-review-subject , cctsshp:hasTemporalLocation-review-predicate , cctsshp:hasTemporalLocation-review-object , cctsshp:hasTemporalLocation-review-motivation .
 
@@ -2018,39 +1971,6 @@ cctsshp:appliesMethodology-reviewed a sh:SPARQLConstraint ;
                     iiplat:motivation ?finding .
             ?finding rdf:subject ?reviewed ;
                      rdf:predicate ccts:appliesMethodology-reviewFinding .
-          }
-        }
-    """ .
-
-cctsshp:areaCleanedSqm-reviewed a sh:SPARQLConstraint ;
-    sh:message "The owner's latest area cleaned (square metres) has no registered review under ccts:hasVerificationReviewOutcome naming a finding."@en ;
-    sh:select """
-        PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
-        PREFIX dcterms:  <http://purl.org/dc/terms/>
-        PREFIX hgo:      <https://hashgraphontology.xyz/core/>
-        PREFIX claimont: <http://w3id.org/claimont#>
-        PREFIX iiplat:   <https://independentimpact.org/ns/vocab/>
-        PREFIX iibount:  <https://independentimpact.org/ns/vocab/bounties/>
-        PREFIX impact:   <http://w3id.org/impactont#>
-        PREFIX ccts:     <https://independentimpact.org/standards/ccts/>
-        PREFIX ccts-cs:  <https://independentimpact.org/standards/ccts/concepts/>
-        SELECT $this WHERE {
-          BIND ($this AS ?about)
-          ?reviewed a claimont:Claim ; rdf:subject ?about ; rdf:predicate ccts:areaCleanedSqm ;
-                      dcterms:source/hgo:hasConsensusTimestamp ?stated .
-            FILTER NOT EXISTS {
-              ?laterStated a claimont:Claim ; rdf:subject ?about ; rdf:predicate ccts:areaCleanedSqm ;
-                           dcterms:source/hgo:hasConsensusTimestamp ?later .
-              FILTER (STR(?later) > STR(?stated))
-            }
-          FILTER NOT EXISTS {
-            ?review a iiplat:Review ;
-                    rdf:subject ?reviewed ;
-                    rdf:predicate ccts:hasVerificationReviewOutcome ;
-                    iibount:submissionRecord ?record ;
-                    iiplat:motivation ?finding .
-            ?finding rdf:subject ?reviewed ;
-                     rdf:predicate ccts:areaCleanedSqm-reviewFinding .
           }
         }
     """ .
@@ -2702,15 +2622,17 @@ cctsshp:CleanUpImplementationVerification-complete a sh:NodeShape ;
         cctsshp:disposalRoute-implemented-reviewed .
 
 cctsshp:CleanUpMonitoring-complete a sh:NodeShape ;
-    rdfs:comment "Community clean-up monitoring is complete for the subject: every member of ccts-ic:CleanUpMonitoring is answered and the corpus's constraints hold."@en ;
-    sh:class ccts:CommunityCleanUpActivity ;
-    sh:property cctsshp:areaCleanedSqm ;
-    sh:node cctsshp:CleanUpMonitoring-constraints .
+    rdfs:comment "Community clean-up monitoring is complete for the subject: every member of ccts-ic:CleanUpMonitoring is answered and the impact is complete as the platform requires (iishape:ImpactComplete) and the corpus's constraints hold."@en ;
+    sh:class ccts:AreaCleanedImpact ;
+    sh:property cctsshp:hasTemporalLocation ,
+        cctsshp:CleanUpMonitoring-hasIndicatorValueDelta ;
+    sh:node iishape:ImpactComplete , cctsshp:CleanUpMonitoring-constraints .
 
 cctsshp:CleanUpMonitoringVerification-complete a sh:NodeShape ;
     rdfs:comment "Community clean-up monitoring verification is complete for the subject: every statement of the corpus it reviews has a registered review naming a finding."@en ;
-    sh:class ccts:CommunityCleanUpActivity ;
-    sh:sparql cctsshp:areaCleanedSqm-reviewed .
+    sh:class ccts:AreaCleanedImpact ;
+    sh:sparql cctsshp:hasIndicatorValueDelta-reviewed ,
+        cctsshp:hasTemporalLocation-reviewed .
 
 cctsshp:TreePlantingDesign-complete a sh:NodeShape ;
     rdfs:comment "Tree planting design is complete for the subject: every member of ccts-ic:TreePlantingDesign is answered and the corpus's constraints hold."@en ;
@@ -2765,14 +2687,14 @@ cctsshp:TreePlantingImplementationVerification-complete a sh:NodeShape ;
 
 cctsshp:TreePlantingMonitoring-complete a sh:NodeShape ;
     rdfs:comment "Tree planting monitoring is complete for the subject: every member of ccts-ic:TreePlantingMonitoring is answered and the impact is complete as the platform requires (iishape:ImpactComplete) and the corpus's constraints hold."@en ;
-    sh:class impact:Impact ;
+    sh:class ccts:LivingTreesImpact ;
     sh:property cctsshp:hasTemporalLocation ,
-        cctsshp:hasIndicatorValueDelta ;
+        cctsshp:TreePlantingMonitoring-hasIndicatorValueDelta ;
     sh:node iishape:ImpactComplete , cctsshp:TreePlantingMonitoring-constraints .
 
 cctsshp:TreePlantingMonitoringVerification-complete a sh:NodeShape ;
     rdfs:comment "Tree planting monitoring verification is complete for the subject: every statement of the corpus it reviews has a registered review naming a finding."@en ;
-    sh:class impact:Impact ;
+    sh:class ccts:LivingTreesImpact ;
     sh:sparql cctsshp:hasIndicatorValueDelta-reviewed ,
         cctsshp:hasTemporalLocation-reviewed .
 
@@ -3140,10 +3062,10 @@ cctsshp:CleanUpMonitoringVerification-approved a iiplat:SparqlAskQuery ;
           FILTER NOT EXISTS {
             {
               BIND ($this AS ?about)
-              ?reviewed a claimont:Claim ; rdf:subject ?about ; rdf:predicate ccts:areaCleanedSqm ;
+              ?reviewed a claimont:Claim ; rdf:subject ?about ; rdf:predicate impact:hasIndicatorValueDelta ;
                         dcterms:source/hgo:hasConsensusTimestamp ?stated .
               FILTER NOT EXISTS {
-                ?laterStated a claimont:Claim ; rdf:subject ?about ; rdf:predicate ccts:areaCleanedSqm ;
+                ?laterStated a claimont:Claim ; rdf:subject ?about ; rdf:predicate impact:hasIndicatorValueDelta ;
                              dcterms:source/hgo:hasConsensusTimestamp ?later .
                 FILTER (STR(?later) > STR(?stated))
               }
@@ -3164,7 +3086,38 @@ cctsshp:CleanUpMonitoringVerification-approved a iiplat:SparqlAskQuery ;
                 }
                 ?review iiplat:motivation ?finding .
                 ?finding rdf:subject ?reviewed ;
-                         rdf:predicate ccts:areaCleanedSqm-reviewFinding .
+                         rdf:predicate ccts:hasIndicatorValueDelta-reviewFinding .
+                FILTER (?outcome = ccts-cs:verified)
+              }
+            }
+            UNION
+            {
+              BIND ($this AS ?about)
+              ?reviewed a claimont:Claim ; rdf:subject ?about ; rdf:predicate impact:hasTemporalLocation ;
+                        dcterms:source/hgo:hasConsensusTimestamp ?stated .
+              FILTER NOT EXISTS {
+                ?laterStated a claimont:Claim ; rdf:subject ?about ; rdf:predicate impact:hasTemporalLocation ;
+                             dcterms:source/hgo:hasConsensusTimestamp ?later .
+                FILTER (STR(?later) > STR(?stated))
+              }
+              FILTER NOT EXISTS {
+                ?review a iiplat:Review ;
+                        rdf:subject ?reviewed ;
+                        rdf:predicate ccts:hasVerificationReviewOutcome ;
+                        rdf:object ?outcome ;
+                        iibount:submissionRecord ?record .
+                ?record hgo:hasConsensusTimestamp ?registered .
+                FILTER NOT EXISTS {
+                  ?laterReview a iiplat:Review ;
+                               rdf:subject ?reviewed ;
+                               rdf:predicate ccts:hasVerificationReviewOutcome ;
+                               iibount:submissionRecord ?laterRecord .
+                  ?laterRecord hgo:hasConsensusTimestamp ?laterRegistered .
+                  FILTER (?laterReview != ?review && STR(?laterRegistered) >= STR(?registered))
+                }
+                ?review iiplat:motivation ?finding .
+                ?finding rdf:subject ?reviewed ;
+                         rdf:predicate ccts:hasTemporalLocation-reviewFinding .
                 FILTER (?outcome = ccts-cs:verified)
               }
             }
@@ -3660,6 +3613,247 @@ cctsshp:TreePlantingMonitoringVerification-approved a iiplat:SparqlAskQuery ;
 # ---------------------------------------------------------------------------
 # The same tests asked of an impact's provenance — readiness tests of the steps of a workflow run for an impact
 # ---------------------------------------------------------------------------
+
+cctsshp:CleanUpDesignValidation-approved-of-provenance a iiplat:SparqlAskQuery ;
+    rdfs:comment "cctsshp:CleanUpDesignValidation-approved asked of the activity the subject is the impact of ($this impact:hasProvenance ?activity): the readiness test of a step of a workflow run for an impact that requires the activity's review producing ccts-ic:CleanUpDesignValidation to have been accepted."@en ;
+    iiplat:askQuery """
+        PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+        PREFIX dcterms:  <http://purl.org/dc/terms/>
+        PREFIX hgo:      <https://hashgraphontology.xyz/core/>
+        PREFIX claimont: <http://w3id.org/claimont#>
+        PREFIX iiplat:   <https://independentimpact.org/ns/vocab/>
+        PREFIX iibount:  <https://independentimpact.org/ns/vocab/bounties/>
+        PREFIX impact:   <http://w3id.org/impactont#>
+        PREFIX ccts:     <https://independentimpact.org/standards/ccts/>
+        PREFIX ccts-cs:  <https://independentimpact.org/standards/ccts/concepts/>
+        ASK {
+          FILTER NOT EXISTS {
+            {
+              $this impact:hasProvenance ?activity .
+              BIND (?activity AS ?about)
+              ?reviewed a rdf:Statement ; rdf:subject ?about ; rdf:predicate ccts:activityType ;
+                        dcterms:source/hgo:hasConsensusTimestamp ?stated .
+              FILTER NOT EXISTS {
+                ?laterStated a rdf:Statement ; rdf:subject ?about ; rdf:predicate ccts:activityType ;
+                             dcterms:source/hgo:hasConsensusTimestamp ?later .
+                FILTER (STR(?later) > STR(?stated))
+              }
+              FILTER NOT EXISTS {
+                ?review a iiplat:Review ;
+                        rdf:subject ?reviewed ;
+                        rdf:predicate ccts:hasValidationReviewOutcome ;
+                        rdf:object ?outcome ;
+                        iibount:submissionRecord ?record .
+                ?record hgo:hasConsensusTimestamp ?registered .
+                FILTER NOT EXISTS {
+                  ?laterReview a iiplat:Review ;
+                               rdf:subject ?reviewed ;
+                               rdf:predicate ccts:hasValidationReviewOutcome ;
+                               iibount:submissionRecord ?laterRecord .
+                  ?laterRecord hgo:hasConsensusTimestamp ?laterRegistered .
+                  FILTER (?laterReview != ?review && STR(?laterRegistered) >= STR(?registered))
+                }
+                ?review iiplat:motivation ?finding .
+                ?finding rdf:subject ?reviewed ;
+                         rdf:predicate ccts:activityType-reviewFinding .
+                FILTER (?outcome = ccts-cs:valid)
+              }
+            }
+            UNION
+            {
+              $this impact:hasProvenance ?activity .
+              BIND (?activity AS ?about)
+              ?reviewed a rdf:Statement ; rdf:subject ?about ; rdf:predicate iiplat:appliesMethodology ;
+                        dcterms:source/hgo:hasConsensusTimestamp ?stated .
+              FILTER NOT EXISTS {
+                ?laterStated a rdf:Statement ; rdf:subject ?about ; rdf:predicate iiplat:appliesMethodology ;
+                             dcterms:source/hgo:hasConsensusTimestamp ?later .
+                FILTER (STR(?later) > STR(?stated))
+              }
+              FILTER NOT EXISTS {
+                ?review a iiplat:Review ;
+                        rdf:subject ?reviewed ;
+                        rdf:predicate ccts:hasValidationReviewOutcome ;
+                        rdf:object ?outcome ;
+                        iibount:submissionRecord ?record .
+                ?record hgo:hasConsensusTimestamp ?registered .
+                FILTER NOT EXISTS {
+                  ?laterReview a iiplat:Review ;
+                               rdf:subject ?reviewed ;
+                               rdf:predicate ccts:hasValidationReviewOutcome ;
+                               iibount:submissionRecord ?laterRecord .
+                  ?laterRecord hgo:hasConsensusTimestamp ?laterRegistered .
+                  FILTER (?laterReview != ?review && STR(?laterRegistered) >= STR(?registered))
+                }
+                ?review iiplat:motivation ?finding .
+                ?finding rdf:subject ?reviewed ;
+                         rdf:predicate ccts:appliesMethodology-reviewFinding .
+                FILTER (?outcome = ccts-cs:valid)
+              }
+            }
+            UNION
+            {
+              $this impact:hasProvenance ?activity .
+              BIND (?activity AS ?about)
+              ?reviewed a rdf:Statement ; rdf:subject ?about ; rdf:predicate ccts:cleanUpDate-proposed ;
+                        dcterms:source/hgo:hasConsensusTimestamp ?stated .
+              FILTER NOT EXISTS {
+                ?laterStated a rdf:Statement ; rdf:subject ?about ; rdf:predicate ccts:cleanUpDate-proposed ;
+                             dcterms:source/hgo:hasConsensusTimestamp ?later .
+                FILTER (STR(?later) > STR(?stated))
+              }
+              FILTER NOT EXISTS {
+                ?review a iiplat:Review ;
+                        rdf:subject ?reviewed ;
+                        rdf:predicate ccts:hasValidationReviewOutcome ;
+                        rdf:object ?outcome ;
+                        iibount:submissionRecord ?record .
+                ?record hgo:hasConsensusTimestamp ?registered .
+                FILTER NOT EXISTS {
+                  ?laterReview a iiplat:Review ;
+                               rdf:subject ?reviewed ;
+                               rdf:predicate ccts:hasValidationReviewOutcome ;
+                               iibount:submissionRecord ?laterRecord .
+                  ?laterRecord hgo:hasConsensusTimestamp ?laterRegistered .
+                  FILTER (?laterReview != ?review && STR(?laterRegistered) >= STR(?registered))
+                }
+                ?review iiplat:motivation ?finding .
+                ?finding rdf:subject ?reviewed ;
+                         rdf:predicate ccts:cleanUpDate-proposed-reviewFinding .
+                FILTER (?outcome = ccts-cs:valid)
+              }
+            }
+            UNION
+            {
+              $this impact:hasProvenance ?activity .
+              BIND (?activity AS ?about)
+              ?reviewed a rdf:Statement ; rdf:subject ?about ; rdf:predicate ccts:disposalRoute-proposed ;
+                        dcterms:source/hgo:hasConsensusTimestamp ?stated .
+              FILTER NOT EXISTS {
+                ?laterStated a rdf:Statement ; rdf:subject ?about ; rdf:predicate ccts:disposalRoute-proposed ;
+                             dcterms:source/hgo:hasConsensusTimestamp ?later .
+                FILTER (STR(?later) > STR(?stated))
+              }
+              FILTER NOT EXISTS {
+                ?review a iiplat:Review ;
+                        rdf:subject ?reviewed ;
+                        rdf:predicate ccts:hasValidationReviewOutcome ;
+                        rdf:object ?outcome ;
+                        iibount:submissionRecord ?record .
+                ?record hgo:hasConsensusTimestamp ?registered .
+                FILTER NOT EXISTS {
+                  ?laterReview a iiplat:Review ;
+                               rdf:subject ?reviewed ;
+                               rdf:predicate ccts:hasValidationReviewOutcome ;
+                               iibount:submissionRecord ?laterRecord .
+                  ?laterRecord hgo:hasConsensusTimestamp ?laterRegistered .
+                  FILTER (?laterReview != ?review && STR(?laterRegistered) >= STR(?registered))
+                }
+                ?review iiplat:motivation ?finding .
+                ?finding rdf:subject ?reviewed ;
+                         rdf:predicate ccts:disposalRoute-proposed-reviewFinding .
+                FILTER (?outcome = ccts-cs:valid)
+              }
+            }
+            UNION
+            {
+              $this impact:hasProvenance ?activity .
+              BIND (?activity AS ?about)
+              ?reviewed a rdf:Statement ; rdf:subject ?about ; rdf:predicate ccts:site ;
+                        dcterms:source/hgo:hasConsensusTimestamp ?stated .
+              FILTER NOT EXISTS {
+                ?laterStated a rdf:Statement ; rdf:subject ?about ; rdf:predicate ccts:site ;
+                             dcterms:source/hgo:hasConsensusTimestamp ?later .
+                FILTER (STR(?later) > STR(?stated))
+              }
+              FILTER NOT EXISTS {
+                ?review a iiplat:Review ;
+                        rdf:subject ?reviewed ;
+                        rdf:predicate ccts:hasValidationReviewOutcome ;
+                        rdf:object ?outcome ;
+                        iibount:submissionRecord ?record .
+                ?record hgo:hasConsensusTimestamp ?registered .
+                FILTER NOT EXISTS {
+                  ?laterReview a iiplat:Review ;
+                               rdf:subject ?reviewed ;
+                               rdf:predicate ccts:hasValidationReviewOutcome ;
+                               iibount:submissionRecord ?laterRecord .
+                  ?laterRecord hgo:hasConsensusTimestamp ?laterRegistered .
+                  FILTER (?laterReview != ?review && STR(?laterRegistered) >= STR(?registered))
+                }
+                ?review iiplat:motivation ?finding .
+                ?finding rdf:subject ?reviewed ;
+                         rdf:predicate ccts:site-reviewFinding .
+                FILTER (?outcome = ccts-cs:valid)
+              }
+            }
+            UNION
+            {
+              $this impact:hasProvenance ?activity .
+              BIND (?activity AS ?about)
+              ?reviewed a rdf:Statement ; rdf:subject ?about ; rdf:predicate ccts:targetsIndicator ;
+                        dcterms:source/hgo:hasConsensusTimestamp ?stated .
+              FILTER NOT EXISTS {
+                ?laterStated a rdf:Statement ; rdf:subject ?about ; rdf:predicate ccts:targetsIndicator ;
+                             dcterms:source/hgo:hasConsensusTimestamp ?later .
+                FILTER (STR(?later) > STR(?stated))
+              }
+              FILTER NOT EXISTS {
+                ?review a iiplat:Review ;
+                        rdf:subject ?reviewed ;
+                        rdf:predicate ccts:hasValidationReviewOutcome ;
+                        rdf:object ?outcome ;
+                        iibount:submissionRecord ?record .
+                ?record hgo:hasConsensusTimestamp ?registered .
+                FILTER NOT EXISTS {
+                  ?laterReview a iiplat:Review ;
+                               rdf:subject ?reviewed ;
+                               rdf:predicate ccts:hasValidationReviewOutcome ;
+                               iibount:submissionRecord ?laterRecord .
+                  ?laterRecord hgo:hasConsensusTimestamp ?laterRegistered .
+                  FILTER (?laterReview != ?review && STR(?laterRegistered) >= STR(?registered))
+                }
+                ?review iiplat:motivation ?finding .
+                ?finding rdf:subject ?reviewed ;
+                         rdf:predicate ccts:targetsIndicator-reviewFinding .
+                FILTER (?outcome = ccts-cs:valid)
+              }
+            }
+            UNION
+            {
+              $this impact:hasProvenance ?activity .
+              ?activity ccts:site ?about .
+              ?reviewed a rdf:Statement ; rdf:subject ?about ; rdf:predicate ccts:wasteAreaSqm ;
+                        dcterms:source/hgo:hasConsensusTimestamp ?stated .
+              FILTER NOT EXISTS {
+                ?laterStated a rdf:Statement ; rdf:subject ?about ; rdf:predicate ccts:wasteAreaSqm ;
+                             dcterms:source/hgo:hasConsensusTimestamp ?later .
+                FILTER (STR(?later) > STR(?stated))
+              }
+              FILTER NOT EXISTS {
+                ?review a iiplat:Review ;
+                        rdf:subject ?reviewed ;
+                        rdf:predicate ccts:hasValidationReviewOutcome ;
+                        rdf:object ?outcome ;
+                        iibount:submissionRecord ?record .
+                ?record hgo:hasConsensusTimestamp ?registered .
+                FILTER NOT EXISTS {
+                  ?laterReview a iiplat:Review ;
+                               rdf:subject ?reviewed ;
+                               rdf:predicate ccts:hasValidationReviewOutcome ;
+                               iibount:submissionRecord ?laterRecord .
+                  ?laterRecord hgo:hasConsensusTimestamp ?laterRegistered .
+                  FILTER (?laterReview != ?review && STR(?laterRegistered) >= STR(?registered))
+                }
+                ?review iiplat:motivation ?finding .
+                ?finding rdf:subject ?reviewed ;
+                         rdf:predicate ccts:wasteAreaSqm-reviewFinding .
+                FILTER (?outcome = ccts-cs:valid)
+              }
+            }
+          }
+        }
+    """ .
 
 cctsshp:TreePlantingDesignValidation-approved-of-provenance a iiplat:SparqlAskQuery ;
     rdfs:comment "cctsshp:TreePlantingDesignValidation-approved asked of the activity the subject is the impact of ($this impact:hasProvenance ?activity): the readiness test of a step of a workflow run for an impact that requires the activity's review producing ccts-ic:TreePlantingDesignValidation to have been accepted."@en ;
