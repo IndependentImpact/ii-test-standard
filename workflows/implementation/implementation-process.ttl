@@ -17,7 +17,7 @@ ccts-wf:ImplementationProcess a owl:Ontology ;
     dcterms:title "Community Contribution Test Standard — Implementation Workflow"@en ;
     dcterms:description "The implementation workflow of CCTS as an iiplat:Workflow (ii-backend TS-0003 \"Workflow Definition\"): an ordered list of iiplat:WorkflowStep nodes, each producing one information corpus, gated by readiness tests and decided by completion tests. One step per activity type to compile the stage's corpus — applicable by the activity's class — and one review step per methodology to review it — applicable by the methodology the activity applies, because which knowledge domains the reviewer must hold reputation in is derived from that methodology and a bounty template is fixed per step. A step that does not apply is neither offered nor required, so each activity sees exactly one compile step and one review step. Sequence is a property of the tests, not of a counter: each step's completion test is the next step's readiness test."@en ;
     dcterms:issued "2026-08-07"^^xsd:date ;
-    dcterms:modified "2026-12-21"^^xsd:date ;
+    dcterms:modified "2026-12-23"^^xsd:date ;
     owl:imports <https://independentimpact.org/standards/ccts/> ;
     owl:imports <https://independentimpact.org/standards/ccts/informationCorpora/> .
 
@@ -93,9 +93,9 @@ ccts-wf:implementation a iiplat:Workflow ;
 
 ccts-wf:impl-s1-tree a iiplat:WorkflowStep ;
     dcterms:title "Record tree planting implementation"@en ;
-    dcterms:description "Applies to a tree planting activity; ready once the tree planting design is validated (the previous workflow's final completion test, cctsshp:TreePlantingDesignValidation-approved). The owner answers the questions of ccts-ic:TreePlantingImplementation (instruments/instruments.ttl); complete when the corpus is complete — every member present, well-formed and consistent (cctsshp:TreePlantingImplementation-complete)."@en ;
+    dcterms:description "Applies to a tree planting activity; ready once the tree planting design and its site are validated (the previous workflow's two review completion tests, cctsshp:TreePlantingDesignValidation-approved and cctsshp:TreePlantingSiteValidation-approved). The owner answers the questions of ccts-ic:TreePlantingImplementation (instruments/instruments.ttl); complete when the corpus is complete — every member present, well-formed and consistent (cctsshp:TreePlantingImplementation-complete)."@en ;
     iiplat:applicabilityTest cctsshp:check-is-tree-planting ;
-    iiplat:readinessTest cctsshp:TreePlantingDesignValidation-approved ;
+    iiplat:readinessTest cctsshp:TreePlantingDesignValidation-approved , cctsshp:TreePlantingSiteValidation-approved ;
     iiplat:producesCorpus ccts-ic:TreePlantingImplementation ;
     iiplat:completionTest cctsshp:TreePlantingImplementation-complete .
 
@@ -118,9 +118,9 @@ ccts-wf:impl-s2-m001 a iiplat:WorkflowStep ;
 
 ccts-wf:impl-s1-cleanup a iiplat:WorkflowStep ;
     dcterms:title "Record community clean-up implementation"@en ;
-    dcterms:description "Applies to a community clean-up activity; ready once the community clean-up design is validated (the previous workflow's final completion test, cctsshp:CleanUpDesignValidation-approved). The owner answers the questions of ccts-ic:CleanUpImplementation (instruments/instruments.ttl); complete when the corpus is complete — every member present, well-formed and consistent (cctsshp:CleanUpImplementation-complete)."@en ;
+    dcterms:description "Applies to a community clean-up activity; ready once the community clean-up design and its site are validated (the previous workflow's two review completion tests, cctsshp:CleanUpDesignValidation-approved and cctsshp:CleanUpSiteValidation-approved). The owner answers the questions of ccts-ic:CleanUpImplementation (instruments/instruments.ttl); complete when the corpus is complete — every member present, well-formed and consistent (cctsshp:CleanUpImplementation-complete)."@en ;
     iiplat:applicabilityTest cctsshp:check-is-clean-up ;
-    iiplat:readinessTest cctsshp:CleanUpDesignValidation-approved ;
+    iiplat:readinessTest cctsshp:CleanUpDesignValidation-approved , cctsshp:CleanUpSiteValidation-approved ;
     iiplat:producesCorpus ccts-ic:CleanUpImplementation ;
     iiplat:completionTest cctsshp:CleanUpImplementation-complete .
 

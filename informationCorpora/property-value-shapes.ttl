@@ -21,7 +21,7 @@ cctsshp:PropertyValueShapes a owl:Ontology ;
     dcterms:title "Community Contribution Test Standard — Property Value Shapes"@en ;
     dcterms:description "The standards-body-authored half of CCTS's data requirements: for every property that is a member of an information corpus (informationCorpora/information-corpora.ttl), one value shape — a target-less sh:NodeShape, named <property local name>-value in the cctsshp: namespace, that the property's value must conform to (datatype, bounds, pattern, allowed concepts, class). The value shape is written once and reused twice by the generated half (informationCorpora/corpus-shapes.ttl, from tooling/generate_shapes.py): in the dereified wrapper, the sh:PropertyShape whose sh:path is the property, which the corpus completeness shape applies to the activity once the Fluree projector has unwrapped the owner's statements; and in the reified wrapper, the shape of the rdf:Statement or claimont:Claim node as the agent submits it, whose rdf:object must conform to the same value shape. A review question's value is the reviewer's finding, free text: every -reviewFinding property shares cctsshp:review-finding-value, which the generator applies to any such member that has no value shape of its own; a review predicate's value is an outcome concept of its scheme (cctsshp:hasValidationReviewOutcome-value, cctsshp:hasVerificationReviewOutcome-value), which the generator applies to the rdf:object of an iiplat:Review under it. A claim property has no shape of its own for its supports: its action names the supporting actions (iiplat:supportWith; actions/actions.ttl), and the generator holds claimont:isSupportedBy to one statement per supporting action, conforming to the support property's statement wrapper, whose value shape is here (decided 2026-12-16 for the monitoring claims about an impact; every claim since 2026-12-21, when the <property local name>-evidence shapes and the ccts:Evidence node they described were retired). A member of an impact corpus is one of impactont's properties, and its value shape builds on the platform's shape for it (iishape:). Every node here carries an explicit IRI — property shapes, list cells included — because Fluree accepts no anonymous node inside a named graph (ii-backend TS-0024 Addendum A, finding 6a); the cctsshp: namespace is catalogued as ledger-authored under CCTS's authority and these shapes are written into its graph at the standard's publication."@en ;
     dcterms:issued "2026-11-30"^^xsd:date ;
-    dcterms:modified "2026-12-21"^^xsd:date ;
+    dcterms:modified "2026-12-23"^^xsd:date ;
     owl:imports <https://independentimpact.org/standards/ccts/> ;
     owl:imports <https://independentimpact.org/standards/ccts/concepts/> .
 
@@ -99,10 +99,25 @@ cctsshp:appliesMethodology-value a sh:NodeShape ;
 cctsshp:appliesMethodology-value-in rdf:first ii:00000000-0000-4000-8000-000000000011 ; rdf:rest cctsshp:appliesMethodology-value-in-1 .
 cctsshp:appliesMethodology-value-in-1 rdf:first ii:00000000-0000-4000-8000-000000000012 ; rdf:rest rdf:nil .
 
-cctsshp:site-value a sh:NodeShape ;
+# The site that the activity acts on, named under the platform's iiplat:impacts: 
+# a published thing — an IRI that the ledger
+# holds as a ccts:Site, typed impact:Thing beside it by the Things group —
+# of the activity type's site class, which each design corpus's own value
+# shape names (the per-corpus override, <Corpus>-impacts-value).
+cctsshp:impacts-value a sh:NodeShape ;
     sh:nodeKind sh:IRI ;
     sh:class ccts:Site ;
-    sh:message "The site must be a ccts:Site entity."@en .
+    sh:message "The site must be a ccts:Site the ledger holds — a thing of its own."@en .
+
+cctsshp:TreePlantingDesign-impacts-value a sh:NodeShape ;
+    sh:nodeKind sh:IRI ;
+    sh:class ccts:PlantingSite ;
+    sh:message "A tree planting activity acts on a planting site (ccts:PlantingSite) the ledger holds."@en .
+
+cctsshp:CleanUpDesign-impacts-value a sh:NodeShape ;
+    sh:nodeKind sh:IRI ;
+    sh:class ccts:CleanUpSite ;
+    sh:message "A community clean-up activity acts on a clean-up site (ccts:CleanUpSite) the ledger holds."@en .
 
 cctsshp:sitePhoto-value a sh:NodeShape ;
     rdfs:comment "The site photograph: a photograph node (cctsshp:Photograph, under \"Photographs\" below), the same as a supporting photograph's."@en ;

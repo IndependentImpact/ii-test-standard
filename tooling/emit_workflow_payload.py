@@ -26,7 +26,7 @@ member of a `POST /workflows/create` request:
   `iiplat:bountyTemplate` (TS-0003 "Bounty-anchored steps"; TS-0001 "Bounty
   templates"): the iibount:BountyTemplate node authored beside the process
   graph in `*-bounty-templates.jsonld` under the step's own IRI
-  (ccts-wf:reg-s2-m001/bounty-template), with every IRI beneath it rebased
+  (ccts-wf:reg-s3-m001/bounty-template), with every IRI beneath it rebased
   onto the step's platform IRI (ii:<step-uuid>/bounty-template, its tasks
   ii:<step-uuid>/bounty-template/tasks/<n>, and so on); a task names its
   action by the action's own IRI (iibount:taskAction, ccts-act:…), content
@@ -62,8 +62,10 @@ Example:
     python3 tooling/emit_workflow_payload.py \\
         workflows/registration/registration-process.ttl \\
         --standard ii:3f0c...-uuid \\
-        --id ii:8a2f...-uuid --step-id reg-s1-tree=ii:... --step-id reg-s1-cleanup=ii:... \\
-        --step-id reg-s2-m001=ii:... --step-id reg-s2-m002=ii:... \\
+        --id ii:8a2f...-uuid --step-id reg-s1-tree=ii:... --step-id reg-s2-tree=ii:... \\
+        --step-id reg-s3-m001=ii:... --step-id reg-s4-m001=ii:... \\
+        --step-id reg-s1-cleanup=ii:... --step-id reg-s2-cleanup=ii:... \\
+        --step-id reg-s3-m002=ii:... --step-id reg-s4-m002=ii:... \\
         --definitions registration-definitions.json > registration.json
 
 The output is the `data` member only; the client wraps it in the §4.8
@@ -149,7 +151,8 @@ NESTED = {IIBOUNT.hasTask, IIBOUNT.hasSeat, IIBOUNT.hasReward, IIPLAT.hasReputat
 
 # The steps whose work is done under a bounty instantiated from the step's
 # template (workflows/*/*-process.ttl, the review steps).
-BOUNTY_ANCHORED_STEPS = {"reg-s2-m001", "reg-s2-m002", "impl-s2-m001", "impl-s2-m002", "tpmv-s2-m001", "cumv-s2-m002"}
+BOUNTY_ANCHORED_STEPS = {"reg-s3-m001", "reg-s4-m001", "reg-s3-m002", "reg-s4-m002",
+                         "impl-s2-m001", "impl-s2-m002", "tpmv-s2-m001", "cumv-s2-m002"}
 
 
 def compact(iri):

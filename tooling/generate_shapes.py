@@ -36,8 +36,9 @@ own; 2026-12-21):
   <local>              the dereified wrapper: a sh:PropertyShape whose sh:path
                        is the property and whose value must conform to the
                        value shape — exactly one value. Applied to the subject
-                       (or its site) once the projector has unwrapped the
-                       owner's statements. Core members only.
+                       (or, for a site corpus, to the site the activity acts
+                       on) once the projector has unwrapped the owner's
+                       statements. Core members only.
   <local>-statement    the reified wrapper of an rdf:Statement answer: the node
                        the agent submits — rdf:subject an IRI, rdf:predicate the
                        property, rdf:object conforming to the value shape. For
@@ -77,8 +78,9 @@ and for every reviewed property (every iiplat:ReviewValue action):
                        finding's -statement wrapper.
   <core>-reviewed      a sh:SPARQLConstraint on the activity: the owner's
                        latest statement (or claim) of the property for the
-                       activity — or its site — has a registered review under
-                       the predicate that names a finding. (A SHACL property
+                       activity — or for the site it acts on, reached through
+                       iiplat:impacts — has a registered review under the
+                       predicate that names a finding. (A SHACL property
                        path can only be anonymous when it is not a plain
                        predicate, and an anonymous node cannot live in a named
                        graph, so what reaches through the reviewed statement is
@@ -89,13 +91,25 @@ and for every corpus:
   <Corpus>-complete    the corpus completeness shape (iiplat:corpusShape): the
                        subject is of the corpus's class and every member is
                        answered — through the dereified wrappers for a core
-                       corpus (site members through <Corpus>-site), through
-                       the -reviewed constraints for a review corpus — and,
-                       where authored, <Corpus>-constraints hold. An impact
-                       corpus (iiplat:ImpactInformationCorpus, subject class
-                       impact:Impact) builds on the platform's
+                       corpus, through the -reviewed constraints for a review
+                       corpus — and, where authored, <Corpus>-constraints
+                       hold. An impact corpus (iiplat:ImpactInformationCorpus,
+                       subject class impact:Impact) builds on the platform's
                        iishape:ImpactComplete besides (ii-backend
                        platform-shapes.ttl), as the platform requires of one.
+                       A SITE corpus — one whose subject class is a site
+                       class (ccts:PlantingSite, ccts:CleanUpSite): the site
+                       is a thing of its own, impact:Thing, with no workflows
+                       of its own, and its corpus is compiled in a step of
+                       the ACTIVITY's registration workflow (2026-12-23;
+                       ii-backend TS-0003 "Things") — is evaluated for the
+                       activity, the run's subject, and reaches the site
+                       through <Corpus>-site: a sh:PropertyShape on
+                       iiplat:impacts holding the one site to the corpus's
+                       class and (for a core corpus) to <Corpus>-site-
+                       complete, the site members' wrappers; its -reviewed
+                       constraints and -approved query bind the site the
+                       same way ($this iiplat:impacts ?about).
   <Corpus>-approved    for a review corpus: the SPARQL ASK test a review step
                        names as its completion test — for every reviewed
                        property, the owner's latest statement has a latest
@@ -110,7 +124,9 @@ and for every corpus:
                        of a workflow run for an impact names as its readiness
                        test when it requires the activity's review to have
                        been accepted (the monitoring step: the design is
-                       validated). Emitted on demand: for the corpora whose
+                       validated); for a site corpus, asked of the site the
+                       impact is a change in ($this impact:isStateDeltaOf
+                       ?about). Emitted on demand: for the corpora whose
                        variant a step of workflows/*/*-process.ttl names,
                        since a test nothing names is not a test.
 
@@ -163,11 +179,13 @@ ACCEPTED = {
     CCTS.hasValidationReviewOutcome: CCTS_CS.valid,
     CCTS.hasVerificationReviewOutcome: CCTS_CS.verified,
 }
-# Labels for the impactont members of an impact corpus, which CCTS's
-# ontology does not define.
+# Labels for the members CCTS's ontology does not define: impactont's, on an
+# impact corpus, and the platform's iiplat:impacts, on a design corpus (the
+# site the activity acts on; 2026-12-23).
 IMPACT_LABELS = {
     IMPACT.hasTemporalLocation: "monitoring period",
     IMPACT.hasIndicatorValueDelta: "change in the indicator's value",
+    IIPLAT.impacts: "site the activity acts on",
 }
 
 SPARQL_PREFIXES = """        PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
@@ -290,6 +308,12 @@ class Sources:
 
     def is_site_member(self, prop):
         return self.ont.value(prop, RDFS.domain) in SITE_CLASSES
+
+    def is_site(self, corpus):
+        """Whether the corpus is a site's: its subject class is a site class
+        — the thing the activity acts on, reached from the activity through
+        iiplat:impacts (2026-12-23)."""
+        return self.subject_class(corpus) in SITE_CLASSES
 
     def claimed(self, prop):
         """Whether the property's values are claimed (a claimont:Claim) rather
@@ -623,16 +647,17 @@ cctsshp:{c}-review-motivation a sh:PropertyShape ;
 def about_pattern(src, prop, via_provenance=False):
     """The pattern binding ?about to the node the property's value is stated
     on: the subject itself — the activity, or the impact for an impact
-    corpus's member — or the activity's site for a site member; or, with
-    via_provenance, the activity an impact is the impact of (and its site),
-    for a test asked of an impact about its provenance."""
+    corpus's member — or, for a site member, the site the activity acts on
+    (iiplat:impacts; the site a thing of its own, 2026-12-23); or, with
+    via_provenance, the activity an impact is the impact of, or the site
+    the impact is a change in (impact:isStateDeltaOf), for a test asked of
+    an impact about its provenance."""
     if via_provenance:
-        lead = "$this impact:hasProvenance ?activity .\n              "
         if src.is_site_member(prop):
-            return lead + "?activity ccts:site ?about ."
-        return lead + "BIND (?activity AS ?about)"
+            return "$this impact:isStateDeltaOf ?about ."
+        return "$this impact:hasProvenance ?activity .\n              BIND (?activity AS ?about)"
     if src.is_site_member(prop):
-        return "$this ccts:site ?about ."
+        return "$this iiplat:impacts ?about ."
     return "BIND ($this AS ?about)"
 
 
@@ -710,6 +735,7 @@ def complete_shape(src, corpus):
     name = local(corpus)
     cls = src.subject_class(corpus)
     review = src.is_review(corpus)
+    site_corpus = src.is_site(corpus)
     members = src.members(corpus)
     constraints = src.constraints_shape(corpus)
     tail = " and the corpus's constraints hold" if constraints else ""
@@ -717,7 +743,18 @@ def complete_shape(src, corpus):
             if review else f"every member of ccts-ic:{name} is answered")
     if src.is_impact(corpus) and not review:
         what += " and the impact is complete as the platform requires (iishape:ImpactComplete)"
-    out = f'''
+    if site_corpus:
+        # The site's corpus is compiled in the activity's run: the focus
+        # node is the activity, and the site is reached through
+        # iiplat:impacts (ii-backend TS-0003 "Things").
+        head = (f"{src.label(corpus)} is complete for the site the subject acts on "
+                f"(iiplat:impacts, one {qname(cls)}): {what}{tail}.")
+        out = f'''
+cctsshp:{name}-complete a sh:NodeShape ;
+    rdfs:comment "{head}"@en ;
+'''
+    else:
+        out = f'''
 cctsshp:{name}-complete a sh:NodeShape ;
     rdfs:comment "{src.label(corpus)} is complete for the subject: {what}{tail}."@en ;
     sh:class {qname(cls)} ;
@@ -726,6 +763,8 @@ cctsshp:{name}-complete a sh:NodeShape ;
         refs = [
             f"cctsshp:{local(r.core)}-reviewed" for r in src.reviews(corpus)]
         out += "    sh:sparql " + " ,\n        ".join(refs) + " "
+        if site_corpus:
+            out += f";\n    sh:property cctsshp:{name}-site "
     else:
         act = [p for p in members if not src.is_site_member(p)]
         site = [p for p in members if src.is_site_member(p)]
@@ -741,19 +780,30 @@ cctsshp:{name}-complete a sh:NodeShape ;
     if nodes:
         out += ";\n    sh:node " + " , ".join(nodes) + " "
     out += ".\n"
-    if not review:
-        site = [p for p in members if src.is_site_member(p)]
-        if site:
-            out += f'''
+    site = [p for p in members if src.is_site_member(p)]
+    site_class = qname(cls) if site_corpus else "ccts:Site"
+    if review and site_corpus:
+        out += f'''
 cctsshp:{name}-site a sh:PropertyShape ;
-    sh:path ccts:site ;
+    sh:path iiplat:impacts ;
+    sh:nodeKind sh:IRI ;
+    sh:class {site_class} ;
+    sh:minCount 1 ; sh:maxCount 1 ;
+    sh:message "The subject acts on exactly one {site_class}, the site ccts-ic:{name} reviews."@en .
+'''
+    elif not review and site:
+        out += f'''
+cctsshp:{name}-site a sh:PropertyShape ;
+    sh:path iiplat:impacts ;
+    sh:nodeKind sh:IRI ;
+    sh:class {site_class} ;
     sh:node cctsshp:{name}-site-complete ;
     sh:minCount 1 ; sh:maxCount 1 ;
-    sh:message "The site must carry every site member of ccts-ic:{name}."@en .
+    sh:message "The subject acts on exactly one {site_class}, which must carry every site member of ccts-ic:{name}."@en .
 
 cctsshp:{name}-site-complete a sh:NodeShape ;
     rdfs:comment "The site members of ccts-ic:{name}, on the site's node."@en ;
-    sh:property {" , ".join(f"cctsshp:{local(p)}" for p in site)} .
+    sh:property {" , ".join(f"cctsshp:{src.shape_local(p, corpus)}" for p in site)} .
 '''
     return out
 
@@ -778,9 +828,12 @@ def approved_query(src, corpus, via_provenance=False):
             }}''')
     body = "\n            UNION\n".join(groups)
     if via_provenance:
+        of = ("the site the subject is a change in ($this impact:isStateDeltaOf ?about): the readiness test of a step of a workflow run for an impact that requires the site's review"
+              if src.is_site(corpus) else
+              "the activity the subject is the impact of ($this impact:hasProvenance ?activity): the readiness test of a step of a workflow run for an impact that requires the activity's review")
         return f'''
 cctsshp:{name}-approved-of-provenance a iiplat:SparqlAskQuery ;
-    rdfs:comment "cctsshp:{name}-approved asked of the activity the subject is the impact of ($this impact:hasProvenance ?activity): the readiness test of a step of a workflow run for an impact that requires the activity's review producing ccts-ic:{name} to have been accepted."@en ;
+    rdfs:comment "cctsshp:{name}-approved asked of {of} producing ccts-ic:{name} to have been accepted."@en ;
     iiplat:askQuery """
 {SPARQL_PREFIXES}
         ASK {{
@@ -878,7 +931,7 @@ def generate():
             if corpus in named:
                 if not (src.is_review(corpus) and src.is_activity_subject(corpus)):
                     raise SystemExit(
-                        f"{qname(corpus)}: a step names its -approved-of-provenance, but it is not a review corpus of an activity")
+                        f"{qname(corpus)}: a step names its -approved-of-provenance, but it is not a review corpus of an activity or of a site")
                 out.append(approved_query(src, corpus, via_provenance=True))
     return "".join(out)
 

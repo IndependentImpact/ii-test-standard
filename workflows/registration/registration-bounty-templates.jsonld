@@ -15,14 +15,14 @@
   },
   "@graph": [
     {
-      "@id": "ccts-wf:reg-s2-m001/bounty-template",
+      "@id": "ccts-wf:reg-s3-m001/bounty-template",
       "@type": "iibount:BountyTemplate",
       "dcterms:title": {
-        "@value": "Validation review (CCTS-M001) of {{subjectTitle}}",
+        "@value": "Design validation review (CCTS-M001) of {{subjectTitle}}",
         "@language": "en"
       },
       "dcterms:description": {
-        "@value": "The validation review that CCTS's registration workflow requires of {{subjectTitle}} ({{subject}}), a tree planting activity applying CCTS-M001. One expert seat, closed to the activity's own author, holding one task per reviewed property of ccts-ic:TreePlantingDesign — each the review-value action for that property (iibount:taskAction), its subject the owner's latest statement of it and its reputation requirements derived at instantiation from the action's rule (KSR in field verification) and the step's (tree planting practice, which CCTS-M001 demands); the reviewer delivers one iiplat:Review per task, under ccts:hasValidationReviewOutcome, motivated by a finding, and the step completes when the latest review of every reviewed statement is valid (cctsshp:TreePlantingDesignValidation-approved).",
+        "@value": "The design validation review that CCTS's registration workflow requires of {{subjectTitle}} ({{subject}}), a tree planting activity applying CCTS-M001. One expert seat, closed to the activity's own author, holding one task per reviewed property of ccts-ic:TreePlantingDesign (the site's own members are reviewed under the site validation bounty, reg-s4-m001) — each the review-value action for that property (iibount:taskAction), its subject the owner's latest statement of it and its reputation requirements derived at instantiation from the action's rule (KSR in field verification) and the step's (tree planting practice, which CCTS-M001 demands); the reviewer delivers one iiplat:Review per task, under ccts:hasValidationReviewOutcome, motivated by a finding, and the step completes when the latest review of every reviewed statement is valid (cctsshp:TreePlantingDesignValidation-approved).",
         "@language": "en"
       },
       "iibount:bountyType": {
@@ -46,14 +46,14 @@
       },
       "iibount:hasTask": [
         {
-          "@id": "ccts-wf:reg-s2-m001/bounty-template/tasks/1",
+          "@id": "ccts-wf:reg-s3-m001/bounty-template/tasks/1",
           "@type": "iibount:BountyTask",
           "dcterms:description": {
             "@value": "Validate the activity type of {{subjectTitle}} ({{subject}}): the owner's latest design statement of ccts:activityType, filled in as this task's subject at instantiation. Deliver one iiplat:Review of that design statement under ccts:hasValidationReviewOutcome — valid, or not — naming this task (iibount:isDeliverableFor) and motivated by your finding (ccts:activityType-reviewFinding), a statement about the reviewed design statement carried in the same document; the review must conform to its action's output validity test.",
             "@language": "en"
           },
           "iibount:isAssignedToSeat": {
-            "@id": "ccts-wf:reg-s2-m001/bounty-template/seats/1"
+            "@id": "ccts-wf:reg-s3-m001/bounty-template/seats/1"
           },
           "iibount:taskAction": {
             "@id": "ccts-act:reviewValueFor-activityType"
@@ -72,14 +72,14 @@
           ]
         },
         {
-          "@id": "ccts-wf:reg-s2-m001/bounty-template/tasks/2",
+          "@id": "ccts-wf:reg-s3-m001/bounty-template/tasks/2",
           "@type": "iibount:BountyTask",
           "dcterms:description": {
             "@value": "Validate the indicator of {{subjectTitle}} ({{subject}}): the owner's latest design statement of ccts:targetsIndicator, filled in as this task's subject at instantiation. Deliver one iiplat:Review of that design statement under ccts:hasValidationReviewOutcome — valid, or not — naming this task (iibount:isDeliverableFor) and motivated by your finding (ccts:targetsIndicator-reviewFinding), a statement about the reviewed design statement carried in the same document; the review must conform to its action's output validity test.",
             "@language": "en"
           },
           "iibount:isAssignedToSeat": {
-            "@id": "ccts-wf:reg-s2-m001/bounty-template/seats/1"
+            "@id": "ccts-wf:reg-s3-m001/bounty-template/seats/1"
           },
           "iibount:taskAction": {
             "@id": "ccts-act:reviewValueFor-targetsIndicator"
@@ -98,14 +98,14 @@
           ]
         },
         {
-          "@id": "ccts-wf:reg-s2-m001/bounty-template/tasks/3",
+          "@id": "ccts-wf:reg-s3-m001/bounty-template/tasks/3",
           "@type": "iibount:BountyTask",
           "dcterms:description": {
             "@value": "Validate the methodology of {{subjectTitle}} ({{subject}}): the owner's latest design statement of iiplat:appliesMethodology, filled in as this task's subject at instantiation. Deliver one iiplat:Review of that design statement under ccts:hasValidationReviewOutcome — valid, or not — naming this task (iibount:isDeliverableFor) and motivated by your finding (ccts:appliesMethodology-reviewFinding), a statement about the reviewed design statement carried in the same document; the review must conform to its action's output validity test.",
             "@language": "en"
           },
           "iibount:isAssignedToSeat": {
-            "@id": "ccts-wf:reg-s2-m001/bounty-template/seats/1"
+            "@id": "ccts-wf:reg-s3-m001/bounty-template/seats/1"
           },
           "iibount:taskAction": {
             "@id": "ccts-act:reviewValueFor-appliesMethodology"
@@ -124,17 +124,17 @@
           ]
         },
         {
-          "@id": "ccts-wf:reg-s2-m001/bounty-template/tasks/4",
+          "@id": "ccts-wf:reg-s3-m001/bounty-template/tasks/4",
           "@type": "iibount:BountyTask",
           "dcterms:description": {
-            "@value": "Validate the site of {{subjectTitle}} ({{subject}}): the owner's latest design statement of ccts:site, filled in as this task's subject at instantiation. Deliver one iiplat:Review of that design statement under ccts:hasValidationReviewOutcome — valid, or not — naming this task (iibount:isDeliverableFor) and motivated by your finding (ccts:site-reviewFinding), a statement about the reviewed design statement carried in the same document; the review must conform to its action's output validity test.",
+            "@value": "Validate the site identification of {{subjectTitle}} ({{subject}}): the owner's latest design statement of iiplat:impacts — the site, a thing of its own, the activity names as the one it acts on — filled in as this task's subject at instantiation; judge it by the site's geotagged photograph. Deliver one iiplat:Review of that design statement under ccts:hasValidationReviewOutcome — valid, or not — naming this task (iibount:isDeliverableFor) and motivated by your finding (ccts:site-reviewFinding), a statement about the reviewed design statement carried in the same document; the review must conform to its action's output validity test.",
             "@language": "en"
           },
           "iibount:isAssignedToSeat": {
-            "@id": "ccts-wf:reg-s2-m001/bounty-template/seats/1"
+            "@id": "ccts-wf:reg-s3-m001/bounty-template/seats/1"
           },
           "iibount:taskAction": {
-            "@id": "ccts-act:reviewValueFor-site"
+            "@id": "ccts-act:reviewValueFor-impacts"
           },
           "iibount:hasReward": [
             {
@@ -150,14 +150,14 @@
           ]
         },
         {
-          "@id": "ccts-wf:reg-s2-m001/bounty-template/tasks/5",
+          "@id": "ccts-wf:reg-s3-m001/bounty-template/tasks/5",
           "@type": "iibount:BountyTask",
           "dcterms:description": {
             "@value": "Validate the proposed tree species of {{subjectTitle}} ({{subject}}): the owner's latest design statement of ccts:treeSpecies-proposed, filled in as this task's subject at instantiation. Deliver one iiplat:Review of that design statement under ccts:hasValidationReviewOutcome — valid, or not — naming this task (iibount:isDeliverableFor) and motivated by your finding (ccts:treeSpecies-proposed-reviewFinding), a statement about the reviewed design statement carried in the same document; the review must conform to its action's output validity test.",
             "@language": "en"
           },
           "iibount:isAssignedToSeat": {
-            "@id": "ccts-wf:reg-s2-m001/bounty-template/seats/1"
+            "@id": "ccts-wf:reg-s3-m001/bounty-template/seats/1"
           },
           "iibount:taskAction": {
             "@id": "ccts-act:reviewValueFor-treeSpecies-proposed"
@@ -176,14 +176,14 @@
           ]
         },
         {
-          "@id": "ccts-wf:reg-s2-m001/bounty-template/tasks/6",
+          "@id": "ccts-wf:reg-s3-m001/bounty-template/tasks/6",
           "@type": "iibount:BountyTask",
           "dcterms:description": {
             "@value": "Validate the proposed number of trees of {{subjectTitle}} ({{subject}}): the owner's latest design statement of ccts:treesNumber-proposed, filled in as this task's subject at instantiation. Deliver one iiplat:Review of that design statement under ccts:hasValidationReviewOutcome — valid, or not — naming this task (iibount:isDeliverableFor) and motivated by your finding (ccts:treesNumber-proposed-reviewFinding), a statement about the reviewed design statement carried in the same document; the review must conform to its action's output validity test.",
             "@language": "en"
           },
           "iibount:isAssignedToSeat": {
-            "@id": "ccts-wf:reg-s2-m001/bounty-template/seats/1"
+            "@id": "ccts-wf:reg-s3-m001/bounty-template/seats/1"
           },
           "iibount:taskAction": {
             "@id": "ccts-act:reviewValueFor-treesNumber-proposed"
@@ -202,14 +202,14 @@
           ]
         },
         {
-          "@id": "ccts-wf:reg-s2-m001/bounty-template/tasks/7",
+          "@id": "ccts-wf:reg-s3-m001/bounty-template/tasks/7",
           "@type": "iibount:BountyTask",
           "dcterms:description": {
             "@value": "Validate the proposed planting date of {{subjectTitle}} ({{subject}}): the owner's latest design statement of ccts:plantingDate-proposed, filled in as this task's subject at instantiation. Deliver one iiplat:Review of that design statement under ccts:hasValidationReviewOutcome — valid, or not — naming this task (iibount:isDeliverableFor) and motivated by your finding (ccts:plantingDate-proposed-reviewFinding), a statement about the reviewed design statement carried in the same document; the review must conform to its action's output validity test.",
             "@language": "en"
           },
           "iibount:isAssignedToSeat": {
-            "@id": "ccts-wf:reg-s2-m001/bounty-template/seats/1"
+            "@id": "ccts-wf:reg-s3-m001/bounty-template/seats/1"
           },
           "iibount:taskAction": {
             "@id": "ccts-act:reviewValueFor-plantingDate-proposed"
@@ -226,16 +226,61 @@
               }
             }
           ]
-        },
+        }
+      ],
+      "iibount:hasSeat": [
         {
-          "@id": "ccts-wf:reg-s2-m001/bounty-template/tasks/8",
+          "@id": "ccts-wf:reg-s3-m001/bounty-template/seats/1",
+          "@type": "iibount:BountySeat",
+          "iibount:seatType": {
+            "@id": "https://independentimpact.org/ns/config/bounty-seat-types#EXPERT"
+          },
+          "iibount:seatExclusion": {
+            "@id": "https://independentimpact.org/ns/config/bounty-seat-exclusions#WORKFLOW_SUBJECT_AUTHOR"
+          }
+        }
+      ]
+    },
+    {
+      "@id": "ccts-wf:reg-s4-m001/bounty-template",
+      "@type": "iibount:BountyTemplate",
+      "dcterms:title": {
+        "@value": "Site validation review (CCTS-M001) of {{subjectTitle}}",
+        "@language": "en"
+      },
+      "dcterms:description": {
+        "@value": "The site validation review that CCTS's registration workflow requires of the site {{subjectTitle}} ({{subject}}), a tree planting activity applying CCTS-M001, acts on — a ccts:PlantingSite, a thing of its own the activity names under iiplat:impacts. One expert seat, closed to the activity's own author, holding one task per reviewed property of ccts-ic:TreePlantingSite — each the review-value action for that property (iibount:taskAction), naming the site's class, its subject the owner's latest statement of it about the site and its reputation requirements derived at instantiation from the action's rule (KSR in field verification) and the step's (tree planting practice, which CCTS-M001 demands); the reviewer delivers one iiplat:Review per task, under ccts:hasValidationReviewOutcome, motivated by a finding, and the step completes when the latest review of every site statement is valid (cctsshp:TreePlantingSiteValidation-approved).",
+        "@language": "en"
+      },
+      "iibount:bountyType": {
+        "@id": "https://independentimpact.org/ns/config/bounty-types#REVIEW"
+      },
+      "iibount:teamAssemblyPhaseOffset": {
+        "@value": "P1D",
+        "@type": "xsd:duration"
+      },
+      "iibount:missionPhaseOffset": {
+        "@value": "P8D",
+        "@type": "xsd:duration"
+      },
+      "iibount:disputeLodgingPhaseOffset": {
+        "@value": "P22D",
+        "@type": "xsd:duration"
+      },
+      "iibount:disputeResolutionPhaseOffset": {
+        "@value": "P29D",
+        "@type": "xsd:duration"
+      },
+      "iibount:hasTask": [
+        {
+          "@id": "ccts-wf:reg-s4-m001/bounty-template/tasks/1",
           "@type": "iibount:BountyTask",
           "dcterms:description": {
-            "@value": "Validate the site area of {{subjectTitle}} ({{subject}}): the owner's latest design statement of ccts:siteAreaHectares, filled in as this task's subject at instantiation. Deliver one iiplat:Review of that design statement under ccts:hasValidationReviewOutcome — valid, or not — naming this task (iibount:isDeliverableFor) and motivated by your finding (ccts:siteAreaHectares-reviewFinding), a statement about the reviewed design statement carried in the same document; the review must conform to its action's output validity test.",
+            "@value": "Validate the site area of the site {{subjectTitle}} ({{subject}}) acts on: the owner's latest site statement of ccts:siteAreaHectares, filled in as this task's subject at instantiation. Deliver one iiplat:Review of that site statement under ccts:hasValidationReviewOutcome — valid, or not — naming this task (iibount:isDeliverableFor) and motivated by your finding (ccts:siteAreaHectares-reviewFinding), a statement about the reviewed site statement carried in the same document; the review must conform to its action's output validity test.",
             "@language": "en"
           },
           "iibount:isAssignedToSeat": {
-            "@id": "ccts-wf:reg-s2-m001/bounty-template/seats/1"
+            "@id": "ccts-wf:reg-s4-m001/bounty-template/seats/1"
           },
           "iibount:taskAction": {
             "@id": "ccts-act:reviewValueFor-siteAreaHectares"
@@ -254,14 +299,14 @@
           ]
         },
         {
-          "@id": "ccts-wf:reg-s2-m001/bounty-template/tasks/9",
+          "@id": "ccts-wf:reg-s4-m001/bounty-template/tasks/2",
           "@type": "iibount:BountyTask",
           "dcterms:description": {
-            "@value": "Validate the prior land cover of {{subjectTitle}} ({{subject}}): the owner's latest design statement of ccts:priorLandCover, filled in as this task's subject at instantiation. Deliver one iiplat:Review of that design statement under ccts:hasValidationReviewOutcome — valid, or not — naming this task (iibount:isDeliverableFor) and motivated by your finding (ccts:priorLandCover-reviewFinding), a statement about the reviewed design statement carried in the same document; the review must conform to its action's output validity test.",
+            "@value": "Validate the prior land cover of the site {{subjectTitle}} ({{subject}}) acts on: the owner's latest site statement of ccts:priorLandCover, filled in as this task's subject at instantiation. Deliver one iiplat:Review of that site statement under ccts:hasValidationReviewOutcome — valid, or not — naming this task (iibount:isDeliverableFor) and motivated by your finding (ccts:priorLandCover-reviewFinding), a statement about the reviewed site statement carried in the same document; the review must conform to its action's output validity test.",
             "@language": "en"
           },
           "iibount:isAssignedToSeat": {
-            "@id": "ccts-wf:reg-s2-m001/bounty-template/seats/1"
+            "@id": "ccts-wf:reg-s4-m001/bounty-template/seats/1"
           },
           "iibount:taskAction": {
             "@id": "ccts-act:reviewValueFor-priorLandCover"
@@ -282,7 +327,7 @@
       ],
       "iibount:hasSeat": [
         {
-          "@id": "ccts-wf:reg-s2-m001/bounty-template/seats/1",
+          "@id": "ccts-wf:reg-s4-m001/bounty-template/seats/1",
           "@type": "iibount:BountySeat",
           "iibount:seatType": {
             "@id": "https://independentimpact.org/ns/config/bounty-seat-types#EXPERT"
@@ -294,14 +339,14 @@
       ]
     },
     {
-      "@id": "ccts-wf:reg-s2-m002/bounty-template",
+      "@id": "ccts-wf:reg-s3-m002/bounty-template",
       "@type": "iibount:BountyTemplate",
       "dcterms:title": {
-        "@value": "Validation review (CCTS-M002) of {{subjectTitle}}",
+        "@value": "Design validation review (CCTS-M002) of {{subjectTitle}}",
         "@language": "en"
       },
       "dcterms:description": {
-        "@value": "The validation review that CCTS's registration workflow requires of {{subjectTitle}} ({{subject}}), a community clean-up activity applying CCTS-M002. One expert seat, closed to the activity's own author, holding one task per reviewed property of ccts-ic:CleanUpDesign — each the review-value action for that property (iibount:taskAction), its subject the owner's latest statement of it and its reputation requirements derived at instantiation from the action's rule (KSR in field verification) and the step's (local area knowledge, which CCTS-M002 demands); the reviewer delivers one iiplat:Review per task, under ccts:hasValidationReviewOutcome, motivated by a finding, and the step completes when the latest review of every reviewed statement is valid (cctsshp:CleanUpDesignValidation-approved).",
+        "@value": "The design validation review that CCTS's registration workflow requires of {{subjectTitle}} ({{subject}}), a community clean-up activity applying CCTS-M002. One expert seat, closed to the activity's own author, holding one task per reviewed property of ccts-ic:CleanUpDesign (the site's own member is reviewed under the site validation bounty, reg-s4-m002) — each the review-value action for that property (iibount:taskAction), its subject the owner's latest statement of it and its reputation requirements derived at instantiation from the action's rule (KSR in field verification) and the step's (local area knowledge, which CCTS-M002 demands); the reviewer delivers one iiplat:Review per task, under ccts:hasValidationReviewOutcome, motivated by a finding, and the step completes when the latest review of every reviewed statement is valid (cctsshp:CleanUpDesignValidation-approved).",
         "@language": "en"
       },
       "iibount:bountyType": {
@@ -325,14 +370,14 @@
       },
       "iibount:hasTask": [
         {
-          "@id": "ccts-wf:reg-s2-m002/bounty-template/tasks/1",
+          "@id": "ccts-wf:reg-s3-m002/bounty-template/tasks/1",
           "@type": "iibount:BountyTask",
           "dcterms:description": {
             "@value": "Validate the activity type of {{subjectTitle}} ({{subject}}): the owner's latest design statement of ccts:activityType, filled in as this task's subject at instantiation. Deliver one iiplat:Review of that design statement under ccts:hasValidationReviewOutcome — valid, or not — naming this task (iibount:isDeliverableFor) and motivated by your finding (ccts:activityType-reviewFinding), a statement about the reviewed design statement carried in the same document; the review must conform to its action's output validity test.",
             "@language": "en"
           },
           "iibount:isAssignedToSeat": {
-            "@id": "ccts-wf:reg-s2-m002/bounty-template/seats/1"
+            "@id": "ccts-wf:reg-s3-m002/bounty-template/seats/1"
           },
           "iibount:taskAction": {
             "@id": "ccts-act:reviewValueFor-activityType"
@@ -351,14 +396,14 @@
           ]
         },
         {
-          "@id": "ccts-wf:reg-s2-m002/bounty-template/tasks/2",
+          "@id": "ccts-wf:reg-s3-m002/bounty-template/tasks/2",
           "@type": "iibount:BountyTask",
           "dcterms:description": {
             "@value": "Validate the indicator of {{subjectTitle}} ({{subject}}): the owner's latest design statement of ccts:targetsIndicator, filled in as this task's subject at instantiation. Deliver one iiplat:Review of that design statement under ccts:hasValidationReviewOutcome — valid, or not — naming this task (iibount:isDeliverableFor) and motivated by your finding (ccts:targetsIndicator-reviewFinding), a statement about the reviewed design statement carried in the same document; the review must conform to its action's output validity test.",
             "@language": "en"
           },
           "iibount:isAssignedToSeat": {
-            "@id": "ccts-wf:reg-s2-m002/bounty-template/seats/1"
+            "@id": "ccts-wf:reg-s3-m002/bounty-template/seats/1"
           },
           "iibount:taskAction": {
             "@id": "ccts-act:reviewValueFor-targetsIndicator"
@@ -377,14 +422,14 @@
           ]
         },
         {
-          "@id": "ccts-wf:reg-s2-m002/bounty-template/tasks/3",
+          "@id": "ccts-wf:reg-s3-m002/bounty-template/tasks/3",
           "@type": "iibount:BountyTask",
           "dcterms:description": {
             "@value": "Validate the methodology of {{subjectTitle}} ({{subject}}): the owner's latest design statement of iiplat:appliesMethodology, filled in as this task's subject at instantiation. Deliver one iiplat:Review of that design statement under ccts:hasValidationReviewOutcome — valid, or not — naming this task (iibount:isDeliverableFor) and motivated by your finding (ccts:appliesMethodology-reviewFinding), a statement about the reviewed design statement carried in the same document; the review must conform to its action's output validity test.",
             "@language": "en"
           },
           "iibount:isAssignedToSeat": {
-            "@id": "ccts-wf:reg-s2-m002/bounty-template/seats/1"
+            "@id": "ccts-wf:reg-s3-m002/bounty-template/seats/1"
           },
           "iibount:taskAction": {
             "@id": "ccts-act:reviewValueFor-appliesMethodology"
@@ -403,17 +448,17 @@
           ]
         },
         {
-          "@id": "ccts-wf:reg-s2-m002/bounty-template/tasks/4",
+          "@id": "ccts-wf:reg-s3-m002/bounty-template/tasks/4",
           "@type": "iibount:BountyTask",
           "dcterms:description": {
-            "@value": "Validate the site of {{subjectTitle}} ({{subject}}): the owner's latest design statement of ccts:site, filled in as this task's subject at instantiation. Deliver one iiplat:Review of that design statement under ccts:hasValidationReviewOutcome — valid, or not — naming this task (iibount:isDeliverableFor) and motivated by your finding (ccts:site-reviewFinding), a statement about the reviewed design statement carried in the same document; the review must conform to its action's output validity test.",
+            "@value": "Validate the site identification of {{subjectTitle}} ({{subject}}): the owner's latest design statement of iiplat:impacts — the site, a thing of its own, the activity names as the one it acts on — filled in as this task's subject at instantiation; judge it by the site's geotagged photograph. Deliver one iiplat:Review of that design statement under ccts:hasValidationReviewOutcome — valid, or not — naming this task (iibount:isDeliverableFor) and motivated by your finding (ccts:site-reviewFinding), a statement about the reviewed design statement carried in the same document; the review must conform to its action's output validity test.",
             "@language": "en"
           },
           "iibount:isAssignedToSeat": {
-            "@id": "ccts-wf:reg-s2-m002/bounty-template/seats/1"
+            "@id": "ccts-wf:reg-s3-m002/bounty-template/seats/1"
           },
           "iibount:taskAction": {
-            "@id": "ccts-act:reviewValueFor-site"
+            "@id": "ccts-act:reviewValueFor-impacts"
           },
           "iibount:hasReward": [
             {
@@ -429,40 +474,14 @@
           ]
         },
         {
-          "@id": "ccts-wf:reg-s2-m002/bounty-template/tasks/5",
-          "@type": "iibount:BountyTask",
-          "dcterms:description": {
-            "@value": "Validate the waste area of {{subjectTitle}} ({{subject}}): the owner's latest design statement of ccts:wasteAreaSqm, filled in as this task's subject at instantiation. Deliver one iiplat:Review of that design statement under ccts:hasValidationReviewOutcome — valid, or not — naming this task (iibount:isDeliverableFor) and motivated by your finding (ccts:wasteAreaSqm-reviewFinding), a statement about the reviewed design statement carried in the same document; the review must conform to its action's output validity test.",
-            "@language": "en"
-          },
-          "iibount:isAssignedToSeat": {
-            "@id": "ccts-wf:reg-s2-m002/bounty-template/seats/1"
-          },
-          "iibount:taskAction": {
-            "@id": "ccts-act:reviewValueFor-wasteAreaSqm"
-          },
-          "iibount:hasReward": [
-            {
-              "@type": "iibount:BountyReward",
-              "iibount:rewardAsset": {
-                "@id": "hgo:HBAR"
-              },
-              "iibount:rewardAmount": {
-                "@value": "100000000",
-                "@type": "xsd:integer"
-              }
-            }
-          ]
-        },
-        {
-          "@id": "ccts-wf:reg-s2-m002/bounty-template/tasks/6",
+          "@id": "ccts-wf:reg-s3-m002/bounty-template/tasks/5",
           "@type": "iibount:BountyTask",
           "dcterms:description": {
             "@value": "Validate the proposed clean-up date of {{subjectTitle}} ({{subject}}): the owner's latest design statement of ccts:cleanUpDate-proposed, filled in as this task's subject at instantiation. Deliver one iiplat:Review of that design statement under ccts:hasValidationReviewOutcome — valid, or not — naming this task (iibount:isDeliverableFor) and motivated by your finding (ccts:cleanUpDate-proposed-reviewFinding), a statement about the reviewed design statement carried in the same document; the review must conform to its action's output validity test.",
             "@language": "en"
           },
           "iibount:isAssignedToSeat": {
-            "@id": "ccts-wf:reg-s2-m002/bounty-template/seats/1"
+            "@id": "ccts-wf:reg-s3-m002/bounty-template/seats/1"
           },
           "iibount:taskAction": {
             "@id": "ccts-act:reviewValueFor-cleanUpDate-proposed"
@@ -481,14 +500,14 @@
           ]
         },
         {
-          "@id": "ccts-wf:reg-s2-m002/bounty-template/tasks/7",
+          "@id": "ccts-wf:reg-s3-m002/bounty-template/tasks/6",
           "@type": "iibount:BountyTask",
           "dcterms:description": {
             "@value": "Validate the proposed disposal route of {{subjectTitle}} ({{subject}}): the owner's latest design statement of ccts:disposalRoute-proposed, filled in as this task's subject at instantiation. Deliver one iiplat:Review of that design statement under ccts:hasValidationReviewOutcome — valid, or not — naming this task (iibount:isDeliverableFor) and motivated by your finding (ccts:disposalRoute-proposed-reviewFinding), a statement about the reviewed design statement carried in the same document; the review must conform to its action's output validity test.",
             "@language": "en"
           },
           "iibount:isAssignedToSeat": {
-            "@id": "ccts-wf:reg-s2-m002/bounty-template/seats/1"
+            "@id": "ccts-wf:reg-s3-m002/bounty-template/seats/1"
           },
           "iibount:taskAction": {
             "@id": "ccts-act:reviewValueFor-disposalRoute-proposed"
@@ -509,7 +528,78 @@
       ],
       "iibount:hasSeat": [
         {
-          "@id": "ccts-wf:reg-s2-m002/bounty-template/seats/1",
+          "@id": "ccts-wf:reg-s3-m002/bounty-template/seats/1",
+          "@type": "iibount:BountySeat",
+          "iibount:seatType": {
+            "@id": "https://independentimpact.org/ns/config/bounty-seat-types#EXPERT"
+          },
+          "iibount:seatExclusion": {
+            "@id": "https://independentimpact.org/ns/config/bounty-seat-exclusions#WORKFLOW_SUBJECT_AUTHOR"
+          }
+        }
+      ]
+    },
+    {
+      "@id": "ccts-wf:reg-s4-m002/bounty-template",
+      "@type": "iibount:BountyTemplate",
+      "dcterms:title": {
+        "@value": "Site validation review (CCTS-M002) of {{subjectTitle}}",
+        "@language": "en"
+      },
+      "dcterms:description": {
+        "@value": "The site validation review that CCTS's registration workflow requires of the site {{subjectTitle}} ({{subject}}), a community clean-up activity applying CCTS-M002, acts on — a ccts:CleanUpSite, a thing of its own the activity names under iiplat:impacts. One expert seat, closed to the activity's own author, holding one task per reviewed property of ccts-ic:CleanUpSite — each the review-value action for that property (iibount:taskAction), naming the site's class, its subject the owner's latest statement of it about the site and its reputation requirements derived at instantiation from the action's rule (KSR in field verification) and the step's (local area knowledge, which CCTS-M002 demands); the reviewer delivers one iiplat:Review per task, under ccts:hasValidationReviewOutcome, motivated by a finding, and the step completes when the latest review of every site statement is valid (cctsshp:CleanUpSiteValidation-approved).",
+        "@language": "en"
+      },
+      "iibount:bountyType": {
+        "@id": "https://independentimpact.org/ns/config/bounty-types#REVIEW"
+      },
+      "iibount:teamAssemblyPhaseOffset": {
+        "@value": "P1D",
+        "@type": "xsd:duration"
+      },
+      "iibount:missionPhaseOffset": {
+        "@value": "P8D",
+        "@type": "xsd:duration"
+      },
+      "iibount:disputeLodgingPhaseOffset": {
+        "@value": "P22D",
+        "@type": "xsd:duration"
+      },
+      "iibount:disputeResolutionPhaseOffset": {
+        "@value": "P29D",
+        "@type": "xsd:duration"
+      },
+      "iibount:hasTask": [
+        {
+          "@id": "ccts-wf:reg-s4-m002/bounty-template/tasks/1",
+          "@type": "iibount:BountyTask",
+          "dcterms:description": {
+            "@value": "Validate the waste area of the site {{subjectTitle}} ({{subject}}) acts on: the owner's latest site statement of ccts:wasteAreaSqm, filled in as this task's subject at instantiation. Deliver one iiplat:Review of that site statement under ccts:hasValidationReviewOutcome — valid, or not — naming this task (iibount:isDeliverableFor) and motivated by your finding (ccts:wasteAreaSqm-reviewFinding), a statement about the reviewed site statement carried in the same document; the review must conform to its action's output validity test.",
+            "@language": "en"
+          },
+          "iibount:isAssignedToSeat": {
+            "@id": "ccts-wf:reg-s4-m002/bounty-template/seats/1"
+          },
+          "iibount:taskAction": {
+            "@id": "ccts-act:reviewValueFor-wasteAreaSqm"
+          },
+          "iibount:hasReward": [
+            {
+              "@type": "iibount:BountyReward",
+              "iibount:rewardAsset": {
+                "@id": "hgo:HBAR"
+              },
+              "iibount:rewardAmount": {
+                "@value": "100000000",
+                "@type": "xsd:integer"
+              }
+            }
+          ]
+        }
+      ],
+      "iibount:hasSeat": [
+        {
+          "@id": "ccts-wf:reg-s4-m002/bounty-template/seats/1",
           "@type": "iibount:BountySeat",
           "iibount:seatType": {
             "@id": "https://independentimpact.org/ns/config/bounty-seat-types#EXPERT"

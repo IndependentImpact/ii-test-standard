@@ -17,7 +17,7 @@ ccts-wf:CleanUpMonitoringVerificationProcess a owl:Ontology ;
     dcterms:title "Community Contribution Test Standard — Clean-Up Monitoring and Verification Workflow"@en ;
     dcterms:description "The clean-up monitoring and verification workflow of CCTS as an iiplat:Workflow (ii-backend TS-0003 \"Workflow Definition\"), run for an IMPACT (iiplat:forSubjectClass ccts:AreaCleanedImpact; TS-0003 \"Impacts\"): the subject is a ccts:AreaCleanedImpact — an impact:Impact in the area-cleaned indicator, typed so by its owner beside impact:Impact and impact:Event — that the owner of a community clean-up activity creates on the platform with the activity as its provenance, one per monitoring period, so that each period is its own run. An ordered list of iiplat:WorkflowStep nodes, each producing one information corpus, gated by readiness tests and decided by completion tests, every test reaching the activity through impact:hasProvenance: one step to compile the monitoring corpus — applicable by the class of the impact's activity — and one review step for CCTS-M002 to review it. Split off the monitoring and verification workflow on 2026-12-18, when that workflow became a workflow run for an impact, and remodelled for the clean-up impact on 2026-12-21 (until then run for the activity, with the area cleaned a claim on the activity). Sequence is a property of the tests, not of a counter: each step's completion test is the next step's readiness test."@en ;
     dcterms:issued "2026-08-07"^^xsd:date ;
-    dcterms:modified "2026-12-21"^^xsd:date ;
+    dcterms:modified "2026-12-23"^^xsd:date ;
     owl:imports <https://independentimpact.org/standards/ccts/> ;
     owl:imports <https://independentimpact.org/standards/ccts/informationCorpora/> .
 
@@ -93,9 +93,9 @@ ccts-wf:clean-up-monitoring-verification a iiplat:Workflow ;
 
 ccts-wf:cumv-s1-cleanup a iiplat:WorkflowStep ;
     dcterms:title "Compile community clean-up monitoring report"@en ;
-    dcterms:description "Applies to an impact of a community clean-up activity; ready once that activity's design is validated (the registration workflow's final completion test asked of the impact's provenance, cctsshp:CleanUpDesignValidation-approved-of-provenance) — not once its implementation is verified, since monitoring may begin while implementation is in progress. The owner answers the questions of ccts-ic:CleanUpMonitoring for the impact (instruments/instruments.ttl); complete when the corpus is complete — every member present, well-formed and consistent, and the impact complete as the platform requires (cctsshp:CleanUpMonitoring-complete)."@en ;
+    dcterms:description "Applies to an impact of a community clean-up activity; ready once that activity's design and its site are validated (the registration workflow's two review completion tests asked of the impact's provenance and of the site the impact is a change in, cctsshp:CleanUpDesignValidation-approved-of-provenance and cctsshp:CleanUpSiteValidation-approved-of-provenance) — not once its implementation is verified, since monitoring may begin while implementation is in progress. The owner answers the questions of ccts-ic:CleanUpMonitoring for the impact (instruments/instruments.ttl); complete when the corpus is complete — every member present, well-formed and consistent, and the impact complete as the platform requires (cctsshp:CleanUpMonitoring-complete)."@en ;
     iiplat:applicabilityTest cctsshp:check-impact-of-clean-up ;
-    iiplat:readinessTest cctsshp:CleanUpDesignValidation-approved-of-provenance ;
+    iiplat:readinessTest cctsshp:CleanUpDesignValidation-approved-of-provenance , cctsshp:CleanUpSiteValidation-approved-of-provenance ;
     iiplat:producesCorpus ccts-ic:CleanUpMonitoring ;
     iiplat:completionTest cctsshp:CleanUpMonitoring-complete .
 

@@ -119,6 +119,21 @@ iishape:Activity a sh:NodeShape ;
         sh:nodeKind sh:IRI ;
         sh:class meth:Methodology ;
         sh:message "An activity applies methodologies by reference, each a meth:Methodology." ;
+    ] ;
+
+    # The things the activity acts on (iiplat:impacts, ii-namespace; added
+    # 2026-12-23 — TS-0003 "Things"): zero or more, each a reference to a
+    # published impact:Thing, the bearer of the states the activity's
+    # impacts are changes in. The edge is the activity author's, recorded
+    # in the standard's design workflow; iiplat:impacts stands in for
+    # impactont:impacts until the latter's range is impactont:Thing. Every
+    # impact of the activity names one of them (iishape:Impact,
+    # impact:isStateDeltaOf).
+    sh:property [
+        sh:path iiplat:impacts ;
+        sh:nodeKind sh:IRI ;
+        sh:class impact:Thing ;
+        sh:message "An activity acts on things by reference, each an impact:Thing the ledger holds (iiplat:impacts)." ;
     ] .
 
 iishape:Methodology a sh:NodeShape ;
@@ -260,6 +275,16 @@ iishape:Impact a sh:NodeShape ;
     ] ;
 
     sh:property [
+        sh:path impact:isStateDeltaOf ;
+        skos:editorialNote "Required at creation (TS-0013 §19.1; added 2026-12-23 — TS-0003 \"Things\"): the thing whose state the impact is a change in. Part of the impact's identity with its indicator and its provenance. sh:class reaches the thing's node in the default graph; the Impact Handler answers the existence rule before acceptance (422 thing_not_found), and that the provenance names the thing under iiplat:impacts where the provenance is an activity (422 thing_not_impacted)." ;
+        sh:nodeKind sh:IRI ;
+        sh:class impact:Thing ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "An impact is a change in the state of exactly one thing, an impact:Thing the ledger holds (impact:isStateDeltaOf)." ;
+    ] ;
+
+    sh:property [
         sh:path impact:comprises ;
         sh:maxCount 0 ;
         sh:message "An impact comprises no impacts in the Prototype (ROADMAP \"Impacts\": nesting is later-phase design)." ;
@@ -323,6 +348,21 @@ iishape:Impact a sh:NodeShape ;
 
     sh:sparql [
         a sh:SPARQLConstraint ;
+        sh:message "The state {?value} is a state of a thing other than the one the impact is a change in: a state an impact names under hasStateA or hasStateB is a state of the impact's thing (impact:isStateDeltaOf; impact:isStateOf)." ;
+        sh:prefixes iishape: ;
+        sh:select """
+            SELECT DISTINCT $this ?value
+            WHERE {
+                $this impact:isStateDeltaOf ?thing .
+                { $this impact:hasStateA ?value . } UNION { $this impact:hasStateB ?value . }
+                ?value impact:isStateOf ?other .
+                FILTER ( ?other != ?thing )
+            }
+            """ ;
+    ] ;
+
+    sh:sparql [
+        a sh:SPARQLConstraint ;
         sh:message "State A {?value} is not counterfactual, or state B is not real: when both states are given, A is the reference (counterfactual) state and B the resulting (real) state." ;
         sh:prefixes iishape: ;
         sh:select """
@@ -336,7 +376,7 @@ iishape:Impact a sh:NodeShape ;
 
 # The completeness of an impact: what a monitoring corpus's shape builds on
 # (whether the Impacts group's read reports it beside the node is open,
-# TS-0013 §20). No class targets it —
+# TS-0013 §21). No class targets it —
 # an impact is complete only once its workflow has run — so it is reached by
 # sh:node from the corpus shape a standard authors (iiplat:corpusShape) and
 # applied by the Workflow Handler's evaluation. It presumes iishape:Impact.
@@ -493,6 +533,61 @@ iishape:State a sh:NodeShape ;
         sh:path impact:comprises ;
         sh:maxCount 0 ;
         sh:message "A state comprises no states in the Prototype (ROADMAP \"Impacts\")." ;
+    ] .
+
+# A thing (impact:Thing; added 2026-12-23 — TS-0003 "Things", TS-0013 §20,
+# TS-0012 Addendum B "Business logic of the Thing Handler"): what an impact
+# is a change in the state of — the planting site, the stretch of beach, the
+# household. On II an entity of the ledger in its own right, with a topic of
+# its own: the Things group creates it with its class, a title and, where
+# known, its location, and what a standard asks of it besides (a site's
+# area, its prior land cover) is recorded through the thing's own
+# information corpus in a step of the workflow of an activity that acts on
+# it (iiplat:impacts), by that activity's author — admitted as the thing's
+# author for it (TS-0005 step 4, the author gate). Two activities may act
+# on one thing; their impacts are then changes in the same thing
+# (impact:isStateDeltaOf).
+#
+# A standard's subclass of impact:Thing (ccts:PlantingSite) is typed beside
+# it on the node — no subclass entailment — and the standard's own shape
+# for the subclass applies through the corpus, not here.
+iishape:Thing a sh:NodeShape ;
+    sh:targetClass impact:Thing ;
+    sh:nodeKind sh:IRI ;
+    sh:message "A thing is an IRI node." ;
+
+    sh:property [
+        sh:path dcterms:title ;
+        sh:maxCount 1 ;
+        sh:message "A thing has at most one title." ;
+    ] ;
+
+    sh:property [
+        sh:path dcterms:description ;
+        sh:maxCount 1 ;
+        sh:message "A thing has at most one description." ;
+    ] ;
+
+    sh:property [
+        sh:path impact:hasSpatialLocation ;
+        skos:editorialNote "Where the thing is, where that is known at creation and the standard asks for nothing more precise: a schema:Place or a geo: node, as the author describes it. A standard records a site's boundary through the thing's corpus." ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:maxCount 1 ;
+        sh:message "A thing has at most one spatial location (impact:hasSpatialLocation)." ;
+    ] ;
+
+    sh:property [
+        sh:path impact:hasState ;
+        skos:editorialNote "Never carried by the Things group's own publications (422 workflow_member): the states of a thing are what the impacts in it are changes between, recorded by the standards' monitoring workflows on the impacts (impact:hasStateA, impact:hasStateB, each impact:isStateOf the thing)." ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:class impact:State ;
+        sh:message "A state of a thing is an impact:State (impact:hasState)." ;
+    ] ;
+
+    sh:property [
+        sh:path impact:comprises ;
+        sh:maxCount 0 ;
+        sh:message "A thing comprises no things in the Prototype (ROADMAP \"Things\": nesting is later-phase design)." ;
     ] .
 
 # A standard is one or more of four kinds — the subclasses of

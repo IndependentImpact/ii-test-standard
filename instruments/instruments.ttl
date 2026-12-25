@@ -22,7 +22,7 @@ ccts-inst: a owl:Ontology ;
     dcterms:title "Community Contribution Test Standard — Question Register"@en ;
     dcterms:description "The questions by which the values of CCTS's properties are obtained from an agent: one question per member of an information corpus (informationCorpora/information-corpora.ttl), the owner's questions and the reviewer's alike. Each question is an aiao:Instrument that is also a schema:Question: schema:name is its short title, schema:text the question put to the agent, iiplat:measurand the property the answer supplies, and skos:note optional guidance. A question carries nothing else — not the shape its answer must satisfy, which is the property shape whose sh:path is the measurand (informationCorpora/corpus-shapes.ttl), and not the corpus it belongs to, which is said by the corpus (dcterms:hasPart) — so a question that serves several corpora, as the common design questions do, is defined once. The register is authored, not generated: the question text is the standards body's own. The form in which an answer is submitted (a plain statement, a supported claim) is the corpus's iiplat:answerType, which is why an implementation question asks for a supporting photograph or receipt. A review question asks the reviewer for a finding on the owner's statement or claim of one property: its answer is a statement about that reviewed statement — never about the activity — which motivates the reviewer's iiplat:Review of it (iiplat:motivation); the judgement itself is the review's outcome, not an answer to a question. The action of answering each question, and who may perform it, is said in actions/actions.ttl (iiplat:performWithInstrument). A question may be composite (impact:comprises; ii-backend platform shapes, iishape:CompositeQuestion; decided 2026-12-16): its measurand is the action's property and its parts' measurands are properties of the answer's object, as the monitoring period question's parts are the period's beginning and end. A question answered about a claim rather than about the activity — a support question, named by the claim's action under iiplat:supportWith — is defined like any other; which subject it is answered on is the action's (iiplat:forSubjectClass). A photograph's question — the site's, a supporting one — is composite: its answer is the photograph's node (schema:ImageObject and dcmitype:Image, its IRI its IPFS URI) and its parts are the node's metadata — the content URL, and where it was taken (schema:locationCreated), itself composite: the place's latitude and longitude (2026-12-21)."@en ;
     dcterms:issued "2026-08-07"^^xsd:date ;
-    dcterms:modified "2026-12-21"^^xsd:date ;
+    dcterms:modified "2026-12-23"^^xsd:date ;
     owl:imports <https://independentimpact.org/standards/ccts/> .
 
 # ---------------------------------------------------------------------------
@@ -55,18 +55,18 @@ ccts-inst:appliesMethodology a aiao:Instrument , schema:Question ;
     iiplat:measurand iiplat:appliesMethodology ;
     skos:note "Approved methodologies serving the chosen indicator, from the CCTS methodology register. Name the specific methodology version."@en .
 
-ccts-inst:site a aiao:Instrument , schema:Question ;
+ccts-inst:impacts a aiao:Instrument , schema:Question ;
     schema:name "Site"@en ;
     schema:text "On which site will the activity take place?"@en ;
-    iiplat:measurand ccts:site ;
-    skos:note "The site is an entity of its own: create it (a planting site or a clean-up site) and answer the site questions on it."@en .
+    iiplat:measurand iiplat:impacts ;
+    skos:note "The site is a thing of its own on the platform (impact:Thing; ii-backend TS-0013 §20): create it as a planting site or a clean-up site through the Things group, or name one that exists, and the site questions are answered on it in the next step. One site per activity under CCTS."@en .
 
 ccts-inst:sitePhoto a aiao:Instrument , schema:Question ;
     schema:name "Site photograph"@en ;
     schema:text "Provide a geotagged photograph that identifies the site."@en ;
     iiplat:measurand ccts:sitePhoto ;
     impact:comprises ccts-inst:sitePhoto-contentUrl , ccts-inst:sitePhoto-location ;
-    skos:note "Answered on the site. The photograph is a node of its own (schema:ImageObject, dcmitype:Image) whose IRI is its IPFS URI; the parts are its metadata — the content URL and where it was taken."@en .
+    skos:note "Answered on the site, in the site step. The photograph is a node of its own (schema:ImageObject, dcmitype:Image) whose IRI is its IPFS URI; the parts are its metadata — the content URL and where it was taken."@en .
 
 ccts-inst:sitePhoto-contentUrl a aiao:Instrument , schema:Question ;
     schema:name "Photograph"@en ;
@@ -115,11 +115,11 @@ ccts-inst:appliesMethodology-reviewFinding a aiao:Instrument , schema:Question ;
 
 ccts-inst:site-reviewFinding a aiao:Instrument , schema:Question ;
     schema:name "Site identification — finding"@en ;
-    schema:text "Does the photograph show the site, and does its geotag place it where the design says? State your finding."@en ;
+    schema:text "Is the site the activity names the one its photograph shows, and does the geotag place it where the design says? State your finding."@en ;
     iiplat:measurand ccts:site-reviewFinding .
 
 # ---------------------------------------------------------------------------
-# Tree planting — design (ccts-ic:TreePlantingDesign)
+# Tree planting — design (ccts-ic:TreePlantingDesign) and the planting site (ccts-ic:TreePlantingSite)
 # ---------------------------------------------------------------------------
 
 ccts-inst:treeSpecies-proposed a aiao:Instrument , schema:Question ;
@@ -152,7 +152,7 @@ ccts-inst:priorLandCover a aiao:Instrument , schema:Question ;
     skos:note "Answered on the site, from the CCTS land cover scheme. CCTS-M001 does not apply to a site that was already forest."@en .
 
 # ---------------------------------------------------------------------------
-# Tree planting — design validation (ccts-ic:TreePlantingDesignValidation)
+# Tree planting — design validation (ccts-ic:TreePlantingDesignValidation) and site validation (ccts-ic:TreePlantingSiteValidation)
 # ---------------------------------------------------------------------------
 
 ccts-inst:treeSpecies-proposed-reviewFinding a aiao:Instrument , schema:Question ;
@@ -337,7 +337,7 @@ ccts-inst:hasIndicatorValueDelta-reviewFinding a aiao:Instrument , schema:Questi
     iiplat:measurand ccts:hasIndicatorValueDelta-reviewFinding .
 
 # ---------------------------------------------------------------------------
-# Community clean-up — design (ccts-ic:CleanUpDesign)
+# Community clean-up — design (ccts-ic:CleanUpDesign) and the clean-up site (ccts-ic:CleanUpSite)
 # ---------------------------------------------------------------------------
 
 ccts-inst:wasteAreaSqm a aiao:Instrument , schema:Question ;
@@ -358,7 +358,7 @@ ccts-inst:disposalRoute-proposed a aiao:Instrument , schema:Question ;
     skos:note "Recycled or landfilled, from the CCTS disposal route scheme. Each route requires the facility's receipt in support of the implementation claim."@en .
 
 # ---------------------------------------------------------------------------
-# Community clean-up — design validation (ccts-ic:CleanUpDesignValidation)
+# Community clean-up — design validation (ccts-ic:CleanUpDesignValidation) and site validation (ccts-ic:CleanUpSiteValidation)
 # ---------------------------------------------------------------------------
 
 ccts-inst:wasteAreaSqm-reviewFinding a aiao:Instrument , schema:Question ;

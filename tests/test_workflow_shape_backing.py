@@ -84,12 +84,18 @@ class WorkflowShapeBackingTest(unittest.TestCase):
             for entry, step in zip(workflow["steps"], steps):
                 with self.subTest(workflow=path.name, step=entry["id"]):
                     for key, predicate in (("applicability_test", IIPLAT.applicabilityTest),
-                                           ("readiness_test", IIPLAT.readinessTest),
                                            ("completion_test", IIPLAT.completionTest),
                                            ("corpus", IIPLAT.producesCorpus),
                                            ("bounty_template", IIPLAT.bountyTemplate)):
                         self.assertEqual(expand(workflow, entry.get(key)), process.value(step, predicate),
                                          f"{key} differs from the process graph")
+                    # A step may name several readiness tests (a list in the
+                    # YAML), one (a name) or none (null).
+                    named = entry.get("readiness_test")
+                    named = [] if named is None else named if isinstance(named, list) else [named]
+                    self.assertEqual({expand(workflow, n) for n in named},
+                                     set(process.objects(step, IIPLAT.readinessTest)),
+                                     "readiness_test differs from the process graph")
                     self.assertEqual(entry["performed_by"],
                                      "bounty-seat" if process.value(step, IIPLAT.bountyTemplate) else "owner")
                     self.assertEqual(expand(workflow, entry["answer_type"]),

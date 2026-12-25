@@ -25,7 +25,7 @@ ccts-act: a owl:Ontology ;
     dcterms:title "Community Contribution Test Standard — Information Actions"@en ;
     dcterms:description "The information actions of the Community Contribution Test Standard (ii-backend TS-0003 \"Information actions\"; ii-namespace iiplat:ProvideValue, iiplat:ReviewValue): for every property that is a member of an information corpus (informationCorpora/information-corpora.ttl), the action of providing a value for it — an iiplat:ProvideValue naming the property (iiplat:forProperty), the question it is performed with (iiplat:performWithInstrument, instruments/instruments.ttl) and the form its output takes (iiplat:expectedOutputType: an rdf:Statement for a design value or a finding, a claimont:Claim for an implementation or a monitoring value) — and, for every property CCTS reviews, the action of reviewing a value of it: an iiplat:ReviewValue naming the reviewed property, the review predicate its reviews carry (iiplat:reviewPredicate: ccts:hasValidationReviewOutcome for a design, ccts:hasVerificationReviewOutcome for an implementation or a monitoring value), the finding that motivates each review (iiplat:motivateWith: the action of answering the review question for that property), its output (an iiplat:Review) and the shape that output must conform to (iiplat:outputValidityTest: the generated <core>-review shape of informationCorpora/corpus-shapes.ttl, which holds the review to its predicate, its outcome scheme and its finding). A provide-value action whose output is a claim names, under iiplat:supportWith, the actions whose outputs support the claim — statements about the claim, by the owner, each the output of a supporting action performed on the claim (iiplat:forSubjectClass claimont:Claim): a geotagged photograph (ccts:supportingPhoto — the photograph's own node, carrying its content URL and coordinates; one statement per photograph, a claim admitting several) for the planting, the collected bags, the cleaned area and the change in living trees; a receipt's content ID (ccts:supportingReceiptCid) for the disposal route and the clean-up date (decided 2026-12-16 for the monitoring claims about an impact; extended to every claim on 2026-12-21, retiring the ccts:Evidence node the implementation claims carried under claimont:isSupportedBy, and the photograph made a node of its own the same day). The actions are the explicit link from a core property to its review. Each is an iiplat:Action and a concept of the standard's own reputation scheme (reputationRequirements/ksr-rules.ttl), carrying under iiplat:hasReputationRule the KSR an agent must hold to perform it: providing a value is open to anyone — an owner's actions carry no rule, and neither does stating a finding — while every review action requires KSR in field verification, one rule they all share (ccts-rr:req-review-field-verification — a rule may be carried by any number of actions), and a few require more: reviewing the tree species or the prior land cover takes some tree planting practice, reviewing a disposal route some local area knowledge, whatever the methodology (ccts-rr:req-review-tree-planting-practice, ccts-rr:req-review-local-area-knowledge — an action carries any number of rules); the knowledge domain the applied methodology demands besides is added by the review step of the workflow that requires the action (workflows/, iiplat:hasReputationRule on the step), since which domain that is depends on the methodology, not on the property. A workflow step names the actions it requires or the corpus it produces, from which the actions are derived; a review step's bounty template names one task per review action (iibount:taskAction), filled at instantiation with the reviewed statement and the derived requirements (TS-0001 \"Instantiation\")."@en ;
     dcterms:issued "2026-12-04"^^xsd:date ;
-    dcterms:modified "2026-12-21"^^xsd:date ;
+    dcterms:modified "2026-12-23"^^xsd:date ;
     owl:imports <https://independentimpact.org/standards/ccts/> ,
         <https://independentimpact.org/standards/ccts/informationCorpora/> ,
         <https://independentimpact.org/standards/ccts/instruments/> ,
@@ -63,11 +63,14 @@ ccts-act:provideValueFor-appliesMethodology a iiplat:ProvideValue , iiplat:Actio
     iiplat:performWithInstrument ccts-inst:appliesMethodology ;
     iiplat:expectedOutputType rdf:Statement .
 
-ccts-act:provideValueFor-site a iiplat:ProvideValue , iiplat:Action , skos:Concept ;
+# The site the activity acts on is named under the platform's iiplat:impacts
+# (2026-12-23; until then CCTS's own ccts:site): a thing of its own, which
+# the owner creates through the platform's Things group before naming it.
+ccts-act:provideValueFor-impacts a iiplat:ProvideValue , iiplat:Action , skos:Concept ;
     skos:inScheme ccts: ;
-    skos:prefLabel "Provide the site"@en ;
-    iiplat:forProperty ccts:site ;
-    iiplat:performWithInstrument ccts-inst:site ;
+    skos:prefLabel "Name the site"@en ;
+    iiplat:forProperty iiplat:impacts ;
+    iiplat:performWithInstrument ccts-inst:impacts ;
     iiplat:expectedOutputType rdf:Statement .
 
 ccts-act:provideValueFor-cleanUpDate-proposed a iiplat:ProvideValue , iiplat:Action , skos:Concept ;
@@ -91,10 +94,18 @@ ccts-act:provideValueFor-sitePhoto a iiplat:ProvideValue , iiplat:Action , skos:
     iiplat:performWithInstrument ccts-inst:sitePhoto ;
     iiplat:expectedOutputType rdf:Statement .
 
+# ---------------------------------------------------------------------------
+# Providing the values of ccts-ic:CleanUpSite — the site's own corpus
+# (2026-12-23): the actions name the site's class, the corpus's subject;
+# the photograph's action is shared with the planting site's corpus and
+# names no class, covering both.
+# ---------------------------------------------------------------------------
+
 ccts-act:provideValueFor-wasteAreaSqm a iiplat:ProvideValue , iiplat:Action , skos:Concept ;
     skos:inScheme ccts: ;
     skos:prefLabel "Provide the waste area"@en ;
     iiplat:forProperty ccts:wasteAreaSqm ;
+    iiplat:forSubjectClass ccts:CleanUpSite ;
     iiplat:performWithInstrument ccts-inst:wasteAreaSqm ;
     iiplat:expectedOutputType rdf:Statement .
 
@@ -160,14 +171,14 @@ ccts-act:provideValueFor-site-reviewFinding a iiplat:ProvideValue , iiplat:Actio
     iiplat:performWithInstrument ccts-inst:site-reviewFinding ;
     iiplat:expectedOutputType rdf:Statement .
 
-ccts-act:reviewValueFor-site a iiplat:ReviewValue , iiplat:Action , skos:Concept ;
+ccts-act:reviewValueFor-impacts a iiplat:ReviewValue , iiplat:Action , skos:Concept ;
     skos:inScheme ccts: ;
-    skos:prefLabel "Validate the site"@en ;
-    iiplat:forProperty ccts:site ;
+    skos:prefLabel "Validate the site identification"@en ;
+    iiplat:forProperty iiplat:impacts ;
     iiplat:reviewPredicate ccts:hasValidationReviewOutcome ;
     iiplat:motivateWith ccts-act:provideValueFor-site-reviewFinding ;
     iiplat:expectedOutputType iiplat:Review ;
-    iiplat:outputValidityTest cctsshp:site-review ;
+    iiplat:outputValidityTest cctsshp:impacts-review ;
     iiplat:hasReputationRule ccts-rr:req-review-field-verification .
 
 ccts-act:provideValueFor-wasteAreaSqm-reviewFinding a iiplat:ProvideValue , iiplat:Action , skos:Concept ;
@@ -177,10 +188,13 @@ ccts-act:provideValueFor-wasteAreaSqm-reviewFinding a iiplat:ProvideValue , iipl
     iiplat:performWithInstrument ccts-inst:wasteAreaSqm-reviewFinding ;
     iiplat:expectedOutputType rdf:Statement .
 
+# Compiling ccts-ic:CleanUpSiteValidation (2026-12-23): the site's review
+# names the site's class.
 ccts-act:reviewValueFor-wasteAreaSqm a iiplat:ReviewValue , iiplat:Action , skos:Concept ;
     skos:inScheme ccts: ;
     skos:prefLabel "Validate the waste area"@en ;
     iiplat:forProperty ccts:wasteAreaSqm ;
+    iiplat:forSubjectClass ccts:CleanUpSite ;
     iiplat:reviewPredicate ccts:hasValidationReviewOutcome ;
     iiplat:motivateWith ccts-act:provideValueFor-wasteAreaSqm-reviewFinding ;
     iiplat:expectedOutputType iiplat:Review ;
@@ -400,7 +414,7 @@ ccts-act:reviewValueFor-areaCleanedImpact-hasIndicatorValueDelta a iiplat:Review
 # ccts-act:provideValueFor-activityType — defined above, a member of this corpus too.
 # ccts-act:provideValueFor-targetsIndicator — defined above, a member of this corpus too.
 # ccts-act:provideValueFor-appliesMethodology — defined above, a member of this corpus too.
-# ccts-act:provideValueFor-site — defined above, a member of this corpus too.
+# ccts-act:provideValueFor-impacts — defined above, a member of this corpus too.
 
 ccts-act:provideValueFor-treeSpecies-proposed a iiplat:ProvideValue , iiplat:Action , skos:Concept ;
     skos:inScheme ccts: ;
@@ -422,12 +436,18 @@ ccts-act:provideValueFor-plantingDate-proposed a iiplat:ProvideValue , iiplat:Ac
     iiplat:forProperty ccts:plantingDate-proposed ;
     iiplat:performWithInstrument ccts-inst:plantingDate-proposed ;
     iiplat:expectedOutputType rdf:Statement .
+
+# ---------------------------------------------------------------------------
+# Providing the values of ccts-ic:TreePlantingSite — the site's own corpus
+# (2026-12-23): the actions name the site's class, the corpus's subject.
+# ---------------------------------------------------------------------------
 # ccts-act:provideValueFor-sitePhoto — defined above, a member of this corpus too.
 
 ccts-act:provideValueFor-siteAreaHectares a iiplat:ProvideValue , iiplat:Action , skos:Concept ;
     skos:inScheme ccts: ;
     skos:prefLabel "Provide the site area"@en ;
     iiplat:forProperty ccts:siteAreaHectares ;
+    iiplat:forSubjectClass ccts:PlantingSite ;
     iiplat:performWithInstrument ccts-inst:siteAreaHectares ;
     iiplat:expectedOutputType rdf:Statement .
 
@@ -435,6 +455,7 @@ ccts-act:provideValueFor-priorLandCover a iiplat:ProvideValue , iiplat:Action , 
     skos:inScheme ccts: ;
     skos:prefLabel "Provide the prior land cover"@en ;
     iiplat:forProperty ccts:priorLandCover ;
+    iiplat:forSubjectClass ccts:PlantingSite ;
     iiplat:performWithInstrument ccts-inst:priorLandCover ;
     iiplat:expectedOutputType rdf:Statement .
 
@@ -444,7 +465,7 @@ ccts-act:provideValueFor-priorLandCover a iiplat:ProvideValue , iiplat:Action , 
 # ccts-act:provideValueFor-activityType-reviewFinding and ccts-act:reviewValueFor-activityType — defined above, members of this corpus too.
 # ccts-act:provideValueFor-targetsIndicator-reviewFinding and ccts-act:reviewValueFor-targetsIndicator — defined above, members of this corpus too.
 # ccts-act:provideValueFor-appliesMethodology-reviewFinding and ccts-act:reviewValueFor-appliesMethodology — defined above, members of this corpus too.
-# ccts-act:provideValueFor-site-reviewFinding and ccts-act:reviewValueFor-site — defined above, members of this corpus too.
+# ccts-act:provideValueFor-site-reviewFinding and ccts-act:reviewValueFor-impacts — defined above, members of this corpus too.
 
 ccts-act:provideValueFor-treeSpecies-proposed-reviewFinding a iiplat:ProvideValue , iiplat:Action , skos:Concept ;
     skos:inScheme ccts: ;
@@ -500,6 +521,11 @@ ccts-act:reviewValueFor-plantingDate-proposed a iiplat:ReviewValue , iiplat:Acti
     iiplat:outputValidityTest cctsshp:plantingDate-proposed-review ;
     iiplat:hasReputationRule ccts-rr:req-review-field-verification .
 
+# ---------------------------------------------------------------------------
+# Compiling ccts-ic:TreePlantingSiteValidation (2026-12-23): the site's
+# reviews name the site's class.
+# ---------------------------------------------------------------------------
+
 ccts-act:provideValueFor-siteAreaHectares-reviewFinding a iiplat:ProvideValue , iiplat:Action , skos:Concept ;
     skos:inScheme ccts: ;
     skos:prefLabel "State a finding on the site area"@en ;
@@ -511,6 +537,7 @@ ccts-act:reviewValueFor-siteAreaHectares a iiplat:ReviewValue , iiplat:Action , 
     skos:inScheme ccts: ;
     skos:prefLabel "Validate the site area"@en ;
     iiplat:forProperty ccts:siteAreaHectares ;
+    iiplat:forSubjectClass ccts:PlantingSite ;
     iiplat:reviewPredicate ccts:hasValidationReviewOutcome ;
     iiplat:motivateWith ccts-act:provideValueFor-siteAreaHectares-reviewFinding ;
     iiplat:expectedOutputType iiplat:Review ;
@@ -528,6 +555,7 @@ ccts-act:reviewValueFor-priorLandCover a iiplat:ReviewValue , iiplat:Action , sk
     skos:inScheme ccts: ;
     skos:prefLabel "Validate the prior land cover"@en ;
     iiplat:forProperty ccts:priorLandCover ;
+    iiplat:forSubjectClass ccts:PlantingSite ;
     iiplat:reviewPredicate ccts:hasValidationReviewOutcome ;
     iiplat:motivateWith ccts-act:provideValueFor-priorLandCover-reviewFinding ;
     iiplat:expectedOutputType iiplat:Review ;

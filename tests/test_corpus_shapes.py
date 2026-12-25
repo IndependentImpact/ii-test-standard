@@ -75,18 +75,24 @@ VALIDATION = CCTS.hasValidationReviewOutcome
 # The reviewed properties of ccts-ic:TreePlantingDesign, each with the node
 # its value is stated on (the activity, or its site) and whether it is an
 # IRI-valued property (its statement's rdf:object a node) or a literal one.
-REVIEWED = {
+# The reviewed members of the design corpus (about the activity) and of the
+# site corpus (about the site the activity acts on — a thing of its own,
+# named under iiplat:impacts; 2026-12-23), each reviewed in a step of its own.
+DESIGN_REVIEWED = {
     "activityType": ("activity", CCTS_CS["tree-planting"]),
     "targetsIndicator": ("activity", IND_TREES),
     "appliesMethodology": ("activity", M001),
-    "site": ("activity", None),
+    "impacts": ("activity", None),
     "treeSpecies-proposed": ("activity", Literal("Malus domestica")),
     "treesNumber-proposed": ("activity", Literal(120)),
     "plantingDate-proposed": ("activity", Literal("2027-03-01", datatype=XSD.date)),
+}
+SITE_REVIEWED = {
     "siteAreaHectares": ("site", Literal("2.5", datatype=XSD.decimal)),
     "priorLandCover": ("site", CCTS_CS.grassland),
 }
-PLATFORM = {"appliesMethodology"}  # iiplat: properties among the reviewed
+REVIEWED = {**DESIGN_REVIEWED, **SITE_REVIEWED}
+PLATFORM = {"appliesMethodology", "impacts"}  # iiplat: properties among the reviewed
 
 
 def shapes_graph():
@@ -120,13 +126,14 @@ def design_data():
     g.add((ACTIVITY, CCTS.activityType, CCTS_CS["tree-planting"]))
     g.add((ACTIVITY, CCTS.targetsIndicator, IND_TREES))
     g.add((ACTIVITY, IIPLAT.appliesMethodology, M001))
-    g.add((ACTIVITY, CCTS.site, SITE))
+    g.add((ACTIVITY, IIPLAT.impacts, SITE))
     g.add((ACTIVITY, CCTS["treeSpecies-proposed"], Literal("Malus domestica")))
     g.add((ACTIVITY, CCTS["treesNumber-proposed"], Literal(120)))
     g.add((ACTIVITY, CCTS["plantingDate-proposed"],
           Literal("2027-03-01", datatype=XSD.date)))
     g.add((SITE, RDF.type, CCTS.PlantingSite))
     g.add((SITE, RDF.type, CCTS.Site))
+    g.add((SITE, RDF.type, IMPACT.Thing))
     g.add((SITE, CCTS.sitePhoto, photograph(g, "bafy-site")))
     g.add((SITE, CCTS.siteAreaHectares, Literal("2.5", datatype=XSD.decimal)))
     g.add((SITE, CCTS.priorLandCover, CCTS_CS.grassland))
@@ -171,7 +178,9 @@ def review(g, reviewed, member, outcome, finding, stamp, motivated=True, predica
         g.add((r, IIPLAT.motivation, f))
         g.add((f, RDF.type, RDF.Statement))
         g.add((f, RDF.subject, reviewed))
-        g.add((f, RDF.predicate, CCTS[f"{member}-reviewFinding"]))
+        # The finding on the site the activity names (iiplat:impacts) is
+        # CCTS's site identification finding.
+        g.add((f, RDF.predicate, CCTS["site-reviewFinding" if member == "impacts" else f"{member}-reviewFinding"]))
         g.add((f, RDF.object, Literal(finding)))
     return r
 
@@ -304,10 +313,31 @@ class CorpusShapesTest(unittest.TestCase):
 
     def test_design_missing_a_member_does_not_conform(self):
         data = design_data()
-        data.remove((SITE, CCTS.priorLandCover, None))
+        data.remove((ACTIVITY, CCTS["treesNumber-proposed"], None))
         ok, _ = conforms(
             data, CCTSSHP["TreePlantingDesign-complete"], ACTIVITY)
         self.assertFalse(ok)
+
+    def test_site_corpus_is_evaluated_for_the_activity_through_impacts(self):
+        """The site's corpus is compiled in the activity's run: its
+        completeness shape is evaluated for the activity and reaches the
+        site through iiplat:impacts (TS-0003 "Things")."""
+        data = design_data()
+        ok, report = conforms(data, CCTSSHP["TreePlantingSite-complete"], ACTIVITY)
+        self.assertTrue(ok, report)
+        data.remove((SITE, CCTS.priorLandCover, None))
+        self.assertFalse(conforms(data, CCTSSHP["TreePlantingSite-complete"], ACTIVITY)[0],
+                         "a site member missing on the site")
+        unnamed = design_data()
+        unnamed.remove((ACTIVITY, IIPLAT.impacts, None))
+        self.assertFalse(conforms(unnamed, CCTSSHP["TreePlantingSite-complete"], ACTIVITY)[0],
+                         "an activity naming no site")
+        self.assertFalse(conforms(unnamed, CCTSSHP["TreePlantingDesign-complete"], ACTIVITY)[0],
+                         "the design names the site the activity acts on")
+        forest = design_data()
+        forest.set((SITE, CCTS.priorLandCover, CCTS_CS.forest))
+        self.assertFalse(conforms(forest, CCTSSHP["TreePlantingSite-complete"], ACTIVITY)[0],
+                         "CCTS-M001's applicability condition on the site is the site corpus's")
 
     def test_design_inconsistent_with_registers_does_not_conform(self):
         data = design_data()
@@ -321,6 +351,9 @@ class CorpusShapesTest(unittest.TestCase):
         reviewed_design(data)
         ok, report = conforms(
             data, CCTSSHP["TreePlantingDesignValidation-complete"], ACTIVITY)
+        self.assertTrue(ok, report)
+        ok, report = conforms(
+            data, CCTSSHP["TreePlantingSiteValidation-complete"], ACTIVITY)
         self.assertTrue(ok, report)
 
     def test_review_without_a_finding_does_not_complete_the_corpus(self):
@@ -423,6 +456,7 @@ class CorpusShapesTest(unittest.TestCase):
         data.add((IMPACT_NODE, RDF.type, CCTS.LivingTreesImpact))
         data.add((IMPACT_NODE, IMPACT.isDefinedByIndicator, IND_TREES))
         data.add((IMPACT_NODE, IMPACT.hasProvenance, ACTIVITY))
+        data.add((IMPACT_NODE, IMPACT.isStateDeltaOf, SITE))
         data.add((IMPACT_NODE, IMPACT.hasTemporalLocation, period(data, start, end)))
         data.add((IMPACT_NODE, IMPACT.hasIndicatorValueDelta, delta(data, count, with_lineage)))
         if modality:
@@ -439,9 +473,10 @@ class CorpusShapesTest(unittest.TestCase):
         data.add((ACTIVITY, RDF.type, AIAO.Activity))
         data.add((ACTIVITY, RDF.type, CCTS.CommunityCleanUpActivity))
         data.add((ACTIVITY, IIPLAT.appliesMethodology, M002))
-        data.add((ACTIVITY, CCTS.site, SITE))
+        data.add((ACTIVITY, IIPLAT.impacts, SITE))
         data.add((ACTIVITY, CCTS["cleanUpDate-implemented"], Literal("2027-09-10", datatype=XSD.date)))
         data.add((SITE, RDF.type, CCTS.CleanUpSite))
+        data.add((SITE, RDF.type, IMPACT.Thing))
         data.add((SITE, CCTS.wasteAreaSqm, Literal(waste, datatype=XSD.decimal)))
         data.add((IMPACT_NODE, RDF.type, IMPACT.Impact))
         data.add((IMPACT_NODE, RDF.type, IMPACT.Event))
@@ -449,6 +484,7 @@ class CorpusShapesTest(unittest.TestCase):
             data.add((IMPACT_NODE, RDF.type, CCTS.AreaCleanedImpact))
         data.add((IMPACT_NODE, IMPACT.isDefinedByIndicator, IND_AREA))
         data.add((IMPACT_NODE, IMPACT.hasProvenance, ACTIVITY))
+        data.add((IMPACT_NODE, IMPACT.isStateDeltaOf, SITE))
         data.add((IMPACT_NODE, IMPACT.hasTemporalLocation, period(data, start, end)))
         data.add((IMPACT_NODE, IMPACT.hasIndicatorValueDelta,
                   delta(data, Literal(area, datatype=XSD.decimal))))
@@ -549,6 +585,10 @@ class CorpusShapesTest(unittest.TestCase):
         self.assertFalse(self.ask(cleaned, CCTSSHP["check-impact-of-tree-planting"], IMPACT_NODE))
         self.assertFalse(self.ask(self.cleaned_impact(typed=False), CCTSSHP["check-impact-of-clean-up"], IMPACT_NODE),
                          "an impact not typed with the subclass is not the clean-up workflow's")
+        elsewhere = self.cleaned_impact()
+        elsewhere.set((IMPACT_NODE, IMPACT.isStateDeltaOf, EX.otherSite))
+        self.assertFalse(self.ask(elsewhere, CCTSSHP["check-impact-of-clean-up"], IMPACT_NODE),
+                         "an impact in a site the activity does not act on is not the workflow's")
         self.assertTrue(self.ask(cleaned, CCTSSHP["check-impact-applies-m002"], IMPACT_NODE))
         self.assertFalse(self.ask(tree, CCTSSHP["check-impact-applies-m002"], IMPACT_NODE))
 
@@ -564,13 +604,19 @@ class CorpusShapesTest(unittest.TestCase):
         statement of the activity carries a valid latest review, false while
         one is invalid — exactly as the test asked of the activity itself."""
         test = CCTSSHP["TreePlantingDesignValidation-approved-of-provenance"]
+        site_test = CCTSSHP["TreePlantingSiteValidation-approved-of-provenance"]
         data = self.monitored_impact()
         statements, _ = reviewed_design(data)
         self.assertTrue(self.ask(data, test, IMPACT_NODE), "a validated design should ready the impact's monitoring")
         self.assertTrue(self.ask(data, CCTSSHP["TreePlantingDesignValidation-approved"]), "and the activity's own test agrees")
+        self.assertTrue(self.ask(data, site_test, IMPACT_NODE),
+                        "a validated site — the site the impact is a change in — should ready it too")
         review(data, statements["treeSpecies-proposed"], "treeSpecies-proposed", CCTS_CS.invalid,
                "Not endemic after all.", "1700000001.000000000")
         self.assertFalse(self.ask(data, test, IMPACT_NODE), "an invalid latest review should not ready it")
+        review(data, statements["priorLandCover"], "priorLandCover", CCTS_CS.invalid,
+               "It is forest.", "1700000001.000000000")
+        self.assertFalse(self.ask(data, site_test, IMPACT_NODE), "an invalid site review should not ready it")
 
     def test_approved_only_when_latest_review_of_every_statement_is_valid(self):
         test = CCTSSHP["TreePlantingDesignValidation-approved"]
@@ -609,13 +655,14 @@ class CorpusShapesTest(unittest.TestCase):
         self.assertTrue(self.ask(data, test), "a later valid review should settle the tie")
 
     def test_not_approved_while_a_statement_is_unreviewed(self):
-        test = CCTSSHP["TreePlantingDesignValidation-approved"]
         data = design_data()
         for i, member in enumerate(REVIEWED):
             s = stated(data, member, f"1700000000.{i:09d}")
-            if member != "priorLandCover":
+            if member not in ("priorLandCover", "treesNumber-proposed"):
                 review(data, s, member, CCTS_CS.valid, "Checked.", f"1700000000.{i + 100:09d}")
-        self.assertFalse(self.ask(data, test))
+        self.assertFalse(self.ask(data, CCTSSHP["TreePlantingDesignValidation-approved"]))
+        self.assertFalse(self.ask(data, CCTSSHP["TreePlantingSiteValidation-approved"]),
+                         "the site's unreviewed statement keeps the site validation open")
 
     def test_not_approved_by_an_unmotivated_review(self):
         test = CCTSSHP["TreePlantingDesignValidation-approved"]

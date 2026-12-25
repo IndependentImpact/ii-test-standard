@@ -37,7 +37,7 @@ ccts: a owl:Ontology , iiplat:Standard , iiplat:ImpactAccountingStandard , iipla
     dcterms:description "The OWL extension of the Community Contribution Test Standard (CCTS). CCTS subscribes to the worldview of the AIA Ontology Suite — agents, activities, environments, methodologies, indicators, claims, statements — and this ontology defines only what that suite and the Independent Impact platform vocabulary do not: the subclasses CCTS governs (its two activity types and their sites) and one property for every piece of information CCTS wants about them at each point of their lifecycle. An activity under CCTS goes through design, implementation and impact monitoring; the information of each stage is grouped into an information corpus (informationCorpora/information-corpora.ttl), one per workflow step, and each corpus has a review counterpart: for every reviewed property the standard mints a review question — the reviewer's finding on the stated value — and declares the information actions (actions/actions.ttl) that say who provides a value, who reviews it under which review predicate, and which finding motivates the review. CCTS covers two activity types — tree planting and community clean-up — so that the platform's choice mechanisms (register cascades, per-type corpora, methodology-dependent reviewer eligibility) are exercised. CCTS is a development and demonstration fixture, not a real standard."@en ;
     dcterms:publisher <https://independentimpact.org/> ;
     dcterms:issued "2026-08-07"^^xsd:date ;
-    dcterms:modified "2026-12-21"^^xsd:date ;
+    dcterms:modified "2026-12-23"^^xsd:date ;
     vann:preferredNamespacePrefix "ccts" ;
     vann:preferredNamespaceUri "https://independentimpact.org/standards/ccts/" ;
     owl:versionInfo "0.4.0" .
@@ -109,7 +109,17 @@ ccts: a owl:Ontology , iiplat:Standard , iiplat:ImpactAccountingStandard , iipla
 # the area cleaned is an impact in the area-cleaned indicator
 # (ccts:AreaCleanedImpact), its period and delta impactont's properties,
 # reviewed through ccts:hasTemporalLocation-reviewFinding and
-# ccts:hasIndicatorValueDelta-reviewFinding as the living-trees impact is.
+# ccts:hasIndicatorValueDelta-reviewFinding as the living-trees impact is;
+# and, with the things remodel (2026-12-23; ii-backend TS-0003 "Things"),
+# ccts:site — a site is an impact:Thing, the thing an activity acts on and
+# whose state its impacts are changes in: an entity of the ledger with a
+# topic of its own, named on the activity under the platform's
+# iiplat:impacts (a stand-in for impact:impacts until its range is
+# impact:Thing) and on each impact under impact:isStateDeltaOf, and
+# described through the site's own information corpora
+# (ccts-ic:TreePlantingSite, ccts-ic:CleanUpSite), whose actions name the
+# site's class; a standard's property for the link would have said nothing
+# the platform's does not.
 #
 # Retired in 0.3.0 (do not reuse): ccts:treeSpecies, ccts:treesNumber,
 # ccts:plantingDate (split into their -proposed / -implemented pairs);
@@ -135,7 +145,7 @@ ccts:correspondsToActivityType a owl:AnnotationProperty ;
 ccts:CommunityContributionActivity a owl:Class ;
     rdfs:subClassOf aiao:Activity ;
     rdfs:label "Community contribution activity"@en ;
-    rdfs:comment "The abstract superclass of all activity types covered by CCTS. The properties common to both types (activity type, indicator, methodology, site) have this class as their domain; the per-type properties have the subclasses."@en ;
+    rdfs:comment "The abstract superclass of all activity types covered by CCTS. The properties common to both types (activity type, indicator, methodology) have this class as their domain; the per-type properties have the subclasses."@en ;
     rdfs:isDefinedBy ccts: .
 
 ccts:TreePlantingActivity a owl:Class ;
@@ -184,9 +194,9 @@ ccts:AreaCleanedImpact a owl:Class ;
     rdfs:isDefinedBy ccts: .
 
 ccts:Site a owl:Class ;
-    rdfs:subClassOf aiao:Environment ;
+    rdfs:subClassOf aiao:Environment , impact:Thing ;
     rdfs:label "Site"@en ;
-    rdfs:comment "A contiguous parcel of land on which a community contribution activity takes place, identified at design time by a geotagged photograph. A site is an entity of its own, authored by the activity's owner: the information CCTS wants about the site is recorded on the site's node, and the activity's design corpus reaches it through ccts:site."@en ;
+    rdfs:comment "A contiguous parcel of land on which a community contribution activity takes place, identified at design time by a geotagged photograph. A site is a thing in the Impact Ontology's sense (impact:Thing): the bearer of the states that the activity's impacts are changes in — the number of living trees on it, the area of it cleared of waste. On II it is an entity of the ledger in its own right, with a topic of its own (ii-backend TS-0013 §20, the Things group), created by the owner of the first activity that acts on it and typed impact:Thing beside its site class; an activity names it under iiplat:impacts, an impact names it under impact:isStateDeltaOf, and the information CCTS wants about it (ccts-ic:TreePlantingSite, ccts-ic:CleanUpSite) is recorded on the site's node — by the owner of an activity that acts on it — in a step of the activity's registration workflow, the standard's queries and shapes reaching the site from the activity through iiplat:impacts. Two activities may act on one site; CCTS holds each activity to one site."@en ;
     rdfs:isDefinedBy ccts: .
 
 ccts:PlantingSite a owl:Class ;
@@ -209,12 +219,11 @@ ccts:CleanUpSite a owl:Class ;
 # activity type.
 # ---------------------------------------------------------------------------
 
-ccts:site a owl:ObjectProperty ;
-    rdfs:label "site"@en ;
-    rdfs:comment "Links a community contribution activity to the site on which it takes place."@en ;
-    rdfs:domain ccts:CommunityContributionActivity ;
-    rdfs:range ccts:Site ;
-    rdfs:isDefinedBy ccts: .
+# The link from an activity to its site is the platform's iiplat:impacts
+# (ii-namespace; a stand-in for impact:impacts until the Impact Ontology
+# gives that property the range impact:Thing): the common design corpora
+# list it as a member, with per-corpus value shapes holding it to the
+# activity type's site class.
 
 ccts:sitePhoto a owl:ObjectProperty ;
     rdfs:label "site photograph"@en ;
@@ -487,7 +496,7 @@ ccts:appliesMethodology-reviewFinding a owl:DatatypeProperty ;
 
 ccts:site-reviewFinding a owl:DatatypeProperty ;
     rdfs:label "site identification — validator's finding"@en ;
-    rdfs:comment "The validator's finding on the site as identified by its geotagged photograph: whether the photograph shows the site and its geotag places it where the design says, and why."@en ;
+    rdfs:comment "The validator's finding on the site that the activity names as the one it acts on (iiplat:impacts), as identified by its geotagged photograph: whether the photograph shows the site and its geotag places it where the design says, and why. The review finding is a member of the activity's information corpus; the site's own properties (its area, its prior land cover, its waste area) are reviewed as part of the site validation corpora."@en ;
     rdfs:domain rdf:Statement ;
     rdfs:range xsd:string ;
     rdfs:isDefinedBy ccts: .
@@ -517,14 +526,14 @@ ccts:plantingDate-proposed-reviewFinding a owl:DatatypeProperty ;
 
 ccts:siteAreaHectares-reviewFinding a owl:DatatypeProperty ;
     rdfs:label "site area — validator's finding"@en ;
-    rdfs:comment "The validator's finding on the stated site area: whether it is plausible for the site shown and within CCTS-M001's limit, and why. About the site's statement."@en ;
+    rdfs:comment "The validator's finding on the stated site area: whether it is plausible for the site shown and within CCTS-M001's limit, and why."@en ;
     rdfs:domain rdf:Statement ;
     rdfs:range xsd:string ;
     rdfs:isDefinedBy ccts: .
 
 ccts:priorLandCover-reviewFinding a owl:DatatypeProperty ;
     rdfs:label "prior land cover — validator's finding"@en ;
-    rdfs:comment "The validator's finding on the stated prior land cover: whether it is consistent with the site photograph and not forest, as CCTS-M001 requires, and why. About the site's statement."@en ;
+    rdfs:comment "The validator's finding on the stated prior land cover: whether it is consistent with the site photograph and not forest, as CCTS-M001 requires, and why."@en ;
     rdfs:domain rdf:Statement ;
     rdfs:range xsd:string ;
     rdfs:isDefinedBy ccts: .
@@ -533,7 +542,7 @@ ccts:priorLandCover-reviewFinding a owl:DatatypeProperty ;
 
 ccts:wasteAreaSqm-reviewFinding a owl:DatatypeProperty ;
     rdfs:label "waste area — validator's finding"@en ;
-    rdfs:comment "The validator's finding on the stated waste area: whether it is plausible for the site shown in the photograph, and why. About the site's statement."@en ;
+    rdfs:comment "The validator's finding on the stated waste area: whether it is plausible for the site shown in the photograph, and why."@en ;
     rdfs:domain rdf:Statement ;
     rdfs:range xsd:string ;
     rdfs:isDefinedBy ccts: .

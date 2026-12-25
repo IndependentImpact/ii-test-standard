@@ -21,8 +21,7 @@ the workflow YAMLs — from the authored sources:
                                         carries;
 - ontology/ccts-ontology.ttl, glossary/ccts-glossary.ttl
                                         labels and comments for the fields
-                                        that are not questions (outcomes),
-                                        the site classes;
+                                        that are not questions (outcomes);
 - workflows/*/<name>-process.ttl         the workflows: which step produces
                                         which corpus, gated and decided by
                                         which tests, anchored on which bounty;
@@ -33,12 +32,18 @@ the workflow YAMLs — from the authored sources:
 The projection rule: A FORM IS THE SHAPE OF WHAT THE AGENT SUBMITS.
 
 - A corpus answered by plain statements (iiplat:answerType rdf:Statement —
-  the design corpora) is one form on the subject, the projection of the
-  corpus's completeness shape: one field per member, its path the property,
-  the site members in a subform under ccts:site. A statement is nothing but
-  (subject, predicate, object), so the UI wraps each field's value as the
-  rdf:Statement the owner submits, and the projector unwraps it again
-  (ii-backend TS-0005 step 4).
+  the design corpora, and the site corpora) is one form on the subject, the
+  projection of the corpus's completeness shape: one field per member, its
+  path the property. A statement is nothing but (subject, predicate,
+  object), so the UI wraps each field's value as the rdf:Statement the
+  owner submits, and the projector unwraps it again (ii-backend TS-0005
+  step 4). The site is a thing of its own (2026-12-23; TS-0003 "Things"):
+  a design corpus names it under iiplat:impacts — a register-backed
+  select over the sites the ledger holds (ui/option-sources.ttl), the
+  owner having created the site through the platform's Things group — and
+  the site corpus's form is a form on the site, whose statements the
+  client publishes through the Things group on the run's branch, the
+  subject being the site the activity names rather than the run's subject.
 - A corpus answered by claims (claimont:Claim — implementation and
   monitoring) is one form PER PROVIDE-VALUE ACTION, the projection of the
   reified wrapper <local>-claim (informationCorpora/corpus-shapes.ttl): the
@@ -78,8 +83,8 @@ The projection rule: A FORM IS THE SHAPE OF WHAT THE AGENT SUBMITS.
 
 Every bundle is one corpus: ui/<corpus-slug>-ui-shapes.ttl (structure, in
 shape2form's parsed subset — no sh:class, sh:nodeKind, sh:or, sh:hasValue,
-sh:qualified*, sh:sparql; sh:hasValue projects to a one-member sh:in, the
-site's sh:class to a subform), ui/<corpus-slug>.overlay.json
+sh:qualified*, sh:sparql; sh:hasValue projects to a one-member sh:in),
+ui/<corpus-slug>.overlay.json
 (presentation: a label and help text for every field, from the instruments;
 the widget by rule; the cascade's optionSource bindings from the registry)
 and ui/<corpus-slug>-annotations.ttl (the overlay as the ui: graph shape2form
@@ -193,7 +198,6 @@ IMAGE_SHAPES = {CCTSSHP["content-id-value"], CCTSSHP["contentUrl-value"]}
 # The parts of a composite question whose answer is an instant: a
 # time:Instant with one time:inXSDDateTimeStamp.
 INSTANT_PARTS = {TIME.hasBeginning, TIME.hasEnd}
-SITE_CLASSES = {CCTS.Site, CCTS.PlantingSite, CCTS.CleanUpSite}
 # The value constraints shape2form parses, in the order a field states them.
 PROJECTED = [SH.datatype, SH["in"], SH.minInclusive, SH.maxInclusive, SH.minExclusive,
              SH.maxExclusive, SH.minLength, SH.maxLength, SH.pattern]
@@ -276,18 +280,6 @@ class Sources:
 
     def is_claimed(self, corpus):
         return self.answer_type(corpus) == CLAIMONT.Claim
-
-    def is_site_member(self, prop):
-        return self.ont.value(prop, RDFS.domain) in SITE_CLASSES
-
-    def site_class(self, corpus):
-        """The class of the site a corpus's site members describe: the most
-        specific site class among their domains, else ccts:Site."""
-        domains = {self.ont.value(m, RDFS.domain) for m in self.members(corpus) if self.is_site_member(m)}
-        specific = [d for d in domains if d in SITE_CLASSES and d != CCTS.Site]
-        if len(specific) > 1:
-            raise SystemExit(f"{qname(corpus)}: site members of more than one site class {specific}")
-        return specific[0] if specific else CCTS.Site
 
     # -- instruments and actions --
 
@@ -541,26 +533,13 @@ def member_field(src, prefix, prop, corpus=None):
 
 
 def statement_bundle(src, corpus):
-    """One form on the subject; the site members in a subform."""
+    """One form on the subject — the activity, or the site the activity
+    acts on, for a site corpus."""
     b = Bundle(corpus, src)
     name = b.name
     form = Form(CCTS_UI[f"{name}-form"], b.title, src.subject_class(corpus))
-    site_form = None
     for prop in src.members(corpus):
-        if src.is_site_member(prop):
-            if site_form is None:
-                site_form = Form(CCTS_UI[f"{name}-site-form"], f"{b.title} — site", src.site_class(corpus))
-            site_form.fields.append(member_field(src, f"{name}-site", prop, corpus))
-        elif prop == CCTS.site:
-            form.fields.append(Field(CCTS_UI[f"{name}-site"], CCTS.site, src.question_label(prop),
-                                     src.question_help(prop), node=None, widget=WIDGET_SUBFORM))
-        else:
-            form.fields.append(member_field(src, name, prop, corpus))
-    for f in form.fields:
-        if f.path == CCTS.site:
-            if site_form is None:
-                raise SystemExit(f"{qname(corpus)}: ccts:site is a member but no site member is")
-            f.node = site_form
+        form.fields.append(member_field(src, name, prop, corpus))
     b.forms.append(form)
     b.performs[form.iri] = [src.provide_action(p, corpus) for p in src.members(corpus)]
     return b
@@ -760,10 +739,11 @@ def bundle_description(src, b):
                 "(the claim); a photograph node's IRI is the IPFS URI of the captured image, assigned by the "
                 "client, and the node travels inline with the statement.")
     else:
-        kind = ("One form on the activity — the projection of the corpus's completeness shape: one field per "
-                "member, the site members in a subform under ccts:site. Each value is submitted as the "
-                "rdf:Statement the member's provide-value action outputs and unwrapped onto the activity or its "
-                "site by the projector.")
+        kind = ("One form on the subject — the activity, or the site it acts on for a site corpus — the "
+                "projection of the corpus's completeness shape: one field per member. Each value is submitted "
+                "as the rdf:Statement the member's provide-value action outputs and unwrapped onto the subject "
+                "by the projector; a site's statements are published through the platform's Things group on "
+                "the run's branch, the activity's owner being admitted as the site's author.")
     return (f"The shape2form UI projection of {qname(corpus)} ({b.title}), generated by tooling/generate_ui.py "
             f"from the corpus, the instruments, the actions and the property value shapes. {kind} Labels and "
             "help come from the question register; constraints from the value shapes, within shape2form's "
@@ -866,6 +846,13 @@ def yname(iri):
     return str(iri) if q.startswith("<") or q.endswith(":") else q
 
 
+def readiness(g, step):
+    tests = sorted((yname(t) for t in g.objects(step, IIPLAT.readinessTest)), key=str)
+    if not tests:
+        return None
+    return tests[0] if len(tests) == 1 else tests
+
+
 def workflow_yaml(src, name, path, bundles):
     g = Graph().parse(path, format="turtle")
     workflows = list(g.subjects(RDF.type, IIPLAT.Workflow))
@@ -897,7 +884,10 @@ def workflow_yaml(src, name, path, bundles):
             "id": yname(step),
             "title": text(g, step, DCTERMS.title),
             "applicability_test": yname(g.value(step, IIPLAT.applicabilityTest)),
-            "readiness_test": yname(g.value(step, IIPLAT.readinessTest)) if g.value(step, IIPLAT.readinessTest) else None,
+            # One name, or a sorted list where a step names several readiness
+            # tests (the design validation steps: the design and the site
+            # corpora both complete; 2026-12-23).
+            "readiness_test": readiness(g, step),
             "completion_test": yname(g.value(step, IIPLAT.completionTest)),
             "performed_by": "bounty-seat" if template is not None else "owner",
             "corpus": yname(corpus),

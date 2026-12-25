@@ -43,8 +43,10 @@ EXPERT = URIRef("https://independentimpact.org/ns/config/bounty-seat-types#EXPER
 
 # The review steps: (step local name, mandate, methodology local name).
 REVIEW_STEPS = {
-    "reg-s2-m001": ("validation", "ccts-m001"),
-    "reg-s2-m002": ("validation", "ccts-m002"),
+    "reg-s3-m001": ("validation", "ccts-m001"),
+    "reg-s4-m001": ("validation", "ccts-m001"),
+    "reg-s3-m002": ("validation", "ccts-m002"),
+    "reg-s4-m002": ("validation", "ccts-m002"),
     "impl-s2-m001": ("verification", "ccts-m001"),
     "impl-s2-m002": ("verification", "ccts-m002"),
     "tpmv-s2-m001": ("verification", "ccts-m001"),

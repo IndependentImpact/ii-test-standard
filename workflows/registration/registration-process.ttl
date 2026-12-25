@@ -17,7 +17,7 @@ ccts-wf:RegistrationProcess a owl:Ontology ;
     dcterms:title "Community Contribution Test Standard — Registration Workflow"@en ;
     dcterms:description "The registration workflow of CCTS as an iiplat:Workflow (ii-backend TS-0003 \"Workflow Definition\"): an ordered list of iiplat:WorkflowStep nodes, each producing one information corpus, gated by readiness tests and decided by completion tests. One step per activity type to compile the stage's corpus — applicable by the activity's class — and one review step per methodology to review it — applicable by the methodology the activity applies, because which knowledge domains the reviewer must hold reputation in is derived from that methodology and a bounty template is fixed per step. A step that does not apply is neither offered nor required, so each activity sees exactly one compile step and one review step. Sequence is a property of the tests, not of a counter: each step's completion test is the next step's readiness test."@en ;
     dcterms:issued "2026-08-07"^^xsd:date ;
-    dcterms:modified "2026-12-04"^^xsd:date ;
+    dcterms:modified "2026-12-23"^^xsd:date ;
     owl:imports <https://independentimpact.org/standards/ccts/> ;
     owl:imports <https://independentimpact.org/standards/ccts/informationCorpora/> .
 
@@ -77,6 +77,22 @@ ccts-wf:RegistrationProcess a owl:Ontology ;
 # Nothing is retracted; a review is pinned to the statement it reviews, so
 # only what the owner restated is re-reviewed, and the -approved query reads
 # the latest review of the latest statement of every reviewed property.
+#
+# The site is a thing of its own (2026-12-23; ii-backend TS-0003 "Things"):
+# an impact:Thing with a node and a topic on the platform, which the owner
+# creates through the Things group and names on the activity under
+# iiplat:impacts in the design step. The site's own corpus (ccts-ic:
+# TreePlantingSite, ccts-ic:CleanUpSite) is compiled in a step of THIS
+# workflow, run for the activity — a thing has no workflows of its own —
+# and reviewed in a step of its own, because the actions of a site corpus
+# name the site's class and the platform derives a step's actions from its
+# corpus by that class (TS-0003 "Information actions"); the tests of both
+# steps reach the site from the activity, $this, through iiplat:impacts,
+# and the owner's statements about the site are published through the
+# Things group on the run's branch, the platform admitting the owner of an
+# activity that names the site as its author. So each activity sees two
+# compile steps and two review steps: design, site, design validation,
+# site validation.
 # ---------------------------------------------------------------------------
 
 # The standard prescribes the workflow — the standard's own edge.
@@ -84,57 +100,103 @@ ccts-wf:RegistrationProcess a owl:Ontology ;
 
 ccts-wf:registration a iiplat:Workflow ;
     dcterms:title "CCTS Registration Workflow"@en ;
-    dcterms:description "From contribution design to registered activity: the owner answers the design questions of the activity's type — the common contribution design (title, activity type, cascaded indicator and methodology choices, the site identified by its geotagged photograph) and the type's planting or clean-up plan — as plain statements, which the projector unwraps onto the activity and its site; a KSR-qualified validator, qualified in field verification and in the knowledge domain the applied methodology demands, reviews each design statement — one iiplat:Review under ccts:hasValidationReviewOutcome, motivated by a finding. The validation step completes when the latest review of every design statement is valid; that completes the run, the design is merged to main as the activity's registered design, and the registration certificate is issued. An invalid outcome sends the owner back to the design and to a fresh review bounty, for the statements that changed."@en ;
+    dcterms:description "From contribution design to registered activity: the owner answers the design questions of the activity's type — the common contribution design (title, activity type, cascaded indicator and methodology choices, the site the activity acts on, a thing of its own the owner has created and names under iiplat:impacts) and the type's planting or clean-up plan — as plain statements, which the projector unwraps onto the activity; then describes the site — its geotagged photograph, its area and prior land cover, or the waste area identified on it — in the site step, as statements about the site, unwrapped onto the site's node; a KSR-qualified validator, qualified in field verification and in the knowledge domain the applied methodology demands, reviews each design statement and then each site statement — one iiplat:Review under ccts:hasValidationReviewOutcome, motivated by a finding. The site validation step completes when the latest review of every site statement is valid; that completes the run, the design and the site description are merged to main as the activity's registered design, and the registration certificate is issued. An invalid outcome sends the owner back to the design or the site and to a fresh review bounty, for the statements that changed."@en ;
     iiplat:workflowTarget <https://independentimpact.org/standards/ccts/> ;
     iiplat:forSubjectClass aiao:Activity ;
     iiplat:applicabilityTest cctsshp:check-governed-by-ccts ;
-    iiplat:hasWorkflowStep ( ccts-wf:reg-s1-tree ccts-wf:reg-s2-m001 ccts-wf:reg-s1-cleanup ccts-wf:reg-s2-m002 ) ;
+    iiplat:hasWorkflowStep ( ccts-wf:reg-s1-tree ccts-wf:reg-s2-tree ccts-wf:reg-s3-m001 ccts-wf:reg-s4-m001 ccts-wf:reg-s1-cleanup ccts-wf:reg-s2-cleanup ccts-wf:reg-s3-m002 ccts-wf:reg-s4-m002 ) ;
     iiplat:issuesCredentialType ccts-cs:registration-certificate .
 
 ccts-wf:reg-s1-tree a iiplat:WorkflowStep ;
     dcterms:title "Compile tree planting design"@en ;
-    dcterms:description "Applies to a tree planting activity; the first step of a workflow that applies only to an activity governed by CCTS, it has no readiness test of its own. The owner answers the questions of ccts-ic:TreePlantingDesign (instruments/instruments.ttl); complete when the corpus is complete — every member present, well-formed and consistent (cctsshp:TreePlantingDesign-complete)."@en ;
+    dcterms:description "Applies to a tree planting activity; the first step of a workflow that applies only to an activity governed by CCTS, it has no readiness test of its own. The owner answers the questions of ccts-ic:TreePlantingDesign (instruments/instruments.ttl) — among them the planting site the activity acts on, a ccts:PlantingSite the owner creates as a thing through the platform's Things group (or names where it exists) and names under iiplat:impacts; complete when the corpus is complete — every member present, well-formed and consistent (cctsshp:TreePlantingDesign-complete)."@en ;
     iiplat:applicabilityTest cctsshp:check-is-tree-planting ;
     iiplat:producesCorpus ccts-ic:TreePlantingDesign ;
     iiplat:completionTest cctsshp:TreePlantingDesign-complete .
 
-ccts-wf:reg-s2-m001 a iiplat:WorkflowStep ;
-    dcterms:title "Validation review (CCTS-M001)"@en ;
-    dcterms:description "Bounty-anchored. Applies only to an activity applying CCTS-M001; ready once ccts-ic:TreePlantingDesign is complete. Its bounty template holds one task per reviewed property of the design — the review-value action for it — so the reviewer delivers one iiplat:Review under ccts:hasValidationReviewOutcome per design statement, each motivated by a finding, into ccts-ic:TreePlantingDesignValidation; every review action requires KSR in field verification, and this step adds the tree planting practice CCTS-M001 demands; its seat excludes the activity's author. Complete when the latest review of every reviewed statement is valid (cctsshp:TreePlantingDesignValidation-approved)."@en ;
-    iiplat:applicabilityTest cctsshp:check-applies-m001 ;
+ccts-wf:reg-s2-tree a iiplat:WorkflowStep ;
+    dcterms:title "Describe the planting site"@en ;
+    dcterms:description "Applies to a tree planting activity; ready once ccts-ic:TreePlantingDesign is complete, the site being named. The owner answers the questions of ccts-ic:TreePlantingSite about the site itself — its geotagged photograph, its area, its prior land cover — as statements about the site, published through the Things group on the run's branch; complete when the site's corpus is complete and the site satisfies CCTS-M001's applicability conditions (cctsshp:TreePlantingSite-complete, evaluated for the activity and reaching the site through iiplat:impacts)."@en ;
+    iiplat:applicabilityTest cctsshp:check-is-tree-planting ;
     iiplat:readinessTest cctsshp:TreePlantingDesign-complete ;
+    iiplat:producesCorpus ccts-ic:TreePlantingSite ;
+    iiplat:completionTest cctsshp:TreePlantingSite-complete .
+
+ccts-wf:reg-s3-m001 a iiplat:WorkflowStep ;
+    dcterms:title "Design validation review (CCTS-M001)"@en ;
+    dcterms:description "Bounty-anchored. Applies only to an activity applying CCTS-M001; ready once ccts-ic:TreePlantingDesign and ccts-ic:TreePlantingSite are complete. Its bounty template holds one task per reviewed property of the design — the review-value action for it — so the reviewer delivers one iiplat:Review under ccts:hasValidationReviewOutcome per design statement, each motivated by a finding, into ccts-ic:TreePlantingDesignValidation; every review action requires KSR in field verification, and this step adds the tree planting practice CCTS-M001 demands; its seat excludes the activity's author. Complete when the latest review of every reviewed statement is valid (cctsshp:TreePlantingDesignValidation-approved)."@en ;
+    iiplat:applicabilityTest cctsshp:check-applies-m001 ;
+    iiplat:readinessTest cctsshp:TreePlantingDesign-complete , cctsshp:TreePlantingSite-complete ;
     iiplat:producesCorpus ccts-ic:TreePlantingDesignValidation ;
     iiplat:completionTest cctsshp:TreePlantingDesignValidation-approved ;
-    iiplat:hasReputationRule <https://independentimpact.org/standards/ccts/workflows/reg-s2-m001/rules/1> ;
-    iiplat:bountyTemplate <https://independentimpact.org/standards/ccts/workflows/reg-s2-m001/bounty-template> .
+    iiplat:hasReputationRule <https://independentimpact.org/standards/ccts/workflows/reg-s3-m001/rules/1> ;
+    iiplat:bountyTemplate <https://independentimpact.org/standards/ccts/workflows/reg-s3-m001/bounty-template> .
 
-# The step's own requirement: the knowledge domain CCTS-M001 demands of its
+# The step's own rule: the knowledge domain CCTS-M001 demands of its
 # reviewers besides field verification, added to the review actions'.
-<https://independentimpact.org/standards/ccts/workflows/reg-s2-m001/rules/1> a iiplat:ReputationRule , iiplat:ReputationRequirement ;
+<https://independentimpact.org/standards/ccts/workflows/reg-s3-m001/rules/1> a iiplat:ReputationRule , iiplat:ReputationRequirement ;
+    rdfs:label "CCTS-M001's reviewers hold KSR in tree planting practice"@en ;
+    iiplat:reputationDomain ccts-kd:tree-planting-practice ;
+    iiplat:minimumReputationScore 10 .
+
+ccts-wf:reg-s4-m001 a iiplat:WorkflowStep ;
+    dcterms:title "Site validation review (CCTS-M001)"@en ;
+    dcterms:description "Bounty-anchored. Applies only to an activity applying CCTS-M001; ready once the design validation has accepted every design statement. Its bounty template holds one task per reviewed property of the site — the review-value action for it, each naming the site's class — so the reviewer delivers one iiplat:Review under ccts:hasValidationReviewOutcome per site statement (the site's area, its prior land cover), each motivated by a finding, into ccts-ic:TreePlantingSiteValidation; the same requirements and seat exclusion as the design validation. Complete when the latest review of every site statement is valid (cctsshp:TreePlantingSiteValidation-approved, evaluated for the activity and reaching the site through iiplat:impacts)."@en ;
+    iiplat:applicabilityTest cctsshp:check-applies-m001 ;
+    iiplat:readinessTest cctsshp:TreePlantingDesignValidation-approved ;
+    iiplat:producesCorpus ccts-ic:TreePlantingSiteValidation ;
+    iiplat:completionTest cctsshp:TreePlantingSiteValidation-approved ;
+    iiplat:hasReputationRule <https://independentimpact.org/standards/ccts/workflows/reg-s4-m001/rules/1> ;
+    iiplat:bountyTemplate <https://independentimpact.org/standards/ccts/workflows/reg-s4-m001/bounty-template> .
+
+<https://independentimpact.org/standards/ccts/workflows/reg-s4-m001/rules/1> a iiplat:ReputationRule , iiplat:ReputationRequirement ;
     rdfs:label "CCTS-M001's reviewers hold KSR in tree planting practice"@en ;
     iiplat:reputationDomain ccts-kd:tree-planting-practice ;
     iiplat:minimumReputationScore 10 .
 
 ccts-wf:reg-s1-cleanup a iiplat:WorkflowStep ;
     dcterms:title "Compile community clean-up design"@en ;
-    dcterms:description "Applies to a community clean-up activity; the first step of a workflow that applies only to an activity governed by CCTS, it has no readiness test of its own. The owner answers the questions of ccts-ic:CleanUpDesign (instruments/instruments.ttl); complete when the corpus is complete — every member present, well-formed and consistent (cctsshp:CleanUpDesign-complete)."@en ;
+    dcterms:description "Applies to a community clean-up activity; the first step of a workflow that applies only to an activity governed by CCTS, it has no readiness test of its own. The owner answers the questions of ccts-ic:CleanUpDesign (instruments/instruments.ttl) — among them the clean-up site the activity acts on, a ccts:CleanUpSite the owner creates as a thing through the platform's Things group (or names where it exists) and names under iiplat:impacts; complete when the corpus is complete — every member present, well-formed and consistent (cctsshp:CleanUpDesign-complete)."@en ;
     iiplat:applicabilityTest cctsshp:check-is-clean-up ;
     iiplat:producesCorpus ccts-ic:CleanUpDesign ;
     iiplat:completionTest cctsshp:CleanUpDesign-complete .
 
-ccts-wf:reg-s2-m002 a iiplat:WorkflowStep ;
-    dcterms:title "Validation review (CCTS-M002)"@en ;
-    dcterms:description "Bounty-anchored. Applies only to an activity applying CCTS-M002; ready once ccts-ic:CleanUpDesign is complete. Its bounty template holds one task per reviewed property of the design — the review-value action for it — so the reviewer delivers one iiplat:Review under ccts:hasValidationReviewOutcome per design statement, each motivated by a finding, into ccts-ic:CleanUpDesignValidation; every review action requires KSR in field verification, and this step adds the local area knowledge CCTS-M002 demands; its seat excludes the activity's author. Complete when the latest review of every reviewed statement is valid (cctsshp:CleanUpDesignValidation-approved)."@en ;
-    iiplat:applicabilityTest cctsshp:check-applies-m002 ;
+ccts-wf:reg-s2-cleanup a iiplat:WorkflowStep ;
+    dcterms:title "Describe the clean-up site"@en ;
+    dcterms:description "Applies to a community clean-up activity; ready once ccts-ic:CleanUpDesign is complete, the site being named. The owner answers the questions of ccts-ic:CleanUpSite about the site itself — its geotagged photograph and the waste area identified on it — as statements about the site, published through the Things group on the run's branch; complete when the site's corpus is complete and the site satisfies CCTS-M002's applicability condition (cctsshp:CleanUpSite-complete, evaluated for the activity and reaching the site through iiplat:impacts)."@en ;
+    iiplat:applicabilityTest cctsshp:check-is-clean-up ;
     iiplat:readinessTest cctsshp:CleanUpDesign-complete ;
+    iiplat:producesCorpus ccts-ic:CleanUpSite ;
+    iiplat:completionTest cctsshp:CleanUpSite-complete .
+
+ccts-wf:reg-s3-m002 a iiplat:WorkflowStep ;
+    dcterms:title "Design validation review (CCTS-M002)"@en ;
+    dcterms:description "Bounty-anchored. Applies only to an activity applying CCTS-M002; ready once ccts-ic:CleanUpDesign and ccts-ic:CleanUpSite are complete. Its bounty template holds one task per reviewed property of the design — the review-value action for it — so the reviewer delivers one iiplat:Review under ccts:hasValidationReviewOutcome per design statement, each motivated by a finding, into ccts-ic:CleanUpDesignValidation; every review action requires KSR in field verification, and this step adds the local area knowledge CCTS-M002 demands; its seat excludes the activity's author. Complete when the latest review of every reviewed statement is valid (cctsshp:CleanUpDesignValidation-approved)."@en ;
+    iiplat:applicabilityTest cctsshp:check-applies-m002 ;
+    iiplat:readinessTest cctsshp:CleanUpDesign-complete , cctsshp:CleanUpSite-complete ;
     iiplat:producesCorpus ccts-ic:CleanUpDesignValidation ;
     iiplat:completionTest cctsshp:CleanUpDesignValidation-approved ;
-    iiplat:hasReputationRule <https://independentimpact.org/standards/ccts/workflows/reg-s2-m002/rules/1> ;
-    iiplat:bountyTemplate <https://independentimpact.org/standards/ccts/workflows/reg-s2-m002/bounty-template> .
+    iiplat:hasReputationRule <https://independentimpact.org/standards/ccts/workflows/reg-s3-m002/rules/1> ;
+    iiplat:bountyTemplate <https://independentimpact.org/standards/ccts/workflows/reg-s3-m002/bounty-template> .
 
-# The step's own requirement: the knowledge domain CCTS-M002 demands of its
+# The step's own rule: the knowledge domain CCTS-M002 demands of its
 # reviewers besides field verification, added to the review actions'.
-<https://independentimpact.org/standards/ccts/workflows/reg-s2-m002/rules/1> a iiplat:ReputationRule , iiplat:ReputationRequirement ;
+<https://independentimpact.org/standards/ccts/workflows/reg-s3-m002/rules/1> a iiplat:ReputationRule , iiplat:ReputationRequirement ;
+    rdfs:label "CCTS-M002's reviewers hold KSR in local area knowledge"@en ;
+    iiplat:reputationDomain ccts-kd:local-area-knowledge ;
+    iiplat:minimumReputationScore 10 .
+
+ccts-wf:reg-s4-m002 a iiplat:WorkflowStep ;
+    dcterms:title "Site validation review (CCTS-M002)"@en ;
+    dcterms:description "Bounty-anchored. Applies only to an activity applying CCTS-M002; ready once the design validation has accepted every design statement. Its bounty template holds one task for the site's reviewed property — the review-value action for the waste area, naming the site's class — so the reviewer delivers one iiplat:Review under ccts:hasValidationReviewOutcome for the site's waste-area statement, motivated by a finding, into ccts-ic:CleanUpSiteValidation; the same requirements and seat exclusion as the design validation. Complete when the latest review of every site statement is valid (cctsshp:CleanUpSiteValidation-approved, evaluated for the activity and reaching the site through iiplat:impacts)."@en ;
+    iiplat:applicabilityTest cctsshp:check-applies-m002 ;
+    iiplat:readinessTest cctsshp:CleanUpDesignValidation-approved ;
+    iiplat:producesCorpus ccts-ic:CleanUpSiteValidation ;
+    iiplat:completionTest cctsshp:CleanUpSiteValidation-approved ;
+    iiplat:hasReputationRule <https://independentimpact.org/standards/ccts/workflows/reg-s4-m002/rules/1> ;
+    iiplat:bountyTemplate <https://independentimpact.org/standards/ccts/workflows/reg-s4-m002/bounty-template> .
+
+<https://independentimpact.org/standards/ccts/workflows/reg-s4-m002/rules/1> a iiplat:ReputationRule , iiplat:ReputationRequirement ;
     rdfs:label "CCTS-M002's reviewers hold KSR in local area knowledge"@en ;
     iiplat:reputationDomain ccts-kd:local-area-knowledge ;
     iiplat:minimumReputationScore 10 .
