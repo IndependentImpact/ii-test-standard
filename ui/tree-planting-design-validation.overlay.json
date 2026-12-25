@@ -35,13 +35,13 @@
     "order": 2,
     "widget": "https://shape2form.dev/vocab/ui#radio"
   },
-  "https://independentimpact.org/standards/ccts/shape2form/TreePlantingDesignValidation-site-review-form|https://independentimpact.org/ns/vocab/motivation": {
+  "https://independentimpact.org/standards/ccts/shape2form/TreePlantingDesignValidation-impacts-review-form|https://independentimpact.org/ns/vocab/motivation": {
     "label": "Site identification — finding",
-    "help": "Does the photograph show the site, and does its geotag place it where the design says? State your finding.",
+    "help": "Is the site the activity names the one its photograph shows, and does the geotag place it where the design says? State your finding.",
     "order": 1,
     "widget": "https://shape2form.dev/vocab/ui#subform"
   },
-  "https://independentimpact.org/standards/ccts/shape2form/TreePlantingDesignValidation-site-review-form|http://www.w3.org/1999/02/22-rdf-syntax-ns#object": {
+  "https://independentimpact.org/standards/ccts/shape2form/TreePlantingDesignValidation-impacts-review-form|http://www.w3.org/1999/02/22-rdf-syntax-ns#object": {
     "label": "Outcome",
     "help": "Valid — The reviewed design statement is acceptable under CCTS; the accepted outcome of a validation review. Invalid — The reviewed design statement is not acceptable under CCTS; the owner revises it and a fresh review follows.",
     "order": 2,
@@ -83,30 +83,6 @@
     "order": 2,
     "widget": "https://shape2form.dev/vocab/ui#radio"
   },
-  "https://independentimpact.org/standards/ccts/shape2form/TreePlantingDesignValidation-siteAreaHectares-review-form|https://independentimpact.org/ns/vocab/motivation": {
-    "label": "Site area — finding",
-    "help": "Is the stated site area plausible for the site shown, and within CCTS-M001's limit? State your finding.",
-    "order": 1,
-    "widget": "https://shape2form.dev/vocab/ui#subform"
-  },
-  "https://independentimpact.org/standards/ccts/shape2form/TreePlantingDesignValidation-siteAreaHectares-review-form|http://www.w3.org/1999/02/22-rdf-syntax-ns#object": {
-    "label": "Outcome",
-    "help": "Valid — The reviewed design statement is acceptable under CCTS; the accepted outcome of a validation review. Invalid — The reviewed design statement is not acceptable under CCTS; the owner revises it and a fresh review follows.",
-    "order": 2,
-    "widget": "https://shape2form.dev/vocab/ui#radio"
-  },
-  "https://independentimpact.org/standards/ccts/shape2form/TreePlantingDesignValidation-priorLandCover-review-form|https://independentimpact.org/ns/vocab/motivation": {
-    "label": "Prior land cover — finding",
-    "help": "Is the stated prior land cover consistent with the site photograph, and not forest, as CCTS-M001 requires? State your finding.",
-    "order": 1,
-    "widget": "https://shape2form.dev/vocab/ui#subform"
-  },
-  "https://independentimpact.org/standards/ccts/shape2form/TreePlantingDesignValidation-priorLandCover-review-form|http://www.w3.org/1999/02/22-rdf-syntax-ns#object": {
-    "label": "Outcome",
-    "help": "Valid — The reviewed design statement is acceptable under CCTS; the accepted outcome of a validation review. Invalid — The reviewed design statement is not acceptable under CCTS; the owner revises it and a fresh review follows.",
-    "order": 2,
-    "widget": "https://shape2form.dev/vocab/ui#radio"
-  },
   "https://independentimpact.org/standards/ccts/shape2form/TreePlantingDesignValidation-activityType-reviewFinding-statement-form|http://www.w3.org/1999/02/22-rdf-syntax-ns#object": {
     "label": "Finding",
     "help": "Free text, about the statement reviewed; it motivates the outcome.",
@@ -138,16 +114,6 @@
     "order": 1
   },
   "https://independentimpact.org/standards/ccts/shape2form/TreePlantingDesignValidation-plantingDate-proposed-reviewFinding-statement-form|http://www.w3.org/1999/02/22-rdf-syntax-ns#object": {
-    "label": "Finding",
-    "help": "Free text, about the statement reviewed; it motivates the outcome.",
-    "order": 1
-  },
-  "https://independentimpact.org/standards/ccts/shape2form/TreePlantingDesignValidation-siteAreaHectares-reviewFinding-statement-form|http://www.w3.org/1999/02/22-rdf-syntax-ns#object": {
-    "label": "Finding",
-    "help": "Free text, about the statement reviewed; it motivates the outcome.",
-    "order": 1
-  },
-  "https://independentimpact.org/standards/ccts/shape2form/TreePlantingDesignValidation-priorLandCover-reviewFinding-statement-form|http://www.w3.org/1999/02/22-rdf-syntax-ns#object": {
     "label": "Finding",
     "help": "Free text, about the statement reviewed; it motivates the outcome.",
     "order": 1

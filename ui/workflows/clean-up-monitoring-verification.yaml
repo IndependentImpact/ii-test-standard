@@ -40,7 +40,9 @@ steps:
 - id: ccts-wf:cumv-s1-cleanup
   title: Compile community clean-up monitoring report
   applicability_test: cctsshp:check-impact-of-clean-up
-  readiness_test: cctsshp:CleanUpDesignValidation-approved-of-provenance
+  readiness_test:
+  - cctsshp:CleanUpDesignValidation-approved-of-provenance
+  - cctsshp:CleanUpSiteValidation-approved-of-provenance
   completion_test: cctsshp:CleanUpMonitoring-complete
   performed_by: owner
   corpus: ccts-ic:CleanUpMonitoring

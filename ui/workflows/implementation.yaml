@@ -40,7 +40,9 @@ steps:
 - id: ccts-wf:impl-s1-tree
   title: Record tree planting implementation
   applicability_test: cctsshp:check-is-tree-planting
-  readiness_test: cctsshp:TreePlantingDesignValidation-approved
+  readiness_test:
+  - cctsshp:TreePlantingDesignValidation-approved
+  - cctsshp:TreePlantingSiteValidation-approved
   completion_test: cctsshp:TreePlantingImplementation-complete
   performed_by: owner
   corpus: ccts-ic:TreePlantingImplementation
@@ -77,7 +79,9 @@ steps:
 - id: ccts-wf:impl-s1-cleanup
   title: Record community clean-up implementation
   applicability_test: cctsshp:check-is-clean-up
-  readiness_test: cctsshp:CleanUpDesignValidation-approved
+  readiness_test:
+  - cctsshp:CleanUpDesignValidation-approved
+  - cctsshp:CleanUpSiteValidation-approved
   completion_test: cctsshp:CleanUpImplementation-complete
   performed_by: owner
   corpus: ccts-ic:CleanUpImplementation

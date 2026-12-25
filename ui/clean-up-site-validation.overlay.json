@@ -1,0 +1,19 @@
+{
+  "https://independentimpact.org/standards/ccts/shape2form/CleanUpSiteValidation-wasteAreaSqm-review-form|https://independentimpact.org/ns/vocab/motivation": {
+    "label": "Waste area — finding",
+    "help": "Is the stated waste area plausible for the site shown in the photograph? State your finding.",
+    "order": 1,
+    "widget": "https://shape2form.dev/vocab/ui#subform"
+  },
+  "https://independentimpact.org/standards/ccts/shape2form/CleanUpSiteValidation-wasteAreaSqm-review-form|http://www.w3.org/1999/02/22-rdf-syntax-ns#object": {
+    "label": "Outcome",
+    "help": "Valid — The reviewed design statement is acceptable under CCTS; the accepted outcome of a validation review. Invalid — The reviewed design statement is not acceptable under CCTS; the owner revises it and a fresh review follows.",
+    "order": 2,
+    "widget": "https://shape2form.dev/vocab/ui#radio"
+  },
+  "https://independentimpact.org/standards/ccts/shape2form/CleanUpSiteValidation-wasteAreaSqm-reviewFinding-statement-form|http://www.w3.org/1999/02/22-rdf-syntax-ns#object": {
+    "label": "Finding",
+    "help": "Free text, about the statement reviewed; it motivates the outcome.",
+    "order": 1
+  }
+}

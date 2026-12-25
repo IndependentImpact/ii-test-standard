@@ -80,20 +80,20 @@ ccts-ui:TreePlantingDesignValidation-appliesMethodology-review-object a sh:Prope
     sh:maxCount 1 ;
     sh:description "Valid — The reviewed design statement is acceptable under CCTS; the accepted outcome of a validation review. Invalid — The reviewed design statement is not acceptable under CCTS; the owner revises it and a fresh review follows."@en .
 
-ccts-ui:TreePlantingDesignValidation-site-review-form a sh:NodeShape ;
-    rdfs:label "Validate the site"@en ;
+ccts-ui:TreePlantingDesignValidation-impacts-review-form a sh:NodeShape ;
+    rdfs:label "Validate the site identification"@en ;
     sh:targetClass iiplat:Review ;
-    sh:property ccts-ui:TreePlantingDesignValidation-site-review-motivation ,
-        ccts-ui:TreePlantingDesignValidation-site-review-object .
+    sh:property ccts-ui:TreePlantingDesignValidation-impacts-review-motivation ,
+        ccts-ui:TreePlantingDesignValidation-impacts-review-object .
 
-ccts-ui:TreePlantingDesignValidation-site-review-motivation a sh:PropertyShape ;
+ccts-ui:TreePlantingDesignValidation-impacts-review-motivation a sh:PropertyShape ;
     sh:path iiplat:motivation ;
     sh:node ccts-ui:TreePlantingDesignValidation-site-reviewFinding-statement-form ;
     sh:minCount 1 ;
     sh:maxCount 1 ;
-    sh:description "Does the photograph show the site, and does its geotag place it where the design says? State your finding."@en .
+    sh:description "Is the site the activity names the one its photograph shows, and does the geotag place it where the design says? State your finding."@en .
 
-ccts-ui:TreePlantingDesignValidation-site-review-object a sh:PropertyShape ;
+ccts-ui:TreePlantingDesignValidation-impacts-review-object a sh:PropertyShape ;
     sh:path rdf:object ;
     sh:in ( ccts-cs:valid ccts-cs:invalid ) ;
     sh:minCount 1 ;
@@ -154,46 +154,6 @@ ccts-ui:TreePlantingDesignValidation-plantingDate-proposed-review-motivation a s
     sh:description "Does the proposed planting date lie ahead, and in a planting season for the species and region? State your finding."@en .
 
 ccts-ui:TreePlantingDesignValidation-plantingDate-proposed-review-object a sh:PropertyShape ;
-    sh:path rdf:object ;
-    sh:in ( ccts-cs:valid ccts-cs:invalid ) ;
-    sh:minCount 1 ;
-    sh:maxCount 1 ;
-    sh:description "Valid — The reviewed design statement is acceptable under CCTS; the accepted outcome of a validation review. Invalid — The reviewed design statement is not acceptable under CCTS; the owner revises it and a fresh review follows."@en .
-
-ccts-ui:TreePlantingDesignValidation-siteAreaHectares-review-form a sh:NodeShape ;
-    rdfs:label "Validate the site area"@en ;
-    sh:targetClass iiplat:Review ;
-    sh:property ccts-ui:TreePlantingDesignValidation-siteAreaHectares-review-motivation ,
-        ccts-ui:TreePlantingDesignValidation-siteAreaHectares-review-object .
-
-ccts-ui:TreePlantingDesignValidation-siteAreaHectares-review-motivation a sh:PropertyShape ;
-    sh:path iiplat:motivation ;
-    sh:node ccts-ui:TreePlantingDesignValidation-siteAreaHectares-reviewFinding-statement-form ;
-    sh:minCount 1 ;
-    sh:maxCount 1 ;
-    sh:description "Is the stated site area plausible for the site shown, and within CCTS-M001's limit? State your finding."@en .
-
-ccts-ui:TreePlantingDesignValidation-siteAreaHectares-review-object a sh:PropertyShape ;
-    sh:path rdf:object ;
-    sh:in ( ccts-cs:valid ccts-cs:invalid ) ;
-    sh:minCount 1 ;
-    sh:maxCount 1 ;
-    sh:description "Valid — The reviewed design statement is acceptable under CCTS; the accepted outcome of a validation review. Invalid — The reviewed design statement is not acceptable under CCTS; the owner revises it and a fresh review follows."@en .
-
-ccts-ui:TreePlantingDesignValidation-priorLandCover-review-form a sh:NodeShape ;
-    rdfs:label "Validate the prior land cover"@en ;
-    sh:targetClass iiplat:Review ;
-    sh:property ccts-ui:TreePlantingDesignValidation-priorLandCover-review-motivation ,
-        ccts-ui:TreePlantingDesignValidation-priorLandCover-review-object .
-
-ccts-ui:TreePlantingDesignValidation-priorLandCover-review-motivation a sh:PropertyShape ;
-    sh:path iiplat:motivation ;
-    sh:node ccts-ui:TreePlantingDesignValidation-priorLandCover-reviewFinding-statement-form ;
-    sh:minCount 1 ;
-    sh:maxCount 1 ;
-    sh:description "Is the stated prior land cover consistent with the site photograph, and not forest, as CCTS-M001 requires? State your finding."@en .
-
-ccts-ui:TreePlantingDesignValidation-priorLandCover-review-object a sh:PropertyShape ;
     sh:path rdf:object ;
     sh:in ( ccts-cs:valid ccts-cs:invalid ) ;
     sh:minCount 1 ;
@@ -284,32 +244,6 @@ ccts-ui:TreePlantingDesignValidation-plantingDate-proposed-reviewFinding-stateme
     sh:property ccts-ui:TreePlantingDesignValidation-plantingDate-proposed-reviewFinding-statement-object .
 
 ccts-ui:TreePlantingDesignValidation-plantingDate-proposed-reviewFinding-statement-object a sh:PropertyShape ;
-    sh:path rdf:object ;
-    sh:datatype xsd:string ;
-    sh:minLength 1 ;
-    sh:minCount 1 ;
-    sh:maxCount 1 ;
-    sh:description "Free text, about the statement reviewed; it motivates the outcome."@en .
-
-ccts-ui:TreePlantingDesignValidation-siteAreaHectares-reviewFinding-statement-form a sh:NodeShape ;
-    rdfs:label "State a finding on the site area"@en ;
-    sh:targetClass rdf:Statement ;
-    sh:property ccts-ui:TreePlantingDesignValidation-siteAreaHectares-reviewFinding-statement-object .
-
-ccts-ui:TreePlantingDesignValidation-siteAreaHectares-reviewFinding-statement-object a sh:PropertyShape ;
-    sh:path rdf:object ;
-    sh:datatype xsd:string ;
-    sh:minLength 1 ;
-    sh:minCount 1 ;
-    sh:maxCount 1 ;
-    sh:description "Free text, about the statement reviewed; it motivates the outcome."@en .
-
-ccts-ui:TreePlantingDesignValidation-priorLandCover-reviewFinding-statement-form a sh:NodeShape ;
-    rdfs:label "State a finding on the prior land cover"@en ;
-    sh:targetClass rdf:Statement ;
-    sh:property ccts-ui:TreePlantingDesignValidation-priorLandCover-reviewFinding-statement-object .
-
-ccts-ui:TreePlantingDesignValidation-priorLandCover-reviewFinding-statement-object a sh:PropertyShape ;
     sh:path rdf:object ;
     sh:datatype xsd:string ;
     sh:minLength 1 ;

@@ -73,13 +73,13 @@
   ui:help "Free text, about the statement reviewed; it motivates the outcome." ;
   ui:order 1 .
 
-<https://independentimpact.org/standards/ccts/shape2form/CleanUpDesignValidation-site-review-motivation>
+<https://independentimpact.org/standards/ccts/shape2form/CleanUpDesignValidation-impacts-review-motivation>
   ui:label "Site identification — finding" ;
-  ui:help "Does the photograph show the site, and does its geotag place it where the design says? State your finding." ;
+  ui:help "Is the site the activity names the one its photograph shows, and does the geotag place it where the design says? State your finding." ;
   ui:order 1 ;
   ui:widget <https://shape2form.dev/vocab/ui#subform> .
 
-<https://independentimpact.org/standards/ccts/shape2form/CleanUpDesignValidation-site-review-object>
+<https://independentimpact.org/standards/ccts/shape2form/CleanUpDesignValidation-impacts-review-object>
   ui:label "Outcome" ;
   ui:help "Valid — The reviewed design statement is acceptable under CCTS; the accepted outcome of a validation review. Invalid — The reviewed design statement is not acceptable under CCTS; the owner revises it and a fresh review follows." ;
   ui:order 2 ;
@@ -103,23 +103,6 @@
   ui:widget <https://shape2form.dev/vocab/ui#radio> .
 
 <https://independentimpact.org/standards/ccts/shape2form/CleanUpDesignValidation-targetsIndicator-reviewFinding-statement-object>
-  ui:label "Finding" ;
-  ui:help "Free text, about the statement reviewed; it motivates the outcome." ;
-  ui:order 1 .
-
-<https://independentimpact.org/standards/ccts/shape2form/CleanUpDesignValidation-wasteAreaSqm-review-motivation>
-  ui:label "Waste area — finding" ;
-  ui:help "Is the stated waste area plausible for the site shown in the photograph? State your finding." ;
-  ui:order 1 ;
-  ui:widget <https://shape2form.dev/vocab/ui#subform> .
-
-<https://independentimpact.org/standards/ccts/shape2form/CleanUpDesignValidation-wasteAreaSqm-review-object>
-  ui:label "Outcome" ;
-  ui:help "Valid — The reviewed design statement is acceptable under CCTS; the accepted outcome of a validation review. Invalid — The reviewed design statement is not acceptable under CCTS; the owner revises it and a fresh review follows." ;
-  ui:order 2 ;
-  ui:widget <https://shape2form.dev/vocab/ui#radio> .
-
-<https://independentimpact.org/standards/ccts/shape2form/CleanUpDesignValidation-wasteAreaSqm-reviewFinding-statement-object>
   ui:label "Finding" ;
   ui:help "Free text, about the statement reviewed; it motivates the outcome." ;
   ui:order 1 .

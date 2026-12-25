@@ -40,7 +40,9 @@ steps:
 - id: ccts-wf:tpmv-s1-tree
   title: Compile tree planting monitoring report
   applicability_test: cctsshp:check-impact-of-tree-planting
-  readiness_test: cctsshp:TreePlantingDesignValidation-approved-of-provenance
+  readiness_test:
+  - cctsshp:TreePlantingDesignValidation-approved-of-provenance
+  - cctsshp:TreePlantingSiteValidation-approved-of-provenance
   completion_test: cctsshp:TreePlantingMonitoring-complete
   performed_by: owner
   corpus: ccts-ic:TreePlantingMonitoring

@@ -54,17 +54,32 @@ steps:
     - ccts-act:provideValueFor-activityType
     - ccts-act:provideValueFor-targetsIndicator
     - ccts-act:provideValueFor-appliesMethodology
-    - ccts-act:provideValueFor-site
+    - ccts-act:provideValueFor-impacts
     - ccts-act:provideValueFor-treeSpecies-proposed
     - ccts-act:provideValueFor-treesNumber-proposed
     - ccts-act:provideValueFor-plantingDate-proposed
+- id: ccts-wf:reg-s2-tree
+  title: Describe the planting site
+  applicability_test: cctsshp:check-is-tree-planting
+  readiness_test: cctsshp:TreePlantingDesign-complete
+  completion_test: cctsshp:TreePlantingSite-complete
+  performed_by: owner
+  corpus: ccts-ic:TreePlantingSite
+  answer_type: rdf:Statement
+  bundle: ui/tree-planting-site-ui-shapes.ttl
+  overlay: ui/tree-planting-site.overlay.json
+  forms:
+  - form: TreePlantingSite-form
+    actions:
     - ccts-act:provideValueFor-sitePhoto
     - ccts-act:provideValueFor-siteAreaHectares
     - ccts-act:provideValueFor-priorLandCover
-- id: ccts-wf:reg-s2-m001
-  title: Validation review (CCTS-M001)
+- id: ccts-wf:reg-s3-m001
+  title: Design validation review (CCTS-M001)
   applicability_test: cctsshp:check-applies-m001
-  readiness_test: cctsshp:TreePlantingDesign-complete
+  readiness_test:
+  - cctsshp:TreePlantingDesign-complete
+  - cctsshp:TreePlantingSite-complete
   completion_test: cctsshp:TreePlantingDesignValidation-approved
   performed_by: bounty-seat
   corpus: ccts-ic:TreePlantingDesignValidation
@@ -78,21 +93,35 @@ steps:
     action: ccts-act:reviewValueFor-targetsIndicator
   - form: TreePlantingDesignValidation-appliesMethodology-review-form
     action: ccts-act:reviewValueFor-appliesMethodology
-  - form: TreePlantingDesignValidation-site-review-form
-    action: ccts-act:reviewValueFor-site
+  - form: TreePlantingDesignValidation-impacts-review-form
+    action: ccts-act:reviewValueFor-impacts
   - form: TreePlantingDesignValidation-treeSpecies-proposed-review-form
     action: ccts-act:reviewValueFor-treeSpecies-proposed
   - form: TreePlantingDesignValidation-treesNumber-proposed-review-form
     action: ccts-act:reviewValueFor-treesNumber-proposed
   - form: TreePlantingDesignValidation-plantingDate-proposed-review-form
     action: ccts-act:reviewValueFor-plantingDate-proposed
-  - form: TreePlantingDesignValidation-siteAreaHectares-review-form
-    action: ccts-act:reviewValueFor-siteAreaHectares
-  - form: TreePlantingDesignValidation-priorLandCover-review-form
-    action: ccts-act:reviewValueFor-priorLandCover
-  bounty_template: ccts-wf:reg-s2-m001/bounty-template
+  bounty_template: ccts-wf:reg-s3-m001/bounty-template
   reputation_rules:
-  - ccts-wf:reg-s2-m001/rules/1
+  - ccts-wf:reg-s3-m001/rules/1
+- id: ccts-wf:reg-s4-m001
+  title: Site validation review (CCTS-M001)
+  applicability_test: cctsshp:check-applies-m001
+  readiness_test: cctsshp:TreePlantingDesignValidation-approved
+  completion_test: cctsshp:TreePlantingSiteValidation-approved
+  performed_by: bounty-seat
+  corpus: ccts-ic:TreePlantingSiteValidation
+  answer_type: iiplat:Review
+  bundle: ui/tree-planting-site-validation-ui-shapes.ttl
+  overlay: ui/tree-planting-site-validation.overlay.json
+  forms:
+  - form: TreePlantingSiteValidation-siteAreaHectares-review-form
+    action: ccts-act:reviewValueFor-siteAreaHectares
+  - form: TreePlantingSiteValidation-priorLandCover-review-form
+    action: ccts-act:reviewValueFor-priorLandCover
+  bounty_template: ccts-wf:reg-s4-m001/bounty-template
+  reputation_rules:
+  - ccts-wf:reg-s4-m001/rules/1
 - id: ccts-wf:reg-s1-cleanup
   title: Compile community clean-up design
   applicability_test: cctsshp:check-is-clean-up
@@ -110,15 +139,30 @@ steps:
     - ccts-act:provideValueFor-activityType
     - ccts-act:provideValueFor-targetsIndicator
     - ccts-act:provideValueFor-appliesMethodology
-    - ccts-act:provideValueFor-site
+    - ccts-act:provideValueFor-impacts
     - ccts-act:provideValueFor-cleanUpDate-proposed
     - ccts-act:provideValueFor-disposalRoute-proposed
+- id: ccts-wf:reg-s2-cleanup
+  title: Describe the clean-up site
+  applicability_test: cctsshp:check-is-clean-up
+  readiness_test: cctsshp:CleanUpDesign-complete
+  completion_test: cctsshp:CleanUpSite-complete
+  performed_by: owner
+  corpus: ccts-ic:CleanUpSite
+  answer_type: rdf:Statement
+  bundle: ui/clean-up-site-ui-shapes.ttl
+  overlay: ui/clean-up-site.overlay.json
+  forms:
+  - form: CleanUpSite-form
+    actions:
     - ccts-act:provideValueFor-sitePhoto
     - ccts-act:provideValueFor-wasteAreaSqm
-- id: ccts-wf:reg-s2-m002
-  title: Validation review (CCTS-M002)
+- id: ccts-wf:reg-s3-m002
+  title: Design validation review (CCTS-M002)
   applicability_test: cctsshp:check-applies-m002
-  readiness_test: cctsshp:CleanUpDesign-complete
+  readiness_test:
+  - cctsshp:CleanUpDesign-complete
+  - cctsshp:CleanUpSite-complete
   completion_test: cctsshp:CleanUpDesignValidation-approved
   performed_by: bounty-seat
   corpus: ccts-ic:CleanUpDesignValidation
@@ -132,14 +176,28 @@ steps:
     action: ccts-act:reviewValueFor-targetsIndicator
   - form: CleanUpDesignValidation-appliesMethodology-review-form
     action: ccts-act:reviewValueFor-appliesMethodology
-  - form: CleanUpDesignValidation-site-review-form
-    action: ccts-act:reviewValueFor-site
-  - form: CleanUpDesignValidation-wasteAreaSqm-review-form
-    action: ccts-act:reviewValueFor-wasteAreaSqm
+  - form: CleanUpDesignValidation-impacts-review-form
+    action: ccts-act:reviewValueFor-impacts
   - form: CleanUpDesignValidation-cleanUpDate-proposed-review-form
     action: ccts-act:reviewValueFor-cleanUpDate-proposed
   - form: CleanUpDesignValidation-disposalRoute-proposed-review-form
     action: ccts-act:reviewValueFor-disposalRoute-proposed
-  bounty_template: ccts-wf:reg-s2-m002/bounty-template
+  bounty_template: ccts-wf:reg-s3-m002/bounty-template
   reputation_rules:
-  - ccts-wf:reg-s2-m002/rules/1
+  - ccts-wf:reg-s3-m002/rules/1
+- id: ccts-wf:reg-s4-m002
+  title: Site validation review (CCTS-M002)
+  applicability_test: cctsshp:check-applies-m002
+  readiness_test: cctsshp:CleanUpDesignValidation-approved
+  completion_test: cctsshp:CleanUpSiteValidation-approved
+  performed_by: bounty-seat
+  corpus: ccts-ic:CleanUpSiteValidation
+  answer_type: iiplat:Review
+  bundle: ui/clean-up-site-validation-ui-shapes.ttl
+  overlay: ui/clean-up-site-validation.overlay.json
+  forms:
+  - form: CleanUpSiteValidation-wasteAreaSqm-review-form
+    action: ccts-act:reviewValueFor-wasteAreaSqm
+  bounty_template: ccts-wf:reg-s4-m002/bounty-template
+  reputation_rules:
+  - ccts-wf:reg-s4-m002/rules/1

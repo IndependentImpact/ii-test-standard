@@ -34,11 +34,15 @@
       }
     }
   },
-  "https://independentimpact.org/standards/ccts/shape2form/CleanUpDesign-form|https://independentimpact.org/standards/ccts/site": {
+  "https://independentimpact.org/standards/ccts/shape2form/CleanUpDesign-form|https://independentimpact.org/ns/vocab/impacts": {
     "label": "Site",
-    "help": "On which site will the activity take place? The site is an entity of its own: create it (a planting site or a clean-up site) and answer the site questions on it.",
+    "help": "On which site will the activity take place? The site is a thing of its own on the platform (impact:Thing; ii-backend TS-0013 §20): create it as a planting site or a clean-up site through the Things group, or name one that exists, and the site questions are answered on it in the next step. One site per activity under CCTS.",
     "order": 5,
-    "widget": "https://shape2form.dev/vocab/ui#subform"
+    "widget": "https://shape2form.dev/vocab/ui#select",
+    "optionSource": {
+      "sourceType": "fluree",
+      "constraints": {}
+    }
   },
   "https://independentimpact.org/standards/ccts/shape2form/CleanUpDesign-form|https://independentimpact.org/standards/ccts/cleanUpDate-proposed": {
     "label": "Proposed clean-up date",
@@ -50,38 +54,5 @@
     "help": "How will the collected waste be disposed of? Recycled or landfilled, from the CCTS disposal route scheme. Each route requires the facility's receipt in support of the implementation claim.",
     "order": 7,
     "widget": "https://shape2form.dev/vocab/ui#radio"
-  },
-  "https://independentimpact.org/standards/ccts/shape2form/CleanUpDesign-site-form|https://independentimpact.org/standards/ccts/sitePhoto": {
-    "label": "Site photograph",
-    "help": "Provide a geotagged photograph that identifies the site. Answered on the site. The photograph is a node of its own (schema:ImageObject, dcmitype:Image) whose IRI is its IPFS URI; the parts are its metadata — the content URL and where it was taken.",
-    "order": 1,
-    "widget": "https://shape2form.dev/vocab/ui#subform"
-  },
-  "https://independentimpact.org/standards/ccts/shape2form/CleanUpDesign-site-form|https://independentimpact.org/standards/ccts/wasteAreaSqm": {
-    "label": "Waste area",
-    "help": "What is the area identified as containing waste, in square metres? Answered on the site. CCTS-M002's identification stage: the area the site photograph shows.",
-    "order": 2
-  },
-  "https://independentimpact.org/standards/ccts/shape2form/CleanUpDesign-site-sitePhoto-object-form|https://schema.org/contentUrl": {
-    "label": "Photograph",
-    "help": "The photograph itself: its IPFS URI (ipfs://<CID>), which is also the node's IRI.",
-    "order": 1,
-    "widget": "https://shape2form.dev/vocab/ui#imageCapture"
-  },
-  "https://independentimpact.org/standards/ccts/shape2form/CleanUpDesign-site-sitePhoto-object-form|https://schema.org/locationCreated": {
-    "label": "Where taken",
-    "help": "Where was the site photograph taken? From its geotag. A place (schema:Place) with the geotag's coordinates; must fall on the site.",
-    "order": 2,
-    "widget": "https://shape2form.dev/vocab/ui#subform"
-  },
-  "https://independentimpact.org/standards/ccts/shape2form/CleanUpDesign-site-sitePhoto-locationCreated-object-form|https://schema.org/latitude": {
-    "label": "Latitude",
-    "help": "What is the latitude at which the site photograph was taken? Decimal degrees, WGS84.",
-    "order": 1
-  },
-  "https://independentimpact.org/standards/ccts/shape2form/CleanUpDesign-site-sitePhoto-locationCreated-object-form|https://schema.org/longitude": {
-    "label": "Longitude",
-    "help": "What is the longitude at which the site photograph was taken? Decimal degrees, WGS84.",
-    "order": 2
   }
 }

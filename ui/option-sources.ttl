@@ -31,7 +31,24 @@
 ccts-sr:RegistersShape a sh:NodeShape ;
   sh:targetClass ccts-sr:Registers ;
   sh:property ccts-sr:RegistersShape-targetsIndicator ;
-  sh:property ccts-sr:RegistersShape-appliesMethodology .
+  sh:property ccts-sr:RegistersShape-appliesMethodology ;
+  sh:property ccts-sr:RegistersShape-impacts .
+
+# The site the activity acts on (iiplat:impacts; 2026-12-23): not a
+# register but the ledger's things — the ccts:Site nodes the platform's
+# Things group has published (ii-backend TS-0013 §20), among which the
+# owner picks the one they created for the activity (or an existing one).
+# Which site class the activity type wants is held by the corpus's value
+# shape at publication, not filtered here.
+ccts-sr:RegistersShape-impacts a sh:PropertyShape ;
+  sh:path iiplat:impacts ;
+  sh:datatype xsd:anyURI ;
+  ui:optionSource [
+    ui:sourceType "fluree" ;
+    ui:valuePath "@id" ;
+    ui:labelPath "dcterms:title" ;
+    ui:query "{ \"from\": \"$FLUREE_LEDGER\", \"@context\": {\"dcterms\": \"http://purl.org/dc/terms/\", \"ccts\": \"https://independentimpact.org/standards/ccts/\"}, \"where\": {\"@id\": \"?s\", \"@type\": \"ccts:Site\"}, \"select\": {\"?s\": [\"@id\", \"dcterms:title\"]} }" ;
+  ] .
 
 ccts-sr:RegistersShape-targetsIndicator a sh:PropertyShape ;
   sh:path ccts:targetsIndicator ;

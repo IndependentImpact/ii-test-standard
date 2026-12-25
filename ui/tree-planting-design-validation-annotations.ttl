@@ -39,6 +39,18 @@
   ui:help "Free text, about the statement reviewed; it motivates the outcome." ;
   ui:order 1 .
 
+<https://independentimpact.org/standards/ccts/shape2form/TreePlantingDesignValidation-impacts-review-motivation>
+  ui:label "Site identification — finding" ;
+  ui:help "Is the site the activity names the one its photograph shows, and does the geotag place it where the design says? State your finding." ;
+  ui:order 1 ;
+  ui:widget <https://shape2form.dev/vocab/ui#subform> .
+
+<https://independentimpact.org/standards/ccts/shape2form/TreePlantingDesignValidation-impacts-review-object>
+  ui:label "Outcome" ;
+  ui:help "Valid — The reviewed design statement is acceptable under CCTS; the accepted outcome of a validation review. Invalid — The reviewed design statement is not acceptable under CCTS; the owner revises it and a fresh review follows." ;
+  ui:order 2 ;
+  ui:widget <https://shape2form.dev/vocab/ui#radio> .
+
 <https://independentimpact.org/standards/ccts/shape2form/TreePlantingDesignValidation-plantingDate-proposed-review-motivation>
   ui:label "Proposed planting date — finding" ;
   ui:help "Does the proposed planting date lie ahead, and in a planting season for the species and region? State your finding." ;
@@ -56,53 +68,7 @@
   ui:help "Free text, about the statement reviewed; it motivates the outcome." ;
   ui:order 1 .
 
-<https://independentimpact.org/standards/ccts/shape2form/TreePlantingDesignValidation-priorLandCover-review-motivation>
-  ui:label "Prior land cover — finding" ;
-  ui:help "Is the stated prior land cover consistent with the site photograph, and not forest, as CCTS-M001 requires? State your finding." ;
-  ui:order 1 ;
-  ui:widget <https://shape2form.dev/vocab/ui#subform> .
-
-<https://independentimpact.org/standards/ccts/shape2form/TreePlantingDesignValidation-priorLandCover-review-object>
-  ui:label "Outcome" ;
-  ui:help "Valid — The reviewed design statement is acceptable under CCTS; the accepted outcome of a validation review. Invalid — The reviewed design statement is not acceptable under CCTS; the owner revises it and a fresh review follows." ;
-  ui:order 2 ;
-  ui:widget <https://shape2form.dev/vocab/ui#radio> .
-
-<https://independentimpact.org/standards/ccts/shape2form/TreePlantingDesignValidation-priorLandCover-reviewFinding-statement-object>
-  ui:label "Finding" ;
-  ui:help "Free text, about the statement reviewed; it motivates the outcome." ;
-  ui:order 1 .
-
-<https://independentimpact.org/standards/ccts/shape2form/TreePlantingDesignValidation-site-review-motivation>
-  ui:label "Site identification — finding" ;
-  ui:help "Does the photograph show the site, and does its geotag place it where the design says? State your finding." ;
-  ui:order 1 ;
-  ui:widget <https://shape2form.dev/vocab/ui#subform> .
-
-<https://independentimpact.org/standards/ccts/shape2form/TreePlantingDesignValidation-site-review-object>
-  ui:label "Outcome" ;
-  ui:help "Valid — The reviewed design statement is acceptable under CCTS; the accepted outcome of a validation review. Invalid — The reviewed design statement is not acceptable under CCTS; the owner revises it and a fresh review follows." ;
-  ui:order 2 ;
-  ui:widget <https://shape2form.dev/vocab/ui#radio> .
-
 <https://independentimpact.org/standards/ccts/shape2form/TreePlantingDesignValidation-site-reviewFinding-statement-object>
-  ui:label "Finding" ;
-  ui:help "Free text, about the statement reviewed; it motivates the outcome." ;
-  ui:order 1 .
-
-<https://independentimpact.org/standards/ccts/shape2form/TreePlantingDesignValidation-siteAreaHectares-review-motivation>
-  ui:label "Site area — finding" ;
-  ui:help "Is the stated site area plausible for the site shown, and within CCTS-M001's limit? State your finding." ;
-  ui:order 1 ;
-  ui:widget <https://shape2form.dev/vocab/ui#subform> .
-
-<https://independentimpact.org/standards/ccts/shape2form/TreePlantingDesignValidation-siteAreaHectares-review-object>
-  ui:label "Outcome" ;
-  ui:help "Valid — The reviewed design statement is acceptable under CCTS; the accepted outcome of a validation review. Invalid — The reviewed design statement is not acceptable under CCTS; the owner revises it and a fresh review follows." ;
-  ui:order 2 ;
-  ui:widget <https://shape2form.dev/vocab/ui#radio> .
-
-<https://independentimpact.org/standards/ccts/shape2form/TreePlantingDesignValidation-siteAreaHectares-reviewFinding-statement-object>
   ui:label "Finding" ;
   ui:help "Free text, about the statement reviewed; it motivates the outcome." ;
   ui:order 1 .

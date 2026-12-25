@@ -18,55 +18,17 @@
   ui:widget <https://shape2form.dev/vocab/ui#select> ;
   ui:optionSource [ ui:sourceType "fluree" ; ui:constraint [ ui:parameter "indicator" ; ui:boundTo <https://independentimpact.org/standards/ccts/targetsIndicator> ] ] .
 
+<https://independentimpact.org/standards/ccts/shape2form/TreePlantingDesign-impacts>
+  ui:label "Site" ;
+  ui:help "On which site will the activity take place? The site is a thing of its own on the platform (impact:Thing; ii-backend TS-0013 §20): create it as a planting site or a clean-up site through the Things group, or name one that exists, and the site questions are answered on it in the next step. One site per activity under CCTS." ;
+  ui:order 5 ;
+  ui:widget <https://shape2form.dev/vocab/ui#select> ;
+  ui:optionSource [ ui:sourceType "fluree" ] .
+
 <https://independentimpact.org/standards/ccts/shape2form/TreePlantingDesign-plantingDate-proposed>
   ui:label "Proposed planting date" ;
   ui:help "By what date will planting be completed?" ;
   ui:order 8 .
-
-<https://independentimpact.org/standards/ccts/shape2form/TreePlantingDesign-site>
-  ui:label "Site" ;
-  ui:help "On which site will the activity take place? The site is an entity of its own: create it (a planting site or a clean-up site) and answer the site questions on it." ;
-  ui:order 5 ;
-  ui:widget <https://shape2form.dev/vocab/ui#subform> .
-
-<https://independentimpact.org/standards/ccts/shape2form/TreePlantingDesign-site-priorLandCover>
-  ui:label "Prior land cover" ;
-  ui:help "What was the land cover of the planting site before planting? Answered on the site, from the CCTS land cover scheme. CCTS-M001 does not apply to a site that was already forest." ;
-  ui:order 3 ;
-  ui:widget <https://shape2form.dev/vocab/ui#radio> .
-
-<https://independentimpact.org/standards/ccts/shape2form/TreePlantingDesign-site-siteAreaHectares>
-  ui:label "Site area" ;
-  ui:help "What is the area of the planting site, in hectares? Answered on the site. CCTS-M001 applies to sites of at most 100 hectares." ;
-  ui:order 2 .
-
-<https://independentimpact.org/standards/ccts/shape2form/TreePlantingDesign-site-sitePhoto>
-  ui:label "Site photograph" ;
-  ui:help "Provide a geotagged photograph that identifies the site. Answered on the site. The photograph is a node of its own (schema:ImageObject, dcmitype:Image) whose IRI is its IPFS URI; the parts are its metadata — the content URL and where it was taken." ;
-  ui:order 1 ;
-  ui:widget <https://shape2form.dev/vocab/ui#subform> .
-
-<https://independentimpact.org/standards/ccts/shape2form/TreePlantingDesign-site-sitePhoto-contentUrl>
-  ui:label "Photograph" ;
-  ui:help "The photograph itself: its IPFS URI (ipfs://<CID>), which is also the node's IRI." ;
-  ui:order 1 ;
-  ui:widget <https://shape2form.dev/vocab/ui#imageCapture> .
-
-<https://independentimpact.org/standards/ccts/shape2form/TreePlantingDesign-site-sitePhoto-locationCreated>
-  ui:label "Where taken" ;
-  ui:help "Where was the site photograph taken? From its geotag. A place (schema:Place) with the geotag's coordinates; must fall on the site." ;
-  ui:order 2 ;
-  ui:widget <https://shape2form.dev/vocab/ui#subform> .
-
-<https://independentimpact.org/standards/ccts/shape2form/TreePlantingDesign-site-sitePhoto-locationCreated-latitude>
-  ui:label "Latitude" ;
-  ui:help "What is the latitude at which the site photograph was taken? Decimal degrees, WGS84." ;
-  ui:order 1 .
-
-<https://independentimpact.org/standards/ccts/shape2form/TreePlantingDesign-site-sitePhoto-locationCreated-longitude>
-  ui:label "Longitude" ;
-  ui:help "What is the longitude at which the site photograph was taken? Decimal degrees, WGS84." ;
-  ui:order 2 .
 
 <https://independentimpact.org/standards/ccts/shape2form/TreePlantingDesign-targetsIndicator>
   ui:label "Indicator" ;
