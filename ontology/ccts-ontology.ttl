@@ -194,7 +194,7 @@ ccts:AreaCleanedImpact a owl:Class ;
     rdfs:isDefinedBy ccts: .
 
 ccts:Site a owl:Class ;
-    rdfs:subClassOf aiao:Environment , impact:Thing ;
+    rdfs:subClassOf impact:Thing , aiao:Environment ;
     rdfs:label "Site"@en ;
     rdfs:comment "A contiguous parcel of land on which a community contribution activity takes place, identified at design time by a geotagged photograph. A site is a thing in the Impact Ontology's sense (impact:Thing): the bearer of the states that the activity's impacts are changes in — the number of living trees on it, the area of it cleared of waste. On II it is an entity of the ledger in its own right, with a topic of its own (ii-backend TS-0013 §20, the Things group), created by the owner of the first activity that acts on it and typed impact:Thing beside its site class; an activity names it under iiplat:impacts, an impact names it under impact:isStateDeltaOf, and the information CCTS wants about it (ccts-ic:TreePlantingSite, ccts-ic:CleanUpSite) is recorded on the site's node — by the owner of an activity that acts on it — in a step of the activity's registration workflow, the standard's queries and shapes reaching the site from the activity through iiplat:impacts. Two activities may act on one site; CCTS holds each activity to one site."@en ;
     rdfs:isDefinedBy ccts: .
