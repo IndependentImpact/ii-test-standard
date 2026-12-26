@@ -14,10 +14,12 @@ fi
 # is not a valid URL when JENA_HOME is a Windows path (file:C:\...) and does not
 # exist on installs that lack the file; either way every run prints "ERROR
 # Reconfiguration failed: No configuration found". The launcher honours a
-# pre-set LOGGING, so point Log4j at the repo's own configuration instead.
+# pre-set LOGGING, so point Log4j at the repo's own configuration instead. Log4j
+# reads the value as a URI, so it must be a file:/// URL: file:///home/... on
+# Unix, file:///C:/... under Git Bash (cygpath -m turns /c/... into C:/...).
 LOG4J_CONF="$ROOT_DIR/tooling/log4j2.properties"
-if command -v cygpath >/dev/null 2>&1; then LOG4J_CONF="$(cygpath -m "$LOG4J_CONF")"; fi
-export LOGGING="-Dlog4j.configurationFile=$LOG4J_CONF"
+if command -v cygpath >/dev/null 2>&1; then LOG4J_CONF="/$(cygpath -m "$LOG4J_CONF")"; fi
+export LOGGING="-Dlog4j.configurationFile=file://$LOG4J_CONF"
 
 echo "== 1/4 riot --validate on every RDF artifact"
 find "$ROOT_DIR" -name '*.ttl' -not -path '*/.git/*' -print0 | xargs -0 riot --validate
