@@ -1,0 +1,319 @@
+@prefix ccts:     <https://independentimpact.org/standards/ccts/> .
+@prefix ccts-cs:  <https://independentimpact.org/standards/ccts/concepts/> .
+@prefix ccts-m:   <https://independentimpact.org/standards/ccts/methodologies/> .
+@prefix cctsshp:  <https://independentimpact.org/ns/shapes/standards/ccts/> .
+@prefix dcmitype: <http://purl.org/dc/dcmitype/> .
+@prefix dcterms:  <http://purl.org/dc/terms/> .
+@prefix ii:       <https://data.independentimpact.org/> .
+@prefix iishape:  <https://independentimpact.org/ns/shapes/> .
+@prefix impact:   <http://w3id.org/impactont#> .
+@prefix owl:      <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:     <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema:   <https://schema.org/> .
+@prefix sh:       <http://www.w3.org/ns/shacl#> .
+@prefix skos:     <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd:      <http://www.w3.org/2001/XMLSchema#> .
+
+cctsshp:PropertyValueShapes a owl:Ontology ;
+    dcterms:license <https://www.apache.org/licenses/LICENSE-2.0> ;
+    owl:versionInfo "0.4.0" ;
+    dcterms:title "Community Contribution Test Standard — Property Value Shapes"@en ;
+    dcterms:description "The standards-body-authored half of CCTS's data requirements: for every property that is a member of an information corpus (informationCorpora/information-corpora.ttl), one value shape — a target-less sh:NodeShape, named <property local name>-value in the cctsshp: namespace, that the property's value must conform to (datatype, bounds, pattern, allowed concepts, class). The value shape is written once and reused twice by the generated half (informationCorpora/corpus-shapes.ttl, from tooling/generate_shapes.py): in the dereified wrapper, the sh:PropertyShape whose sh:path is the property, which the corpus completeness shape applies to the activity once the Fluree projector has unwrapped the owner's statements; and in the reified wrapper, the shape of the rdf:Statement or claimont:Claim node as the agent submits it, whose rdf:object must conform to the same value shape. A review question's value is the reviewer's finding, free text: every -reviewFinding property shares cctsshp:review-finding-value, which the generator applies to any such member that has no value shape of its own; a review predicate's value is an outcome concept of its scheme (cctsshp:hasValidationReviewOutcome-value, cctsshp:hasVerificationReviewOutcome-value), which the generator applies to the rdf:object of an iiplat:Review under it. A claim property has no shape of its own for its supports: its action names the supporting actions (iiplat:supportWith; actions/actions.ttl), and the generator holds claimont:isSupportedBy to one statement per supporting action, conforming to the support property's statement wrapper, whose value shape is here (decided 2026-12-16 for the monitoring claims about an impact; every claim since 2026-12-21, when the <property local name>-evidence shapes and the ccts:Evidence node they described were retired). A member of an impact corpus is one of impactont's properties, and its value shape builds on the platform's shape for it (iishape:). Every node here carries an explicit IRI — property shapes, list cells included — because Fluree accepts no anonymous node inside a named graph (ii-backend TS-0024 Addendum A, finding 6a); the cctsshp: namespace is catalogued as ledger-authored under CCTS's authority and these shapes are written into its graph at the standard's publication."@en ;
+    dcterms:issued "2026-11-30"^^xsd:date ;
+    dcterms:modified "2026-12-23"^^xsd:date ;
+    owl:imports <https://independentimpact.org/standards/ccts/> ;
+    owl:imports <https://independentimpact.org/standards/ccts/concepts/> .
+
+# ---------------------------------------------------------------------------
+# Shared value shapes
+# ---------------------------------------------------------------------------
+
+cctsshp:review-finding-value a sh:NodeShape ;
+    rdfs:comment "A reviewer's finding: a non-empty string. The value shape of every review question's property (<core>-reviewFinding)."@en ;
+    sh:datatype xsd:string ;
+    sh:minLength 1 ;
+    sh:message "A review finding is a non-empty string."@en .
+
+cctsshp:hasValidationReviewOutcome-value a sh:NodeShape ;
+    rdfs:comment "The outcome of a validation review: a concept of ccts-cs:ValidationOutcomes. The value shape of the review predicate ccts:hasValidationReviewOutcome."@en ;
+    sh:in cctsshp:hasValidationReviewOutcome-value-in ;
+    sh:message "A validation review's outcome is valid or invalid."@en .
+cctsshp:hasValidationReviewOutcome-value-in rdf:first ccts-cs:valid ; rdf:rest cctsshp:hasValidationReviewOutcome-value-in-1 .
+cctsshp:hasValidationReviewOutcome-value-in-1 rdf:first ccts-cs:invalid ; rdf:rest rdf:nil .
+
+cctsshp:hasVerificationReviewOutcome-value a sh:NodeShape ;
+    rdfs:comment "The outcome of a verification review: a concept of ccts-cs:VerificationOutcomes. The value shape of the review predicate ccts:hasVerificationReviewOutcome."@en ;
+    sh:in cctsshp:hasVerificationReviewOutcome-value-in ;
+    sh:message "A verification review's outcome is verified or not verified."@en .
+cctsshp:hasVerificationReviewOutcome-value-in rdf:first ccts-cs:verified ; rdf:rest cctsshp:hasVerificationReviewOutcome-value-in-1 .
+cctsshp:hasVerificationReviewOutcome-value-in-1 rdf:first ccts-cs:not-verified ; rdf:rest rdf:nil .
+
+cctsshp:content-id-value a sh:NodeShape ;
+    rdfs:comment "A content address (CID): a non-empty string without whitespace. The anchor syntax is fixed by the platform binding profile in force."@en ;
+    sh:datatype xsd:string ;
+    sh:pattern "^\\S+$" .
+
+cctsshp:latitude-value a sh:NodeShape ;
+    sh:datatype xsd:decimal ;
+    sh:minInclusive -90 ;
+    sh:maxInclusive 90 ;
+    sh:message "A latitude is a decimal between -90 and 90 degrees."@en .
+
+cctsshp:longitude-value a sh:NodeShape ;
+    sh:datatype xsd:decimal ;
+    sh:minInclusive -180 ;
+    sh:maxInclusive 180 ;
+    sh:message "A longitude is a decimal between -180 and 180 degrees."@en .
+
+cctsshp:date-value a sh:NodeShape ;
+    sh:datatype xsd:date .
+
+# ---------------------------------------------------------------------------
+# Common design members
+# ---------------------------------------------------------------------------
+
+cctsshp:title-value a sh:NodeShape ;
+    sh:datatype xsd:string ;
+    sh:minLength 3 ;
+    sh:message "A project title is a string of at least three characters."@en .
+
+cctsshp:activityType-value a sh:NodeShape ;
+    sh:in cctsshp:activityType-value-in ;
+    sh:message "The activity type must be tree planting or community clean-up."@en .
+cctsshp:activityType-value-in rdf:first ccts-cs:tree-planting ; rdf:rest cctsshp:activityType-value-in-1 .
+cctsshp:activityType-value-in-1 rdf:first ccts-cs:community-clean-up ; rdf:rest rdf:nil .
+
+# The indicators and methodologies by their official IRIs — placeholders
+# until CCTS is published (docs/platform-assumptions.md entry 18): CCTS-I trees
+# surviving, CCTS-I area cleaned; CCTS-M001, CCTS-M002.
+cctsshp:targetsIndicator-value a sh:NodeShape ;
+    sh:in cctsshp:targetsIndicator-value-in ;
+    sh:message "The indicator must be an approved CCTS indicator."@en .
+cctsshp:targetsIndicator-value-in rdf:first ii:00000000-0000-4000-8000-000000000021 ; rdf:rest cctsshp:targetsIndicator-value-in-1 .
+cctsshp:targetsIndicator-value-in-1 rdf:first ii:00000000-0000-4000-8000-000000000022 ; rdf:rest rdf:nil .
+
+cctsshp:appliesMethodology-value a sh:NodeShape ;
+    sh:in cctsshp:appliesMethodology-value-in ;
+    sh:message "The methodology must be an approved CCTS methodology."@en .
+cctsshp:appliesMethodology-value-in rdf:first ii:00000000-0000-4000-8000-000000000011 ; rdf:rest cctsshp:appliesMethodology-value-in-1 .
+cctsshp:appliesMethodology-value-in-1 rdf:first ii:00000000-0000-4000-8000-000000000012 ; rdf:rest rdf:nil .
+
+# The site that the activity acts on, named under the platform's iiplat:impacts: 
+# a published thing — an IRI that the ledger
+# holds as a ccts:Site, typed impact:Thing beside it by the Things group —
+# of the activity type's site class, which each design corpus's own value
+# shape names (the per-corpus override, <Corpus>-impacts-value).
+cctsshp:impacts-value a sh:NodeShape ;
+    sh:nodeKind sh:IRI ;
+    sh:class ccts:Site ;
+    sh:message "The site must be a ccts:Site the ledger holds — a thing of its own."@en .
+
+cctsshp:TreePlantingDesign-impacts-value a sh:NodeShape ;
+    sh:nodeKind sh:IRI ;
+    sh:class ccts:PlantingSite ;
+    sh:message "A tree planting activity acts on a planting site (ccts:PlantingSite) the ledger holds."@en .
+
+cctsshp:CleanUpDesign-impacts-value a sh:NodeShape ;
+    sh:nodeKind sh:IRI ;
+    sh:class ccts:CleanUpSite ;
+    sh:message "A community clean-up activity acts on a clean-up site (ccts:CleanUpSite) the ledger holds."@en .
+
+cctsshp:sitePhoto-value a sh:NodeShape ;
+    rdfs:comment "The site photograph: a photograph node (cctsshp:Photograph, under \"Photographs\" below), the same as a supporting photograph's."@en ;
+    sh:node cctsshp:Photograph .
+
+# ---------------------------------------------------------------------------
+# Tree planting — design
+# ---------------------------------------------------------------------------
+
+cctsshp:treeSpecies-proposed-value a sh:NodeShape ;
+    sh:datatype xsd:string ;
+    sh:minLength 1 ;
+    sh:message "The proposed tree species is a non-empty name."@en .
+
+cctsshp:treesNumber-proposed-value a sh:NodeShape ;
+    sh:datatype xsd:integer ;
+    sh:minInclusive 1 ;
+    sh:message "The proposed number of trees is an integer of at least 1."@en .
+
+cctsshp:plantingDate-proposed-value a sh:NodeShape ;
+    sh:node cctsshp:date-value .
+
+cctsshp:siteAreaHectares-value a sh:NodeShape ;
+    sh:datatype xsd:decimal ;
+    sh:minExclusive 0 ;
+    sh:message "The site area is a positive decimal number of hectares."@en .
+
+cctsshp:priorLandCover-value a sh:NodeShape ;
+    sh:in cctsshp:priorLandCover-value-in ;
+    sh:message "The prior land cover must be a concept of the CCTS land cover scheme."@en .
+cctsshp:priorLandCover-value-in rdf:first ccts-cs:forest ; rdf:rest cctsshp:priorLandCover-value-in-1 .
+cctsshp:priorLandCover-value-in-1 rdf:first ccts-cs:grassland ; rdf:rest cctsshp:priorLandCover-value-in-2 .
+cctsshp:priorLandCover-value-in-2 rdf:first ccts-cs:cropland ; rdf:rest cctsshp:priorLandCover-value-in-3 .
+cctsshp:priorLandCover-value-in-3 rdf:first ccts-cs:degraded-land ; rdf:rest rdf:nil .
+
+# ---------------------------------------------------------------------------
+# Tree planting — implementation (claims, each supported by statements
+# about the claim — actions/actions.ttl, iiplat:supportWith — whose value
+# shapes are the support properties' below and under "Supports")
+# ---------------------------------------------------------------------------
+
+cctsshp:treeSpecies-implemented-value a sh:NodeShape ;
+    sh:datatype xsd:string ;
+    sh:minLength 1 .
+
+cctsshp:treesNumber-implemented-value a sh:NodeShape ;
+    sh:datatype xsd:integer ;
+    sh:minInclusive 1 .
+
+cctsshp:plantingDate-implemented-value a sh:NodeShape ;
+    sh:node cctsshp:date-value .
+
+# ---------------------------------------------------------------------------
+# Impact monitoring — tree planting and community clean-up (claims about
+# the impact). The members are impactont's, so each value shape builds on
+# the platform's shape for the member (ii-backend platform-shapes.ttl, the
+# iishape: namespace, which the platform resolves as any catalogued
+# namespace's) and adds what CCTS requires besides. The two types' impact
+# corpora share the members; where what CCTS requires differs by type —
+# the delta is a count of trees for one, an area in square metres for the
+# other — the value shape is the corpus's, <Corpus>-<local>-value, which
+# the generators take before <local>-value and name that corpus's wrappers
+# by (2026-12-21). The cross-property rules — the period begins twelve
+# months after planting, or no earlier than the clean-up date; the delta
+# is at most the number planted, or the site's waste area — are the corpus
+# constraints (corpus-constraints.ttl). The claims are supported by
+# statements about the claim (actions/actions.ttl, iiplat:supportWith),
+# whose value shapes are under "Supports".
+# ---------------------------------------------------------------------------
+
+cctsshp:hasTemporalLocation-value a sh:NodeShape ;
+    rdfs:comment "A monitoring period, either type's: the platform's period — a time:ProperInterval with one beginning and one end, UTC instants, the end after the beginning."@en ;
+    sh:node iishape:Period .
+
+cctsshp:TreePlantingMonitoring-hasIndicatorValueDelta-value a sh:NodeShape ;
+    rdfs:comment "The change in living trees over the period: the platform's indicator-value delta — an impact:IndicatorValueDelta with one rdf:value and the data:DataAction that produced it under data:lineage — whose value under CCTS-M001 is a count, an integer of at least 0 (the surviving planted trees)."@en ;
+    sh:node iishape:IndicatorValueDelta ;
+    sh:property cctsshp:TreePlantingMonitoring-hasIndicatorValueDelta-value-count .
+
+cctsshp:TreePlantingMonitoring-hasIndicatorValueDelta-value-count a sh:PropertyShape ;
+    sh:path rdf:value ;
+    sh:datatype xsd:integer ;
+    sh:minInclusive 0 ;
+    sh:message "The change in living trees is a count: an integer of at least 0."@en .
+
+cctsshp:CleanUpMonitoring-hasIndicatorValueDelta-value a sh:NodeShape ;
+    rdfs:comment "The area cleaned over the period: the platform's indicator-value delta — an impact:IndicatorValueDelta with one rdf:value and the data:DataAction that produced it under data:lineage — whose value under CCTS-M002 is an area, a positive decimal number of square metres."@en ;
+    sh:node iishape:IndicatorValueDelta ;
+    sh:property cctsshp:CleanUpMonitoring-hasIndicatorValueDelta-value-area .
+
+cctsshp:CleanUpMonitoring-hasIndicatorValueDelta-value-area a sh:PropertyShape ;
+    sh:path rdf:value ;
+    sh:datatype xsd:decimal ;
+    sh:minExclusive 0 ;
+    sh:message "The area cleaned is a positive decimal number of square metres."@en .
+
+# ---------------------------------------------------------------------------
+# Community clean-up — design
+# ---------------------------------------------------------------------------
+
+cctsshp:wasteAreaSqm-value a sh:NodeShape ;
+    sh:datatype xsd:decimal ;
+    sh:minExclusive 0 ;
+    sh:message "The waste area is a positive decimal number of square metres."@en .
+
+cctsshp:cleanUpDate-proposed-value a sh:NodeShape ;
+    sh:node cctsshp:date-value .
+
+cctsshp:disposalRoute-proposed-value a sh:NodeShape ;
+    sh:in cctsshp:disposalRoute-value-in ;
+    sh:message "The disposal route must be recycled or landfilled."@en .
+cctsshp:disposalRoute-value-in rdf:first ccts-cs:recycled ; rdf:rest cctsshp:disposalRoute-value-in-1 .
+cctsshp:disposalRoute-value-in-1 rdf:first ccts-cs:landfilled ; rdf:rest rdf:nil .
+
+# ---------------------------------------------------------------------------
+# Community clean-up — implementation (claims, supported as above)
+# ---------------------------------------------------------------------------
+
+cctsshp:cleanUpDate-implemented-value a sh:NodeShape ;
+    sh:node cctsshp:date-value .
+
+cctsshp:bagsCollected-value a sh:NodeShape ;
+    sh:datatype xsd:integer ;
+    sh:minInclusive 0 ;
+    sh:message "The number of bags collected is an integer of at least 0."@en .
+
+cctsshp:disposalRoute-implemented-value a sh:NodeShape ;
+    sh:in cctsshp:disposalRoute-value-in ;
+    sh:message "The disposal route must be recycled or landfilled."@en .
+
+# ---------------------------------------------------------------------------
+# Supports — the value shapes of the properties under which a statement
+# about a claim supports it (ccts:supportingPhoto, ccts:supportingReceiptCid).
+# What a claim's supports must be is said by its action
+# (iiplat:supportWith), from which the generator derives the claim wrapper;
+# until 2026-12-21 the implementation claims pointed at a ccts:Evidence
+# node conforming to the PhotographicEvidence and ReceiptEvidence shapes
+# that stood here.
+# ---------------------------------------------------------------------------
+
+cctsshp:supportingPhoto-value a sh:NodeShape ;
+    sh:node cctsshp:Photograph .
+
+cctsshp:supportingReceiptCid-value a sh:NodeShape ;
+    sh:node cctsshp:content-id-value .
+
+# ---------------------------------------------------------------------------
+# Photographs — the site's at design time (ccts:sitePhoto) and a claim's
+# supporting ones (ccts:supportingPhoto) are nodes of their own: a
+# schema:ImageObject and dcmitype:Image whose IRI is its IPFS URI, carrying
+# that URI as its content URL and where it was taken, a schema:Place with
+# the geotag's coordinates — the metadata the photograph questions' parts
+# ask for (instruments/instruments.ttl). The parts' value shapes are the
+# part properties' (<local>-value: contentUrl, locationCreated, latitude,
+# longitude), which the generators look up by the part's local name.
+# ---------------------------------------------------------------------------
+
+cctsshp:Photograph a sh:NodeShape ;
+    rdfs:comment "A photograph: a schema:ImageObject and dcmitype:Image named by its IPFS URI (ipfs://<CID>; ii-backend TS-0028), carrying that URI as its schema:contentUrl and, under schema:locationCreated, the place it was taken. The node travels inline with the statement that cites it."@en ;
+    sh:class schema:ImageObject , dcmitype:Image ;
+    sh:nodeKind sh:IRI ;
+    sh:pattern "^ipfs://\\S+$" ;
+    sh:message "A photograph is a node typed schema:ImageObject and dcmitype:Image whose IRI is its IPFS URI (ipfs://<CID>)."@en ;
+    sh:property cctsshp:Photograph-contentUrl , cctsshp:Photograph-location .
+
+cctsshp:Photograph-contentUrl a sh:PropertyShape ;
+    sh:path schema:contentUrl ;
+    sh:node cctsshp:contentUrl-value ;
+    sh:minCount 1 ; sh:maxCount 1 ;
+    sh:message "A photograph carries exactly one content URL: its IPFS URI, the same as its IRI."@en .
+
+cctsshp:Photograph-location a sh:PropertyShape ;
+    sh:path schema:locationCreated ;
+    sh:node cctsshp:locationCreated-value ;
+    sh:minCount 1 ; sh:maxCount 1 ;
+    sh:message "A photograph carries exactly one place it was taken, from its geotag."@en .
+
+cctsshp:locationCreated-value a sh:NodeShape ;
+    rdfs:comment "Where a photograph was taken: a schema:Place with the geotag's latitude and longitude."@en ;
+    sh:class schema:Place ;
+    sh:property cctsshp:PhotoLocation-latitude , cctsshp:PhotoLocation-longitude .
+
+cctsshp:PhotoLocation-latitude a sh:PropertyShape ;
+    sh:path schema:latitude ;
+    sh:node cctsshp:latitude-value ;
+    sh:minCount 1 ; sh:maxCount 1 ;
+    sh:message "The place a photograph was taken carries its latitude."@en .
+
+cctsshp:PhotoLocation-longitude a sh:PropertyShape ;
+    sh:path schema:longitude ;
+    sh:node cctsshp:longitude-value ;
+    sh:minCount 1 ; sh:maxCount 1 ;
+    sh:message "The place a photograph was taken carries its longitude."@en .
+
+cctsshp:contentUrl-value a sh:NodeShape ;
+    rdfs:comment "A photograph's content URL: its IPFS URI as an xsd:anyURI literal (a literal, not an IRI, so that the platform's resolution check does not look it up under a namespace; TS-0030). The anchor syntax is fixed by the platform binding profile in force (TS-0028)."@en ;
+    sh:datatype xsd:anyURI ;
+    sh:pattern "^ipfs://\\S+$" ;
+    sh:message "A content URL is an IPFS URI (ipfs://<CID>)."@en .

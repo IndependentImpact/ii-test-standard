@@ -1,0 +1,746 @@
+@prefix aiao:     <http://w3id.org/aiao#> .
+@prefix ccts:     <https://independentimpact.org/standards/ccts/> .
+@prefix ccts-act: <https://independentimpact.org/standards/ccts/actions/> .
+@prefix ccts-ic:  <https://independentimpact.org/standards/ccts/informationCorpora/> .
+@prefix ccts-inst: <https://independentimpact.org/standards/ccts/instruments/> .
+@prefix ccts-rr:  <https://independentimpact.org/standards/ccts/reputationRequirements/> .
+@prefix cctsshp:  <https://independentimpact.org/ns/shapes/standards/ccts/> .
+@prefix claimont: <http://w3id.org/claimont#> .
+@prefix dcterms:  <http://purl.org/dc/terms/> .
+@prefix iiplat:   <https://independentimpact.org/ns/vocab/> .
+@prefix impact:   <http://w3id.org/impactont#> .
+@prefix owl:      <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:     <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos:     <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd:      <http://www.w3.org/2001/XMLSchema#> .
+
+# ---------------------------------------------------------------------------
+# Ontology header
+# ---------------------------------------------------------------------------
+
+ccts-act: a owl:Ontology ;
+    dcterms:license <https://www.apache.org/licenses/LICENSE-2.0> ;
+    owl:versionInfo "0.4.0" ;
+    dcterms:title "Community Contribution Test Standard — Information Actions"@en ;
+    dcterms:description "The information actions of the Community Contribution Test Standard (ii-backend TS-0003 \"Information actions\"; ii-namespace iiplat:ProvideValue, iiplat:ReviewValue): for every property that is a member of an information corpus (informationCorpora/information-corpora.ttl), the action of providing a value for it — an iiplat:ProvideValue naming the property (iiplat:forProperty), the question it is performed with (iiplat:performWithInstrument, instruments/instruments.ttl) and the form its output takes (iiplat:expectedOutputType: an rdf:Statement for a design value or a finding, a claimont:Claim for an implementation or a monitoring value) — and, for every property CCTS reviews, the action of reviewing a value of it: an iiplat:ReviewValue naming the reviewed property, the review predicate its reviews carry (iiplat:reviewPredicate: ccts:hasValidationReviewOutcome for a design, ccts:hasVerificationReviewOutcome for an implementation or a monitoring value), the finding that motivates each review (iiplat:motivateWith: the action of answering the review question for that property), its output (an iiplat:Review) and the shape that output must conform to (iiplat:outputValidityTest: the generated <core>-review shape of informationCorpora/corpus-shapes.ttl, which holds the review to its predicate, its outcome scheme and its finding). A provide-value action whose output is a claim names, under iiplat:supportWith, the actions whose outputs support the claim — statements about the claim, by the owner, each the output of a supporting action performed on the claim (iiplat:forSubjectClass claimont:Claim): a geotagged photograph (ccts:supportingPhoto — the photograph's own node, carrying its content URL and coordinates; one statement per photograph, a claim admitting several) for the planting, the collected bags, the cleaned area and the change in living trees; a receipt's content ID (ccts:supportingReceiptCid) for the disposal route and the clean-up date (decided 2026-12-16 for the monitoring claims about an impact; extended to every claim on 2026-12-21, retiring the ccts:Evidence node the implementation claims carried under claimont:isSupportedBy, and the photograph made a node of its own the same day). The actions are the explicit link from a core property to its review. Each is an iiplat:Action and a concept of the standard's own reputation scheme (reputationRequirements/ksr-rules.ttl), carrying under iiplat:hasReputationRule the KSR an agent must hold to perform it: providing a value is open to anyone — an owner's actions carry no rule, and neither does stating a finding — while every review action requires KSR in field verification, one rule they all share (ccts-rr:req-review-field-verification — a rule may be carried by any number of actions), and a few require more: reviewing the tree species or the prior land cover takes some tree planting practice, reviewing a disposal route some local area knowledge, whatever the methodology (ccts-rr:req-review-tree-planting-practice, ccts-rr:req-review-local-area-knowledge — an action carries any number of rules); the knowledge domain the applied methodology demands besides is added by the review step of the workflow that requires the action (workflows/, iiplat:hasReputationRule on the step), since which domain that is depends on the methodology, not on the property. A workflow step names the actions it requires or the corpus it produces, from which the actions are derived; a review step's bounty template names one task per review action (iibount:taskAction), filled at instantiation with the reviewed statement and the derived requirements (TS-0001 \"Instantiation\")."@en ;
+    dcterms:issued "2026-12-04"^^xsd:date ;
+    dcterms:modified "2026-12-23"^^xsd:date ;
+    owl:imports <https://independentimpact.org/standards/ccts/> ,
+        <https://independentimpact.org/standards/ccts/informationCorpora/> ,
+        <https://independentimpact.org/standards/ccts/instruments/> ,
+        <https://independentimpact.org/standards/ccts/reputationRequirements/> .
+
+# ---------------------------------------------------------------------------
+# Providing the values of ccts-ic:CleanUpDesign
+# ---------------------------------------------------------------------------
+
+ccts-act:provideValueFor-title a iiplat:ProvideValue , iiplat:Action , skos:Concept ;
+    skos:inScheme ccts: ;
+    skos:prefLabel "Provide the project title"@en ;
+    iiplat:forProperty iiplat:title ;
+    iiplat:performWithInstrument ccts-inst:title ;
+    iiplat:expectedOutputType rdf:Statement .
+
+ccts-act:provideValueFor-activityType a iiplat:ProvideValue , iiplat:Action , skos:Concept ;
+    skos:inScheme ccts: ;
+    skos:prefLabel "Provide the activity type"@en ;
+    iiplat:forProperty ccts:activityType ;
+    iiplat:performWithInstrument ccts-inst:activityType ;
+    iiplat:expectedOutputType rdf:Statement .
+
+ccts-act:provideValueFor-targetsIndicator a iiplat:ProvideValue , iiplat:Action , skos:Concept ;
+    skos:inScheme ccts: ;
+    skos:prefLabel "Provide the indicator"@en ;
+    iiplat:forProperty ccts:targetsIndicator ;
+    iiplat:performWithInstrument ccts-inst:targetsIndicator ;
+    iiplat:expectedOutputType rdf:Statement .
+
+ccts-act:provideValueFor-appliesMethodology a iiplat:ProvideValue , iiplat:Action , skos:Concept ;
+    skos:inScheme ccts: ;
+    skos:prefLabel "Provide the methodology"@en ;
+    iiplat:forProperty iiplat:appliesMethodology ;
+    iiplat:performWithInstrument ccts-inst:appliesMethodology ;
+    iiplat:expectedOutputType rdf:Statement .
+
+# The site the activity acts on is named under the platform's iiplat:impacts
+# (2026-12-23; until then CCTS's own ccts:site): a thing of its own, which
+# the owner creates through the platform's Things group before naming it.
+ccts-act:provideValueFor-impacts a iiplat:ProvideValue , iiplat:Action , skos:Concept ;
+    skos:inScheme ccts: ;
+    skos:prefLabel "Name the site"@en ;
+    iiplat:forProperty iiplat:impacts ;
+    iiplat:performWithInstrument ccts-inst:impacts ;
+    iiplat:expectedOutputType rdf:Statement .
+
+ccts-act:provideValueFor-cleanUpDate-proposed a iiplat:ProvideValue , iiplat:Action , skos:Concept ;
+    skos:inScheme ccts: ;
+    skos:prefLabel "Provide the proposed clean-up date"@en ;
+    iiplat:forProperty ccts:cleanUpDate-proposed ;
+    iiplat:performWithInstrument ccts-inst:cleanUpDate-proposed ;
+    iiplat:expectedOutputType rdf:Statement .
+
+ccts-act:provideValueFor-disposalRoute-proposed a iiplat:ProvideValue , iiplat:Action , skos:Concept ;
+    skos:inScheme ccts: ;
+    skos:prefLabel "Provide the proposed disposal route"@en ;
+    iiplat:forProperty ccts:disposalRoute-proposed ;
+    iiplat:performWithInstrument ccts-inst:disposalRoute-proposed ;
+    iiplat:expectedOutputType rdf:Statement .
+
+ccts-act:provideValueFor-sitePhoto a iiplat:ProvideValue , iiplat:Action , skos:Concept ;
+    skos:inScheme ccts: ;
+    skos:prefLabel "Provide the site photograph"@en ;
+    iiplat:forProperty ccts:sitePhoto ;
+    iiplat:performWithInstrument ccts-inst:sitePhoto ;
+    iiplat:expectedOutputType rdf:Statement .
+
+# ---------------------------------------------------------------------------
+# Providing the values of ccts-ic:CleanUpSite — the site's own corpus
+# (2026-12-23): the actions name the site's class, the corpus's subject;
+# the photograph's action is shared with the planting site's corpus and
+# names no class, covering both.
+# ---------------------------------------------------------------------------
+
+ccts-act:provideValueFor-wasteAreaSqm a iiplat:ProvideValue , iiplat:Action , skos:Concept ;
+    skos:inScheme ccts: ;
+    skos:prefLabel "Provide the waste area"@en ;
+    iiplat:forProperty ccts:wasteAreaSqm ;
+    iiplat:forSubjectClass ccts:CleanUpSite ;
+    iiplat:performWithInstrument ccts-inst:wasteAreaSqm ;
+    iiplat:expectedOutputType rdf:Statement .
+
+# ---------------------------------------------------------------------------
+# Compiling ccts-ic:CleanUpDesignValidation: stating the findings, and reviewing the values of ccts-ic:CleanUpDesign under ccts:hasValidationReviewOutcome
+# ---------------------------------------------------------------------------
+
+ccts-act:provideValueFor-activityType-reviewFinding a iiplat:ProvideValue , iiplat:Action , skos:Concept ;
+    skos:inScheme ccts: ;
+    skos:prefLabel "State a finding on the activity type"@en ;
+    iiplat:forProperty ccts:activityType-reviewFinding ;
+    iiplat:performWithInstrument ccts-inst:activityType-reviewFinding ;
+    iiplat:expectedOutputType rdf:Statement .
+
+ccts-act:reviewValueFor-activityType a iiplat:ReviewValue , iiplat:Action , skos:Concept ;
+    skos:inScheme ccts: ;
+    skos:prefLabel "Validate the activity type"@en ;
+    iiplat:forProperty ccts:activityType ;
+    iiplat:reviewPredicate ccts:hasValidationReviewOutcome ;
+    iiplat:motivateWith ccts-act:provideValueFor-activityType-reviewFinding ;
+    iiplat:expectedOutputType iiplat:Review ;
+    iiplat:outputValidityTest cctsshp:activityType-review ;
+    iiplat:hasReputationRule ccts-rr:req-review-field-verification .
+
+ccts-act:provideValueFor-targetsIndicator-reviewFinding a iiplat:ProvideValue , iiplat:Action , skos:Concept ;
+    skos:inScheme ccts: ;
+    skos:prefLabel "State a finding on the indicator"@en ;
+    iiplat:forProperty ccts:targetsIndicator-reviewFinding ;
+    iiplat:performWithInstrument ccts-inst:targetsIndicator-reviewFinding ;
+    iiplat:expectedOutputType rdf:Statement .
+
+ccts-act:reviewValueFor-targetsIndicator a iiplat:ReviewValue , iiplat:Action , skos:Concept ;
+    skos:inScheme ccts: ;
+    skos:prefLabel "Validate the indicator"@en ;
+    iiplat:forProperty ccts:targetsIndicator ;
+    iiplat:reviewPredicate ccts:hasValidationReviewOutcome ;
+    iiplat:motivateWith ccts-act:provideValueFor-targetsIndicator-reviewFinding ;
+    iiplat:expectedOutputType iiplat:Review ;
+    iiplat:outputValidityTest cctsshp:targetsIndicator-review ;
+    iiplat:hasReputationRule ccts-rr:req-review-field-verification .
+
+ccts-act:provideValueFor-appliesMethodology-reviewFinding a iiplat:ProvideValue , iiplat:Action , skos:Concept ;
+    skos:inScheme ccts: ;
+    skos:prefLabel "State a finding on the applied methodology"@en ;
+    iiplat:forProperty ccts:appliesMethodology-reviewFinding ;
+    iiplat:performWithInstrument ccts-inst:appliesMethodology-reviewFinding ;
+    iiplat:expectedOutputType rdf:Statement .
+
+ccts-act:reviewValueFor-appliesMethodology a iiplat:ReviewValue , iiplat:Action , skos:Concept ;
+    skos:inScheme ccts: ;
+    skos:prefLabel "Validate the methodology"@en ;
+    iiplat:forProperty iiplat:appliesMethodology ;
+    iiplat:reviewPredicate ccts:hasValidationReviewOutcome ;
+    iiplat:motivateWith ccts-act:provideValueFor-appliesMethodology-reviewFinding ;
+    iiplat:expectedOutputType iiplat:Review ;
+    iiplat:outputValidityTest cctsshp:appliesMethodology-review ;
+    iiplat:hasReputationRule ccts-rr:req-review-field-verification .
+
+ccts-act:provideValueFor-site-reviewFinding a iiplat:ProvideValue , iiplat:Action , skos:Concept ;
+    skos:inScheme ccts: ;
+    skos:prefLabel "State a finding on the site"@en ;
+    iiplat:forProperty ccts:site-reviewFinding ;
+    iiplat:performWithInstrument ccts-inst:site-reviewFinding ;
+    iiplat:expectedOutputType rdf:Statement .
+
+ccts-act:reviewValueFor-impacts a iiplat:ReviewValue , iiplat:Action , skos:Concept ;
+    skos:inScheme ccts: ;
+    skos:prefLabel "Validate the site identification"@en ;
+    iiplat:forProperty iiplat:impacts ;
+    iiplat:reviewPredicate ccts:hasValidationReviewOutcome ;
+    iiplat:motivateWith ccts-act:provideValueFor-site-reviewFinding ;
+    iiplat:expectedOutputType iiplat:Review ;
+    iiplat:outputValidityTest cctsshp:impacts-review ;
+    iiplat:hasReputationRule ccts-rr:req-review-field-verification .
+
+ccts-act:provideValueFor-wasteAreaSqm-reviewFinding a iiplat:ProvideValue , iiplat:Action , skos:Concept ;
+    skos:inScheme ccts: ;
+    skos:prefLabel "State a finding on the waste area"@en ;
+    iiplat:forProperty ccts:wasteAreaSqm-reviewFinding ;
+    iiplat:performWithInstrument ccts-inst:wasteAreaSqm-reviewFinding ;
+    iiplat:expectedOutputType rdf:Statement .
+
+# Compiling ccts-ic:CleanUpSiteValidation (2026-12-23): the site's review
+# names the site's class.
+ccts-act:reviewValueFor-wasteAreaSqm a iiplat:ReviewValue , iiplat:Action , skos:Concept ;
+    skos:inScheme ccts: ;
+    skos:prefLabel "Validate the waste area"@en ;
+    iiplat:forProperty ccts:wasteAreaSqm ;
+    iiplat:forSubjectClass ccts:CleanUpSite ;
+    iiplat:reviewPredicate ccts:hasValidationReviewOutcome ;
+    iiplat:motivateWith ccts-act:provideValueFor-wasteAreaSqm-reviewFinding ;
+    iiplat:expectedOutputType iiplat:Review ;
+    iiplat:outputValidityTest cctsshp:wasteAreaSqm-review ;
+    iiplat:hasReputationRule ccts-rr:req-review-field-verification .
+
+ccts-act:provideValueFor-cleanUpDate-proposed-reviewFinding a iiplat:ProvideValue , iiplat:Action , skos:Concept ;
+    skos:inScheme ccts: ;
+    skos:prefLabel "State a finding on the proposed clean-up date"@en ;
+    iiplat:forProperty ccts:cleanUpDate-proposed-reviewFinding ;
+    iiplat:performWithInstrument ccts-inst:cleanUpDate-proposed-reviewFinding ;
+    iiplat:expectedOutputType rdf:Statement .
+
+ccts-act:reviewValueFor-cleanUpDate-proposed a iiplat:ReviewValue , iiplat:Action , skos:Concept ;
+    skos:inScheme ccts: ;
+    skos:prefLabel "Validate the proposed clean-up date"@en ;
+    iiplat:forProperty ccts:cleanUpDate-proposed ;
+    iiplat:forSubjectClass ccts:CommunityCleanUpActivity ;
+    iiplat:reviewPredicate ccts:hasValidationReviewOutcome ;
+    iiplat:motivateWith ccts-act:provideValueFor-cleanUpDate-proposed-reviewFinding ;
+    iiplat:expectedOutputType iiplat:Review ;
+    iiplat:outputValidityTest cctsshp:cleanUpDate-proposed-review ;
+    iiplat:hasReputationRule ccts-rr:req-review-field-verification .
+
+ccts-act:provideValueFor-disposalRoute-proposed-reviewFinding a iiplat:ProvideValue , iiplat:Action , skos:Concept ;
+    skos:inScheme ccts: ;
+    skos:prefLabel "State a finding on the proposed disposal route"@en ;
+    iiplat:forProperty ccts:disposalRoute-proposed-reviewFinding ;
+    iiplat:performWithInstrument ccts-inst:disposalRoute-proposed-reviewFinding ;
+    iiplat:expectedOutputType rdf:Statement .
+
+ccts-act:reviewValueFor-disposalRoute-proposed a iiplat:ReviewValue , iiplat:Action , skos:Concept ;
+    skos:inScheme ccts: ;
+    skos:prefLabel "Validate the proposed disposal route"@en ;
+    iiplat:forProperty ccts:disposalRoute-proposed ;
+    iiplat:forSubjectClass ccts:CommunityCleanUpActivity ;
+    iiplat:reviewPredicate ccts:hasValidationReviewOutcome ;
+    iiplat:motivateWith ccts-act:provideValueFor-disposalRoute-proposed-reviewFinding ;
+    iiplat:expectedOutputType iiplat:Review ;
+    iiplat:outputValidityTest cctsshp:disposalRoute-proposed-review ;
+    iiplat:hasReputationRule ccts-rr:req-review-field-verification , ccts-rr:req-review-local-area-knowledge .
+
+# ---------------------------------------------------------------------------
+# Providing the values of ccts-ic:CleanUpImplementation: claims, each
+# supported by statements about the claim (iiplat:supportWith): one or
+# more collection photographs for the bags, the disposal receipt's content
+# ID for the route and the date (the same receipt supporting both). Until 2026-12-21 the claims carried a
+# ccts:Evidence node instead.
+# ---------------------------------------------------------------------------
+
+ccts-act:provideValueFor-cleanUpDate-implemented a iiplat:ProvideValue , iiplat:Action , skos:Concept ;
+    skos:inScheme ccts: ;
+    skos:prefLabel "Provide the clean-up date"@en ;
+    iiplat:forProperty ccts:cleanUpDate-implemented ;
+    iiplat:performWithInstrument ccts-inst:cleanUpDate-implemented ;
+    iiplat:expectedOutputType claimont:Claim ;
+    iiplat:supportWith ccts-act:provideValueFor-disposal-supportingReceiptCid .
+
+ccts-act:provideValueFor-bagsCollected a iiplat:ProvideValue , iiplat:Action , skos:Concept ;
+    skos:inScheme ccts: ;
+    skos:prefLabel "Provide the bags collected"@en ;
+    iiplat:forProperty ccts:bagsCollected ;
+    iiplat:performWithInstrument ccts-inst:bagsCollected ;
+    iiplat:expectedOutputType claimont:Claim ;
+    iiplat:supportWith ccts-act:provideValueFor-collection-supportingPhoto .
+
+ccts-act:provideValueFor-disposalRoute-implemented a iiplat:ProvideValue , iiplat:Action , skos:Concept ;
+    skos:inScheme ccts: ;
+    skos:prefLabel "Provide the disposal route taken"@en ;
+    iiplat:forProperty ccts:disposalRoute-implemented ;
+    iiplat:performWithInstrument ccts-inst:disposalRoute-implemented ;
+    iiplat:expectedOutputType claimont:Claim ;
+    iiplat:supportWith ccts-act:provideValueFor-disposal-supportingReceiptCid .
+
+ccts-act:provideValueFor-collection-supportingPhoto a iiplat:ProvideValue , iiplat:Action , skos:Concept ;
+    skos:inScheme ccts: ;
+    skos:prefLabel "Provide a collection photograph"@en ;
+    iiplat:forProperty ccts:supportingPhoto ;
+    iiplat:forSubjectClass claimont:Claim ;
+    iiplat:performWithInstrument ccts-inst:collection-photo ;
+    iiplat:expectedOutputType rdf:Statement .
+
+ccts-act:provideValueFor-disposal-supportingReceiptCid a iiplat:ProvideValue , iiplat:Action , skos:Concept ;
+    skos:inScheme ccts: ;
+    skos:prefLabel "Provide the disposal receipt"@en ;
+    iiplat:forProperty ccts:supportingReceiptCid ;
+    iiplat:forSubjectClass claimont:Claim ;
+    iiplat:performWithInstrument ccts-inst:disposal-receiptCid ;
+    iiplat:expectedOutputType rdf:Statement .
+
+# ---------------------------------------------------------------------------
+# Compiling ccts-ic:CleanUpImplementationVerification: stating the findings, and reviewing the values of ccts-ic:CleanUpImplementation under ccts:hasVerificationReviewOutcome
+# ---------------------------------------------------------------------------
+
+ccts-act:provideValueFor-cleanUpDate-implemented-reviewFinding a iiplat:ProvideValue , iiplat:Action , skos:Concept ;
+    skos:inScheme ccts: ;
+    skos:prefLabel "State a finding on the clean-up date"@en ;
+    iiplat:forProperty ccts:cleanUpDate-implemented-reviewFinding ;
+    iiplat:performWithInstrument ccts-inst:cleanUpDate-implemented-reviewFinding ;
+    iiplat:expectedOutputType rdf:Statement .
+
+ccts-act:reviewValueFor-cleanUpDate-implemented a iiplat:ReviewValue , iiplat:Action , skos:Concept ;
+    skos:inScheme ccts: ;
+    skos:prefLabel "Verify the clean-up date"@en ;
+    iiplat:forProperty ccts:cleanUpDate-implemented ;
+    iiplat:forSubjectClass ccts:CommunityCleanUpActivity ;
+    iiplat:reviewPredicate ccts:hasVerificationReviewOutcome ;
+    iiplat:motivateWith ccts-act:provideValueFor-cleanUpDate-implemented-reviewFinding ;
+    iiplat:expectedOutputType iiplat:Review ;
+    iiplat:outputValidityTest cctsshp:cleanUpDate-implemented-review ;
+    iiplat:hasReputationRule ccts-rr:req-review-field-verification .
+
+ccts-act:provideValueFor-bagsCollected-reviewFinding a iiplat:ProvideValue , iiplat:Action , skos:Concept ;
+    skos:inScheme ccts: ;
+    skos:prefLabel "State a finding on the bags collected"@en ;
+    iiplat:forProperty ccts:bagsCollected-reviewFinding ;
+    iiplat:performWithInstrument ccts-inst:bagsCollected-reviewFinding ;
+    iiplat:expectedOutputType rdf:Statement .
+
+ccts-act:reviewValueFor-bagsCollected a iiplat:ReviewValue , iiplat:Action , skos:Concept ;
+    skos:inScheme ccts: ;
+    skos:prefLabel "Verify the bags collected"@en ;
+    iiplat:forProperty ccts:bagsCollected ;
+    iiplat:forSubjectClass ccts:CommunityCleanUpActivity ;
+    iiplat:reviewPredicate ccts:hasVerificationReviewOutcome ;
+    iiplat:motivateWith ccts-act:provideValueFor-bagsCollected-reviewFinding ;
+    iiplat:expectedOutputType iiplat:Review ;
+    iiplat:outputValidityTest cctsshp:bagsCollected-review ;
+    iiplat:hasReputationRule ccts-rr:req-review-field-verification .
+
+ccts-act:provideValueFor-disposalRoute-implemented-reviewFinding a iiplat:ProvideValue , iiplat:Action , skos:Concept ;
+    skos:inScheme ccts: ;
+    skos:prefLabel "State a finding on the disposal route taken"@en ;
+    iiplat:forProperty ccts:disposalRoute-implemented-reviewFinding ;
+    iiplat:performWithInstrument ccts-inst:disposalRoute-implemented-reviewFinding ;
+    iiplat:expectedOutputType rdf:Statement .
+
+ccts-act:reviewValueFor-disposalRoute-implemented a iiplat:ReviewValue , iiplat:Action , skos:Concept ;
+    skos:inScheme ccts: ;
+    skos:prefLabel "Verify the disposal route taken"@en ;
+    iiplat:forProperty ccts:disposalRoute-implemented ;
+    iiplat:forSubjectClass ccts:CommunityCleanUpActivity ;
+    iiplat:reviewPredicate ccts:hasVerificationReviewOutcome ;
+    iiplat:motivateWith ccts-act:provideValueFor-disposalRoute-implemented-reviewFinding ;
+    iiplat:expectedOutputType iiplat:Review ;
+    iiplat:outputValidityTest cctsshp:disposalRoute-implemented-review ;
+    iiplat:hasReputationRule ccts-rr:req-review-field-verification , ccts-rr:req-review-local-area-knowledge .
+
+# ---------------------------------------------------------------------------
+# Providing the values of ccts-ic:CleanUpMonitoring: claims about the
+# impact (ccts:AreaCleanedImpact, iiplat:forSubjectClass; remodelled
+# 2026-12-21 — until then one claim on the activity, ccts:areaCleanedSqm),
+# each supported by statements about the claim (iiplat:supportWith): the
+# cleaned-area photographs, supporting the period and the area alike.
+# ---------------------------------------------------------------------------
+
+ccts-act:provideValueFor-areaCleanedImpact-hasTemporalLocation a iiplat:ProvideValue , iiplat:Action , skos:Concept ;
+    skos:inScheme ccts: ;
+    skos:prefLabel "Provide the monitoring period"@en ;
+    iiplat:forProperty impact:hasTemporalLocation ;
+    iiplat:forSubjectClass ccts:AreaCleanedImpact ;
+    iiplat:performWithInstrument ccts-inst:areaCleanedImpact-monPer ;
+    iiplat:expectedOutputType claimont:Claim ;
+    iiplat:supportWith ccts-act:provideValueFor-cleanedArea-supportingPhoto .
+
+ccts-act:provideValueFor-areaCleanedImpact-hasIndicatorValueDelta a iiplat:ProvideValue , iiplat:Action , skos:Concept ;
+    skos:inScheme ccts: ;
+    skos:prefLabel "Provide the area cleaned"@en ;
+    iiplat:forProperty impact:hasIndicatorValueDelta ;
+    iiplat:forSubjectClass ccts:AreaCleanedImpact ;
+    iiplat:performWithInstrument ccts-inst:areaCleaned-sqm ;
+    iiplat:expectedOutputType claimont:Claim ;
+    iiplat:supportWith ccts-act:provideValueFor-cleanedArea-supportingPhoto .
+
+ccts-act:provideValueFor-cleanedArea-supportingPhoto a iiplat:ProvideValue , iiplat:Action , skos:Concept ;
+    skos:inScheme ccts: ;
+    skos:prefLabel "Provide a cleaned-area photograph"@en ;
+    iiplat:forProperty ccts:supportingPhoto ;
+    iiplat:forSubjectClass claimont:Claim ;
+    iiplat:performWithInstrument ccts-inst:cleanedArea-photo ;
+    iiplat:expectedOutputType rdf:Statement .
+
+# ---------------------------------------------------------------------------
+# Compiling ccts-ic:CleanUpMonitoringVerification: reviewing the values of ccts-ic:CleanUpMonitoring under ccts:hasVerificationReviewOutcome.
+# The finding actions are the tree planting monitoring verification's,
+# shared (ccts-act:provideValueFor-hasTemporalLocation-reviewFinding,
+# ccts-act:provideValueFor-hasIndicatorValueDelta-reviewFinding, defined
+# below): one finding per impact property, whichever type the impact is.
+# ---------------------------------------------------------------------------
+
+ccts-act:reviewValueFor-areaCleanedImpact-hasTemporalLocation a iiplat:ReviewValue , iiplat:Action , skos:Concept ;
+    skos:inScheme ccts: ;
+    skos:prefLabel "Verify the monitoring period"@en ;
+    iiplat:forProperty impact:hasTemporalLocation ;
+    iiplat:forSubjectClass ccts:AreaCleanedImpact ;
+    iiplat:reviewPredicate ccts:hasVerificationReviewOutcome ;
+    iiplat:motivateWith ccts-act:provideValueFor-hasTemporalLocation-reviewFinding ;
+    iiplat:expectedOutputType iiplat:Review ;
+    iiplat:outputValidityTest cctsshp:hasTemporalLocation-review ;
+    iiplat:hasReputationRule ccts-rr:req-review-field-verification .
+
+ccts-act:reviewValueFor-areaCleanedImpact-hasIndicatorValueDelta a iiplat:ReviewValue , iiplat:Action , skos:Concept ;
+    skos:inScheme ccts: ;
+    skos:prefLabel "Verify the area cleaned"@en ;
+    iiplat:forProperty impact:hasIndicatorValueDelta ;
+    iiplat:forSubjectClass ccts:AreaCleanedImpact ;
+    iiplat:reviewPredicate ccts:hasVerificationReviewOutcome ;
+    iiplat:motivateWith ccts-act:provideValueFor-hasIndicatorValueDelta-reviewFinding ;
+    iiplat:expectedOutputType iiplat:Review ;
+    iiplat:outputValidityTest cctsshp:hasIndicatorValueDelta-review ;
+    iiplat:hasReputationRule ccts-rr:req-review-field-verification .
+
+# ---------------------------------------------------------------------------
+# Providing the values of ccts-ic:TreePlantingDesign
+# ---------------------------------------------------------------------------
+# ccts-act:provideValueFor-title — defined above, a member of this corpus too.
+# ccts-act:provideValueFor-activityType — defined above, a member of this corpus too.
+# ccts-act:provideValueFor-targetsIndicator — defined above, a member of this corpus too.
+# ccts-act:provideValueFor-appliesMethodology — defined above, a member of this corpus too.
+# ccts-act:provideValueFor-impacts — defined above, a member of this corpus too.
+
+ccts-act:provideValueFor-treeSpecies-proposed a iiplat:ProvideValue , iiplat:Action , skos:Concept ;
+    skos:inScheme ccts: ;
+    skos:prefLabel "Provide the proposed tree species"@en ;
+    iiplat:forProperty ccts:treeSpecies-proposed ;
+    iiplat:performWithInstrument ccts-inst:treeSpecies-proposed ;
+    iiplat:expectedOutputType rdf:Statement .
+
+ccts-act:provideValueFor-treesNumber-proposed a iiplat:ProvideValue , iiplat:Action , skos:Concept ;
+    skos:inScheme ccts: ;
+    skos:prefLabel "Provide the proposed number of trees"@en ;
+    iiplat:forProperty ccts:treesNumber-proposed ;
+    iiplat:performWithInstrument ccts-inst:treesNumber-proposed ;
+    iiplat:expectedOutputType rdf:Statement .
+
+ccts-act:provideValueFor-plantingDate-proposed a iiplat:ProvideValue , iiplat:Action , skos:Concept ;
+    skos:inScheme ccts: ;
+    skos:prefLabel "Provide the proposed planting date"@en ;
+    iiplat:forProperty ccts:plantingDate-proposed ;
+    iiplat:performWithInstrument ccts-inst:plantingDate-proposed ;
+    iiplat:expectedOutputType rdf:Statement .
+
+# ---------------------------------------------------------------------------
+# Providing the values of ccts-ic:TreePlantingSite — the site's own corpus
+# (2026-12-23): the actions name the site's class, the corpus's subject.
+# ---------------------------------------------------------------------------
+# ccts-act:provideValueFor-sitePhoto — defined above, a member of this corpus too.
+
+ccts-act:provideValueFor-siteAreaHectares a iiplat:ProvideValue , iiplat:Action , skos:Concept ;
+    skos:inScheme ccts: ;
+    skos:prefLabel "Provide the site area"@en ;
+    iiplat:forProperty ccts:siteAreaHectares ;
+    iiplat:forSubjectClass ccts:PlantingSite ;
+    iiplat:performWithInstrument ccts-inst:siteAreaHectares ;
+    iiplat:expectedOutputType rdf:Statement .
+
+ccts-act:provideValueFor-priorLandCover a iiplat:ProvideValue , iiplat:Action , skos:Concept ;
+    skos:inScheme ccts: ;
+    skos:prefLabel "Provide the prior land cover"@en ;
+    iiplat:forProperty ccts:priorLandCover ;
+    iiplat:forSubjectClass ccts:PlantingSite ;
+    iiplat:performWithInstrument ccts-inst:priorLandCover ;
+    iiplat:expectedOutputType rdf:Statement .
+
+# ---------------------------------------------------------------------------
+# Compiling ccts-ic:TreePlantingDesignValidation: stating the findings, and reviewing the values of ccts-ic:TreePlantingDesign under ccts:hasValidationReviewOutcome
+# ---------------------------------------------------------------------------
+# ccts-act:provideValueFor-activityType-reviewFinding and ccts-act:reviewValueFor-activityType — defined above, members of this corpus too.
+# ccts-act:provideValueFor-targetsIndicator-reviewFinding and ccts-act:reviewValueFor-targetsIndicator — defined above, members of this corpus too.
+# ccts-act:provideValueFor-appliesMethodology-reviewFinding and ccts-act:reviewValueFor-appliesMethodology — defined above, members of this corpus too.
+# ccts-act:provideValueFor-site-reviewFinding and ccts-act:reviewValueFor-impacts — defined above, members of this corpus too.
+
+ccts-act:provideValueFor-treeSpecies-proposed-reviewFinding a iiplat:ProvideValue , iiplat:Action , skos:Concept ;
+    skos:inScheme ccts: ;
+    skos:prefLabel "State a finding on the proposed tree species"@en ;
+    iiplat:forProperty ccts:treeSpecies-proposed-reviewFinding ;
+    iiplat:performWithInstrument ccts-inst:treeSpecies-proposed-reviewFinding ;
+    iiplat:expectedOutputType rdf:Statement .
+
+ccts-act:reviewValueFor-treeSpecies-proposed a iiplat:ReviewValue , iiplat:Action , skos:Concept ;
+    skos:inScheme ccts: ;
+    skos:prefLabel "Validate the proposed tree species"@en ;
+    iiplat:forProperty ccts:treeSpecies-proposed ;
+    iiplat:forSubjectClass ccts:TreePlantingActivity ;
+    iiplat:reviewPredicate ccts:hasValidationReviewOutcome ;
+    iiplat:motivateWith ccts-act:provideValueFor-treeSpecies-proposed-reviewFinding ;
+    iiplat:expectedOutputType iiplat:Review ;
+    iiplat:outputValidityTest cctsshp:treeSpecies-proposed-review ;
+    iiplat:hasReputationRule ccts-rr:req-review-field-verification , ccts-rr:req-review-tree-planting-practice .
+
+ccts-act:provideValueFor-treesNumber-proposed-reviewFinding a iiplat:ProvideValue , iiplat:Action , skos:Concept ;
+    skos:inScheme ccts: ;
+    skos:prefLabel "State a finding on the proposed number of trees"@en ;
+    iiplat:forProperty ccts:treesNumber-proposed-reviewFinding ;
+    iiplat:performWithInstrument ccts-inst:treesNumber-proposed-reviewFinding ;
+    iiplat:expectedOutputType rdf:Statement .
+
+ccts-act:reviewValueFor-treesNumber-proposed a iiplat:ReviewValue , iiplat:Action , skos:Concept ;
+    skos:inScheme ccts: ;
+    skos:prefLabel "Validate the proposed number of trees"@en ;
+    iiplat:forProperty ccts:treesNumber-proposed ;
+    iiplat:forSubjectClass ccts:TreePlantingActivity ;
+    iiplat:reviewPredicate ccts:hasValidationReviewOutcome ;
+    iiplat:motivateWith ccts-act:provideValueFor-treesNumber-proposed-reviewFinding ;
+    iiplat:expectedOutputType iiplat:Review ;
+    iiplat:outputValidityTest cctsshp:treesNumber-proposed-review ;
+    iiplat:hasReputationRule ccts-rr:req-review-field-verification .
+
+ccts-act:provideValueFor-plantingDate-proposed-reviewFinding a iiplat:ProvideValue , iiplat:Action , skos:Concept ;
+    skos:inScheme ccts: ;
+    skos:prefLabel "State a finding on the proposed planting date"@en ;
+    iiplat:forProperty ccts:plantingDate-proposed-reviewFinding ;
+    iiplat:performWithInstrument ccts-inst:plantingDate-proposed-reviewFinding ;
+    iiplat:expectedOutputType rdf:Statement .
+
+ccts-act:reviewValueFor-plantingDate-proposed a iiplat:ReviewValue , iiplat:Action , skos:Concept ;
+    skos:inScheme ccts: ;
+    skos:prefLabel "Validate the proposed planting date"@en ;
+    iiplat:forProperty ccts:plantingDate-proposed ;
+    iiplat:forSubjectClass ccts:TreePlantingActivity ;
+    iiplat:reviewPredicate ccts:hasValidationReviewOutcome ;
+    iiplat:motivateWith ccts-act:provideValueFor-plantingDate-proposed-reviewFinding ;
+    iiplat:expectedOutputType iiplat:Review ;
+    iiplat:outputValidityTest cctsshp:plantingDate-proposed-review ;
+    iiplat:hasReputationRule ccts-rr:req-review-field-verification .
+
+# ---------------------------------------------------------------------------
+# Compiling ccts-ic:TreePlantingSiteValidation (2026-12-23): the site's
+# reviews name the site's class.
+# ---------------------------------------------------------------------------
+
+ccts-act:provideValueFor-siteAreaHectares-reviewFinding a iiplat:ProvideValue , iiplat:Action , skos:Concept ;
+    skos:inScheme ccts: ;
+    skos:prefLabel "State a finding on the site area"@en ;
+    iiplat:forProperty ccts:siteAreaHectares-reviewFinding ;
+    iiplat:performWithInstrument ccts-inst:siteAreaHectares-reviewFinding ;
+    iiplat:expectedOutputType rdf:Statement .
+
+ccts-act:reviewValueFor-siteAreaHectares a iiplat:ReviewValue , iiplat:Action , skos:Concept ;
+    skos:inScheme ccts: ;
+    skos:prefLabel "Validate the site area"@en ;
+    iiplat:forProperty ccts:siteAreaHectares ;
+    iiplat:forSubjectClass ccts:PlantingSite ;
+    iiplat:reviewPredicate ccts:hasValidationReviewOutcome ;
+    iiplat:motivateWith ccts-act:provideValueFor-siteAreaHectares-reviewFinding ;
+    iiplat:expectedOutputType iiplat:Review ;
+    iiplat:outputValidityTest cctsshp:siteAreaHectares-review ;
+    iiplat:hasReputationRule ccts-rr:req-review-field-verification .
+
+ccts-act:provideValueFor-priorLandCover-reviewFinding a iiplat:ProvideValue , iiplat:Action , skos:Concept ;
+    skos:inScheme ccts: ;
+    skos:prefLabel "State a finding on the prior land cover"@en ;
+    iiplat:forProperty ccts:priorLandCover-reviewFinding ;
+    iiplat:performWithInstrument ccts-inst:priorLandCover-reviewFinding ;
+    iiplat:expectedOutputType rdf:Statement .
+
+ccts-act:reviewValueFor-priorLandCover a iiplat:ReviewValue , iiplat:Action , skos:Concept ;
+    skos:inScheme ccts: ;
+    skos:prefLabel "Validate the prior land cover"@en ;
+    iiplat:forProperty ccts:priorLandCover ;
+    iiplat:forSubjectClass ccts:PlantingSite ;
+    iiplat:reviewPredicate ccts:hasValidationReviewOutcome ;
+    iiplat:motivateWith ccts-act:provideValueFor-priorLandCover-reviewFinding ;
+    iiplat:expectedOutputType iiplat:Review ;
+    iiplat:outputValidityTest cctsshp:priorLandCover-review ;
+    iiplat:hasReputationRule ccts-rr:req-review-field-verification , ccts-rr:req-review-tree-planting-practice .
+
+# ---------------------------------------------------------------------------
+# Providing the values of ccts-ic:TreePlantingImplementation: claims, each
+# supported by statements about the claim (iiplat:supportWith): one or
+# more planting photographs — one supporting action, named by all three
+# claims, since one photograph may support them all; each claim carries
+# its own statements. Until 2026-12-21 the
+# claims carried a ccts:Evidence node instead.
+# ---------------------------------------------------------------------------
+
+ccts-act:provideValueFor-treeSpecies-implemented a iiplat:ProvideValue , iiplat:Action , skos:Concept ;
+    skos:inScheme ccts: ;
+    skos:prefLabel "Provide the tree species planted"@en ;
+    iiplat:forProperty ccts:treeSpecies-implemented ;
+    iiplat:performWithInstrument ccts-inst:treeSpecies-implemented ;
+    iiplat:expectedOutputType claimont:Claim ;
+    iiplat:supportWith ccts-act:provideValueFor-planting-supportingPhoto .
+
+ccts-act:provideValueFor-treesNumber-implemented a iiplat:ProvideValue , iiplat:Action , skos:Concept ;
+    skos:inScheme ccts: ;
+    skos:prefLabel "Provide the number of trees planted"@en ;
+    iiplat:forProperty ccts:treesNumber-implemented ;
+    iiplat:performWithInstrument ccts-inst:treesNumber-implemented ;
+    iiplat:expectedOutputType claimont:Claim ;
+    iiplat:supportWith ccts-act:provideValueFor-planting-supportingPhoto .
+
+ccts-act:provideValueFor-plantingDate-implemented a iiplat:ProvideValue , iiplat:Action , skos:Concept ;
+    skos:inScheme ccts: ;
+    skos:prefLabel "Provide the planting date"@en ;
+    iiplat:forProperty ccts:plantingDate-implemented ;
+    iiplat:performWithInstrument ccts-inst:plantingDate-implemented ;
+    iiplat:expectedOutputType claimont:Claim ;
+    iiplat:supportWith ccts-act:provideValueFor-planting-supportingPhoto .
+
+ccts-act:provideValueFor-planting-supportingPhoto a iiplat:ProvideValue , iiplat:Action , skos:Concept ;
+    skos:inScheme ccts: ;
+    skos:prefLabel "Provide a planting photograph"@en ;
+    iiplat:forProperty ccts:supportingPhoto ;
+    iiplat:forSubjectClass claimont:Claim ;
+    iiplat:performWithInstrument ccts-inst:planting-photo ;
+    iiplat:expectedOutputType rdf:Statement .
+
+# ---------------------------------------------------------------------------
+# Compiling ccts-ic:TreePlantingImplementationVerification: stating the findings, and reviewing the values of ccts-ic:TreePlantingImplementation under ccts:hasVerificationReviewOutcome
+# ---------------------------------------------------------------------------
+
+ccts-act:provideValueFor-treeSpecies-implemented-reviewFinding a iiplat:ProvideValue , iiplat:Action , skos:Concept ;
+    skos:inScheme ccts: ;
+    skos:prefLabel "State a finding on the tree species planted"@en ;
+    iiplat:forProperty ccts:treeSpecies-implemented-reviewFinding ;
+    iiplat:performWithInstrument ccts-inst:treeSpecies-implemented-reviewFinding ;
+    iiplat:expectedOutputType rdf:Statement .
+
+ccts-act:reviewValueFor-treeSpecies-implemented a iiplat:ReviewValue , iiplat:Action , skos:Concept ;
+    skos:inScheme ccts: ;
+    skos:prefLabel "Verify the tree species planted"@en ;
+    iiplat:forProperty ccts:treeSpecies-implemented ;
+    iiplat:forSubjectClass ccts:TreePlantingActivity ;
+    iiplat:reviewPredicate ccts:hasVerificationReviewOutcome ;
+    iiplat:motivateWith ccts-act:provideValueFor-treeSpecies-implemented-reviewFinding ;
+    iiplat:expectedOutputType iiplat:Review ;
+    iiplat:outputValidityTest cctsshp:treeSpecies-implemented-review ;
+    iiplat:hasReputationRule ccts-rr:req-review-field-verification , ccts-rr:req-review-tree-planting-practice .
+
+ccts-act:provideValueFor-treesNumber-implemented-reviewFinding a iiplat:ProvideValue , iiplat:Action , skos:Concept ;
+    skos:inScheme ccts: ;
+    skos:prefLabel "State a finding on the number of trees planted"@en ;
+    iiplat:forProperty ccts:treesNumber-implemented-reviewFinding ;
+    iiplat:performWithInstrument ccts-inst:treesNumber-implemented-reviewFinding ;
+    iiplat:expectedOutputType rdf:Statement .
+
+ccts-act:reviewValueFor-treesNumber-implemented a iiplat:ReviewValue , iiplat:Action , skos:Concept ;
+    skos:inScheme ccts: ;
+    skos:prefLabel "Verify the number of trees planted"@en ;
+    iiplat:forProperty ccts:treesNumber-implemented ;
+    iiplat:forSubjectClass ccts:TreePlantingActivity ;
+    iiplat:reviewPredicate ccts:hasVerificationReviewOutcome ;
+    iiplat:motivateWith ccts-act:provideValueFor-treesNumber-implemented-reviewFinding ;
+    iiplat:expectedOutputType iiplat:Review ;
+    iiplat:outputValidityTest cctsshp:treesNumber-implemented-review ;
+    iiplat:hasReputationRule ccts-rr:req-review-field-verification .
+
+ccts-act:provideValueFor-plantingDate-implemented-reviewFinding a iiplat:ProvideValue , iiplat:Action , skos:Concept ;
+    skos:inScheme ccts: ;
+    skos:prefLabel "State a finding on the planting date"@en ;
+    iiplat:forProperty ccts:plantingDate-implemented-reviewFinding ;
+    iiplat:performWithInstrument ccts-inst:plantingDate-implemented-reviewFinding ;
+    iiplat:expectedOutputType rdf:Statement .
+
+ccts-act:reviewValueFor-plantingDate-implemented a iiplat:ReviewValue , iiplat:Action , skos:Concept ;
+    skos:inScheme ccts: ;
+    skos:prefLabel "Verify the planting date"@en ;
+    iiplat:forProperty ccts:plantingDate-implemented ;
+    iiplat:forSubjectClass ccts:TreePlantingActivity ;
+    iiplat:reviewPredicate ccts:hasVerificationReviewOutcome ;
+    iiplat:motivateWith ccts-act:provideValueFor-plantingDate-implemented-reviewFinding ;
+    iiplat:expectedOutputType iiplat:Review ;
+    iiplat:outputValidityTest cctsshp:plantingDate-implemented-review ;
+    iiplat:hasReputationRule ccts-rr:req-review-field-verification .
+
+# ---------------------------------------------------------------------------
+# Providing the values of ccts-ic:TreePlantingMonitoring: claims about the
+# impact (ccts:LivingTreesImpact, iiplat:forSubjectClass — impactont's
+# properties have the event as their domain, and these actions cover the
+# living-trees impact alone: the area-cleaned impact's actions, below, are
+# for the same properties, and the subject class is what tells them apart,
+# on the platform as here; decided 2026-12-21),
+# each supported by statements about the claim (iiplat:supportWith;
+# ii-namespace; decided 2026-12-16): the count photograph — a node of its
+# own carrying its content URL and coordinates (ccts:supportingPhoto; since
+# 2026-12-21, until then its content ID and coordinates stated separately)
+# — supports both the period (the photograph is taken on the day of the
+# count, the period's end) and the delta. A supporting action's subject is the claim it supports
+# (iiplat:forSubjectClass claimont:Claim); one supporting action may be
+# named by several claim actions, as one motivating action by several
+# review actions.
+# ---------------------------------------------------------------------------
+
+ccts-act:provideValueFor-livingTreesImpact-hasTemporalLocation a iiplat:ProvideValue , iiplat:Action , skos:Concept ;
+    skos:inScheme ccts: ;
+    skos:prefLabel "Provide the monitoring period"@en ;
+    iiplat:forProperty impact:hasTemporalLocation ;
+    iiplat:forSubjectClass ccts:LivingTreesImpact ;
+    iiplat:performWithInstrument ccts-inst:livingTreesImpact-monPer ;
+    iiplat:expectedOutputType claimont:Claim ;
+    iiplat:supportWith ccts-act:provideValueFor-livingTrees-supportingPhoto .
+
+ccts-act:provideValueFor-livingTreesImpact-hasIndicatorValueDelta a iiplat:ProvideValue , iiplat:Action , skos:Concept ;
+    skos:inScheme ccts: ;
+    skos:prefLabel "Provide the change in the number of living trees"@en ;
+    iiplat:forProperty impact:hasIndicatorValueDelta ;
+    iiplat:forSubjectClass ccts:LivingTreesImpact ;
+    iiplat:performWithInstrument ccts-inst:livingTrees-number ;
+    iiplat:expectedOutputType claimont:Claim ;
+    iiplat:supportWith ccts-act:provideValueFor-livingTrees-supportingPhoto .
+
+ccts-act:provideValueFor-livingTrees-supportingPhoto a iiplat:ProvideValue , iiplat:Action , skos:Concept ;
+    skos:inScheme ccts: ;
+    skos:prefLabel "Provide the count photograph"@en ;
+    iiplat:forProperty ccts:supportingPhoto ;
+    iiplat:forSubjectClass claimont:Claim ;
+    iiplat:performWithInstrument ccts-inst:livingTrees-photo ;
+    iiplat:expectedOutputType rdf:Statement .
+
+# ---------------------------------------------------------------------------
+# Compiling ccts-ic:TreePlantingMonitoringVerification: stating the findings, and reviewing the values of ccts-ic:TreePlantingMonitoring under ccts:hasVerificationReviewOutcome
+# ---------------------------------------------------------------------------
+
+ccts-act:provideValueFor-hasTemporalLocation-reviewFinding a iiplat:ProvideValue , iiplat:Action , skos:Concept ;
+    skos:inScheme ccts: ;
+    skos:prefLabel "State a finding on the monitoring period"@en ;
+    iiplat:forProperty ccts:hasTemporalLocation-reviewFinding ;
+    iiplat:performWithInstrument ccts-inst:hasTemporalLocation-reviewFinding ;
+    iiplat:expectedOutputType rdf:Statement .
+
+ccts-act:reviewValueFor-livingTreesImpact-hasTemporalLocation a iiplat:ReviewValue , iiplat:Action , skos:Concept ;
+    skos:inScheme ccts: ;
+    skos:prefLabel "Verify the monitoring period"@en ;
+    iiplat:forProperty impact:hasTemporalLocation ;
+    iiplat:forSubjectClass ccts:LivingTreesImpact ;
+    iiplat:reviewPredicate ccts:hasVerificationReviewOutcome ;
+    iiplat:motivateWith ccts-act:provideValueFor-hasTemporalLocation-reviewFinding ;
+    iiplat:expectedOutputType iiplat:Review ;
+    iiplat:outputValidityTest cctsshp:hasTemporalLocation-review ;
+    iiplat:hasReputationRule ccts-rr:req-review-field-verification .
+
+ccts-act:provideValueFor-hasIndicatorValueDelta-reviewFinding a iiplat:ProvideValue , iiplat:Action , skos:Concept ;
+    skos:inScheme ccts: ;
+    skos:prefLabel "State a finding on the change in the indicator"@en ;
+    iiplat:forProperty ccts:hasIndicatorValueDelta-reviewFinding ;
+    iiplat:performWithInstrument ccts-inst:hasIndicatorValueDelta-reviewFinding ;
+    iiplat:expectedOutputType rdf:Statement .
+
+ccts-act:reviewValueFor-livingTreesImpact-hasIndicatorValueDelta a iiplat:ReviewValue , iiplat:Action , skos:Concept ;
+    skos:inScheme ccts: ;
+    skos:prefLabel "Verify the change in living trees"@en ;
+    iiplat:forProperty impact:hasIndicatorValueDelta ;
+    iiplat:forSubjectClass ccts:LivingTreesImpact ;
+    iiplat:reviewPredicate ccts:hasVerificationReviewOutcome ;
+    iiplat:motivateWith ccts-act:provideValueFor-hasIndicatorValueDelta-reviewFinding ;
+    iiplat:expectedOutputType iiplat:Review ;
+    iiplat:outputValidityTest cctsshp:hasIndicatorValueDelta-review ;
+    iiplat:hasReputationRule ccts-rr:req-review-field-verification .

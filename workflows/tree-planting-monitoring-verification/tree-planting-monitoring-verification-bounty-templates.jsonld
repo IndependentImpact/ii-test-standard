@@ -1,0 +1,116 @@
+{
+  "@context": {
+    "@version": 1.1,
+    "ccts": "https://independentimpact.org/standards/ccts/",
+    "ccts-act": "https://independentimpact.org/standards/ccts/actions/",
+    "ccts-cs": "https://independentimpact.org/standards/ccts/concepts/",
+    "ccts-ic": "https://independentimpact.org/standards/ccts/informationCorpora/",
+    "ccts-kd": "https://independentimpact.org/standards/ccts/knowledgeDomains/",
+    "ccts-wf": "https://independentimpact.org/standards/ccts/workflows/",
+    "dcterms": "http://purl.org/dc/terms/",
+    "hgo": "https://hashgraphontology.xyz/core/",
+    "iibount": "https://independentimpact.org/ns/vocab/bounties/",
+    "iiplat": "https://independentimpact.org/ns/vocab/",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "impact": "http://w3id.org/impactont#"
+  },
+  "@graph": [
+    {
+      "@id": "ccts-wf:tpmv-s2-m001/bounty-template",
+      "@type": "iibount:BountyTemplate",
+      "dcterms:title": {
+        "@value": "Monitoring verification review (CCTS-M001) of {{subjectTitle}}",
+        "@language": "en"
+      },
+      "dcterms:description": {
+        "@value": "The monitoring verification review that CCTS's tree planting monitoring and verification workflow requires of {{subjectTitle}} ({{subject}}), an impact of a tree planting activity applying CCTS-M001 in the living-trees indicator. One expert seat, closed to the impact's own author (the activity's owner), holding one task per reviewed property of ccts-ic:TreePlantingMonitoring — each the review-value action for that property (iibount:taskAction), its subject the owner's latest claim of it about the impact and its reputation requirements derived at instantiation from the action's rule (KSR in field verification) and the step's (tree planting practice, which CCTS-M001 demands); the reviewer delivers one iiplat:Review per task, under ccts:hasVerificationReviewOutcome, motivated by a finding, and the step completes when the latest review of every reviewed claim is verified (cctsshp:TreePlantingMonitoringVerification-approved).",
+        "@language": "en"
+      },
+      "iibount:bountyType": {
+        "@id": "https://independentimpact.org/ns/config/bounty-types#REVIEW"
+      },
+      "iibount:teamAssemblyPhaseOffset": {
+        "@value": "P1D",
+        "@type": "xsd:duration"
+      },
+      "iibount:missionPhaseOffset": {
+        "@value": "P8D",
+        "@type": "xsd:duration"
+      },
+      "iibount:disputeLodgingPhaseOffset": {
+        "@value": "P22D",
+        "@type": "xsd:duration"
+      },
+      "iibount:disputeResolutionPhaseOffset": {
+        "@value": "P29D",
+        "@type": "xsd:duration"
+      },
+      "iibount:hasTask": [
+        {
+          "@id": "ccts-wf:tpmv-s2-m001/bounty-template/tasks/1",
+          "@type": "iibount:BountyTask",
+          "dcterms:description": {
+            "@value": "Verify the monitoring period of {{subjectTitle}} ({{subject}}): the owner's latest claim of impact:hasTemporalLocation about the impact, filled in as this task's subject at instantiation. Deliver one iiplat:Review of that claim under ccts:hasVerificationReviewOutcome — verified, or not — naming this task (iibount:isDeliverableFor) and motivated by your finding (ccts:hasTemporalLocation-reviewFinding), a statement about the reviewed claim carried in the same document; the review must conform to its action's output validity test.",
+            "@language": "en"
+          },
+          "iibount:isAssignedToSeat": {
+            "@id": "ccts-wf:tpmv-s2-m001/bounty-template/seats/1"
+          },
+          "iibount:taskAction": {
+            "@id": "ccts-act:reviewValueFor-livingTreesImpact-hasTemporalLocation"
+          },
+          "iibount:hasReward": [
+            {
+              "@type": "iibount:BountyReward",
+              "iibount:rewardAsset": {
+                "@id": "hgo:HBAR"
+              },
+              "iibount:rewardAmount": {
+                "@value": "100000000",
+                "@type": "xsd:integer"
+              }
+            }
+          ]
+        },
+        {
+          "@id": "ccts-wf:tpmv-s2-m001/bounty-template/tasks/2",
+          "@type": "iibount:BountyTask",
+          "dcterms:description": {
+            "@value": "Verify the change in living trees of {{subjectTitle}} ({{subject}}): the owner's latest claim of impact:hasIndicatorValueDelta about the impact, filled in as this task's subject at instantiation. Deliver one iiplat:Review of that claim under ccts:hasVerificationReviewOutcome — verified, or not — naming this task (iibount:isDeliverableFor) and motivated by your finding (ccts:hasIndicatorValueDelta-reviewFinding), a statement about the reviewed claim carried in the same document; the review must conform to its action's output validity test.",
+            "@language": "en"
+          },
+          "iibount:isAssignedToSeat": {
+            "@id": "ccts-wf:tpmv-s2-m001/bounty-template/seats/1"
+          },
+          "iibount:taskAction": {
+            "@id": "ccts-act:reviewValueFor-livingTreesImpact-hasIndicatorValueDelta"
+          },
+          "iibount:hasReward": [
+            {
+              "@type": "iibount:BountyReward",
+              "iibount:rewardAsset": {
+                "@id": "hgo:HBAR"
+              },
+              "iibount:rewardAmount": {
+                "@value": "100000000",
+                "@type": "xsd:integer"
+              }
+            }
+          ]
+        }
+      ],
+      "iibount:hasSeat": [
+        {
+          "@id": "ccts-wf:tpmv-s2-m001/bounty-template/seats/1",
+          "@type": "iibount:BountySeat",
+          "iibount:seatType": {
+            "@id": "https://independentimpact.org/ns/config/bounty-seat-types#EXPERT"
+          },
+          "iibount:seatExclusion": {
+            "@id": "https://independentimpact.org/ns/config/bounty-seat-exclusions#WORKFLOW_SUBJECT_AUTHOR"
+          }
+        }
+      ]
+    }
+  ]
+}

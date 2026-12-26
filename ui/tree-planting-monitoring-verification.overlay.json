@@ -1,0 +1,36 @@
+{
+  "https://independentimpact.org/standards/ccts/shape2form/TreePlantingMonitoringVerification-hasTemporalLocation-review-form|https://independentimpact.org/ns/vocab/motivation": {
+    "label": "Monitoring period — verification finding",
+    "help": "Were you able to verify that the claimed monitoring period begins when the standard requires — at least twelve months after planting for a living-trees impact, no earlier than the clean-up date for an area-cleaned impact — and is the period the measurement was made in? State how you verified the claim and what you found.",
+    "order": 1,
+    "widget": "https://shape2form.dev/vocab/ui#subform"
+  },
+  "https://independentimpact.org/standards/ccts/shape2form/TreePlantingMonitoringVerification-hasTemporalLocation-review-form|http://www.w3.org/1999/02/22-rdf-syntax-ns#object": {
+    "label": "Outcome",
+    "help": "Verified — The reviewed claim was verified from its supports; the accepted outcome of a verification review. Not verified — The reviewed claim could not be verified from its supports; the owner revises the claim or its supports and a fresh review follows.",
+    "order": 2,
+    "widget": "https://shape2form.dev/vocab/ui#radio"
+  },
+  "https://independentimpact.org/standards/ccts/shape2form/TreePlantingMonitoringVerification-hasIndicatorValueDelta-review-form|https://independentimpact.org/ns/vocab/motivation": {
+    "label": "Change in the indicator — verification finding",
+    "help": "Were you able to verify, from the supporting photographs, the change the owner claims for the period — the number of surviving planted trees, the area cleaned? State how you verified the claim and what you found.",
+    "order": 1,
+    "widget": "https://shape2form.dev/vocab/ui#subform"
+  },
+  "https://independentimpact.org/standards/ccts/shape2form/TreePlantingMonitoringVerification-hasIndicatorValueDelta-review-form|http://www.w3.org/1999/02/22-rdf-syntax-ns#object": {
+    "label": "Outcome",
+    "help": "Verified — The reviewed claim was verified from its supports; the accepted outcome of a verification review. Not verified — The reviewed claim could not be verified from its supports; the owner revises the claim or its supports and a fresh review follows.",
+    "order": 2,
+    "widget": "https://shape2form.dev/vocab/ui#radio"
+  },
+  "https://independentimpact.org/standards/ccts/shape2form/TreePlantingMonitoringVerification-hasTemporalLocation-reviewFinding-statement-form|http://www.w3.org/1999/02/22-rdf-syntax-ns#object": {
+    "label": "Finding",
+    "help": "Free text, about the statement reviewed; it motivates the outcome.",
+    "order": 1
+  },
+  "https://independentimpact.org/standards/ccts/shape2form/TreePlantingMonitoringVerification-hasIndicatorValueDelta-reviewFinding-statement-form|http://www.w3.org/1999/02/22-rdf-syntax-ns#object": {
+    "label": "Finding",
+    "help": "Free text, about the statement reviewed; it motivates the outcome.",
+    "order": 1
+  }
+}

@@ -1,0 +1,3453 @@
+@prefix sh:      <http://www.w3.org/ns/shacl#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix time:    <http://www.w3.org/2006/time#> .
+@prefix data:    <https://jellyfiiish.xyz/ns/> .
+@prefix impact:  <http://w3id.org/impactont#> .
+@prefix iiplat:  <https://independentimpact.org/ns/vocab/> .
+@prefix iibount:    <https://independentimpact.org/ns/vocab/bounties/> .
+@prefix iicfg:   <https://independentimpact.org/ns/config/> .
+@prefix iishape:    <https://independentimpact.org/ns/shapes/> .
+@prefix iishpbount: <https://independentimpact.org/ns/shapes/bounties/> .
+@prefix aiao:    <http://w3id.org/aiao#> .
+@prefix claimont: <http://w3id.org/claimont#> .
+@prefix schema:  <https://schema.org/> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix as:      <https://www.w3.org/ns/activitystreams#> .
+@prefix hgo:     <https://hashgraphontology.xyz/core/> .
+@prefix meth:    <http://independentimpact.org/methodology/> .
+@prefix ind:     <http://independentimpact.org/indicator-owl/> .
+
+# SHACL shapes specific to II platform terminology/concepts/classes/properties.
+
+iishape:resourceIpfsUriShape a sh:NodeShape ;
+    sh:targetClass dcterms:Resource ;
+    sh:property [
+        sh:path iiplat:resourceIpfsUri ;
+        sh:datatype xsd:string ;
+        sh:pattern "^(ipfs|ipns)://[a-zA-Z0-9]+(?:/[a-zA-Z0-9/._-]*)?$" ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] .
+
+iishape:authProofShape a sh:NodeShape ;
+    sh:targetClass data:Document ;
+    sh:property [
+        sh:path iiplat:authProof ;
+        sh:nodeKind sh:IRI ;
+        sh:node [ sh:property [ sh:path skos:inScheme ; sh:hasValue iicfg:auth-proofs ; sh:minCount 1 ] ] ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] .
+
+iishape:techMeasTypeShape a sh:NodeShape ;
+    sh:targetClass iiplat:TechnologyOrMeasure ;
+    sh:property [
+        sh:path iiplat:techMeasType ;
+        sh:nodeKind sh:IRI ;
+        sh:node [ sh:property [ sh:path skos:inScheme ; sh:hasValue iicfg:technology-measure-types ; sh:minCount 1 ] ] ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] .
+
+iishape:impactIntentionalityShape a sh:NodeShape ;
+    skos:editorialNote "Optional since 2026-12-16: an impact is created with its indicator and its provenance alone (iishape:Impact), and what else a standard asks of it arrives as claims in the standard's workflows; until then this shape required the property on creation." ;
+    sh:targetClass impact:Impact ;
+    sh:property [
+        sh:path iiplat:impactIntentionality ;
+        sh:nodeKind sh:IRI ;
+        sh:node [ sh:property [ sh:path skos:inScheme ; sh:hasValue iicfg:impact-intentionality ; sh:minCount 1 ] ] ;
+        sh:maxCount 1 ;
+    ] .
+
+iishape:beneficialOrAdverseShape a sh:NodeShape ;
+    skos:editorialNote "Optional since 2026-12-16: an impact is created with its indicator and its provenance alone (iishape:Impact), and what else a standard asks of it arrives as claims in the standard's workflows; until then this shape required the property on creation." ;
+    sh:targetClass impact:Impact ;
+    sh:property [
+        sh:path iiplat:beneficialOrAdverse ;
+        sh:nodeKind sh:IRI ;
+        sh:node [ sh:property [ sh:path skos:inScheme ; sh:hasValue iicfg:beneficial-adverse ; sh:minCount 1 ] ] ;
+        sh:maxCount 1 ;
+    ] .
+
+iishape:monitoredShape a sh:NodeShape ;
+    skos:editorialNote "The property can become boolean, retiring this shape. Optional since 2026-12-16 (see iishape:impactIntentionalityShape)." ;
+    sh:targetClass impact:Impact ;
+    sh:property [
+        sh:path iiplat:monitored ;
+        sh:nodeKind sh:IRI ;
+        sh:node [ sh:property [ sh:path skos:inScheme ; sh:hasValue iicfg:monitored ; sh:minCount 1 ] ] ;
+        sh:maxCount 1 ;
+    ] .
+
+iishape:Project a sh:NodeShape ;
+    sh:targetClass aiao:Project ;
+
+    sh:property [
+        sh:path dcterms:title ;
+        sh:minCount 1 ;
+    ] ;
+
+    sh:property [
+        sh:path aiao:isGovernedBy ;
+        sh:minCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:class iiplat:Standard ;
+    ] .
+
+iishape:Activity a sh:NodeShape ;
+    sh:targetClass aiao:Activity ;
+
+    sh:property [
+        sh:path dcterms:title ;
+        sh:minCount 1 ;
+    ] ;
+
+    # The methodologies the activity follows or applies (iiplat:appliesMethodology,
+    # ii-namespace; added 2026-11-11): zero or more, each a reference to a
+    # published meth:Methodology — the node of the specific version applied.
+    # The edge is the activity author's.
+    # sh:class reaches the methodology's node in the default graph, where
+    # Fluree validates it at projection; the in-process validator cannot, so
+    # the Activity Handler answers the same rule before acceptance
+    # (422 methodology_not_found; TS-0013 §6.1).
+    sh:property [
+        sh:path iiplat:appliesMethodology ;
+        sh:nodeKind sh:IRI ;
+        sh:class meth:Methodology ;
+        sh:message "An activity applies methodologies by reference, each a meth:Methodology." ;
+    ] ;
+
+    # The things the activity acts on (iiplat:impacts, ii-namespace; added
+    # 2026-12-23 — TS-0003 "Things"): zero or more, each a reference to a
+    # published impact:Thing, the bearer of the states the activity's
+    # impacts are changes in. The edge is the activity author's, recorded
+    # in the standard's design workflow; iiplat:impacts stands in for
+    # impactont:impacts until the latter's range is impactont:Thing. Every
+    # impact of the activity names one of them (iishape:Impact,
+    # impact:isStateDeltaOf).
+    sh:property [
+        sh:path iiplat:impacts ;
+        sh:nodeKind sh:IRI ;
+        sh:class impact:Thing ;
+        sh:message "An activity acts on things by reference, each an impact:Thing the ledger holds (iiplat:impacts)." ;
+    ] .
+
+iishape:Methodology a sh:NodeShape ;
+    sh:targetClass meth:Methodology ;
+
+    sh:property [
+        sh:path dcterms:title ;
+        sh:minCount 1 ;
+    ] ;
+
+    # The workflows the methodology prescribes — the prescription rule, as on
+    # iishape:Standard below (TS-0003 "Vocabulary"; TS-0013 §10.1; decided
+    # 2026-11-11): each a published workflow that targets this methodology
+    # or a standard. The Methodology Handler's inspection answers the SPARQL
+    # constraint in process (workflow_target_mismatch).
+    sh:property [
+        sh:path iiplat:prescribesWorkflow ;
+        sh:nodeKind sh:IRI ;
+        sh:class iiplat:Workflow ;
+        sh:message "A methodology prescribes workflows by reference, each an iiplat:Workflow." ;
+    ] ;
+
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "The prescribed workflow {?value} targets neither this methodology nor a standard; a methodology does not prescribe another methodology's procedure." ;
+        sh:prefixes iishape: ;
+        sh:select """
+            SELECT DISTINCT $this ?value
+            WHERE {
+                $this iiplat:prescribesWorkflow ?value .
+                ?value iiplat:workflowTarget ?target .
+                FILTER (?target != $this)
+                FILTER NOT EXISTS { ?target a iiplat:Standard . }
+            }
+            """ ;
+    ] .
+
+iishape:Instrument a sh:NodeShape ;
+    sh:targetClass aiao:Instrument ;
+    skos:editorialNote "An instrument has a title. A question — an instrument that is also a schema:Question (TS-0003 \"Information corpora\") — carries its short title as schema:name, which iishape:Question requires, and a dcterms:title only optionally; either satisfies this shape (revised 2026-12-03; until then dcterms:title alone)." ;
+
+    sh:or (
+        [ sh:path dcterms:title ; sh:minCount 1 ]
+        [ sh:path schema:name ; sh:minCount 1 ]
+    ) .
+
+iishape:Indicator a sh:NodeShape ;
+    sh:targetClass impact:Indicator ;
+
+    sh:property [
+        sh:path skos:definition ;
+        sh:minCount 1 ;
+    ] ;  
+
+    sh:property [
+        sh:path ind:hasUnit ;
+        sh:minCount 1 ;
+    ] .    
+
+# ---------------------------------------------------------------------------
+# Impacts and states (Impact Ontology 4.0.0; decided 2026-12-13/16 — TS-0003
+# "Impacts", TS-0013 §19, TS-0012 Addendum B "Business logic of the Impact
+# Handler"; ii-namespace iiplat:ImpactInformationCorpus).
+#
+# An impact is an event — a change in the state of a thing, expressed as the
+# delta in ONE indicator's value over ONE period — with an identifiable
+# provenance, typically an activity. On II it is an entity of the ledger in
+# its own right: the Impacts group creates it with its indicator and its
+# provenance and nothing else, and what else is known of it — its period, its
+# delta, its modality, the states it was computed from, what a standard asks
+# besides — is recorded afterwards as claims in the workflows the governing
+# standard prescribes, which are run FOR the impact. One monitoring period is
+# one impact; a second period is a second impact, never a second value on
+# the first.
+#
+# Three shapes: iishape:Impact holds every impact, at creation and after, to
+# what is true of it whenever it exists; iishape:ImpactComplete, which no
+# class targets, is what a standard's monitoring corpus builds on
+# (iiplat:corpusShape → sh:node iishape:ImpactComplete), applied by the
+# Workflow Handler's evaluation; iishape:State holds the
+# states an impact may name. Nesting — impact:comprises on an impact or a
+# state — is not admitted in the Prototype (ROADMAP "Impacts").
+#
+# No subclass entailment: an impact is typed impact:Impact AND impact:Event,
+# explicitly, as a standard is typed iiplat:Standard and its kind.
+# ---------------------------------------------------------------------------
+
+iishape: sh:declare
+    [ sh:prefix "impact" ; sh:namespace "http://w3id.org/impactont#"^^xsd:anyURI ] ,
+    [ sh:prefix "time" ; sh:namespace "http://www.w3.org/2006/time#"^^xsd:anyURI ] ,
+    [ sh:prefix "data" ; sh:namespace "https://jellyfiiish.xyz/ns/"^^xsd:anyURI ] ,
+    [ sh:prefix "dcterms" ; sh:namespace "http://purl.org/dc/terms/"^^xsd:anyURI ] ,
+    [ sh:prefix "xsd" ; sh:namespace "http://www.w3.org/2001/XMLSchema#"^^xsd:anyURI ] .
+
+iishape:Impact a sh:NodeShape ;
+    sh:targetClass impact:Impact ;
+    sh:nodeKind sh:IRI ;
+    sh:message "An impact is an IRI node." ;
+
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue impact:Event ;
+        sh:message "An impact is typed impact:Event as well as impact:Impact." ;
+    ] ;
+
+    sh:property [
+        sh:path impact:isDefinedByIndicator ;
+        skos:editorialNote "Required at creation (TS-0013 §19.1): the one indicator in terms of which the impact's change is expressed. sh:class reaches the indicator's node in the default graph; the in-process validator cannot, so the Impact Handler answers the same rule before acceptance (422 indicator_not_found)." ;
+        sh:nodeKind sh:IRI ;
+        sh:class impact:Indicator ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "An impact is defined by exactly one indicator, an impact:Indicator the ledger holds (impact:isDefinedByIndicator)." ;
+    ] ;
+
+    sh:property [
+        sh:path impact:hasProvenance ;
+        skos:editorialNote "Required at creation: the event the impact is the impact OF — an aiao:Activity as a rule; an aiao:Project or another impact:Event where a standard says so. Never another impact in the Prototype (nesting). The Impact Handler answers the existence rule before acceptance (422 provenance_not_found)." ;
+        sh:nodeKind sh:IRI ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "An impact has exactly one provenance, by IRI (impact:hasProvenance)." ;
+    ] ;
+
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "The provenance {?value} is not an event the ledger holds (aiao:Activity, aiao:Project or impact:Event), or is an impact (an impact's provenance is never another impact in the Prototype)." ;
+        sh:prefixes iishape: ;
+        sh:select """
+            SELECT DISTINCT $this ?value
+            WHERE {
+                $this impact:hasProvenance ?value .
+                FILTER (
+                    ( NOT EXISTS { ?value a aiao:Activity . } && NOT EXISTS { ?value a aiao:Project . } && NOT EXISTS { ?value a impact:Event . } )
+                    || EXISTS { ?value a impact:Impact . }
+                )
+            }
+            """ ;
+    ] ;
+
+    sh:property [
+        sh:path impact:isStateDeltaOf ;
+        skos:editorialNote "Required at creation (TS-0013 §19.1; added 2026-12-23 — TS-0003 \"Things\"): the thing whose state the impact is a change in. Part of the impact's identity with its indicator and its provenance. sh:class reaches the thing's node in the default graph; the Impact Handler answers the existence rule before acceptance (422 thing_not_found), and that the provenance names the thing under iiplat:impacts where the provenance is an activity (422 thing_not_impacted)." ;
+        sh:nodeKind sh:IRI ;
+        sh:class impact:Thing ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "An impact is a change in the state of exactly one thing, an impact:Thing the ledger holds (impact:isStateDeltaOf)." ;
+    ] ;
+
+    sh:property [
+        sh:path impact:comprises ;
+        sh:maxCount 0 ;
+        sh:message "An impact comprises no impacts in the Prototype (ROADMAP \"Impacts\": nesting is later-phase design)." ;
+    ] ;
+
+    sh:property [
+        sh:path impact:hasTemporalLocation ;
+        skos:editorialNote "The monitoring period: always a period, never an instant (decided 2026-12-15). Recorded as a claim in the standard's workflow; required by iishape:ImpactComplete." ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node iishape:Period ;
+        sh:maxCount 1 ;
+        sh:message "An impact has at most one temporal location, a period (time:ProperInterval) with a beginning and an end." ;
+    ] ;
+
+    sh:property [
+        sh:path impact:hasIndicatorValueDelta ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node iishape:IndicatorValueDelta ;
+        sh:maxCount 1 ;
+        sh:message "An impact carries at most one change in its indicator's value (impact:hasIndicatorValueDelta), an impact:IndicatorValueDelta." ;
+    ] ;
+
+    sh:property [
+        sh:path impact:hasModality ;
+        sh:nodeKind sh:IRI ;
+        sh:in ( impact:Real impact:Counterfactual ) ;
+        sh:maxCount 1 ;
+        sh:message "An impact's modality is impact:Real (a monitored change) or impact:Counterfactual (a projected or targeted one), at most once." ;
+    ] ;
+
+    sh:property [
+        sh:path impact:hasStateA ;
+        skos:editorialNote "Optional on the platform: the reference (counterfactual) state the delta was computed from. A standard may require the pair." ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:class impact:State ;
+        sh:maxCount 1 ;
+        sh:message "An impact names at most one state A, an impact:State." ;
+    ] ;
+
+    sh:property [
+        sh:path impact:hasStateB ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:class impact:State ;
+        sh:maxCount 1 ;
+        sh:message "An impact names at most one state B, an impact:State." ;
+    ] ;
+
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "The state {?value} is defined by an indicator other than the impact's; states A and B are expressed in the impact's indicator." ;
+        sh:prefixes iishape: ;
+        sh:select """
+            SELECT DISTINCT $this ?value
+            WHERE {
+                $this impact:isDefinedByIndicator ?indicator .
+                { $this impact:hasStateA ?value . } UNION { $this impact:hasStateB ?value . }
+                FILTER NOT EXISTS { ?value impact:isDefinedByIndicator ?indicator . }
+            }
+            """ ;
+    ] ;
+
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "The state {?value} is a state of a thing other than the one the impact is a change in: a state an impact names under hasStateA or hasStateB is a state of the impact's thing (impact:isStateDeltaOf; impact:isStateOf)." ;
+        sh:prefixes iishape: ;
+        sh:select """
+            SELECT DISTINCT $this ?value
+            WHERE {
+                $this impact:isStateDeltaOf ?thing .
+                { $this impact:hasStateA ?value . } UNION { $this impact:hasStateB ?value . }
+                ?value impact:isStateOf ?other .
+                FILTER ( ?other != ?thing )
+            }
+            """ ;
+    ] ;
+
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "State A {?value} is not counterfactual, or state B is not real: when both states are given, A is the reference (counterfactual) state and B the resulting (real) state." ;
+        sh:prefixes iishape: ;
+        sh:select """
+            SELECT DISTINCT $this ?value
+            WHERE {
+                $this impact:hasStateA ?value ; impact:hasStateB ?b .
+                FILTER ( NOT EXISTS { ?value impact:hasModality impact:Counterfactual . } || NOT EXISTS { ?b impact:hasModality impact:Real . } )
+            }
+            """ ;
+    ] .
+
+# The completeness of an impact: what a monitoring corpus's shape builds on
+# (whether the Impacts group's read reports it beside the node is open,
+# TS-0013 §21). No class targets it —
+# an impact is complete only once its workflow has run — so it is reached by
+# sh:node from the corpus shape a standard authors (iiplat:corpusShape) and
+# applied by the Workflow Handler's evaluation. It presumes iishape:Impact.
+iishape:ImpactComplete a sh:NodeShape ;
+    sh:node iishape:Impact ;
+
+    sh:property [
+        sh:path impact:hasTemporalLocation ;
+        sh:minCount 1 ;
+        sh:message "A complete impact has its monitoring period (impact:hasTemporalLocation)." ;
+    ] ;
+
+    sh:property [
+        sh:path impact:hasIndicatorValueDelta ;
+        sh:minCount 1 ;
+        sh:message "A complete impact carries the change in its indicator's value (impact:hasIndicatorValueDelta)." ;
+    ] ;
+
+    sh:property [
+        sh:path ( impact:hasIndicatorValueDelta data:lineage ) ;
+        sh:minCount 1 ;
+        sh:message "A complete impact's indicator-value delta names its lineage (data:lineage), a data:DataAction." ;
+    ] ;
+
+    sh:property [
+        sh:path impact:hasModality ;
+        sh:minCount 1 ;
+        sh:message "A complete impact has its modality (impact:hasModality)." ;
+    ] .
+
+# A change in an indicator's value: the number, in the indicator's unit, and
+# its lineage (data:lineage, the Jellyfish data namespace): the data:DataAction
+# — the occurrence of the action on data — that produced it. The Prototype
+# has no Jellyfish integration yet (ROADMAP "Impacts"), so the lineage is a
+# STUB: a node typed data:DataAction and nothing else, which the owner's
+# payload may carry as a blank node or an IRI; what a DataAction says of
+# itself (data:report, data:hasOutput, data:isPerformedWith) is not required
+# until the integration exists (decided 2026-12-17; until then a data:report
+# CID had been proposed in its place).
+iishape:IndicatorValueDelta a sh:NodeShape ;
+    sh:class impact:IndicatorValueDelta ;
+    sh:message "The value must be an impact:IndicatorValueDelta." ;
+
+    sh:property [
+        sh:path rdf:value ;
+        sh:nodeKind sh:Literal ;
+        sh:or ( [ sh:datatype xsd:decimal ] [ sh:datatype xsd:integer ] [ sh:datatype xsd:double ] [ sh:datatype xsd:float ] ) ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "An indicator-value delta has exactly one rdf:value, a number in the indicator's unit (State B minus State A)." ;
+    ] ;
+
+    sh:property [
+        sh:path data:lineage ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:class data:DataAction ;
+        sh:maxCount 1 ;
+        sh:message "A delta's data:lineage is the data:DataAction that produced it — a stub node typed data:DataAction until the Prototype integrates Jellyfish — at most once." ;
+    ] ;
+
+    sh:property [
+        sh:path dcterms:source ;
+        sh:nodeKind sh:IRI ;
+        sh:message "A delta's source, if given, is an IRI." ;
+    ] .
+
+# A period: a time:ProperInterval whose beginning and end are UTC instants.
+# The one form of temporal location an impact may have.
+iishape:Period a sh:NodeShape ;
+    sh:class time:ProperInterval ;
+    sh:message "The value must be a time:ProperInterval." ;
+
+    sh:property [
+        sh:path time:hasBeginning ;
+        sh:node iishape:UtcInstant ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "A period has exactly one beginning, a UTC instant (time:hasBeginning)." ;
+    ] ;
+
+    sh:property [
+        sh:path time:hasEnd ;
+        sh:node iishape:UtcInstant ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "A period has exactly one end, a UTC instant (time:hasEnd)." ;
+    ] ;
+
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "The period's end does not follow its beginning." ;
+        sh:prefixes iishape: ;
+        sh:select """
+            SELECT DISTINCT $this
+            WHERE {
+                $this time:hasBeginning/time:inXSDDateTimeStamp ?from ;
+                      time:hasEnd/time:inXSDDateTimeStamp ?to .
+                FILTER ( xsd:dateTime(STR(?to)) <= xsd:dateTime(STR(?from)) )
+            }
+            """ ;
+    ] .
+
+# A state of a thing: one indicator, one value, one modality, one temporal
+# location — a point or a period. Nesting (impact:comprises on a state) is
+# not admitted in the Prototype.
+iishape:State a sh:NodeShape ;
+    sh:targetClass impact:State ;
+
+    sh:property [
+        sh:path impact:isDefinedByIndicator ;
+        sh:nodeKind sh:IRI ;
+        sh:class impact:Indicator ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "A state is defined by exactly one indicator, an impact:Indicator the ledger holds." ;
+    ] ;
+
+    sh:property [
+        sh:path impact:hasIndicatorValue ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:class impact:IndicatorValue ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "A state carries exactly one value of its indicator (impact:hasIndicatorValue), an impact:IndicatorValue." ;
+    ] ;
+
+    sh:property [
+        sh:path ( impact:hasIndicatorValue rdf:value ) ;
+        sh:nodeKind sh:Literal ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "A state's indicator value has exactly one rdf:value." ;
+    ] ;
+
+    sh:property [
+        sh:path impact:hasModality ;
+        sh:nodeKind sh:IRI ;
+        sh:in ( impact:Real impact:Counterfactual ) ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "A state has exactly one modality, impact:Real or impact:Counterfactual." ;
+    ] ;
+
+    sh:property [
+        sh:path impact:hasTemporalLocation ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:or ( [ sh:node iishape:UtcInstant ] [ sh:node iishape:Period ] ) ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "A state has exactly one temporal location, a UTC instant or a period." ;
+    ] ;
+
+    sh:property [
+        sh:path impact:comprises ;
+        sh:maxCount 0 ;
+        sh:message "A state comprises no states in the Prototype (ROADMAP \"Impacts\")." ;
+    ] .
+
+# A thing (impact:Thing; added 2026-12-23 — TS-0003 "Things", TS-0013 §20,
+# TS-0012 Addendum B "Business logic of the Thing Handler"): what an impact
+# is a change in the state of — the planting site, the stretch of beach, the
+# household. On II an entity of the ledger in its own right, with a topic of
+# its own: the Things group creates it with its class, a title and, where
+# known, its location, and what a standard asks of it besides (a site's
+# area, its prior land cover) is recorded through the thing's own
+# information corpus in a step of the workflow of an activity that acts on
+# it (iiplat:impacts), by that activity's author — admitted as the thing's
+# author for it (TS-0005 step 4, the author gate). Two activities may act
+# on one thing; their impacts are then changes in the same thing
+# (impact:isStateDeltaOf).
+#
+# A standard's subclass of impact:Thing (ccts:PlantingSite) is typed beside
+# it on the node — no subclass entailment — and the standard's own shape
+# for the subclass applies through the corpus, not here.
+iishape:Thing a sh:NodeShape ;
+    sh:targetClass impact:Thing ;
+    sh:nodeKind sh:IRI ;
+    sh:message "A thing is an IRI node." ;
+
+    sh:property [
+        sh:path dcterms:title ;
+        sh:maxCount 1 ;
+        sh:message "A thing has at most one title." ;
+    ] ;
+
+    sh:property [
+        sh:path dcterms:description ;
+        sh:maxCount 1 ;
+        sh:message "A thing has at most one description." ;
+    ] ;
+
+    sh:property [
+        sh:path impact:hasSpatialLocation ;
+        skos:editorialNote "Where the thing is, where that is known at creation and the standard asks for nothing more precise: a schema:Place or a geo: node, as the author describes it. A standard records a site's boundary through the thing's corpus." ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:maxCount 1 ;
+        sh:message "A thing has at most one spatial location (impact:hasSpatialLocation)." ;
+    ] ;
+
+    sh:property [
+        sh:path impact:hasState ;
+        skos:editorialNote "Never carried by the Things group's own publications (422 workflow_member): the states of a thing are what the impacts in it are changes between, recorded by the standards' monitoring workflows on the impacts (impact:hasStateA, impact:hasStateB, each impact:isStateOf the thing)." ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:class impact:State ;
+        sh:message "A state of a thing is an impact:State (impact:hasState)." ;
+    ] ;
+
+    sh:property [
+        sh:path impact:comprises ;
+        sh:maxCount 0 ;
+        sh:message "A thing comprises no things in the Prototype (ROADMAP \"Things\": nesting is later-phase design)." ;
+    ] .
+
+# A standard is one or more of four kinds — the subclasses of
+# iiplat:Standard that ii-namespace declares — and the Standard Handler
+# serves all four (TS-0006 "Reputation standards"; TS-0012 Addendum B
+# "Business logic of the Standard Handler"). A standard may be of several
+# kinds at once — an impact accounting standard that is also the expertise
+# standard for its own knowledge domains, as CCTS is. A standard's node is 
+# typed BOTH iiplat:Standard AND
+# its subclasses, so that every validator targets it without rdfs:subClassOf
+# entailment (the Prototype's validators have none) and the handler's reads by
+# @type iiplat:Standard find every kind. The SPARQL constraint requires at
+# least one subclass on the node, and each subclass's shape requires
+# iiplat:Standard beside it; what each kind's shape requires applies to a
+# node of that kind, whatever else it is.
+#
+# Two nodes of this class exist per standard, and this shape targets both
+# (decided 2026-12-08; TS-0006 "Reputation standards"; TS-0013 §11.1):
+#
+#   - its DEFINITION — the standard's own node in its own namespace, a
+#     skos:ConceptScheme, with its domains, actions, events and rules
+#     skos:inScheme it; content of a dataset graph, imported from the
+#     standard's release or written as the definitions of its publications,
+#     and held to this shape and the kind's where it enters the ledger
+#     (TS-0030 "Import"; "Definitions on the Publication Path" check 7);
+#   - its REGISTRATION — the ii:<standardId> entity the Standards group
+#     creates in the default graph: the kind, the title, the namespaces, the
+#     prescriptions, and iiplat:represents → the definition; never a scheme,
+#     never a definition of anything. Fluree enforces this shape on it at
+#     publication; the handler's inspection answers the SPARQL constraints.
+#
+# The two are told apart by skos:ConceptScheme, which a definition is and a
+# registration is not; the constraints below say which side each rule holds
+# on. Until 2026-12-08 one node carried both roles, the registration payload
+# bringing the scheme's concepts and rules beside the root, so that a
+# standard with a namespace existed twice on the ledger.
+
+iishape:Standard a sh:NodeShape ;
+    sh:targetClass iiplat:Standard ;
+
+    sh:property [
+        sh:path dcterms:title ;
+        sh:minCount 1 ;
+    ] ;
+
+    # The registration's link to the definition (TS-0013 §11.1; decided
+    # 2026-12-08): on a registration exactly one, naming by IRI a node a
+    # graph of one of the registration's namespaces holds, typed
+    # skos:ConceptScheme and iiplat:Standard with the registration's own
+    # kind — the existence and the kind are the Standard Handler's
+    # inspection (reference_unknown, standard_definition_mismatch), the
+    # node being in another graph; on a definition none. The property shape
+    # bounds the count for both nodes; the two SPARQL constraints below
+    # settle which side must and which side must not carry it.
+    sh:property [
+        sh:path iiplat:represents ;
+        sh:nodeKind sh:IRI ;
+        sh:maxCount 1 ;
+        sh:message "A standard's registration names its definition by IRI under iiplat:represents, once." ;
+    ] ;
+
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "This standard is a registration (no skos:ConceptScheme) and names no definition; a registration names the standard's own node under iiplat:represents." ;
+        sh:prefixes iishape: ;
+        sh:select """
+            SELECT DISTINCT $this
+            WHERE {
+                FILTER NOT EXISTS { $this rdf:type skos:ConceptScheme . }
+                FILTER NOT EXISTS { $this iiplat:represents ?definition . }
+            }
+            """ ;
+    ] ;
+
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "This standard is a definition (a skos:ConceptScheme) and carries {?value}; a definition names no namespace, represents nothing and prescribes no workflow — those are its registration's." ;
+        sh:prefixes iishape: ;
+        sh:select """
+            SELECT DISTINCT $this ?value
+            WHERE {
+                $this rdf:type skos:ConceptScheme .
+                $this iiplat:represents|iiplat:hasNamespace|iiplat:prescribesWorkflow ?value .
+            }
+            """ ;
+    ] ;
+
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "The concept {?value} is skos:inScheme this registration; a registration is no scheme — a standard's concepts are skos:inScheme its definition, in the standard's namespace." ;
+        sh:prefixes iishape: ;
+        sh:select """
+            SELECT DISTINCT $this ?value
+            WHERE {
+                FILTER NOT EXISTS { $this rdf:type skos:ConceptScheme . }
+                ?value skos:inScheme $this .
+            }
+            """ ;
+    ] ;
+
+    # The namespaces the standard's shapes are declared in (TS-0013 §11.1;
+    # TS-0030 "Graph Layout"; decided 2026-11-23, replacing iiplat:shapesGraph
+    # and the per-standard graphs ii-shapes-standard-<id>): zero or more
+    # catalogued term namespaces, named by IRI, from whose graphs the Activity
+    # and Bounty Handlers read the shapes that govern an activity or a
+    # deliverable under the standard. That each is catalogued is the Standard
+    # Handler's inspection (namespace_unknown); the shapes themselves travel
+    # with the standard's publication as definitions (TS-0013 §4.8.8).
+    sh:property [
+        sh:path iiplat:hasNamespace ;
+        sh:nodeKind sh:IRI ;
+        sh:message "A standard names the namespaces its shapes are declared in by IRI." ;
+    ] ;
+
+    # The workflows the standard prescribes (TS-0003 "Vocabulary"; TS-0013
+    # §11.1): written on the standard's node by its author — the edge the
+    # workflow's author cannot write — each a published workflow that targets
+    # this standard or a methodology. The Standard Handler's inspection
+    # answers the SPARQL constraint in process (workflow_target_mismatch).
+    # A methodology (iishape:Methodology above) and an agent (iishape:Agent
+    # below) prescribe workflows the same way, each on its own node — the
+    # prescription rule the three handlers share (decided 2026-11-11); a
+    # prescriber does not prescribe a workflow targeting another entity of
+    # its own kind, and an agent, which no workflow targets, any published
+    # workflow.
+    sh:property [
+        sh:path iiplat:prescribesWorkflow ;
+        sh:nodeKind sh:IRI ;
+        sh:class iiplat:Workflow ;
+        sh:message "A standard prescribes workflows by reference, each an iiplat:Workflow." ;
+    ] ;
+
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "The prescribed workflow {?value} targets neither this standard nor a methodology; a standard does not prescribe another standard's procedure." ;
+        sh:prefixes iishape: ;
+        sh:select """
+            SELECT DISTINCT $this ?value
+            WHERE {
+                $this iiplat:prescribesWorkflow ?value .
+                ?value iiplat:workflowTarget ?target .
+                FILTER (?target != $this)
+                FILTER NOT EXISTS { ?target a meth:Methodology . }
+            }
+            """ ;
+    ] ;
+
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "A standard is typed as at least one of iiplat:ImpactActivityStandard, iiplat:ImpactAccountingStandard, iiplat:ExpertiseStandard and iiplat:ConductStandard; this node has {?value}." ;
+        sh:prefixes iishape: ;
+        sh:select """
+            SELECT DISTINCT $this ?value
+            WHERE {
+                FILTER NOT EXISTS {
+                    $this rdf:type ?kind .
+                    FILTER (?kind IN (iiplat:ImpactActivityStandard, iiplat:ImpactAccountingStandard, iiplat:ExpertiseStandard, iiplat:ConductStandard))
+                }
+                BIND ("no kind" AS ?value)
+            }
+            """ ;
+    ] .
+
+# An agent (ts-0013 §17; ts-0012 Addendum B "The agent-record message"): the
+# person or organisation as the platform knows them. Its type is a concept of
+# the config scheme <https://independentimpact.org/ns/config/agent-types>
+# (ii-namespace), named by IRI with sh:in as the bounty types are, so that the
+# allowed values are checkable without the concept nodes being present. A
+# natural person's agent names their DID (as:alsoKnownAs) and exactly one
+# reputation account; a legal person's — created through the Agents group's
+# create route, or II's own at genesis — may name neither. Payment accounts
+# appear on no node, and the topic link is a later message's (TS-0016 Flow B
+# (j)), so nothing here requires it.
+iishape:Agent a sh:NodeShape ;
+    sh:targetClass aiao:Agent ;
+
+    sh:property [
+        sh:path iiplat:agentType ;
+        sh:nodeKind sh:IRI ;
+        sh:in (
+            <https://independentimpact.org/ns/config/agent-types#NATURAL_PERSON>
+            <https://independentimpact.org/ns/config/agent-types#LEGAL_PERSON>
+        ) ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "An agent's type must be exactly one of the agent-types concepts NATURAL_PERSON or LEGAL_PERSON." ;
+    ] ;
+
+    sh:property [
+        sh:path as:alsoKnownAs ;
+        sh:nodeKind sh:IRI ;
+        sh:pattern "^did:hedera:(testnet|mainnet):[A-Za-z0-9]+_0\\.0\\.[0-9]+$" ;
+        sh:message "An agent's as:alsoKnownAs values are did:hedera identifiers." ;
+    ] ;
+
+    sh:property [
+        sh:path iiplat:hasReputationAccount ;
+        skos:editorialNote "The one account an agent's reputation is held against, however many DIDs it comes to name (decided 2026-10-12). Its form is checked by iishape:HederaAccountIri." ;
+        sh:nodeKind sh:IRI ;
+        sh:maxCount 1 ;
+        sh:message "An agent names at most one reputation account." ;
+    ] ;
+
+    # The workflows the agent prescribes — a certification body's declaration
+    # of the procedures it certifies under, whether or not it authored them
+    # (TS-0003 "Vocabulary"; TS-0013 §17.1; the prescription rule of
+    # iishape:Standard; decided 2026-11-11). No workflow targets an agent, so
+    # the target is unconstrained; the Agent Handler's inspection holds each
+    # to a published workflow (workflow_not_found).
+    sh:property [
+        sh:path iiplat:prescribesWorkflow ;
+        sh:nodeKind sh:IRI ;
+        sh:class iiplat:Workflow ;
+        sh:message "An agent prescribes workflows by reference, each an iiplat:Workflow." ;
+    ] .
+
+iishape:HederaAccountIri sh:targetObjectsOf iiplat:hasReputationAccount .
+
+iishape:boundAccountShape a sh:NodeShape ;
+    sh:targetClass hgo:Account ;
+    sh:property [
+        sh:path iiplat:isBoundToDID ;
+        sh:nodeKind sh:IRI ;
+        sh:maxCount 1 ;
+    ] .
+
+# ---------------------------------------------------------------------------
+# General value shapes. They carry no sh:targetClass: each is applied to the
+# objects of the properties that need it, by an sh:targetObjectsOf triple added
+# beside the shapes of those properties (see the bounty section below). The
+# Hedera resource shapes (iishape:HederaAccountIri, iishape:HederaTokenIri)
+# live in hedera-shapes.ttl; both files load into the default graph.
+# ---------------------------------------------------------------------------
+
+iishape:UtcInstant a sh:NodeShape ;
+    rdfs:comment "An OWL-Time instant given as an ISO 8601 timestamp in UTC (GMT+00:00), written with the Z designator." ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:class time:Instant ;
+    sh:message "The value must be a time:Instant." ;
+
+    sh:property [
+        sh:path time:inXSDDateTimeStamp ;
+        sh:datatype xsd:dateTimeStamp ;
+        sh:pattern "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?Z$" ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "An instant has exactly one time:inXSDDateTimeStamp, an xsd:dateTimeStamp in UTC ending in Z (e.g. 2026-11-01T00:00:00Z)." ;
+    ] .
+
+# ---------------------------------------------------------------------------
+# Reputation requirements (not bounty-specific).
+#
+# An iiplat:ReputationRequirement is one of the two kinds of
+# iiplat:ReputationRule (the other, the adjustment rule, is with the
+# expertise standards below): the minimum reputation an agent must hold in
+# one domain to perform one action. It names its domain by the domain's
+# concept IRI (iiplat:reputationDomain), never by the domain's Hedera token:
+# an author knows the concept, II alone records the token, once the domain's
+# standard has deployed (iiplat:isReputationTokenOf, TS-0006 "What II adds
+# after deployment"), and II resolves the concept to the token when it
+# compiles a bounty (TS-0001 "From definition to contract"; decided
+# 2026-10-28 — until then a bounty's requirement named the token under
+# iiplat:reputationToken, now retired). The one node form serves both an
+# expertise standard's requirements, carried by the action they gate under
+# iiplat:hasReputationRule, and a bounty task's, nested under
+# iiplat:hasReputationRequirement, where the task is the action (TS-0001
+# "Bounty definition"). A requirement names no action and no event.
+# ---------------------------------------------------------------------------
+
+iishape:ReputationRequirement a sh:NodeShape ;
+    sh:targetClass iiplat:ReputationRequirement ;
+
+    sh:property [
+        sh:path iiplat:reputationDomain ;
+        skos:editorialNote "The domain concept of a CR or KSR domain (TS-0006 \"Reputation standards\"), never its token: II resolves the one to the other (TS-0001 \"From definition to contract\")." ;
+        sh:nodeKind sh:IRI ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "A reputation requirement names exactly one domain, by the domain concept's IRI." ;
+    ] ;
+
+    sh:property [
+        sh:path iiplat:reputationAction ;
+        skos:editorialNote "Retired 2026-11-25: the action that carries the requirement (iiplat:hasReputationRule) is the action it gates, and a bounty task's requirement is gated by the task." ;
+        sh:maxCount 0 ;
+        sh:message "A reputation requirement names no action (iiplat:reputationAction is retired); the action carries the requirement." ;
+    ] ;
+
+    sh:property [
+        sh:path iiplat:reputationEvent ;
+        sh:maxCount 0 ;
+        sh:message "A reputation requirement names no event (iiplat:reputationEvent is retired); an event carries only adjustment rules." ;
+    ] ;
+
+    sh:property [
+        sh:path iiplat:reputationDelta ;
+        sh:maxCount 0 ;
+        sh:message "A reputation requirement carries no delta; a reputation adjustment rule does." ;
+    ] ;
+
+    sh:property [
+        sh:path iiplat:minimumReputationScore ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 1 ;
+        sh:maxInclusive 9223372036854775807 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "A reputation requirement has exactly one minimum score, a positive integer." ;
+    ] .
+
+# ---------------------------------------------------------------------------
+# Bounties (generic): iibount:Bounty, iibount:BountyTask, iibount:BountySeat and
+# the task's iiplat:ReputationRequirement and iibount:BountyReward nodes.
+# Type-specific shapes (review, dispute adjudication) are still to come.
+#
+# The requirements these shapes implement are specified, normatively, in
+# docs/tech-specs/ts-0001-bounty-smart-contracts.md "Bounty definition"; where
+# the two disagree, the specification is right and the shapes are fixed.
+#
+# Tasks and seats are addressable nodes under the bounty's own IRI:
+# ii:<bounty-uuid>/tasks/<taskNumber> and ii:<bounty-uuid>/seats/<seatNumber>,
+# each number a positive integer. Two nodes of one bounty
+# cannot share a number, since they would be one node. A task is assigned to
+# exactly one EXPERT seat (iibount:isAssignedToSeat); a TRAINING seat is never
+# assigned tasks, but mirrors exactly one EXPERT seat (iibount:mirrorsExpertSeat),
+# and an EXPERT seat is mirrored by at most one TRAINING seat. Training seats
+# are M4 (#16, #15b): the shapes keep the full design, and in the Prototype
+# the Bounty Handler refuses a definition with a TRAINING seat
+# (seat_type_unsupported, TS-0013 §7.1).
+#
+# Phases are given by their start instants only. Each phase ends where the next
+# begins, so the phases are consecutive by construction and only their order
+# needs checking. The dispute resolution phase has no end.
+#
+# Bounty and seat types are concepts of the config schemes
+# <https://independentimpact.org/ns/config/bounty-types> and
+# <https://independentimpact.org/ns/config/bounty-seat-types> (ii-namespace),
+# named by their IRIs with sh:in, so that the allowed values are checkable
+# without the concept nodes being present.
+#
+# Every bounty is about something — its subject (iibount:subject), exactly
+# one IRI, typically an aiao:Activity (TS-0001 "The bounty"; decided
+# 2026-10-23) — and every task is one action performed for one subject
+# (iibount:taskAction, an iiplat:Action of a standard; iibount:taskSubject,
+# for a review the rdf:Statement or claimont:Claim reviewed, never the
+# entity it is about) (TS-0001 "Tasks"; decided 2026-12-04, replacing the
+# task's deliverable class, deliverable corpus and iibount:subject). The
+# shapes check the form only: that the action and the subject are nodes the
+# ledger holds, and the subject of a class the action covers, are the Bounty
+# Handler's checks (task_action_unknown, task_subject_not_found,
+# task_subject_class_mismatch, TS-0013 §7.1), as the bounty's subject is
+# (subject_not_found). A task's deliverable is its action's output, held to
+# the action's expected output type and output validity test. A task of a
+# definition carries its subject and its reputation requirements; a task of
+# a template carries neither — the instantiation fills the one and derives
+# the others from the action, its iiplat:motivateWith actions and the step's
+# rules. The three adjustment rules of a task (iibount:acceptanceRule,
+# rejectionRule, noSubmissionRule) are deferred (2026-12-04; ROADMAP) and
+# refused here meanwhile.
+#
+# A bounty instantiated from a workflow step's template (TS-0003 "Bounty-
+# anchored steps"; TS-0001 "Bounty templates") names the step
+# (iibount:forWorkflowStep), the run's subject (iiplat:workflowSubject) and
+# the run (iiplat:workflowRun) — all three or none; a bounty with none is an
+# ordinary bounty. The run is what the bounty's participants find the run's
+# branch by, wf-run-<run-uuid>, on which its submissions are published. That
+# the definition is the instantiation the step's template gave is checked by
+# the Bounty Handler, by hash, not here.
+#
+# A bounty template (iishpbount:BountyTemplate, iibount:BountyTemplate) is a
+# node of a workflow's definition, nested in the step that names it
+# (iiplat:bountyTemplate) and addressed beneath it, <step>/bounty-template,
+# its tasks and seats beneath it in turn (TS-0001 "Bounty templates";
+# decided 2026-11-25). It is a bounty definition with its run-specific
+# members left open: it carries the phases as offsets from the instant of
+# instantiation (iibount:*PhaseOffset, xsd:duration) in place of the start
+# instants, and no return account, subject, step link or run; the Workflow
+# Handler's instantiation rebases its IRIs onto the bounty's, turns the
+# offsets into instants, adds those members and fills the placeholders
+# {{subject}} and {{subjectTitle}} its titles and descriptions may carry.
+# The shape below holds a template to the same structural rules as a
+# bounty, on the members it has; that the offsets put the phases in order,
+# and that the template instantiates to a valid definition at all, is
+# checked by the Workflow Handler, which instantiates it with sample values
+# at the workflow's publication and validates the result as a definition.
+#
+# The members II writes on a bounty's nodes after publication, in its own
+# record messages (TS-0001 "What II records") — the bounty's
+# iibount:terminatedAt, a seat's iibount:isHeldBy,
+# iibount:holderReputationAccount, iibount:holderRewardAccount and
+# iibount:claimedAt, and a task's iibount:taskOutcome — are optional here,
+# so that the projected records validate. A user's definition that carries
+# any of them is refused by the Bounty Handler's
+# pre-acceptance check (reserved_member, TS-0013 §7.1), not by these shapes,
+# which cannot tell who wrote a triple. Task outcomes are concepts of the
+# config scheme <https://independentimpact.org/ns/config/task-outcomes>
+# (ii-namespace), named by IRI with sh:in as the types are. A bounty carries
+# no status: its public status (TS-0013 §7.2) is derived at query time from
+# its phase instants, the contract node that points at it and
+# iibount:terminatedAt. A task's final deliverable is not recorded either:
+# it is retrieved by query, as the deliverable of the task's seat holder
+# whose iibount:submissionRecord carries the greatest consensus timestamp
+# (the submissions section below). The instants II records on a bounty's
+# nodes are xsd:dateTimeStamp literals in UTC (a consensus timestamp, its
+# fraction of a second included), not time:Instant nodes as the phases are.
+#
+# Constraints that SHACL Core cannot express (ordering across nodes, IRI structure,
+# cross-node references) are SHACL-SPARQL constraints (sh:sparql), whose
+# prefixes are declared on the node below.
+# ---------------------------------------------------------------------------
+
+iishpbount: sh:declare
+    [ sh:prefix "iibount" ; sh:namespace "https://independentimpact.org/ns/vocab/bounties/"^^xsd:anyURI ] ,
+    [ sh:prefix "iiplat" ; sh:namespace "https://independentimpact.org/ns/vocab/"^^xsd:anyURI ] ,
+    [ sh:prefix "time" ; sh:namespace "http://www.w3.org/2006/time#"^^xsd:anyURI ] ,
+    [ sh:prefix "xsd" ; sh:namespace "http://www.w3.org/2001/XMLSchema#"^^xsd:anyURI ] ,
+    [ sh:prefix "rdf" ; sh:namespace "http://www.w3.org/1999/02/22-rdf-syntax-ns#"^^xsd:anyURI ] .
+
+iishape:UtcInstant sh:targetObjectsOf
+    iibount:teamAssemblyPhaseStart ,
+    iibount:missionPhaseStart ,
+    iibount:disputeLodgingPhaseStart ,
+    iibount:disputeResolutionPhaseStart .
+
+iishape:HederaAccountIri sh:targetObjectsOf
+    iibount:unspentFundsReturnAccount ,
+    iibount:holderReputationAccount ,
+    iibount:holderRewardAccount .
+
+iishpbount:Bounty a sh:NodeShape ;
+    sh:targetClass iibount:Bounty ;
+
+    sh:property [
+        sh:path dcterms:title ;
+        sh:nodeKind sh:Literal ;
+        sh:minLength 1 ;
+        sh:maxCount 1 ;
+    ] ;
+
+    sh:property [
+        sh:path dcterms:description ;
+        sh:nodeKind sh:Literal ;
+        sh:minLength 1 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "A bounty requires exactly one non-empty description." ;
+    ] ;
+
+    sh:property [
+        sh:path iibount:bountyType ;
+        sh:nodeKind sh:IRI ;
+        sh:in (
+            <https://independentimpact.org/ns/config/bounty-types#REVIEW>
+            <https://independentimpact.org/ns/config/bounty-types#DISPUTE_ADJUDICATION>
+        ) ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "A bounty's type must be exactly one of the bounty-types concepts REVIEW or DISPUTE_ADJUDICATION." ;
+    ] ;
+
+    sh:property [
+        sh:path iibount:teamAssemblyPhaseStart ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "A bounty needs exactly one team assembly phase start (a UTC time:Instant)." ;
+    ] ;
+
+    sh:property [
+        sh:path iibount:missionPhaseStart ;
+        skos:editorialNote "Also the end of the team assembly phase." ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "A bounty needs exactly one mission phase start (a UTC time:Instant)." ;
+    ] ;
+
+    sh:property [
+        sh:path iibount:disputeLodgingPhaseStart ;
+        skos:editorialNote "Also the end of the mission phase." ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "A bounty needs exactly one dispute lodging phase start (a UTC time:Instant)." ;
+    ] ;
+
+    sh:property [
+        sh:path iibount:disputeResolutionPhaseStart ;
+        skos:editorialNote "Also the end of the dispute lodging phase. The dispute resolution phase itself is open-ended." ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "A bounty needs exactly one dispute resolution phase start (a UTC time:Instant)." ;
+    ] ;
+
+    sh:property [
+        sh:path iibount:hasTask ;
+        sh:nodeKind sh:IRI ;
+        sh:class iibount:BountyTask ;
+        sh:minCount 1 ;
+        sh:maxCount 16 ;
+        sh:message "A bounty has between 1 and 16 tasks, each an iibount:BountyTask with an IRI." ;
+    ] ;
+
+    sh:property [
+        sh:path iibount:hasSeat ;
+        sh:nodeKind sh:IRI ;
+        sh:class iibount:BountySeat ;
+        sh:minCount 1 ;
+        sh:message "A bounty has at least one seat, each an iibount:BountySeat with an IRI." ;
+    ] ;
+
+    sh:property [
+        sh:path iibount:unspentFundsReturnAccount ;
+        skos:editorialNote "Its form is checked by iishape:HederaAccountIri." ;
+        sh:nodeKind sh:IRI ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "A bounty names exactly one Hedera account for the return of unspent funds." ;
+    ] ;
+
+    sh:property [
+        sh:path iibount:subject ;
+        skos:editorialNote "What the bounty is about, by IRI — typically an aiao:Activity (TS-0001 \"The bounty\"). On a workflow-step bounty it is the run's subject, which the instantiation writes; that it names a node the ledger holds is the Bounty Handler's check, not this shape's." ;
+        sh:nodeKind sh:IRI ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "A bounty names exactly one subject, by its IRI." ;
+    ] ;
+
+    sh:property [
+        sh:path iibount:forWorkflowStep ;
+        skos:editorialNote "The iiplat:WorkflowStep whose bounty template this definition instantiates (TS-0001 \"Bounty templates\"). Added by the Workflow Handler at instantiation; required with, and only with, iiplat:workflowSubject and iiplat:workflowRun (the SPARQL constraint below)." ;
+        sh:nodeKind sh:IRI ;
+        sh:pattern "^https://data\\.independentimpact\\.org/[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$" ;
+        sh:maxCount 1 ;
+        sh:message "A bounty anchors at most one workflow step, by the step's IRI (ii:<step-uuid>)." ;
+    ] ;
+
+    sh:property [
+        sh:path iiplat:workflowSubject ;
+        skos:editorialNote "The subject of the workflow run the bounty was instantiated for (TS-0013 §13's term). Added by the Workflow Handler at instantiation." ;
+        sh:nodeKind sh:IRI ;
+        sh:pattern "^https://data\\.independentimpact\\.org/[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$" ;
+        sh:maxCount 1 ;
+        sh:message "A bounty names at most one workflow subject, by its IRI (ii:<subject-uuid>)." ;
+    ] ;
+
+    sh:property [
+        sh:path iiplat:workflowRun ;
+        skos:editorialNote "The workflow run the bounty was instantiated for, by the run's IRI (ii:<run-uuid>); its branch, on which the bounty's deliverables, action requests and responses are published, is wf-run-<run-uuid> (TS-0003 \"Workflow Runs and Fluree Branches\"). Added by the Workflow Handler at instantiation." ;
+        sh:nodeKind sh:IRI ;
+        sh:pattern "^https://data\\.independentimpact\\.org/[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$" ;
+        sh:maxCount 1 ;
+        sh:message "A bounty names at most one workflow run, by its IRI (ii:<run-uuid>)." ;
+    ] ;
+
+    sh:property [
+        sh:path iibount:terminatedAt ;
+        skos:editorialNote "II-written, by the termination record: the consensus time of the terminate() call." ;
+        sh:datatype xsd:dateTimeStamp ;
+        sh:pattern "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?Z$" ;
+        sh:maxCount 1 ;
+        sh:message "A bounty has at most one termination instant, an xsd:dateTimeStamp in UTC ending in Z." ;
+    ] ;
+
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "The bounty names {?value} without its counterparts; iibount:forWorkflowStep, iiplat:workflowSubject and iiplat:workflowRun are given together or not at all." ;
+        sh:prefixes iishpbount: ;
+        sh:select """
+            SELECT DISTINCT $this ?value
+            WHERE {
+                {
+                    $this iibount:forWorkflowStep ?step .
+                    FILTER NOT EXISTS { $this iiplat:workflowSubject ?subject . $this iiplat:workflowRun ?run . }
+                    BIND ("iibount:forWorkflowStep" AS ?value)
+                } UNION {
+                    $this iiplat:workflowSubject ?subject .
+                    FILTER NOT EXISTS { $this iibount:forWorkflowStep ?step . $this iiplat:workflowRun ?run . }
+                    BIND ("iiplat:workflowSubject" AS ?value)
+                } UNION {
+                    $this iiplat:workflowRun ?run .
+                    FILTER NOT EXISTS { $this iibount:forWorkflowStep ?step . $this iiplat:workflowSubject ?subject . }
+                    BIND ("iiplat:workflowRun" AS ?value)
+                }
+            }
+            """ ;
+    ] ;
+
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "The {?value} phase does not start after the phase before it; phases must be in order." ;
+        sh:prefixes iishpbount: ;
+        sh:select """
+            SELECT DISTINCT $this ?value
+            WHERE {
+                {
+                    $this iibount:teamAssemblyPhaseStart ?instant1 ;
+                          iibount:missionPhaseStart ?instant2 .
+                    BIND ("mission" AS ?value)
+                } UNION {
+                    $this iibount:missionPhaseStart ?instant1 ;
+                          iibount:disputeLodgingPhaseStart ?instant2 .
+                    BIND ("dispute lodging" AS ?value)
+                } UNION {
+                    $this iibount:disputeLodgingPhaseStart ?instant1 ;
+                          iibount:disputeResolutionPhaseStart ?instant2 .
+                    BIND ("dispute resolution" AS ?value)
+                }
+                ?instant1 time:inXSDDateTimeStamp ?t1 .
+                ?instant2 time:inXSDDateTimeStamp ?t2 .
+                FILTER (xsd:dateTime(STR(?t1)) >= xsd:dateTime(STR(?t2)))
+            }
+            """ ;
+    ] ;
+
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "{?value} is not named <bounty>/tasks/<taskNumber> under this bounty's IRI, with a positive taskNumber." ;
+        sh:prefixes iishpbount: ;
+        sh:select """
+            SELECT DISTINCT $this ?value
+            WHERE {
+                $this iibount:hasTask ?value .
+                BIND (CONCAT(STR($this), "/tasks/") AS ?base)
+                FILTER (
+                    !STRSTARTS(STR(?value), ?base) ||
+                    !REGEX(STRAFTER(STR(?value), ?base), "^[1-9][0-9]{0,8}$")
+                )
+            }
+            """ ;
+    ] ;
+
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "{?value} is not named <bounty>/seats/<seatNumber> under this bounty's IRI, with a positive seatNumber." ;
+        sh:prefixes iishpbount: ;
+        sh:select """
+            SELECT DISTINCT $this ?value
+            WHERE {
+                $this iibount:hasSeat ?value .
+                BIND (CONCAT(STR($this), "/seats/") AS ?base)
+                FILTER (
+                    !STRSTARTS(STR(?value), ?base) ||
+                    !REGEX(STRAFTER(STR(?value), ?base), "^[1-9][0-9]{0,8}$")
+                )
+            }
+            """ ;
+    ] ;
+
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "A task of this bounty is assigned to {?value}, which is not an EXPERT seat of this bounty." ;
+        sh:prefixes iishpbount: ;
+        sh:select """
+            SELECT DISTINCT $this ?value
+            WHERE {
+                $this iibount:hasTask ?task .
+                ?task iibount:isAssignedToSeat ?value .
+                FILTER NOT EXISTS {
+                    $this iibount:hasSeat ?value .
+                    ?value iibount:seatType <https://independentimpact.org/ns/config/bounty-seat-types#EXPERT> .
+                }
+            }
+            """ ;
+    ] ;
+
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "EXPERT seat {?value} is assigned no task; every expert seat holds at least one." ;
+        sh:prefixes iishpbount: ;
+        sh:select """
+            SELECT DISTINCT $this ?value
+            WHERE {
+                $this iibount:hasSeat ?value .
+                ?value iibount:seatType <https://independentimpact.org/ns/config/bounty-seat-types#EXPERT> .
+                FILTER NOT EXISTS {
+                    $this iibount:hasTask ?task .
+                    ?task iibount:isAssignedToSeat ?value .
+                }
+            }
+            """ ;
+    ] ;
+
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "A training seat of this bounty mirrors {?value}, which is not an EXPERT seat of this bounty." ;
+        sh:prefixes iishpbount: ;
+        sh:select """
+            SELECT DISTINCT $this ?value
+            WHERE {
+                $this iibount:hasSeat ?seat .
+                ?seat iibount:mirrorsExpertSeat ?value .
+                FILTER NOT EXISTS {
+                    $this iibount:hasSeat ?value .
+                    ?value iibount:seatType <https://independentimpact.org/ns/config/bounty-seat-types#EXPERT> .
+                }
+            }
+            """ ;
+    ] ;
+
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "EXPERT seat {?value} is mirrored by more than one training seat; it may have at most one." ;
+        sh:prefixes iishpbount: ;
+        sh:select """
+            SELECT DISTINCT $this ?value
+            WHERE {
+                $this iibount:hasSeat ?seat1 , ?seat2 .
+                ?seat1 iibount:mirrorsExpertSeat ?value .
+                ?seat2 iibount:mirrorsExpertSeat ?value .
+                FILTER (?seat1 != ?seat2)
+            }
+            """ ;
+    ] ;
+
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "A task's sequence constraint names {?value}, which is the task itself or no task of this bounty." ;
+        sh:prefixes iishpbount: ;
+        sh:select """
+            SELECT DISTINCT $this ?value
+            WHERE {
+                $this iibount:hasTask ?task .
+                ?task iibount:mustCompleteAfterTask|iibount:mustCompleteBeforeTask ?value .
+                FILTER (?value = ?task || NOT EXISTS { $this iibount:hasTask ?value . })
+            }
+            """ ;
+    ] .
+
+iishpbount:BountyTemplate a sh:NodeShape ;
+    sh:targetClass iibount:BountyTemplate ;
+
+    sh:property [
+        sh:path dcterms:title ;
+        sh:nodeKind sh:Literal ;
+        sh:minLength 1 ;
+        sh:maxCount 1 ;
+    ] ;
+
+    sh:property [
+        sh:path dcterms:description ;
+        sh:nodeKind sh:Literal ;
+        sh:minLength 1 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "A bounty template requires exactly one non-empty description." ;
+    ] ;
+
+    sh:property [
+        sh:path iibount:bountyType ;
+        sh:nodeKind sh:IRI ;
+        sh:in (
+            <https://independentimpact.org/ns/config/bounty-types#REVIEW>
+            <https://independentimpact.org/ns/config/bounty-types#DISPUTE_ADJUDICATION>
+        ) ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "A bounty template's type must be exactly one of the bounty-types concepts REVIEW or DISPUTE_ADJUDICATION." ;
+    ] ;
+
+    sh:property [
+        sh:path iibount:teamAssemblyPhaseOffset ;
+        skos:editorialNote "The offset, from the instant of instantiation, of the instantiated bounty's team assembly phase start: a non-negative xsd:duration in the XML Schema form, whole fields only — no week form, no fractional seconds. That it is strictly positive, and that the four offsets put the starts in strictly increasing order, is checked on the filled instants by the Workflow Handler (TS-0001 \"Bounty templates\")." ;
+        sh:datatype xsd:duration ;
+        sh:pattern "^P([0-9]+Y)?([0-9]+M)?([0-9]+D)?(T([0-9]+H)?([0-9]+M)?([0-9]+S)?)?$" ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "A bounty template needs exactly one team assembly phase offset, a non-negative xsd:duration of whole fields." ;
+    ] ;
+
+    sh:property [
+        sh:path iibount:missionPhaseOffset ;
+        sh:datatype xsd:duration ;
+        sh:pattern "^P([0-9]+Y)?([0-9]+M)?([0-9]+D)?(T([0-9]+H)?([0-9]+M)?([0-9]+S)?)?$" ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "A bounty template needs exactly one mission phase offset, a non-negative xsd:duration of whole fields." ;
+    ] ;
+
+    sh:property [
+        sh:path iibount:disputeLodgingPhaseOffset ;
+        sh:datatype xsd:duration ;
+        sh:pattern "^P([0-9]+Y)?([0-9]+M)?([0-9]+D)?(T([0-9]+H)?([0-9]+M)?([0-9]+S)?)?$" ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "A bounty template needs exactly one dispute lodging phase offset, a non-negative xsd:duration of whole fields." ;
+    ] ;
+
+    sh:property [
+        sh:path iibount:disputeResolutionPhaseOffset ;
+        sh:datatype xsd:duration ;
+        sh:pattern "^P([0-9]+Y)?([0-9]+M)?([0-9]+D)?(T([0-9]+H)?([0-9]+M)?([0-9]+S)?)?$" ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "A bounty template needs exactly one dispute resolution phase offset, a non-negative xsd:duration of whole fields." ;
+    ] ;
+
+    sh:property [
+        sh:path iibount:hasTask ;
+        sh:nodeKind sh:IRI ;
+        sh:class iibount:BountyTask ;
+        sh:minCount 1 ;
+        sh:maxCount 16 ;
+        sh:message "A bounty template has between 1 and 16 tasks, each an iibount:BountyTask with an IRI." ;
+    ] ;
+
+    sh:property [
+        sh:path iibount:hasSeat ;
+        sh:nodeKind sh:IRI ;
+        sh:class iibount:BountySeat ;
+        sh:minCount 1 ;
+        sh:message "A bounty template has at least one seat, each an iibount:BountySeat with an IRI." ;
+    ] ;
+
+    # What a template leaves open or never carries (TS-0001 "The template"):
+    # the phase starts, which its offsets stand for; the return account and
+    # the subject, which the instantiation adds; the step link and the run,
+    # which only an instantiated definition carries; and the members II
+    # writes. One property shape each, since the in-process validator reads
+    # single-predicate paths only (internal/shacl).
+    sh:property [
+        sh:path iibount:teamAssemblyPhaseStart ;
+        sh:maxCount 0 ;
+        sh:message "A bounty template carries no team assembly phase start; its iibount:teamAssemblyPhaseOffset stands for it." ;
+    ] ;
+
+    sh:property [
+        sh:path iibount:missionPhaseStart ;
+        sh:maxCount 0 ;
+        sh:message "A bounty template carries no mission phase start; its iibount:missionPhaseOffset stands for it." ;
+    ] ;
+
+    sh:property [
+        sh:path iibount:disputeLodgingPhaseStart ;
+        sh:maxCount 0 ;
+        sh:message "A bounty template carries no dispute lodging phase start; its iibount:disputeLodgingPhaseOffset stands for it." ;
+    ] ;
+
+    sh:property [
+        sh:path iibount:disputeResolutionPhaseStart ;
+        sh:maxCount 0 ;
+        sh:message "A bounty template carries no dispute resolution phase start; its iibount:disputeResolutionPhaseOffset stands for it." ;
+    ] ;
+
+    sh:property [
+        sh:path iibount:unspentFundsReturnAccount ;
+        sh:maxCount 0 ;
+        sh:message "A bounty template carries no return account; the instantiation adds the creator's." ;
+    ] ;
+
+    sh:property [
+        sh:path iibount:subject ;
+        sh:maxCount 0 ;
+        sh:message "A bounty template carries no subject; the instantiation adds the run's." ;
+    ] ;
+
+    sh:property [
+        sh:path iibount:forWorkflowStep ;
+        sh:maxCount 0 ;
+        sh:message "A bounty template carries no workflow step; the instantiation adds the step's IRI." ;
+    ] ;
+
+    sh:property [
+        sh:path iiplat:workflowSubject ;
+        sh:maxCount 0 ;
+        sh:message "A bounty template carries no workflow subject; the instantiation adds the run's subject." ;
+    ] ;
+
+    sh:property [
+        sh:path iiplat:workflowRun ;
+        sh:maxCount 0 ;
+        sh:message "A bounty template carries no workflow run; the instantiation adds the run." ;
+    ] ;
+
+    sh:property [
+        sh:path iibount:terminatedAt ;
+        sh:maxCount 0 ;
+        sh:message "A bounty template carries no termination instant; II writes it on a bounty, never on a template." ;
+    ] ;
+
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "{?value} is not named <template>/tasks/<taskNumber> under this template's IRI, with a positive taskNumber." ;
+        sh:prefixes iishpbount: ;
+        sh:select """
+            SELECT DISTINCT $this ?value
+            WHERE {
+                $this iibount:hasTask ?value .
+                BIND (CONCAT(STR($this), "/tasks/") AS ?base)
+                FILTER (
+                    !STRSTARTS(STR(?value), ?base) ||
+                    !REGEX(STRAFTER(STR(?value), ?base), "^[1-9][0-9]{0,8}$")
+                )
+            }
+            """ ;
+    ] ;
+
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "{?value} is not named <template>/seats/<seatNumber> under this template's IRI, with a positive seatNumber." ;
+        sh:prefixes iishpbount: ;
+        sh:select """
+            SELECT DISTINCT $this ?value
+            WHERE {
+                $this iibount:hasSeat ?value .
+                BIND (CONCAT(STR($this), "/seats/") AS ?base)
+                FILTER (
+                    !STRSTARTS(STR(?value), ?base) ||
+                    !REGEX(STRAFTER(STR(?value), ?base), "^[1-9][0-9]{0,8}$")
+                )
+            }
+            """ ;
+    ] ;
+
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "A task of this template is assigned to {?value}, which is not an EXPERT seat of this template." ;
+        sh:prefixes iishpbount: ;
+        sh:select """
+            SELECT DISTINCT $this ?value
+            WHERE {
+                $this iibount:hasTask ?task .
+                ?task iibount:isAssignedToSeat ?value .
+                FILTER NOT EXISTS {
+                    $this iibount:hasSeat ?value .
+                    ?value iibount:seatType <https://independentimpact.org/ns/config/bounty-seat-types#EXPERT> .
+                }
+            }
+            """ ;
+    ] ;
+
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "EXPERT seat {?value} is assigned no task; every expert seat holds at least one." ;
+        sh:prefixes iishpbount: ;
+        sh:select """
+            SELECT DISTINCT $this ?value
+            WHERE {
+                $this iibount:hasSeat ?value .
+                ?value iibount:seatType <https://independentimpact.org/ns/config/bounty-seat-types#EXPERT> .
+                FILTER NOT EXISTS {
+                    $this iibount:hasTask ?task .
+                    ?task iibount:isAssignedToSeat ?value .
+                }
+            }
+            """ ;
+    ] ;
+
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "A training seat of this template mirrors {?value}, which is not an EXPERT seat of this template." ;
+        sh:prefixes iishpbount: ;
+        sh:select """
+            SELECT DISTINCT $this ?value
+            WHERE {
+                $this iibount:hasSeat ?seat .
+                ?seat iibount:mirrorsExpertSeat ?value .
+                FILTER NOT EXISTS {
+                    $this iibount:hasSeat ?value .
+                    ?value iibount:seatType <https://independentimpact.org/ns/config/bounty-seat-types#EXPERT> .
+                }
+            }
+            """ ;
+    ] ;
+
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "EXPERT seat {?value} is mirrored by more than one training seat; it may have at most one." ;
+        sh:prefixes iishpbount: ;
+        sh:select """
+            SELECT DISTINCT $this ?value
+            WHERE {
+                $this iibount:hasSeat ?seat1 , ?seat2 .
+                ?seat1 iibount:mirrorsExpertSeat ?value .
+                ?seat2 iibount:mirrorsExpertSeat ?value .
+                FILTER (?seat1 != ?seat2)
+            }
+            """ ;
+    ] ;
+
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "A task's sequence constraint names {?value}, which is the task itself or no task of this template." ;
+        sh:prefixes iishpbount: ;
+        sh:select """
+            SELECT DISTINCT $this ?value
+            WHERE {
+                $this iibount:hasTask ?task .
+                ?task iibount:mustCompleteAfterTask|iibount:mustCompleteBeforeTask ?value .
+                FILTER (?value = ?task || NOT EXISTS { $this iibount:hasTask ?value . })
+            }
+            """ ;
+    ] .
+
+iishpbount:BountyTask a sh:NodeShape ;
+    sh:targetClass iibount:BountyTask ;
+
+    sh:property [
+        sh:path dcterms:description ;
+        sh:nodeKind sh:Literal ;
+        sh:minLength 1 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "A task requires exactly one non-empty description." ;
+    ] ;
+
+    sh:property [
+        sh:path iibount:isAssignedToSeat ;
+        skos:editorialNote "The EXPERT seat that delivers the task, by its IRI; that it is an expert seat of the same bounty is checked on iishpbount:Bounty." ;
+        sh:nodeKind sh:IRI ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "A task is assigned to exactly one seat, by the seat's IRI." ;
+    ] ;
+
+    sh:property [
+        sh:path iibount:taskAction ;
+        skos:editorialNote "The action the task consists in performing — an iiplat:Action of a standard, in the Prototype an iiplat:ProvideValue or iiplat:ReviewValue (TS-0001 \"Tasks\"; TS-0003 \"Information actions\"). Its existence on the ledger is the Bounty Handler's check (task_action_unknown); the action's node lives in the standard's namespace graph, so no sh:class." ;
+        sh:nodeKind sh:IRI ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "A task names exactly one action, by IRI (iibount:taskAction)." ;
+    ] ;
+
+    sh:property [
+        sh:path iibount:requiredDeliverableType ;
+        sh:maxCount 0 ;
+        sh:message "A task names no deliverable class (iibount:requiredDeliverableType, dropped 2026-12-04); its deliverable is its action's output." ;
+    ] ;
+
+    sh:property [
+        sh:path iibount:requiredDeliverableCorpus ;
+        sh:maxCount 0 ;
+        sh:message "A task names no deliverable corpus (iibount:requiredDeliverableCorpus, dropped 2026-12-04); a review of a corpus is one task per statement." ;
+    ] ;
+
+    sh:property [
+        sh:path iibount:taskSubject ;
+        skos:editorialNote "The subject the task's action is performed for, by IRI: for a review-value action the rdf:Statement or claimont:Claim reviewed, for a provide-value action the entity (TS-0001 \"Tasks\"). Exactly one on a task of a bounty, none on a task of a template, where the instantiation fills it (the SPARQL constraints below)." ;
+        sh:nodeKind sh:IRI ;
+        sh:maxCount 1 ;
+        sh:message "A task names at most one subject, by its IRI (iibount:taskSubject)." ;
+    ] ;
+
+    sh:property [
+        sh:path iibount:subject ;
+        sh:maxCount 0 ;
+        sh:message "A task carries no iibount:subject; since 2026-12-04 its subject is iibount:taskSubject, and iibount:subject is the bounty's." ;
+    ] ;
+
+    sh:property [
+        sh:path iiplat:hasReputationRequirement ;
+        skos:editorialNote "At least one on a task of a bounty; none on a task of a template, where the instantiation derives them from the action, its iiplat:motivateWith actions and the step's rules (TS-0001 \"Instantiation\"; the SPARQL constraints below)." ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:class iiplat:ReputationRequirement ;
+        sh:message "A task's reputation requirements are each an iiplat:ReputationRequirement." ;
+    ] ;
+
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "A task of a bounty names exactly one subject (iibount:taskSubject) and at least one reputation requirement; this task of {?value} does not." ;
+        sh:prefixes iishpbount: ;
+        sh:select """
+            SELECT DISTINCT $this ?value
+            WHERE {
+                ?value iibount:hasTask $this ;
+                       rdf:type iibount:Bounty .
+                FILTER (
+                    NOT EXISTS { $this iibount:taskSubject ?subject . } ||
+                    NOT EXISTS { $this iiplat:hasReputationRequirement ?req . }
+                )
+            }
+            """ ;
+    ] ;
+
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "A task of a template carries neither a subject (iibount:taskSubject) nor a reputation requirement — the instantiation fills the one and derives the others; this task of {?value} does." ;
+        sh:prefixes iishpbount: ;
+        sh:select """
+            SELECT DISTINCT $this ?value
+            WHERE {
+                ?value iibount:hasTask $this ;
+                       rdf:type iibount:BountyTemplate .
+                FILTER (
+                    EXISTS { $this iibount:taskSubject ?subject . } ||
+                    EXISTS { $this iiplat:hasReputationRequirement ?req . }
+                )
+            }
+            """ ;
+    ] ;
+
+    sh:property [
+        sh:path iibount:hasReward ;
+        skos:editorialNote "Money only (TS-0001 \"Tasks\"): reputation is earned through rules, never as a reward amount; at least one reward, the task's adjustment rules being deferred (2026-12-04). That a reward's asset is not a reputation token is checked by the Bounty Handler against the ledger, not here." ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:class iibount:BountyReward ;
+        sh:minCount 1 ;
+        sh:message "A task carries at least one reward, each an iibount:BountyReward." ;
+    ] ;
+
+    sh:property [
+        sh:path iibount:acceptanceRule ;
+        skos:editorialNote "Deferred 2026-12-04: reputation adjustment rules on bounty tasks are a later round's (ROADMAP; TS-0001 \"Tasks\" keeps the design — the acceptance rules, ii:<expertise-standard-uuid>/rules/<ruleNumber>). Refused meanwhile; the contract's rule arrays are compiled empty." ;
+        sh:maxCount 0 ;
+        sh:message "A task carries no acceptance rule in the Prototype; adjustment rules on tasks are deferred." ;
+    ] ;
+
+    sh:property [
+        sh:path iibount:rejectionRule ;
+        skos:editorialNote "Deferred 2026-12-04: reputation adjustment rules on bounty tasks are a later round's (ROADMAP; TS-0001 \"Tasks\" keeps the design — the rejection rules, ii:<expertise-standard-uuid>/rules/<ruleNumber>). Refused meanwhile; the contract's rule arrays are compiled empty." ;
+        sh:maxCount 0 ;
+        sh:message "A task carries no rejection rule in the Prototype; adjustment rules on tasks are deferred." ;
+    ] ;
+
+    sh:property [
+        sh:path iibount:noSubmissionRule ;
+        skos:editorialNote "Deferred 2026-12-04: reputation adjustment rules on bounty tasks are a later round's (ROADMAP; TS-0001 \"Tasks\" keeps the design — the no-submission rules, ii:<expertise-standard-uuid>/rules/<ruleNumber>). Refused meanwhile; the contract's rule arrays are compiled empty." ;
+        sh:maxCount 0 ;
+        sh:message "A task carries no no-submission rule in the Prototype; adjustment rules on tasks are deferred." ;
+    ] ;
+
+    sh:property [
+        sh:path iibount:taskOutcome ;
+        skos:editorialNote "II-written, by the termination record (TS-0001 \"Termination\"): ACCEPTED where the task had a submission, NO_SUBMISSION where it had none. REJECTED joins the scheme with disputes, at the MVE." ;
+        sh:nodeKind sh:IRI ;
+        sh:in (
+            <https://independentimpact.org/ns/config/task-outcomes#ACCEPTED>
+            <https://independentimpact.org/ns/config/task-outcomes#NO_SUBMISSION>
+        ) ;
+        sh:maxCount 1 ;
+        sh:message "A task has at most one outcome, one of the task-outcomes concepts ACCEPTED or NO_SUBMISSION." ;
+    ] ;
+
+
+    sh:property [
+        sh:path iibount:mustCompleteAfterTask ;
+        skos:editorialNote "TS-0001 afterTaskNumbers: tasks that must be completed before this one can be, by IRI." ;
+        sh:nodeKind sh:IRI ;
+    ] ;
+
+    sh:property [
+        sh:path iibount:mustCompleteBeforeTask ;
+        skos:editorialNote "TS-0001 beforeTaskNumbers: tasks before which this one must be completed, by IRI." ;
+        sh:nodeKind sh:IRI ;
+    ] ;
+
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "The task has more than one reputation requirement in the domain {?value}." ;
+        sh:prefixes iishpbount: ;
+        sh:select """
+            SELECT DISTINCT $this ?value
+            WHERE {
+                $this iiplat:hasReputationRequirement ?req1 , ?req2 .
+                ?req1 iiplat:reputationDomain ?value .
+                ?req2 iiplat:reputationDomain ?value .
+                FILTER (?req1 != ?req2)
+            }
+            """ ;
+    ] ;
+
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "The task has more than one reward in asset {?value}." ;
+        sh:prefixes iishpbount: ;
+        sh:select """
+            SELECT DISTINCT $this ?value
+            WHERE {
+                $this iibount:hasReward ?reward1 , ?reward2 .
+                ?reward1 iibount:rewardAsset ?value .
+                ?reward2 iibount:rewardAsset ?value .
+                FILTER (?reward1 != ?reward2)
+            }
+            """ ;
+    ] .
+
+iishpbount:BountySeat a sh:NodeShape ;
+    sh:targetClass iibount:BountySeat ;
+
+    sh:property [
+        sh:path iibount:seatType ;
+        skos:editorialNote "EXPERT: the seat that delivers the tasks assigned to it, to which their reputation requirements and rewards apply. TRAINING: the seat through which an agent who does not (yet) meet those requirements submits training deliverables for the tasks of the expert seat it mirrors; its own terms are left to the type-specific rules." ;
+        sh:nodeKind sh:IRI ;
+        sh:in (
+            <https://independentimpact.org/ns/config/bounty-seat-types#EXPERT>
+            <https://independentimpact.org/ns/config/bounty-seat-types#TRAINING>
+        ) ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "A seat's type must be exactly one of the bounty-seat-types concepts EXPERT or TRAINING." ;
+    ] ;
+
+    sh:property [
+        sh:path iibount:mirrorsExpertSeat ;
+        skos:editorialNote "Required on a TRAINING seat and refused on an EXPERT seat (the SPARQL constraint below); that its value is an expert seat of the same bounty is checked on iishpbount:Bounty." ;
+        sh:nodeKind sh:IRI ;
+        sh:maxCount 1 ;
+        sh:message "A training seat mirrors at most one expert seat, by the seat's IRI." ;
+    ] ;
+
+    sh:property [
+        sh:path iibount:isHeldBy ;
+        skos:editorialNote "II-written, by the seat-claim record (TS-0001 \"Seat claims\"): the holder's aiao:Agent, by IRI. The agent node is not in the record, so the reference is checked by form." ;
+        sh:nodeKind sh:IRI ;
+        sh:pattern "^https://data\\.independentimpact\\.org/[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$" ;
+        sh:maxCount 1 ;
+        sh:message "A seat is held by at most one agent, by the agent's IRI (ii:<agent-uuid>)." ;
+    ] ;
+
+    sh:property [
+        sh:path iibount:holderReputationAccount ;
+        skos:editorialNote "II-written: the account whose reputation-token balances the contract checked the seat's requirements against. Its form is checked by iishape:HederaAccountIri." ;
+        sh:nodeKind sh:IRI ;
+        sh:maxCount 1 ;
+        sh:message "A held seat names at most one reputation account." ;
+    ] ;
+
+    sh:property [
+        sh:path iibount:holderRewardAccount ;
+        skos:editorialNote "II-written: the account the contract pays the seat's rewards to. Its form is checked by iishape:HederaAccountIri." ;
+        sh:nodeKind sh:IRI ;
+        sh:maxCount 1 ;
+        sh:message "A held seat names at most one reward account." ;
+    ] ;
+
+    sh:property [
+        sh:path iibount:claimedAt ;
+        skos:editorialNote "II-written: the consensus time of the claimSeat() call." ;
+        sh:datatype xsd:dateTimeStamp ;
+        sh:pattern "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?Z$" ;
+        sh:maxCount 1 ;
+        sh:message "A seat has at most one claim instant, an xsd:dateTimeStamp in UTC ending in Z." ;
+    ] ;
+
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "A held seat lacks {?value}; a seat claim records the holder, both accounts and the claim instant together." ;
+        sh:prefixes iishpbount: ;
+        sh:select """
+            SELECT DISTINCT $this ?value
+            WHERE {
+                $this iibount:isHeldBy|iibount:holderReputationAccount|iibount:holderRewardAccount|iibount:claimedAt ?any .
+                {
+                    FILTER NOT EXISTS { $this iibount:isHeldBy ?holder . }
+                    BIND ("iibount:isHeldBy" AS ?value)
+                } UNION {
+                    FILTER NOT EXISTS { $this iibount:holderReputationAccount ?reputationAccount . }
+                    BIND ("iibount:holderReputationAccount" AS ?value)
+                } UNION {
+                    FILTER NOT EXISTS { $this iibount:holderRewardAccount ?rewardAccount . }
+                    BIND ("iibount:holderRewardAccount" AS ?value)
+                } UNION {
+                    FILTER NOT EXISTS { $this iibount:claimedAt ?claimedAt . }
+                    BIND ("iibount:claimedAt" AS ?value)
+                }
+            }
+            """ ;
+    ] ;
+
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "A {?value} seat must mirror exactly one expert seat if it is a TRAINING seat, and none if it is an EXPERT seat." ;
+        sh:prefixes iishpbount: ;
+        sh:select """
+            SELECT DISTINCT $this ?value
+            WHERE {
+                {
+                    $this iibount:seatType <https://independentimpact.org/ns/config/bounty-seat-types#TRAINING> .
+                    FILTER NOT EXISTS { $this iibount:mirrorsExpertSeat ?expert . }
+                    BIND ("TRAINING" AS ?value)
+                } UNION {
+                    $this iibount:seatType <https://independentimpact.org/ns/config/bounty-seat-types#EXPERT> ;
+                          iibount:mirrorsExpertSeat ?expert .
+                    BIND ("EXPERT" AS ?value)
+                }
+            }
+            """ ;
+    ] .
+
+iishpbount:BountyReward a sh:NodeShape ;
+    sh:targetClass iibount:BountyReward ;
+
+    sh:property [
+        sh:path iibount:rewardAsset ;
+        skos:editorialNote "An hgo:DigitalAsset: HBAR, as the Hashgraph Ontology's named individual hgo:HBAR, or the Hedera token the reward is paid in, as its resource IRI (ADR-0025 Rule 1) — never a reputation token (TS-0001 \"Tasks\"). The values are references to nodes the payload does not carry, so the form is checked by pattern rather than by sh:class." ;
+        sh:nodeKind sh:IRI ;
+        sh:pattern "^(https://hashgraphontology\\.xyz/core/HBAR|https://hashgraphontology\\.xyz/resource/(testnet|mainnet)/token/0\\.0\\.[0-9]+)$" ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "A reward names exactly one asset: HBAR or a Hedera token (htestnet:token/0.0.x or hmainnet:token/0.0.x)." ;
+    ] ;
+
+    sh:property [
+        sh:path iibount:rewardAmount ;
+        skos:editorialNote "In the asset's smallest unit (tinybars for HBAR), so no scaler is needed and no precision is lost. Clients should send it as a typed string, since JSON numbers lose precision above 2^53." ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 1 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "A reward has exactly one amount, a positive integer in the asset's smallest unit." ;
+    ] .
+
+# ---------------------------------------------------------------------------
+# Bounty submissions: deliverables, action requests and responses
+# (TS-0001 "Submissions by reference"; TS-0013 §7.6-§7.8).
+#
+# Each is published by the seat holder (a response by the bounty's creator)
+# on the bounty's topic — on the run's branch for a workflow bounty — under an
+# IRI beneath the task it belongs to:
+#   ii:<bounty-uuid>/tasks/<n>/deliverables/<k>
+#   ii:<bounty-uuid>/tasks/<n>/action-requests/<r>
+#   ii:<bounty-uuid>/tasks/<n>/action-requests/<r>/response
+# and is then registered on the bounty contract by reference. II's
+# registration record asserts iibount:submissionRecord on the node — the
+# hgo:TransactionRecord of the contract call that registered it
+# (submitDeliverable, requestAction or respondToActionRequest), asserted in
+# the same record with its hgo:hasConsensusTimestamp, the registration time
+# (an xsd:string "seconds.nanoseconds") — so that the ledger distinguishes a
+# submission the contract holds from one that was merely published; it is
+# optional here for that reason. The record node is on the submission's own
+# branch, so sh:class applies to it. 
+#
+# A deliverable is the output of its task's action (iibount:taskAction): an
+# iiplat:Review for a review-value task, an rdf:Statement or claimont:Claim
+# for a provide-value task — its class the action's iiplat:expectedOutputType,
+# its own subject the task's iibount:taskSubject, held to the action's output
+# validity test, declared or derived (TS-0001 "Submissions by reference";
+# since 2026-12-04, when the task's deliverable class and the corpus
+# deliverable were dropped). What every deliverable has in common is
+# iishpbount:Deliverable below. It carries no sh:targetClass:
+# it is applied to every node that claims to be a deliverable, by the
+# sh:targetSubjectsOf triple beneath it. The Prototype's in-process
+# validator selects shapes by sh:targetClass only, so a standard's shape for
+# a deliverable type should also include it (sh:node iishpbount:Deliverable)
+# for the Bounty Handler to apply it before publication.
+#
+# Action request types are concepts of the config scheme
+# <https://independentimpact.org/ns/config/action-request-types>
+# (ii-namespace), named by IRI with sh:in.
+#
+# The task and request nodes these point at live on main, the submissions on
+# the run's branch, where the task node may not yet be visible; references
+# are therefore checked by form, not by sh:class.
+# ---------------------------------------------------------------------------
+
+iishpbount:Deliverable a sh:NodeShape ;
+    rdfs:comment "What every deliverable of a bounty task carries, whatever its type: the task it is for, its address beneath the task, and — II-written — its submission record. That it is of its action's expected output type, has the task's subject as its own and passes the action's output validity test is the Bounty Handler's check (TS-0013 §7.6: deliverable_type_mismatch, deliverable_subject_mismatch, shape_violation), the task and the action living on main and in a namespace graph while the deliverable is on the run's branch." ;
+
+    sh:property [
+        sh:path iibount:isDeliverableFor ;
+        sh:nodeKind sh:IRI ;
+        sh:pattern "^https://data\\.independentimpact\\.org/[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}/tasks/[1-9][0-9]{0,8}$" ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "A deliverable is for exactly one bounty task, by the task's IRI (ii:<bounty-uuid>/tasks/<taskNumber>)." ;
+    ] ;
+
+    sh:property [
+        sh:path iibount:submissionRecord ;
+        skos:editorialNote "II-written, by the registration record: the hgo:TransactionRecord of the submitDeliverable() call that registered the deliverable, whose hgo:hasConsensusTimestamp is the registration time." ;
+        sh:class hgo:TransactionRecord ;
+        sh:nodeKind sh:IRI ;
+        sh:maxCount 1 ;
+        sh:message "A deliverable has at most one submission record, the IRI of an hgo:TransactionRecord." ;
+    ] ;
+
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "The deliverable is not named <task>/deliverables/<submissionNumber> beneath the task {?value} it is for, with a positive submissionNumber." ;
+        sh:prefixes iishpbount: ;
+        sh:select """
+            SELECT DISTINCT $this ?value
+            WHERE {
+                $this iibount:isDeliverableFor ?value .
+                BIND (CONCAT(STR(?value), "/deliverables/") AS ?base)
+                FILTER (
+                    !STRSTARTS(STR($this), ?base) ||
+                    !REGEX(STRAFTER(STR($this), ?base), "^[1-9][0-9]{0,8}$")
+                )
+            }
+            """ ;
+    ] .
+
+iishpbount:Deliverable sh:targetSubjectsOf iibount:isDeliverableFor .
+
+iishpbount:ActionRequest a sh:NodeShape ;
+    sh:targetClass iibount:ActionRequest ;
+
+    sh:property [
+        sh:path iibount:actionRequestType ;
+        skos:editorialNote "CLARIFICATION: the seat holder asks the creator to explain. CORRECTION: the seat holder asks the creator to correct something about the subject or the task." ;
+        sh:nodeKind sh:IRI ;
+        sh:in (
+            <https://independentimpact.org/ns/config/action-request-types#CLARIFICATION>
+            <https://independentimpact.org/ns/config/action-request-types#CORRECTION>
+        ) ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "An action request's type must be exactly one of the action-request-types concepts CLARIFICATION or CORRECTION." ;
+    ] ;
+
+    sh:property [
+        sh:path dcterms:description ;
+        sh:nodeKind sh:Literal ;
+        sh:minLength 1 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "An action request requires exactly one non-empty description." ;
+    ] ;
+
+    sh:property [
+        sh:path iibount:isActionRequestFor ;
+        sh:nodeKind sh:IRI ;
+        sh:pattern "^https://data\\.independentimpact\\.org/[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}/tasks/[1-9][0-9]{0,8}$" ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "An action request is for exactly one bounty task, by the task's IRI (ii:<bounty-uuid>/tasks/<taskNumber>)." ;
+    ] ;
+
+    sh:property [
+        sh:path iibount:concerns ;
+        skos:editorialNote "What the request is about — an infotrip, a field, a node of the subject — by IRI; zero or more." ;
+        sh:nodeKind sh:IRI ;
+    ] ;
+
+    sh:property [
+        sh:path iibount:submissionRecord ;
+        skos:editorialNote "II-written, by the registration record: the hgo:TransactionRecord of the requestAction() call that registered the action request, whose hgo:hasConsensusTimestamp is the registration time." ;
+        sh:class hgo:TransactionRecord ;
+        sh:nodeKind sh:IRI ;
+        sh:maxCount 1 ;
+        sh:message "An action request has at most one submission record, the IRI of an hgo:TransactionRecord." ;
+    ] ;
+
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "The action request is not named <task>/action-requests/<requestNumber> beneath the task {?value} it is for, with a positive requestNumber." ;
+        sh:prefixes iishpbount: ;
+        sh:select """
+            SELECT DISTINCT $this ?value
+            WHERE {
+                $this iibount:isActionRequestFor ?value .
+                BIND (CONCAT(STR(?value), "/action-requests/") AS ?base)
+                FILTER (
+                    !STRSTARTS(STR($this), ?base) ||
+                    !REGEX(STRAFTER(STR($this), ?base), "^[1-9][0-9]{0,8}$")
+                )
+            }
+            """ ;
+    ] .
+
+iishpbount:ActionResponse a sh:NodeShape ;
+    sh:targetClass iibount:ActionResponse ;
+
+    sh:property [
+        sh:path dcterms:description ;
+        sh:nodeKind sh:Literal ;
+        sh:minLength 1 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "An action response requires exactly one non-empty description." ;
+    ] ;
+
+    sh:property [
+        sh:path iibount:respondsTo ;
+        sh:nodeKind sh:IRI ;
+        sh:pattern "^https://data\\.independentimpact\\.org/[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}/tasks/[1-9][0-9]{0,8}/action-requests/[1-9][0-9]{0,8}$" ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "An action response responds to exactly one action request, by the request's IRI (ii:<bounty-uuid>/tasks/<taskNumber>/action-requests/<requestNumber>)." ;
+    ] ;
+
+    sh:property [
+        sh:path iibount:submissionRecord ;
+        skos:editorialNote "II-written, by the registration record: the hgo:TransactionRecord of the respondToActionRequest() call that registered the action response, whose hgo:hasConsensusTimestamp is the registration time." ;
+        sh:class hgo:TransactionRecord ;
+        sh:nodeKind sh:IRI ;
+        sh:maxCount 1 ;
+        sh:message "An action response has at most one submission record, the IRI of an hgo:TransactionRecord." ;
+    ] ;
+
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "The action response is not named <request>/response beneath the request {?value} it responds to." ;
+        sh:prefixes iishpbount: ;
+        sh:select """
+            SELECT DISTINCT $this ?value
+            WHERE {
+                $this iibount:respondsTo ?value .
+                FILTER (STR($this) != CONCAT(STR(?value), "/response"))
+            }
+            """ ;
+    ] .
+
+# ---------------------------------------------------------------------------
+# Workflows: iiplat:Workflow and iiplat:WorkflowStep (TS-0003 "Workflow
+# Definition"), and the tests they name under iiplat:applicabilityTest (a
+# workflow's and a step's), iiplat:readinessTest and iiplat:completionTest
+# (a step's). A test is one of two kinds — a sh:NodeShape or an
+# iiplat:SparqlAskQuery — and carries no class for what it decides: the
+# naming predicate says that (TS-0003 "Two kinds, three predicates").
+#
+# The requirements these shapes implement are specified, normatively, in
+# docs/tech-specs/ts-0003-workflows.md; where the two disagree, the
+# specification is right and the shapes are fixed.
+#
+# A workflow and its steps are ordinary platform data in the default graph,
+# published together — the steps nested in the workflow's payload (TS-0013
+# §18.1) — since a step is checked against its workflow (test namespaces)
+# from the workflow's side. A step belongs to one workflow for now: sharing
+# steps between workflows is an option II keeps open, which is why a step
+# carries no position of its own — the order of a workflow's steps is the
+# order of its iiplat:hasWorkflowStep list (an RDF list; @list in JSON-LD) —
+# but does not exercise yet, and iishape:WorkflowStep refuses a step that
+# is listed by two workflows.
+#
+# A workflow names what it targets (iiplat:workflowTarget): the
+# iiplat:Standard or meth:Methodology it enforces or operationalises, not
+# aiao:isGovernedBy (TS-0003 "Vocabulary"). Which standards, methodologies
+# and agents prescribe it is said on the prescribers' own nodes
+# (iiplat:prescribesWorkflow; iishape:Standard, iishape:Methodology and
+# iishape:Agent above), by their authors — the workflow's author cannot
+# write that edge, and a prescriber's author cannot alter the workflow
+# (decided 2026-11-08, replacing iiplat:isPrescribedBy and
+# iiplat:isPrescribedFor; prescribers widened beyond standards 2026-11-11). The
+# target plays no part in locating the workflow's tests, which are resolved
+# by their IRIs (below).
+#
+# The step list is addressed below in the direct form, sh:path
+# iiplat:hasWorkflowStep reaching the members, on the understanding that
+# Fluree stores a JSON-LD @list as the ordered values of the predicate rather
+# than expanding it into rdf:first/rdf:rest cells — as internal/jsonld does
+# for the handlers' in-process validation. That understanding is to be
+# measured against Fluree 4.2.1 (TS-0003 "Open Items"); should Fluree expand
+# lists into cells, the path becomes
+# ( iiplat:hasWorkflowStep [ sh:zeroOrMorePath rdf:rest ] rdf:first ) and the
+# SPARQL constraint below reaches the steps by
+# iiplat:hasWorkflowStep/rdf:rest*/rdf:first.
+#
+# The step list's property shape names iishape:WorkflowStep under sh:node as
+# well as iiplat:WorkflowStep under sh:class (decided 2026-10-23). Every step
+# is held to iishape:WorkflowStep by its target class already, so the
+# sh:node adds no constraint; it says, on the workflow's own shape, which
+# shape a step is — what a form generator reads to nest a step's form in the
+# workflow's (shape2form renders a sub-form for an sh:node-typed field only,
+# as ii-web-ui's workflow form does). A validator that applies both reports
+# a bad step twice, once under its target class and once under sh:node.
+#
+# A workflow's tests, of either role, are not platform data: they are
+# namespace content, declared under a catalogued namespace and living in
+# that namespace's graph, ns-<dataset-slug> (TS-0030 "Graph Layout";
+# TS-0003 "Identity"; decided 2026-11-23, retiring the per-workflow graphs
+# ii-shapes-workflow-<UUID> of 2026-11-11 and the per-standard graphs before
+# them). A test the workflow introduces travels with the workflow's
+# publication as a definition (TS-0013 §4.8.8), written into its namespace's
+# graph by the Workflow Handler under the namespace's authority; a test is
+# resolved by its IRI alone, through the namespace table (internal/resolve),
+# and so is every shape it reaches through sh:node, each from its own
+# namespace's graph — a workflow's tests, the targeted standard's shapes and
+# the Methodology Ontology's meeting in one validation. The step and
+# workflow shapes check a test reference by kind only — an IRI, not a
+# literal; that the IRI resolves is the publication path's resolution check
+# (TS-0013 §4.4.5), with the publication's own definitions counted as known.
+#
+# A step may carry a bounty template (iiplat:bountyTemplate), an
+# iibount:BountyTemplate node nested in the step and addressed beneath it,
+# <step>/bounty-template (decided 2026-11-25; until then an IPFS object
+# outside the ledger, referenced as ipfs://<CID>). Its form is
+# iishpbount:BountyTemplate's, in the bounty section; that it instantiates
+# to a valid bounty definition is the Workflow Handler's check.
+#
+# iishape:SparqlAskQuery describes the SPARQL test nodes themselves. Fluree
+# applies the default graph's shapes to writes into the default graph, not
+# to a write into a named graph, so it is applied in process by the
+# handlers to the definitions a publication brings (TS-0013 §4.8.8; until
+# 2026-11-23 by the shapes loaders, reading a loaded graph back). A SHACL
+# test has no shape of its own: nothing in a set of definitions says which
+# of its node shapes are tests, so the rule that a shape named as a test
+# carries no target is held by the Workflow Handler when it resolves the
+# test (TS-0003 "SHACL node-shape tests"; TS-0013 §18.6, test_invalid). They
+# are kept here, with the platform baseline, because they are the platform's
+# rules about what a standard may supply.
+#
+# Constraints that SHACL Core cannot express (cross-node checks) are
+# SHACL-SPARQL constraints (sh:sparql), whose prefixes are declared on the
+# node below.
+# ---------------------------------------------------------------------------
+
+iishape: sh:declare
+    [ sh:prefix "iiplat" ; sh:namespace "https://independentimpact.org/ns/vocab/"^^xsd:anyURI ] ,
+    [ sh:prefix "sh" ; sh:namespace "http://www.w3.org/ns/shacl#"^^xsd:anyURI ] ,
+    [ sh:prefix "aiao" ; sh:namespace "http://w3id.org/aiao#"^^xsd:anyURI ] ,
+    [ sh:prefix "meth" ; sh:namespace "http://independentimpact.org/methodology/"^^xsd:anyURI ] .
+
+iishape:Workflow a sh:NodeShape ;
+    sh:targetClass iiplat:Workflow ;
+
+    sh:property [
+        sh:path dcterms:title ;
+        sh:nodeKind sh:Literal ;
+        sh:minLength 1 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "A workflow requires exactly one non-empty title." ;
+    ] ;
+
+    sh:property [
+        sh:path dcterms:description ;
+        sh:nodeKind sh:Literal ;
+        sh:minLength 1 ;
+        sh:maxCount 1 ;
+        sh:message "A workflow has at most one description, and not an empty one." ;
+    ] ;
+
+    sh:property [
+        sh:path iiplat:workflowTarget ;
+        skos:editorialNote "The standard or methodology the workflow enforces or operationalises (TS-0003 \"Vocabulary\"); the target plays no part in locating the workflow's tests, which are resolved by their IRIs. The class — iiplat:Standard or meth:Methodology — is held by the SPARQL constraint below, which SHACL Core's sh:class cannot express as a disjunction without a list." ;
+        sh:nodeKind sh:IRI ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "A workflow targets exactly one standard or methodology." ;
+    ] ;
+
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "The target {?value} is neither an iiplat:Standard nor a meth:Methodology." ;
+        sh:prefixes iishape: ;
+        sh:select """
+            SELECT DISTINCT $this ?value
+            WHERE {
+                $this iiplat:workflowTarget ?value .
+                FILTER NOT EXISTS { ?value a iiplat:Standard . }
+                FILTER NOT EXISTS { ?value a meth:Methodology . }
+            }
+            """ ;
+    ] ;
+
+    sh:property [
+        sh:path iiplat:forSubjectClass ;
+        skos:editorialNote "The class of entity the workflow is run for (aiao:Activity, aiao:Agent, ...). Classes are not nodes the ledger necessarily holds, so only the kind of the value is checked. Named iiplat:subjectClass until 2026-12-02." ;
+        sh:nodeKind sh:IRI ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "A workflow names exactly one subject class." ;
+    ] ;
+
+    sh:property [
+        sh:path iiplat:hasWorkflowStep ;
+        skos:editorialNote "An ordered list (@list in JSON-LD): the order in which the steps are presented. The order in which they may be started is enforced by the readiness tests (TS-0003 \"Step semantics\"). See the section comment on how the list is addressed, and on why the steps are held to iishape:WorkflowStep through sh:node as well as by its target class." ;
+        sh:nodeKind sh:IRI ;
+        sh:class iiplat:WorkflowStep ;
+        sh:node iishape:WorkflowStep ;
+        sh:minCount 1 ;
+        sh:message "A workflow lists at least one step, each an iiplat:WorkflowStep." ;
+    ] ;
+
+    sh:property [
+        sh:path iiplat:issuesCredentialType ;
+        skos:editorialNote "A SKOS concept of the standard's own concept scheme (TS-0003 \"Vocabulary\"). Optional: not every workflow earns a credential." ;
+        sh:nodeKind sh:IRI ;
+        sh:class skos:Concept ;
+        sh:maxCount 1 ;
+        sh:message "A workflow issues at most one credential type, a skos:Concept." ;
+    ] ;
+
+    sh:property [
+        sh:path iiplat:applicabilityTest ;
+        skos:editorialNote "Zero or more tests — sh:NodeShape or iiplat:SparqlAskQuery nodes declared in a catalogued namespace, living in its graph — evaluated beside iiplat:forSubjectClass: the workflow is offered to, and a run started for, a subject of the class only if it passes them (TS-0003 \"Applicability tests\"). The nodes are in other graphs, so the reference is checked by kind alone here; that it resolves is the publication path's resolution check, the workflow's own definitions counted as known (TS-0013 §18.1)." ;
+        sh:nodeKind sh:IRI ;
+        sh:message "A workflow's applicability test is named by an IRI." ;
+    ] .
+
+iishape:WorkflowStep a sh:NodeShape ;
+    sh:targetClass iiplat:WorkflowStep ;
+
+    sh:property [
+        sh:path dcterms:title ;
+        sh:nodeKind sh:Literal ;
+        sh:minLength 1 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "A workflow step requires exactly one non-empty title." ;
+    ] ;
+
+    sh:property [
+        sh:path dcterms:description ;
+        sh:nodeKind sh:Literal ;
+        sh:minLength 1 ;
+        sh:maxCount 1 ;
+        sh:message "A workflow step has at most one description, and not an empty one." ;
+    ] ;
+
+    sh:property [
+        sh:path iiplat:applicabilityTest ;
+        skos:editorialNote "Zero or more tests — sh:NodeShape or iiplat:SparqlAskQuery nodes declared in a catalogued namespace, living in its graph (TS-0003 \"Applicability tests\"): a step the subject does not pass them for does not apply to the subject — it is not offered, its readiness and completion tests are not evaluated, and it does not count toward the run's completion. Checked by kind as the other test references are." ;
+        sh:nodeKind sh:IRI ;
+        sh:message "A step's applicability test is named by an IRI." ;
+    ] ;
+
+    sh:property [
+        sh:path iiplat:readinessTest ;
+        skos:editorialNote "Zero or more tests — sh:NodeShape or iiplat:SparqlAskQuery nodes declared in a catalogued namespace, living in its graph (TS-0003 \"Workflow Tests\"), evaluated only for a subject the step applies to. The nodes are in other graphs, so the reference is checked by kind alone." ;
+        sh:nodeKind sh:IRI ;
+        sh:message "A readiness test is named by an IRI." ;
+    ] ;
+
+    sh:property [
+        sh:path iiplat:completionTest ;
+        sh:nodeKind sh:IRI ;
+        sh:minCount 1 ;
+        sh:message "A workflow step has at least one completion test, each named by an IRI." ;
+    ] ;
+
+    sh:property [
+        sh:path iiplat:producesCorpus ;
+        skos:editorialNote "The information corpus the step produces, by IRI (TS-0003 \"Information corpora\"); its existence is the Workflow Handler's check (corpus_unknown). A step naming a corpus names no action under iiplat:requiresAction (exactly one of the two) and requires, by derivation, every information action whose output property is a member of the corpus." ;
+        sh:nodeKind sh:IRI ;
+        sh:maxCount 1 ;
+        sh:message "A workflow step produces at most one information corpus, by IRI." ;
+    ] ;
+
+    sh:property [
+        sh:path iiplat:requiresAction ;
+        skos:editorialNote "The actions the step requires, by IRI — iiplat:Actions of a standard, in the Prototype its information actions (TS-0003 \"Information actions\", 2026-12-04); their existence is the Workflow Handler's check (action_unknown). Zero or more; a step names either its actions here or its corpus under iiplat:producesCorpus, exactly one of the two (the constraint below)." ;
+        sh:nodeKind sh:IRI ;
+        sh:message "An action a workflow step requires is named by IRI (iiplat:requiresAction)." ;
+    ] ;
+
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "A workflow step names either the actions it requires (iiplat:requiresAction) or the corpus it produces (iiplat:producesCorpus) — exactly one of the two, never both and never neither." ;
+        sh:prefixes iishape: ;
+        sh:select """
+            SELECT DISTINCT $this
+            WHERE {
+                BIND (EXISTS { $this iiplat:requiresAction ?action . } AS ?actions)
+                BIND (EXISTS { $this iiplat:producesCorpus ?corpus . } AS ?corpus)
+                FILTER (?actions = ?corpus)
+            }
+            """ ;
+    ] ;
+
+    sh:property [
+        sh:path iiplat:hasReputationRule ;
+        skos:editorialNote "Reputation requirements the step demands over and above its actions' — iiplat:ReputationRequirement nodes nested under the step as <step>/rules/<ruleNumber> (TS-0003 \"Vocabulary\", 2026-12-04). Requirements only, never adjustments; that each adds to the actions' — a higher minimum in a domain they require, or a new domain — is the Workflow Handler's check (step_rule_not_additive)." ;
+        sh:nodeKind sh:IRI ;
+        sh:class iiplat:ReputationRequirement ;
+        sh:node iishape:ReputationRequirement ;
+        sh:message "A workflow step's reputation rules are each an iiplat:ReputationRequirement node with an IRI." ;
+    ] ;
+
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "The step's rule {?value} is not named <step>/rules/<ruleNumber> under this step's IRI, with a positive ruleNumber, or is an adjustment rule." ;
+        sh:prefixes iishape: ;
+        sh:select """
+            SELECT DISTINCT $this ?value
+            WHERE {
+                $this iiplat:hasReputationRule ?value .
+                BIND (CONCAT(STR($this), "/rules/") AS ?base)
+                FILTER (
+                    !STRSTARTS(STR(?value), ?base) ||
+                    !REGEX(STRAFTER(STR(?value), ?base), "^[1-9][0-9]{0,8}$") ||
+                    EXISTS { ?value rdf:type iiplat:ReputationAdjustmentRule . }
+                )
+            }
+            """ ;
+    ] ;
+
+    sh:property [
+        sh:path iiplat:bountyTemplate ;
+        skos:editorialNote "The step's bounty template, an iibount:BountyTemplate node nested in the step and addressed beneath it as <step>/bounty-template, which makes the step bounty-anchored (TS-0003 \"Bounty-anchored steps\"; the template's form is TS-0001 \"Bounty templates\"). The template's own form is iishpbount:BountyTemplate's; that it instantiates to a valid bounty definition is checked by the Workflow Handler at the workflow's publication, by instantiating it with sample values, not by these shapes." ;
+        sh:nodeKind sh:IRI ;
+        sh:class iibount:BountyTemplate ;
+        sh:maxCount 1 ;
+        sh:message "A workflow step names at most one bounty template, an iibount:BountyTemplate node with an IRI." ;
+    ] ;
+
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "The step's bounty template {?value} is not named <step>/bounty-template under this step's IRI." ;
+        sh:prefixes iishape: ;
+        sh:select """
+            SELECT DISTINCT $this ?value
+            WHERE {
+                $this iiplat:bountyTemplate ?value .
+                FILTER (STR(?value) != CONCAT(STR($this), "/bounty-template"))
+            }
+            """ ;
+    ] ;
+
+    # For now (see the section comment): a step belongs to one workflow.
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "This step is listed by more than one workflow ({?value} among them); a step belongs to one workflow." ;
+        sh:prefixes iishape: ;
+        sh:select """
+            SELECT DISTINCT $this ?value
+            WHERE {
+                ?workflow iiplat:hasWorkflowStep $this .
+                ?value iiplat:hasWorkflowStep $this .
+                FILTER (?workflow != ?value)
+            }
+            """ ;
+    ] .
+
+# Applied by the shapes loader to a workflow's bundle — or a standard's,
+# should one carry a query — by reading the graph back (see the section
+# comment), not by Fluree.
+iishape:SparqlAskQuery a sh:NodeShape ;
+    sh:targetClass iiplat:SparqlAskQuery ;
+    sh:nodeKind sh:IRI ;
+    sh:message "A SPARQL ASK query test is an IRI node." ;
+
+    # One kind, never both: a node that is also a sh:NodeShape is no test.
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "A SPARQL ASK query test is not also a SHACL node shape; a test is of exactly one kind." ;
+        sh:prefixes iishape: ;
+        sh:select """
+            SELECT DISTINCT $this
+            WHERE {
+                $this a sh:NodeShape .
+            }
+            """ ;
+    ] ;
+
+    sh:property [
+        sh:path iiplat:askQuery ;
+        sh:datatype xsd:string ;
+        sh:minLength 1 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "A SPARQL ASK query test has exactly one non-empty iiplat:askQuery." ;
+    ] ;
+
+    sh:property [
+        sh:path iiplat:askQuery ;
+        sh:pattern "(^|\\s)ASK\\s*(\\{|FROM|WHERE)" ;
+        sh:message "The query is an ASK query." ;
+    ] ;
+
+    sh:property [
+        sh:path iiplat:askQuery ;
+        sh:pattern "\\$this\\b" ;
+        sh:message "The query names the subject as $this." ;
+    ] ;
+
+    sh:property [
+        sh:path rdfs:comment ;
+        skos:editorialNote "What the test checks, in the user's terms: a query's one message, reported to the user when it fails (TS-0003 \"When Tests Are Evaluated\"); a shape's messages are its constraints' sh:message." ;
+        sh:nodeKind sh:Literal ;
+        sh:minLength 1 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "A SPARQL ASK query test has exactly one non-empty rdfs:comment saying what it checks." ;
+    ] .
+
+# ---------------------------------------------------------------------------
+# Information corpora and questions (TS-0003 "Information corpora";
+# ii-namespace vocab.ttl of 2026-11-30, revised 2026-12-01/02).
+#
+# An information corpus (iiplat:InformationCorpus) is a standard's statement
+# of what it wants to know about an entity at one point of its lifecycle:
+# its members (dcterms:hasPart, the properties the standard minted), the
+# class of entity it is compiled for (iiplat:forSubjectClass), the form its
+# questions' answers take (iiplat:answerType), the SPARQL SELECT query that
+# selects its information for one entity, that entity being $this
+# (iiplat:sparqlQueryText), and the SHACL node shape the entity conforms to
+# when the corpus is complete (iiplat:corpusShape). A question is an
+# aiao:Instrument that is also a schema:Question, with schema:name,
+# schema:text and iiplat:measurand -> the property its answer supplies. Both
+# are content of the standard's namespace, published with the standard, and
+# are held to these shapes where that content is validated; a workflow
+# step's iiplat:producesCorpus must name a corpus that conforms.
+#
+# What is NOT checked here: that the query parses, or that it returns the
+# members (the Workflow Handler and the corpus's own consumers find that out
+# when they run it); the agreement between a question and the information
+# action that names it (iishape:InformationAction, below); and the
+# completeness shape's content, which is the standard's own.
+# ---------------------------------------------------------------------------
+
+iishape: sh:declare
+    [ sh:prefix "owl" ; sh:namespace "http://www.w3.org/2002/07/owl#"^^xsd:anyURI ] ,
+    [ sh:prefix "schema" ; sh:namespace "https://schema.org/"^^xsd:anyURI ] ,
+    [ sh:prefix "dcterms" ; sh:namespace "http://purl.org/dc/terms/"^^xsd:anyURI ] .
+
+iishape:InformationCorpus a sh:NodeShape ;
+    sh:targetClass iiplat:InformationCorpus ;
+    sh:nodeKind sh:IRI ;
+    sh:message "An information corpus is an IRI node." ;
+
+    sh:property [
+        sh:path dcterms:title ;
+        sh:nodeKind sh:Literal ;
+        sh:minLength 1 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "An information corpus has exactly one non-empty title." ;
+    ] ;
+
+    sh:property [
+        sh:path dcterms:description ;
+        sh:nodeKind sh:Literal ;
+        sh:minLength 1 ;
+        sh:maxCount 1 ;
+        sh:message "An information corpus has at most one description, and not an empty one." ;
+    ] ;
+
+    sh:property [
+        sh:path dcterms:hasPart ;
+        skos:editorialNote "The members: the properties whose values make the corpus up. The inverse is not asserted (ii-namespace iiplat:InformationCorpus). That a member is a property is the SPARQL constraint below, since a standard's ontology may declare it rdf:Property or an OWL property kind." ;
+        sh:nodeKind sh:IRI ;
+        sh:minCount 1 ;
+        sh:message "An information corpus has at least one member property, by IRI (dcterms:hasPart)." ;
+    ] ;
+
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "The member {?value} is not a property the ledger holds (rdf:Property, owl:ObjectProperty, owl:DatatypeProperty or owl:AnnotationProperty)." ;
+        sh:prefixes iishape: ;
+        sh:select """
+            SELECT DISTINCT $this ?value
+            WHERE {
+                $this dcterms:hasPart ?value .
+                FILTER NOT EXISTS { ?value a rdf:Property . }
+                FILTER NOT EXISTS { ?value a owl:ObjectProperty . }
+                FILTER NOT EXISTS { ?value a owl:DatatypeProperty . }
+                FILTER NOT EXISTS { ?value a owl:AnnotationProperty . }
+            }
+            """ ;
+    ] ;
+
+    sh:property [
+        sh:path iiplat:forSubjectClass ;
+        skos:editorialNote "The class of entity the corpus is compiled for; its query and shape are evaluated for a subject of this class. Classes are not nodes the ledger necessarily holds, so only the kind of the value is checked." ;
+        sh:nodeKind sh:IRI ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "An information corpus names exactly one subject class (iiplat:forSubjectClass)." ;
+    ] ;
+
+    sh:property [
+        sh:path iiplat:answerType ;
+        skos:editorialNote "The form of the answers to the corpus's questions; a review corpus holds, besides, the iiplat:Review nodes its review predicates carry. Derivable from the members' information actions since 2026-12-02 and a candidate for retirement (ROADMAP M4)." ;
+        sh:nodeKind sh:IRI ;
+        sh:in ( rdf:Statement claimont:Claim iiplat:Review ) ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "An information corpus names exactly one answer type: rdf:Statement, claimont:Claim or iiplat:Review." ;
+    ] ;
+
+    sh:property [
+        sh:path iiplat:sparqlQueryText ;
+        sh:datatype xsd:string ;
+        sh:minLength 1 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "An information corpus has exactly one non-empty iiplat:sparqlQueryText." ;
+    ] ;
+
+    sh:property [
+        sh:path iiplat:sparqlQueryText ;
+        sh:pattern "(^|\\s)SELECT\\s" ;
+        sh:flags "i" ;
+        sh:message "The corpus query is a SELECT query." ;
+    ] ;
+
+    sh:property [
+        sh:path iiplat:sparqlQueryText ;
+        sh:pattern "\\$this\\b" ;
+        sh:message "The corpus query names the entity as $this." ;
+    ] ;
+
+    sh:property [
+        sh:path iiplat:corpusShape ;
+        sh:nodeKind sh:IRI ;
+        sh:class sh:NodeShape ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "An information corpus names exactly one completeness shape, a sh:NodeShape the ledger holds (iiplat:corpusShape)." ;
+    ] .
+
+# An impact information corpus (iiplat:ImpactInformationCorpus, ii-namespace
+# 2026-12-16): a core corpus whose subject is an impact:Impact, compiled by
+# the step of a monitoring workflow that is run FOR the impact. Typed both
+# iiplat:ImpactInformationCorpus and iiplat:InformationCorpus, explicitly,
+# so that iishape:InformationCorpus holds it too; its subject class is
+# impact:Impact or a class the ledger declares a subclass of it; and its
+# completeness shape builds on iishape:ImpactComplete (by sh:node, directly
+# or as a member of an sh:and list), so that a corpus cannot be complete for
+# an impact that lacks its period, its delta or its modality.
+iishape:ImpactInformationCorpus a sh:NodeShape ;
+    sh:targetClass iiplat:ImpactInformationCorpus ;
+
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue iiplat:InformationCorpus ;
+        sh:message "An impact information corpus is typed iiplat:InformationCorpus as well." ;
+    ] ;
+
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "The subject class {?value} is neither impact:Impact nor a class the ledger declares rdfs:subClassOf impact:Impact." ;
+        sh:prefixes iishape: ;
+        sh:select """
+            SELECT DISTINCT $this ?value
+            WHERE {
+                $this iiplat:forSubjectClass ?value .
+                FILTER ( ?value != impact:Impact )
+                FILTER NOT EXISTS { ?value rdfs:subClassOf impact:Impact . }
+            }
+            """ ;
+    ] ;
+
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "The completeness shape {?value} does not build on iishape:ImpactComplete (sh:node, directly or within sh:and)." ;
+        sh:prefixes iishape: ;
+        sh:select """
+            SELECT DISTINCT $this ?value
+            WHERE {
+                $this iiplat:corpusShape ?value .
+                FILTER NOT EXISTS { ?value sh:node <https://independentimpact.org/ns/shapes/ImpactComplete> . }
+                FILTER NOT EXISTS { ?value sh:and/rdf:rest*/rdf:first/sh:node <https://independentimpact.org/ns/shapes/ImpactComplete> . }
+                FILTER NOT EXISTS { ?value sh:and/rdf:rest*/rdf:first <https://independentimpact.org/ns/shapes/ImpactComplete> . }
+            }
+            """ ;
+    ] .
+
+# A question: an aiao:Instrument that is also a schema:Question. Targeted by
+# schema:Question; iishape:Instrument (above) applies to it as well, and
+# accepts its schema:name as its title.
+iishape:Question a sh:NodeShape ;
+    sh:targetClass schema:Question ;
+    sh:nodeKind sh:IRI ;
+    sh:message "A question is an IRI node." ;
+
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue aiao:Instrument ;
+        sh:message "A question is typed aiao:Instrument as well as schema:Question." ;
+    ] ;
+
+    sh:property [
+        sh:path schema:name ;
+        sh:nodeKind sh:Literal ;
+        sh:minLength 1 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "A question has exactly one non-empty schema:name, its short title." ;
+    ] ;
+
+    sh:property [
+        sh:path dcterms:title ;
+        skos:editorialNote "Optional on a question: schema:name is its title, and satisfies iishape:Instrument (decided 2026-12-03)." ;
+        sh:nodeKind sh:Literal ;
+        sh:minLength 1 ;
+        sh:maxCount 1 ;
+        sh:message "A question has at most one dcterms:title, and not an empty one." ;
+    ] ;
+
+    sh:property [
+        sh:path schema:text ;
+        sh:nodeKind sh:Literal ;
+        sh:minLength 1 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "A question has exactly one non-empty schema:text, the question put to the agent." ;
+    ] ;
+
+    sh:property [
+        sh:path iiplat:measurand ;
+        skos:editorialNote "The property the answer supplies. The shape an answer must satisfy is not carried by the question: it is the standard's property shape whose sh:path is the measurand (ii-namespace iiplat:measurand)." ;
+        sh:nodeKind sh:IRI ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "A question has exactly one measurand, by IRI (iiplat:measurand)." ;
+    ] ;
+
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "The measurand {?value} is not a property the ledger holds (rdf:Property, owl:ObjectProperty, owl:DatatypeProperty or owl:AnnotationProperty)." ;
+        sh:prefixes iishape: ;
+        sh:select """
+            SELECT DISTINCT $this ?value
+            WHERE {
+                $this iiplat:measurand ?value .
+                FILTER NOT EXISTS { ?value a rdf:Property . }
+                FILTER NOT EXISTS { ?value a owl:ObjectProperty . }
+                FILTER NOT EXISTS { ?value a owl:DatatypeProperty . }
+                FILTER NOT EXISTS { ?value a owl:AnnotationProperty . }
+            }
+            """ ;
+    ] .
+
+# An instrument that carries a measurand is a question, and says so.
+iishape:InstrumentWithMeasurand a sh:NodeShape ;
+    sh:targetSubjectsOf iiplat:measurand ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue schema:Question ;
+        sh:message "A node carrying iiplat:measurand is a question, typed schema:Question (and aiao:Instrument)." ;
+    ] .
+
+# A composite question (decided 2026-12-16): a question may comprise
+# questions (impact:comprises), one per part of the value its measurand
+# takes — a period's beginning and end, say — each a question in its own
+# right whose measurand is a property of the value (time:hasBeginning,
+# time:hasEnd), not of the subject. The three-way agreement rule
+# (iishape:InformationAction) holds between an action and the instrument it
+# names: the composite's measurand is the action's property; the parts'
+# measurands are the value's properties and are not held to it.
+iishape:CompositeQuestion a sh:NodeShape ;
+    sh:targetSubjectsOf impact:comprises ;
+    sh:property [
+        sh:path impact:comprises ;
+        sh:nodeKind sh:IRI ;
+        sh:message "What a node comprises is named by IRI." ;
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "The part {?value} of the question is not itself a question (schema:Question with an iiplat:measurand)." ;
+        sh:prefixes iishape: ;
+        sh:select """
+            SELECT DISTINCT $this ?value
+            WHERE {
+                $this a <https://schema.org/Question> ; impact:comprises ?value .
+                FILTER ( NOT EXISTS { ?value a <https://schema.org/Question> . } || NOT EXISTS { ?value iiplat:measurand ?m . } )
+            }
+            """ ;
+    ] .
+
+# ---------------------------------------------------------------------------
+# Reified statements (TS-0005 "Step 4 — assertion"; TS-0013 §4.4; Claim
+# Ontology 4.0.0, decided by the WG 2026-12-14).
+#
+# An rdf:Statement, a claimont:Claim and a claimont:Attestation each reify
+# the triple they assert with the RDF reification vocabulary — a Claim and an
+# Attestation are rdf:Statements — and the projector unwraps the three types
+# by that one rule. The handlers hold every such node to it at acceptance, so
+# that a statement the projector could not unwrap is refused before it is
+# published rather than reported afterwards: the subject and the predicate
+# are each one IRI (a predicate is a property identified by an IRI, never a
+# literal — the Claim Ontology dropped text predicates), and there is an
+# object. That the predicate IRI resolves to a defined property is the
+# resolution check's (TS-0030), not this shape's.
+#
+# The Claim Ontology's former claimont:hasSubject, hasPredicate,
+# hasPropertyPredicate, hasTextPredicate and hasObject are deprecated there
+# — kept as sub-properties of their rdf: counterparts — and the projector,
+# which does no subproperty inference, does not recognise them. A node
+# carrying any of them is refused outright here, as is claimont:hasClaimant,
+# which was never a term of the ontology (the claimant is claimont:isMadeBy;
+# the resolution check would refuse it too, as an unknown term).
+#
+# A review (iiplat:Review) is typed rdf:Statement as well and so is held to
+# this shape beside iishape:Review below; the two agree.
+# ---------------------------------------------------------------------------
+
+iishape:ReifiedStatement a sh:NodeShape ;
+    sh:targetClass rdf:Statement , claimont:Claim , claimont:Attestation ;
+
+    sh:property [
+        sh:path rdf:subject ;
+        sh:nodeKind sh:IRI ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "A statement, claim or attestation has exactly one rdf:subject, an IRI." ;
+    ] ;
+
+    sh:property [
+        sh:path rdf:predicate ;
+        sh:nodeKind sh:IRI ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "A statement, claim or attestation has exactly one rdf:predicate, a property identified by an IRI — never a literal." ;
+    ] ;
+
+    sh:property [
+        sh:path rdf:object ;
+        sh:minCount 1 ;
+        sh:message "A statement, claim or attestation has at least one rdf:object." ;
+    ] ;
+
+    sh:property [
+        sh:path claimont:hasSubject ;
+        sh:maxCount 0 ;
+        sh:message "claimont:hasSubject is deprecated (Claim Ontology 4.0.0): use rdf:subject." ;
+    ] ;
+
+    sh:property [
+        sh:path claimont:hasPredicate ;
+        sh:maxCount 0 ;
+        sh:message "claimont:hasPredicate is deprecated (Claim Ontology 4.0.0): use rdf:predicate." ;
+    ] ;
+
+    sh:property [
+        sh:path claimont:hasPropertyPredicate ;
+        sh:maxCount 0 ;
+        sh:message "claimont:hasPropertyPredicate is deprecated (Claim Ontology 4.0.0): use rdf:predicate." ;
+    ] ;
+
+    sh:property [
+        sh:path claimont:hasTextPredicate ;
+        sh:maxCount 0 ;
+        sh:message "claimont:hasTextPredicate is deprecated without replacement (Claim Ontology 4.0.0): a predicate is a property identified by an IRI, given with rdf:predicate." ;
+    ] ;
+
+    sh:property [
+        sh:path claimont:hasObject ;
+        sh:maxCount 0 ;
+        sh:message "claimont:hasObject is deprecated (Claim Ontology 4.0.0): use rdf:object." ;
+    ] ;
+
+    sh:property [
+        sh:path claimont:hasClaimant ;
+        sh:maxCount 0 ;
+        sh:message "claimont:hasClaimant is not a term of the Claim Ontology: the claimant is claimont:isMadeBy." ;
+    ] .
+
+# A claim (claimont:Claim; decided 2026-12-15/16): beyond the reified triple,
+# it names the agent that makes it (claimont:isMadeBy) and what supports it
+# (claimont:isSupportedBy) — on II the outputs of the provide-value actions
+# the claim's own action names under iiplat:supportWith (ii-namespace),
+# each a statement ABOUT the claim (its rdf:subject is the claim), so that a
+# fresh claim has no supports until supported afresh. That the DID signing
+# the claim's publication is one of the claimant's is the publication path's
+# check, not this shape's (TS-0005 "The claimant"). A claim comprises no
+# claims in the Prototype (ROADMAP "Impacts").
+iishape:Claim a sh:NodeShape ;
+    sh:targetClass claimont:Claim ;
+
+    sh:property [
+        sh:path claimont:isMadeBy ;
+        sh:nodeKind sh:IRI ;
+        sh:class aiao:Agent ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "A claim is made by exactly one agent, an aiao:Agent the ledger holds (claimont:isMadeBy)." ;
+    ] ;
+
+    sh:property [
+        sh:path claimont:isSupportedBy ;
+        sh:nodeKind sh:IRI ;
+        sh:minCount 1 ;
+        sh:message "A claim names at least one resource that supports it, by IRI (claimont:isSupportedBy)." ;
+    ] ;
+
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "The support {?value} is a statement or claim whose rdf:subject is not this claim: a support is a statement about the claim it supports." ;
+        sh:prefixes iishape: ;
+        sh:select """
+            SELECT DISTINCT $this ?value
+            WHERE {
+                $this claimont:isSupportedBy ?value .
+                ?value rdf:subject ?subject .
+                FILTER ( ?subject != $this )
+            }
+            """ ;
+    ] ;
+
+    sh:property [
+        sh:path claimont:comprises ;
+        sh:maxCount 0 ;
+        sh:message "A claim comprises no claims in the Prototype (ROADMAP \"Impacts\": nesting is later-phase design)." ;
+    ] .
+
+# ---------------------------------------------------------------------------
+# Reviews and information actions (TS-0003 "Information corpora",
+# "Information actions"; ii-namespace vocab.ttl of 2026-12-01/02).
+#
+# A review (iiplat:Review) is an rdf:Statement — typed BOTH, explicitly —
+# reifying <reviewed statement or claim, review predicate, outcome>, and
+# naming under iiplat:motivation the reviewer's answers to the standard's
+# review questions, each a statement about the same reviewed statement. A
+# review reaches the ledger in a bounty task's corpus deliverable (TS-0001
+# "Submissions by reference"), where the Bounty Handler holds it to this
+# shape and to the output validity test of the information action that
+# produced it. The information actions (iiplat:ProvideValue,
+# iiplat:ReviewValue) are content of a standard's namespace, concepts of its
+# scheme like any iiplat:Action, and are held to their shapes where that
+# content is validated. The three-way agreement between an action, the
+# instruments it names and its property is a constraint here, since
+# ii-namespace states the invariant and leaves its enforcement to the
+# platform: a disagreement is refused, and nothing takes precedence.
+#
+# What is NOT checked here: the review predicate's outcome scheme (the
+# standard's own property shape for the predicate does that), the corpus
+# membership of the predicates (the Bounty Handler, against the task's
+# required corpus), and the reputation requirements of the action and of
+# every action under iiplat:motivateWith (the Bounty Handler, at the claim).
+# ---------------------------------------------------------------------------
+
+iishape: sh:declare
+    [ sh:prefix "claimont" ; sh:namespace "http://w3id.org/claimont#"^^xsd:anyURI ] ,
+    [ sh:prefix "rdfs" ; sh:namespace "http://www.w3.org/2000/01/rdf-schema#"^^xsd:anyURI ] .
+
+iishape:Review a sh:NodeShape ;
+    sh:targetClass iiplat:Review ;
+    sh:nodeKind sh:IRI ;
+    sh:message "A review is an IRI node." ;
+
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue rdf:Statement ;
+        sh:message "A review is typed rdf:Statement as well as iiplat:Review." ;
+    ] ;
+
+    sh:property [
+        sh:path rdf:subject ;
+        skos:editorialNote "The statement or claim reviewed. That it is a statement of the reviewed corpus for the bounty's workflow subject is the Bounty Handler's check against the task's required corpus (TS-0013 deliverable_type_mismatch, details.subject)." ;
+        sh:nodeKind sh:IRI ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "A review reviews exactly one statement or claim, by IRI." ;
+    ] ;
+
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "The reviewed node {?value} is neither an rdf:Statement nor a claimont:Claim." ;
+        sh:prefixes iishape: ;
+        sh:select """
+            SELECT DISTINCT $this ?value
+            WHERE {
+                $this rdf:subject ?value .
+                FILTER NOT EXISTS { ?value a rdf:Statement . }
+                FILTER NOT EXISTS { ?value a claimont:Claim . }
+            }
+            """ ;
+    ] ;
+
+    sh:property [
+        sh:path rdf:predicate ;
+        skos:editorialNote "The review predicate the standard mints for the review objective; the objective is the predicate (ii-namespace iiplat:Review). Its outcome scheme is pinned by the standard's property shape for the predicate." ;
+        sh:nodeKind sh:IRI ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "A review carries exactly one review predicate as its rdf:predicate." ;
+    ] ;
+
+    sh:property [
+        sh:path rdf:object ;
+        sh:nodeKind sh:IRI ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "A review has exactly one outcome, a concept of the standard's scheme of outcomes for the objective, as its rdf:object." ;
+    ] ;
+
+    sh:property [
+        sh:path iiplat:motivation ;
+        skos:editorialNote "One per action the review's iiplat:ReviewValue names under iiplat:motivateWith; the count against the action is the Bounty Handler's check. Each motivation is a statement about the reviewed statement, by the reviewer." ;
+        sh:nodeKind sh:IRI ;
+        sh:minCount 1 ;
+        sh:message "A review names at least one motivation, by IRI." ;
+    ] ;
+
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "The motivation {?value} is not an rdf:Statement or claimont:Claim whose rdf:subject is the statement this review reviews." ;
+        sh:prefixes iishape: ;
+        sh:select """
+            SELECT DISTINCT $this ?value
+            WHERE {
+                $this rdf:subject ?reviewed ;
+                      iiplat:motivation ?value .
+                FILTER (
+                    NOT EXISTS { ?value rdf:subject ?reviewed . } ||
+                    ( NOT EXISTS { ?value a rdf:Statement . } && NOT EXISTS { ?value a claimont:Claim . } )
+                )
+            }
+            """ ;
+    ] .
+
+# The properties both information actions carry. No sh:targetClass: applied
+# through iishape:ProvideValue and iishape:ReviewValue by sh:node.
+iishape:InformationAction a sh:NodeShape ;
+    sh:nodeKind sh:IRI ;
+    sh:message "An information action is an IRI node." ;
+
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue iiplat:Action ;
+        sh:message "An information action is typed iiplat:Action as well as its kind." ;
+    ] ;
+
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue skos:Concept ;
+        sh:message "An information action is typed skos:Concept, as every action is." ;
+    ] ;
+
+    sh:property [
+        sh:path iiplat:forProperty ;
+        sh:nodeKind sh:IRI ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "An information action is for exactly one property (iiplat:forProperty)." ;
+    ] ;
+
+    sh:property [
+        sh:path iiplat:forSubjectClass ;
+        skos:editorialNote "Only where the property's domain has several classes and the action is for a subset; naming none covers them all. Classes are not nodes the ledger necessarily holds, so only the kind of the value is checked." ;
+        sh:nodeKind sh:IRI ;
+        sh:message "A subject class an information action covers is an IRI." ;
+    ] ;
+
+    sh:property [
+        sh:path iiplat:forObjectClass ;
+        sh:nodeKind sh:IRI ;
+        sh:message "A value class an information action covers is an IRI." ;
+    ] ;
+
+    sh:property [
+        sh:path iiplat:performWithInstrument ;
+        sh:nodeKind sh:IRI ;
+        sh:class aiao:Instrument ;
+        sh:message "An instrument an information action is performed with is an aiao:Instrument the ledger holds." ;
+    ] ;
+
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        skos:editorialNote "Holds between the action and the instrument it names. A composite question's parts (impact:comprises; iishape:CompositeQuestion) are not named by the action and carry the measurands of the value's own properties." ;
+        sh:message "The instrument {?value} has a measurand other than the action's iiplat:forProperty, or none; the action, its instruments and its property must agree, and none takes precedence." ;
+        sh:prefixes iishape: ;
+        sh:select """
+            SELECT DISTINCT $this ?value
+            WHERE {
+                $this iiplat:forProperty ?property ;
+                      iiplat:performWithInstrument ?value .
+                FILTER NOT EXISTS { ?value iiplat:measurand ?property . }
+            }
+            """ ;
+    ] ;
+
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "The instrument {?value} names more than one measurand." ;
+        sh:prefixes iishape: ;
+        sh:select """
+            SELECT DISTINCT $this ?value
+            WHERE {
+                $this iiplat:performWithInstrument ?value .
+                ?value iiplat:measurand ?m1 , ?m2 .
+                FILTER (?m1 != ?m2)
+            }
+            """ ;
+    ] ;
+
+    sh:property [
+        sh:path iiplat:expectedOutputType ;
+        sh:nodeKind sh:IRI ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "An information action names exactly one expected output type." ;
+    ] ;
+
+    sh:property [
+        sh:path iiplat:outputValidityTest ;
+        skos:editorialNote "Optional; where absent the platform derives the test from the action (TS-0003 \"Information actions\")." ;
+        sh:nodeKind sh:IRI ;
+        sh:class sh:NodeShape ;
+        sh:maxCount 1 ;
+        sh:message "An information action names at most one output validity test, a sh:NodeShape the ledger holds." ;
+    ] .
+
+iishape:ProvideValue a sh:NodeShape ;
+    sh:targetClass iiplat:ProvideValue ;
+    sh:node iishape:InformationAction ;
+
+    sh:property [
+        sh:path iiplat:expectedOutputType ;
+        sh:in ( rdf:Statement claimont:Claim ) ;
+        sh:message "A provide-value action produces an rdf:Statement or a claimont:Claim." ;
+    ] ;
+
+    sh:property [
+        sh:path iiplat:reviewPredicate ;
+        sh:maxCount 0 ;
+        sh:message "A provide-value action names no review predicate; only a review-value action does." ;
+    ] ;
+
+    sh:property [
+        sh:path iiplat:motivateWith ;
+        sh:maxCount 0 ;
+        sh:message "A provide-value action names no motivating actions; only a review-value action does." ;
+    ] .
+
+iishape:ReviewValue a sh:NodeShape ;
+    sh:targetClass iiplat:ReviewValue ;
+    sh:node iishape:InformationAction ;
+
+    sh:property [
+        sh:path iiplat:reviewPredicate ;
+        skos:editorialNote "Exactly one, on the instance — a subclass of iiplat:ReviewValue may fix it with sh:hasValue in its own shape, but the platform reads the objective from the instance, never from its class." ;
+        sh:nodeKind sh:IRI ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "A review-value action names exactly one review predicate (iiplat:reviewPredicate)." ;
+    ] ;
+
+    sh:property [
+        sh:path iiplat:motivateWith ;
+        sh:nodeKind sh:IRI ;
+        sh:class iiplat:ProvideValue ;
+        sh:minCount 1 ;
+        sh:message "A review-value action names at least one provide-value action the ledger holds under iiplat:motivateWith." ;
+    ] ;
+
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "The expected output type {?value} is neither iiplat:Review nor a declared subclass of it." ;
+        sh:prefixes iishape: ;
+        sh:select """
+            SELECT DISTINCT $this ?value
+            WHERE {
+                $this iiplat:expectedOutputType ?value .
+                FILTER (?value != iiplat:Review)
+                FILTER NOT EXISTS { ?value rdfs:subClassOf iiplat:Review . }
+            }
+            """ ;
+    ] .
+
+# ---------------------------------------------------------------------------
+# Expertise standards: iiplat:ExpertiseStandard and its iiplat:ReputationRule
+# nodes (TS-0006 "Reputation standards").
+#
+# The requirements these shapes implement are specified, normatively, in
+# docs/tech-specs/ts-0006-reputation-smart-contracts.md; where the two
+# disagree, the specification is right and the shapes are fixed.
+#
+# An expertise standard enumerates its domains and its triggers (actions and
+# events) as skos:Concepts of its own concept scheme — the standard's node is
+# itself the skos:ConceptScheme the concepts are skos:inScheme — each typed,
+# beside skos:Concept, with its kind: iiplat:ReputationDomain,
+# iiplat:Action or iiplat:Event (ii-namespace vocab.ttl, subclasses of
+# skos:Concept; typed explicitly, the validators applying no subclass
+# entailment; until 2026-11-25 named iiplat:ReputationAction and
+# iiplat:ReputationEvent), a concept being exactly one of the three — and its rules
+# as iiplat:ReputationRule nodes under the standard's own namespace (decided
+# 2026-12-08; until then ii:<standard-uuid>/rules/<ruleNumber> beneath the
+# registration), each carried by the action or event it is about, nested under that
+# concept's iiplat:hasReputationRule (decided 2026-11-25; until then the
+# standard's node carried the rules and each named its trigger under
+# iiplat:reputationAction or iiplat:reputationEvent, both retired). A
+# concept carries any number of rules, none included, and a rule may be
+# carried by several concepts — a requirement every review action of a
+# standard shares, say — one rule with one IRI whichever carries it
+# (decided 2026-12-06; until then a rule belonged to one concept). A rule is of one of
+# two kinds, the subclasses ii-namespace declares: an
+# iiplat:ReputationAdjustmentRule, carried by an action or an event, names
+# one domain concept and a non-zero signed delta — what its carrier earns or
+# costs in the domain; an iiplat:ReputationRequirement, carried by an action
+# only, names one domain concept and the minimum score an agent must hold in
+# the domain to perform that action (iishape:ReputationRequirement, above).
+# A rule's node is typed
+# BOTH iiplat:ReputationRule AND exactly one kind, as a standard's node is
+# typed iiplat:Standard and its subclasses, so that every validator targets it
+# without rdfs:subClassOf entailment. The contract knows rules and domains by
+# these same IRIs.
+#
+# THE NARROWER TARGET (decided 2026-12-08). An expertise standard is two nodes
+# of its class (iishape:Standard above): its definition, the skos:ConceptScheme
+# in its namespace that the scheme's concepts are skos:inScheme, and its
+# registration, the ii: entity that names the definition under
+# iiplat:represents. The scheme, its concepts and its rules are the
+# definition's, so every constraint below that reaches them holds on the
+# definition alone — each SPARQL constraint narrows $this to a
+# skos:ConceptScheme as its first pattern — and passes the registration by,
+# which a sh:targetClass on iiplat:ExpertiseStandard would otherwise fail
+# for carrying no scheme. The typing constraint holds on both. The
+# constraints run where the definition enters the ledger (TS-0030 "Import";
+# "Definitions on the Publication Path" check 7), not on the registration
+# payload, which carries none of this.
+#
+# Nothing here names a Hedera resource: the contract and the domain tokens are
+# recorded after deployment on II-authored nodes that point at the standard's
+# registration and at its domain concepts (TS-0006 "What II adds after
+# deployment"), not on these.
+# ---------------------------------------------------------------------------
+
+iishape: sh:declare
+    [ sh:prefix "skos" ; sh:namespace "http://www.w3.org/2004/02/skos/core#"^^xsd:anyURI ] ,
+    [ sh:prefix "rdf" ; sh:namespace "http://www.w3.org/1999/02/22-rdf-syntax-ns#"^^xsd:anyURI ] .
+
+iishape:ExpertiseStandard a sh:NodeShape ;
+    sh:targetClass iiplat:ExpertiseStandard ;
+
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue iiplat:Standard ;
+        sh:message "An expertise standard is typed iiplat:Standard as well as iiplat:ExpertiseStandard." ;
+    ] ;
+
+    sh:property [
+        sh:path iiplat:hasReputationRule ;
+        skos:editorialNote "Retired on the standard 2026-11-25: the standard's rules are carried by the actions and events of its scheme (the constraints below reach them through skos:inScheme)." ;
+        sh:maxCount 0 ;
+        sh:message "A standard's node carries no rules of its own; its actions and events carry them (iiplat:hasReputationRule on the concept)." ;
+    ] ;
+
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "The standard's concept scheme carries no reputation rule; an expertise standard has at least one reputation rule, on an action or an event of its scheme." ;
+        sh:prefixes iishape: ;
+        sh:select """
+            SELECT DISTINCT $this
+            WHERE {
+                $this rdf:type skos:ConceptScheme .
+                FILTER NOT EXISTS {
+                    ?concept skos:inScheme $this ;
+                             iiplat:hasReputationRule ?rule .
+                }
+            }
+            """ ;
+    ] ;
+
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "The rule {?value} is not an iiplat:ReputationRule with an IRI; a rule is a named node of the standard's own namespace (until 2026-12-08 addressed beneath the standard as <standard>/rules/<ruleNumber>)." ;
+        sh:prefixes iishape: ;
+        sh:select """
+            SELECT DISTINCT $this ?value
+            WHERE {
+                $this rdf:type skos:ConceptScheme .
+                ?concept skos:inScheme $this ;
+                         iiplat:hasReputationRule ?value .
+                FILTER (
+                    !isIRI(?value) ||
+                    NOT EXISTS { ?value rdf:type iiplat:ReputationRule . }
+                )
+            }
+            """ ;
+    ] ;
+
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "The rule {?value} is carried by a concept that is neither an iiplat:Action nor an iiplat:Event; only an action or an event carries reputation rules." ;
+        sh:prefixes iishape: ;
+        sh:select """
+            SELECT DISTINCT $this ?value
+            WHERE {
+                $this rdf:type skos:ConceptScheme .
+                ?concept skos:inScheme $this ;
+                         iiplat:hasReputationRule ?value .
+                FILTER NOT EXISTS { ?concept rdf:type iiplat:Action . }
+                FILTER NOT EXISTS { ?concept rdf:type iiplat:Event . }
+            }
+            """ ;
+    ] ;
+
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "The requirement {?value} is carried by an event; a reputation requirement is carried by the action it gates, never by an event." ;
+        sh:prefixes iishape: ;
+        sh:select """
+            SELECT DISTINCT $this ?value
+            WHERE {
+                $this rdf:type skos:ConceptScheme .
+                ?concept skos:inScheme $this ;
+                         rdf:type iiplat:Event ;
+                         iiplat:hasReputationRule ?value .
+                ?value rdf:type iiplat:ReputationRequirement .
+            }
+            """ ;
+    ] ;
+
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "The domain {?value}, named by a rule, is not a skos:Concept in this standard's scheme with a skos:prefLabel, typed iiplat:ReputationDomain." ;
+        sh:prefixes iishape: ;
+        sh:select """
+            SELECT DISTINCT $this ?value
+            WHERE {
+                $this rdf:type skos:ConceptScheme .
+                ?concept skos:inScheme $this ;
+                         iiplat:hasReputationRule ?rule .
+                ?rule iiplat:reputationDomain ?value .
+                FILTER NOT EXISTS {
+                    ?value rdf:type skos:Concept , iiplat:ReputationDomain ;
+                           skos:inScheme $this ;
+                           skos:prefLabel ?label .
+                }
+            }
+            """ ;
+    ] ;
+
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "The rule {?value} names a trigger under iiplat:reputationAction or iiplat:reputationEvent, both retired; the action or event that carries the rule is its trigger." ;
+        sh:prefixes iishape: ;
+        sh:select """
+            SELECT DISTINCT $this ?value
+            WHERE {
+                $this rdf:type skos:ConceptScheme .
+                ?concept skos:inScheme $this ;
+                         iiplat:hasReputationRule ?value .
+                ?value iiplat:reputationAction|iiplat:reputationEvent ?trigger .
+            }
+            """ ;
+    ] ;
+
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "The concept {?value} of this standard's scheme is typed as more than one of iiplat:ReputationDomain, iiplat:Action and iiplat:Event; a concept is exactly one of the three." ;
+        sh:prefixes iishape: ;
+        sh:select """
+            SELECT DISTINCT $this ?value
+            WHERE {
+                $this rdf:type skos:ConceptScheme .
+                ?value skos:inScheme $this .
+                ?value rdf:type ?kind1 , ?kind2 .
+                FILTER (?kind1 != ?kind2)
+                FILTER (?kind1 IN (iiplat:ReputationDomain, iiplat:Action, iiplat:Event))
+                FILTER (?kind2 IN (iiplat:ReputationDomain, iiplat:Action, iiplat:Event))
+            }
+            """ ;
+    ] ;
+
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "The action {?value} of this standard's scheme triggers something that is not typed iiplat:Event; iiplat:triggersEventOnSuccess and iiplat:triggersEventOnFailure relate an action to events." ;
+        sh:prefixes iishape: ;
+        sh:select """
+            SELECT DISTINCT $this ?value
+            WHERE {
+                $this rdf:type skos:ConceptScheme .
+                ?value skos:inScheme $this .
+                ?value iiplat:triggersEventOnSuccess|iiplat:triggersEventOnFailure ?event .
+                FILTER NOT EXISTS { ?event rdf:type iiplat:Event . }
+            }
+            """ ;
+    ] ;
+
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "{?value} triggers events but is not typed iiplat:Action; only an action triggers an event." ;
+        sh:prefixes iishape: ;
+        sh:select """
+            SELECT DISTINCT $this ?value
+            WHERE {
+                $this rdf:type skos:ConceptScheme .
+                ?value skos:inScheme $this .
+                ?value iiplat:triggersEventOnSuccess|iiplat:triggersEventOnFailure ?event .
+                FILTER NOT EXISTS { ?value rdf:type iiplat:Action . }
+            }
+            """ ;
+    ] ;
+
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "More than one adjustment rule of the same action or event covers the domain {?value}; at most one adjustment rule exists per (trigger, domain) pair." ;
+        sh:prefixes iishape: ;
+        sh:select """
+            SELECT DISTINCT $this ?value
+            WHERE {
+                $this rdf:type skos:ConceptScheme .
+                ?concept skos:inScheme $this ;
+                         iiplat:hasReputationRule ?rule1 , ?rule2 .
+                FILTER (?rule1 != ?rule2)
+                ?rule1 rdf:type iiplat:ReputationAdjustmentRule ; iiplat:reputationDomain ?value .
+                ?rule2 rdf:type iiplat:ReputationAdjustmentRule ; iiplat:reputationDomain ?value .
+            }
+            """ ;
+    ] ;
+
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "More than one requirement of the same action covers the domain {?value}; at most one requirement exists per (action, domain) pair." ;
+        sh:prefixes iishape: ;
+        sh:select """
+            SELECT DISTINCT $this ?value
+            WHERE {
+                $this rdf:type skos:ConceptScheme .
+                ?concept skos:inScheme $this ;
+                         iiplat:hasReputationRule ?req1 , ?req2 .
+                FILTER (?req1 != ?req2)
+                ?req1 rdf:type iiplat:ReputationRequirement ; iiplat:reputationDomain ?value .
+                ?req2 rdf:type iiplat:ReputationRequirement ; iiplat:reputationDomain ?value .
+            }
+            """ ;
+    ] .
+
+# What the two kinds of rule share: the domain, and being exactly one kind.
+
+iishape:ReputationRule a sh:NodeShape ;
+    sh:targetClass iiplat:ReputationRule ;
+
+    sh:property [
+        sh:path iiplat:reputationDomain ;
+        sh:nodeKind sh:IRI ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "A rule names exactly one domain concept." ;
+    ] ;
+
+    sh:xone (
+        [ sh:property [ sh:path rdf:type ; sh:hasValue iiplat:ReputationRequirement ] ]
+        [ sh:property [ sh:path rdf:type ; sh:hasValue iiplat:ReputationAdjustmentRule ] ]
+    ) ;
+    sh:message "A rule is typed as exactly one of iiplat:ReputationRequirement and iiplat:ReputationAdjustmentRule, beside iiplat:ReputationRule." .
+
+# A reputation adjustment rule: a non-zero signed delta in one domain, its
+# trigger being the action or event that carries it (TS-0006 "The rule
+# node"; until 2026-11-25 the rule named the trigger itself).
+
+iishape:ReputationAdjustmentRule a sh:NodeShape ;
+    sh:targetClass iiplat:ReputationAdjustmentRule ;
+
+    sh:property [
+        sh:path iiplat:reputationDomain ;
+        sh:nodeKind sh:IRI ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "A reputation adjustment rule names exactly one domain concept." ;
+    ] ;
+
+    sh:property [
+        sh:path iiplat:minimumReputationScore ;
+        sh:maxCount 0 ;
+        sh:message "A reputation adjustment rule carries no minimum score; a reputation requirement does." ;
+    ] ;
+
+    sh:property [
+        sh:path iiplat:reputationAction ;
+        sh:maxCount 0 ;
+        sh:message "A reputation adjustment rule names no action (iiplat:reputationAction is retired); the action or event that carries the rule is its trigger." ;
+    ] ;
+
+    sh:property [
+        sh:path iiplat:reputationEvent ;
+        sh:maxCount 0 ;
+        sh:message "A reputation adjustment rule names no event (iiplat:reputationEvent is retired); the action or event that carries the rule is its trigger." ;
+    ] ;
+
+    sh:property [
+        sh:path iiplat:reputationDelta ;
+        skos:editorialNote "Whole units of reputation: the domain tokens have no decimals (TS-0006 \"Tokens\"). Positive earns, negative costs." ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive -9223372036854775807 ;
+        sh:maxInclusive 9223372036854775807 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "A reputation adjustment rule has exactly one delta, a signed integer." ;
+    ] ;
+
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "A reputation adjustment rule's delta is not zero." ;
+        sh:prefixes iishape: ;
+        sh:select """
+            SELECT DISTINCT $this ?value
+            WHERE {
+                $this iiplat:reputationDelta ?value .
+                FILTER (?value = 0)
+            }
+            """ ;
+    ] .

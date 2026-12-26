@@ -1,0 +1,62 @@
+{
+  "https://independentimpact.org/standards/ccts/shape2form/TreePlantingDesign-form|https://independentimpact.org/ns/vocab/title": {
+    "label": "Project title",
+    "help": "What is the title of the community contribution project? A short name for the project, at least three characters.",
+    "order": 1
+  },
+  "https://independentimpact.org/standards/ccts/shape2form/TreePlantingDesign-form|https://independentimpact.org/standards/ccts/activityType": {
+    "label": "Activity type",
+    "help": "What type of community contribution activity is this? Tree planting or community clean-up. Your choice filters the indicators and methodologies offered next and decides which further questions follow.",
+    "order": 2,
+    "widget": "https://shape2form.dev/vocab/ui#radio"
+  },
+  "https://independentimpact.org/standards/ccts/shape2form/TreePlantingDesign-form|https://independentimpact.org/standards/ccts/targetsIndicator": {
+    "label": "Indicator",
+    "help": "Against which approved CCTS indicator will the activity report? Approved indicators for the chosen activity type, from the CCTS indicator register.",
+    "order": 3,
+    "widget": "https://shape2form.dev/vocab/ui#select",
+    "optionSource": {
+      "sourceType": "fluree",
+      "constraints": {
+        "activityType": "https://independentimpact.org/standards/ccts/activityType"
+      }
+    }
+  },
+  "https://independentimpact.org/standards/ccts/shape2form/TreePlantingDesign-form|https://independentimpact.org/ns/vocab/appliesMethodology": {
+    "label": "Methodology",
+    "help": "Which approved CCTS methodology will the activity apply? Approved methodologies serving the chosen indicator, from the CCTS methodology register. Name the specific methodology version.",
+    "order": 4,
+    "widget": "https://shape2form.dev/vocab/ui#select",
+    "optionSource": {
+      "sourceType": "fluree",
+      "constraints": {
+        "indicator": "https://independentimpact.org/standards/ccts/targetsIndicator"
+      }
+    }
+  },
+  "https://independentimpact.org/standards/ccts/shape2form/TreePlantingDesign-form|https://independentimpact.org/ns/vocab/impacts": {
+    "label": "Site",
+    "help": "On which site will the activity take place? The site is a thing of its own on the platform (impact:Thing; ii-backend TS-0013 §20): create it as a planting site or a clean-up site through the Things group, or name one that exists, and the site questions are answered on it in the next step. One site per activity under CCTS.",
+    "order": 5,
+    "widget": "https://shape2form.dev/vocab/ui#select",
+    "optionSource": {
+      "sourceType": "fluree",
+      "constraints": {}
+    }
+  },
+  "https://independentimpact.org/standards/ccts/shape2form/TreePlantingDesign-form|https://independentimpact.org/standards/ccts/treeSpecies-proposed": {
+    "label": "Proposed tree species",
+    "help": "What species of trees will the activity plant? Botanical or common name; one species per activity.",
+    "order": 6
+  },
+  "https://independentimpact.org/standards/ccts/shape2form/TreePlantingDesign-form|https://independentimpact.org/standards/ccts/treesNumber-proposed": {
+    "label": "Proposed number of trees",
+    "help": "How many trees will the activity plant? At least one.",
+    "order": 7
+  },
+  "https://independentimpact.org/standards/ccts/shape2form/TreePlantingDesign-form|https://independentimpact.org/standards/ccts/plantingDate-proposed": {
+    "label": "Proposed planting date",
+    "help": "By what date will planting be completed?",
+    "order": 8
+  }
+}
