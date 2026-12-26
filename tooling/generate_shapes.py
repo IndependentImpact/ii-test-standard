@@ -187,6 +187,17 @@ IMPACT_LABELS = {
     IMPACT.hasIndicatorValueDelta: "change in the indicator's value",
     IIPLAT.impacts: "site the activity acts on",
 }
+# How a statement wrapper's comment names the question it answers. The default
+# is "the <label> question", which reads for a noun label ("the title
+# question") but not for a label that is a clause; those phrase it here.
+QUESTION_PHRASES = {
+    IIPLAT.impacts: "the question about the site that the activity acts on",
+}
+
+
+def question_phrase(src, prop):
+    return QUESTION_PHRASES.get(prop, f"the {src.label(prop)} question")
+
 
 SPARQL_PREFIXES = """        PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
         PREFIX dcterms:  <http://purl.org/dc/terms/>
@@ -449,7 +460,7 @@ cctsshp:{l} a sh:PropertyShape ;
 def statement_wrapper(src, prop, finding, corpus=None):
     l = src.shape_local(prop, corpus)
     comment = (f"An rdf:Statement stating the reviewer's {src.label(prop)}, about the statement reviewed."
-               if finding else f"An rdf:Statement answering the {src.label(prop)} question.")
+               if finding else f"An rdf:Statement answering {question_phrase(src, prop)}.")
     return f'''
 cctsshp:{l}-statement a sh:NodeShape ;
     rdfs:comment "{comment}"@en ;
