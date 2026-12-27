@@ -98,12 +98,17 @@ class WorkflowShapeBackingTest(unittest.TestCase):
                                      "readiness_test differs from the process graph")
                     self.assertEqual(entry["performed_by"],
                                      "bounty-seat" if process.value(step, IIPLAT.bountyTemplate) else "owner")
-                    self.assertEqual(expand(workflow, entry["answer_type"]),
-                                     self.corpora.value(expand(workflow, entry["corpus"]), IIPLAT.answerType))
+                    if entry["corpus"] is not None:
+                        self.assertEqual(expand(workflow, entry["answer_type"]),
+                                         self.corpora.value(expand(workflow, entry["corpus"]), IIPLAT.answerType))
+                    else:
+                        self.assertIsNone(entry["answer_type"])
 
     def test_forms_backed_by_node_shapes(self):
         for path, workflow in self.workflows():
             for step in workflow["steps"]:
+                if step["bundle"] is None:
+                    continue
                 graph = self.bundle(step["bundle"])
                 self.assertTrue((REPO_ROOT / step["overlay"]).exists(), f"{path.name}: missing {step['overlay']}")
                 for form in step["forms"]:
@@ -112,10 +117,32 @@ class WorkflowShapeBackingTest(unittest.TestCase):
                                       f"{path.name}: step {step['id']} names form {form['form']} "
                                       f"with no backing sh:NodeShape in {step['bundle']}")
 
+    def test_resource_steps_require_provide_resource_actions(self):
+        """A step with no corpus requires provide-resource actions, exactly
+        the process graph's, each performed with a resource question (the
+        impact-creation steps; 2026-12-27); it has no bundle and no forms."""
+        for path, workflow in self.workflows():
+            process = Graph().parse(REPO_ROOT / workflow["process_graph"], format="turtle")
+            for step in workflow["steps"]:
+                if step["corpus"] is not None:
+                    self.assertNotIn("actions", step)
+                    continue
+                with self.subTest(workflow=path.name, step=step["id"]):
+                    self.assertEqual(step["performed_by"], "owner")
+                    self.assertIsNone(step["bundle"])
+                    self.assertEqual(step["forms"], [])
+                    required = {expand(workflow, a) for a in step["actions"]}
+                    self.assertTrue(required)
+                    self.assertEqual(required, set(process.objects(expand(workflow, step["id"]), IIPLAT.requiresAction)))
+                    for a in required:
+                        self.assertIn((a, RDF.type, IIPLAT.ProvideResource), self.actions)
+                    self.assertEqual([expand(workflow, q) for q in step["resource_questions"]],
+                                     [self.actions.value(expand(workflow, a), IIPLAT.performWithInstrument) for a in step["actions"]])
+
     def test_compile_steps_perform_every_members_action(self):
         for path, workflow in self.workflows():
             for step in workflow["steps"]:
-                if step["performed_by"] != "owner":
+                if step["performed_by"] != "owner" or step["corpus"] is None:
                     continue
                 corpus = expand(workflow, step["corpus"])
                 members = list(self.corpora.objects(corpus, DCTERMS.hasPart))

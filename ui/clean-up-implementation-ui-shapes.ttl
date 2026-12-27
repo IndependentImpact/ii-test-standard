@@ -37,7 +37,7 @@ ccts-ui:CleanUpImplementation-cleanUpDate-implemented-claim-support a sh:Propert
     sh:path claimont:isSupportedBy ;
     sh:node ccts-ui:CleanUpImplementation-cleanUpDate-implemented-support-form ;
     sh:minCount 1 ;
-    sh:description "What this claim cites in its support: at least one disposal receipt, as many as support the claim — a resource may be cited by several claims. Provide the receipt for the disposal of the collected waste. Asks for the receipt itself — a resource the claim cites (claimont:isSupportedBy): the disposal route's and the clean-up date's alike, the same receipt cited by both. The receipt of the recycling facility or the registered landfill, which names the route and is dated; a node of its own (schema:DigitalDocument) whose IRI is its IPFS URI, the part its content URL. The question has no measurand (ii-namespace iiplat:ProvideResource). Until 2026-12-27 ccts-inst:disposal-receiptCid, the receipt's content ID stated about the claim."@en .
+    sh:description "What this claim cites in its support: at least one disposal receipt, as many as support the claim — a resource may be cited by several claims. Provide the receipt for the disposal of the collected waste. Asks for the receipt itself — a resource the claim cites (claimont:isSupportedBy): the disposal route's and the clean-up date's alike, the same receipt cited by both. The receipt of the recycling facility or the registered landfill, which names the route and is dated; a node of its own (schema:DigitalDocument) whose IRI is its IPFS URI, the part its content URL. The question has no measurand (ii-namespace iiplat:ProvideResource)."@en .
 
 ccts-ui:CleanUpImplementation-bagsCollected-claim-form a sh:NodeShape ;
     rdfs:label "Provide the bags collected"@en ;
@@ -76,7 +76,7 @@ ccts-ui:CleanUpImplementation-disposalRoute-implemented-claim-support a sh:Prope
     sh:path claimont:isSupportedBy ;
     sh:node ccts-ui:CleanUpImplementation-disposalRoute-implemented-support-form ;
     sh:minCount 1 ;
-    sh:description "What this claim cites in its support: at least one disposal receipt, as many as support the claim — a resource may be cited by several claims. Provide the receipt for the disposal of the collected waste. Asks for the receipt itself — a resource the claim cites (claimont:isSupportedBy): the disposal route's and the clean-up date's alike, the same receipt cited by both. The receipt of the recycling facility or the registered landfill, which names the route and is dated; a node of its own (schema:DigitalDocument) whose IRI is its IPFS URI, the part its content URL. The question has no measurand (ii-namespace iiplat:ProvideResource). Until 2026-12-27 ccts-inst:disposal-receiptCid, the receipt's content ID stated about the claim."@en .
+    sh:description "What this claim cites in its support: at least one disposal receipt, as many as support the claim — a resource may be cited by several claims. Provide the receipt for the disposal of the collected waste. Asks for the receipt itself — a resource the claim cites (claimont:isSupportedBy): the disposal route's and the clean-up date's alike, the same receipt cited by both. The receipt of the recycling facility or the registered landfill, which names the route and is dated; a node of its own (schema:DigitalDocument) whose IRI is its IPFS URI, the part its content URL. The question has no measurand (ii-namespace iiplat:ProvideResource)."@en .
 
 ccts-ui:CleanUpImplementation-cleanUpDate-implemented-support-form a sh:NodeShape ;
     rdfs:label "Disposal receipt"@en ;

@@ -321,3 +321,58 @@ cctsshp:contentUrl-value a sh:NodeShape ;
     sh:datatype xsd:anyURI ;
     sh:pattern "^ipfs://\\S+$" ;
     sh:message "A content URL is an IPFS URI (ipfs://<CID>)."@en .
+
+# ---------------------------------------------------------------------------
+# Impacts at creation — the shapes of the impacts that the registration
+# workflow's last step creates (the iiplat:outputValidityTest of the
+# impact-creation actions, actions/actions.ttl): an entity of the
+# ledger reached through the platform's Impacts group on the run's branch.
+# ---------------------------------------------------------------------------
+
+cctsshp:LivingTreesImpactAtCreation a sh:NodeShape ;
+    rdfs:comment "The living-trees impact as the registration workflow's last step creates it (ccts-act:createLivingTreesImpact; ii-backend TS-0003 \"Creating impacts in a design run\"): an impact:Impact and impact:Event typed ccts:LivingTreesImpact, defined by the living-trees indicator (by its official IRI, a placeholder — tests/ledger.py), with the activity as its provenance and a PlantingSite as the thing it is a change in the state of — what the platform's iishape:Impact asks at creation, held to CCTS's type, indicator and site class. The period, the delta and the modality are the monitoring workflow's to record."@en ;
+    sh:class ccts:LivingTreesImpact , impact:Impact , impact:Event ;
+    sh:nodeKind sh:IRI ;
+    sh:property cctsshp:LivingTreesImpactAtCreation-indicator , cctsshp:LivingTreesImpactAtCreation-provenance , cctsshp:LivingTreesImpactAtCreation-site .
+
+cctsshp:LivingTreesImpactAtCreation-indicator a sh:PropertyShape ;
+    sh:path impact:isDefinedByIndicator ;
+    sh:hasValue <https://data.independentimpact.org/00000000-0000-4000-8000-000000000021> ;
+    sh:minCount 1 ; sh:maxCount 1 ;
+    sh:message "The impact is defined by the living-trees indicator."@en .
+
+cctsshp:LivingTreesImpactAtCreation-provenance a sh:PropertyShape ;
+    sh:path impact:hasProvenance ;
+    sh:nodeKind sh:IRI ;
+    sh:minCount 1 ; sh:maxCount 1 ;
+    sh:message "The impact's provenance is the activity."@en .
+
+cctsshp:LivingTreesImpactAtCreation-site a sh:PropertyShape ;
+    sh:path impact:isStateDeltaOf ;
+    sh:class ccts:PlantingSite ;
+    sh:minCount 1 ; sh:maxCount 1 ;
+    sh:message "The impact is a change in the state of a PlantingSite, one the activity acts on."@en .
+
+cctsshp:AreaCleanedImpactAtCreation a sh:NodeShape ;
+    rdfs:comment "The area-cleaned impact as the registration workflow's last step creates it (ccts-act:createAreaCleanedImpact; ii-backend TS-0003 \"Creating impacts in a design run\"): an impact:Impact and impact:Event typed ccts:AreaCleanedImpact, defined by the area-cleaned indicator (by its official IRI, a placeholder — tests/ledger.py), with the activity as its provenance and a CleanUpSite as the thing it is a change in the state of — what the platform's iishape:Impact asks at creation, held to CCTS's type, indicator and site class. The period, the delta and the modality are the monitoring workflow's to record."@en ;
+    sh:class ccts:AreaCleanedImpact , impact:Impact , impact:Event ;
+    sh:nodeKind sh:IRI ;
+    sh:property cctsshp:AreaCleanedImpactAtCreation-indicator , cctsshp:AreaCleanedImpactAtCreation-provenance , cctsshp:AreaCleanedImpactAtCreation-site .
+
+cctsshp:AreaCleanedImpactAtCreation-indicator a sh:PropertyShape ;
+    sh:path impact:isDefinedByIndicator ;
+    sh:hasValue <https://data.independentimpact.org/00000000-0000-4000-8000-000000000022> ;
+    sh:minCount 1 ; sh:maxCount 1 ;
+    sh:message "The impact is defined by the area-cleaned indicator."@en .
+
+cctsshp:AreaCleanedImpactAtCreation-provenance a sh:PropertyShape ;
+    sh:path impact:hasProvenance ;
+    sh:nodeKind sh:IRI ;
+    sh:minCount 1 ; sh:maxCount 1 ;
+    sh:message "The impact's provenance is the activity."@en .
+
+cctsshp:AreaCleanedImpactAtCreation-site a sh:PropertyShape ;
+    sh:path impact:isStateDeltaOf ;
+    sh:class ccts:CleanUpSite ;
+    sh:minCount 1 ; sh:maxCount 1 ;
+    sh:message "The impact is a change in the state of a CleanUpSite, one the activity acts on."@en .

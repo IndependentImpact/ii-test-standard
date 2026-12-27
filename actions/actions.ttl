@@ -783,3 +783,36 @@ ccts-act:reviewValueFor-livingTreesImpact-hasIndicatorValueDelta a iiplat:Review
     iiplat:expectedOutputType iiplat:Review ;
     iiplat:outputValidityTest cctsshp:hasIndicatorValueDelta-review ;
     iiplat:hasReputationRule ccts-rr:req-review-field-verification .
+
+# ---------------------------------------------------------------------------
+# Creating the monitoring plan's impacts (ii-backend TS-0003 "Creating
+# impacts in a design run"): the last step of each activity type's
+# registration workflow requires (iiplat:requiresAction) the
+# provide-resource action of creating the impact that the monitoring
+# workflow will later be run for — an entity of the ledger with a topic of its
+# own, reached through the platform's Impacts group (POST /impacts/create,
+# the envelope's b the run's branch) rather than carried inline. CCTS-M001 
+# and CCTS-M002 each
+# require only one monitoring period per impact indicator, so only one impact 
+# node per activity is created
+# here; a later period is a further impact, created the same way outside
+# the run. The question asks for the impact itself and has no measurand;
+# its parts are what the route asks for beyond the fixed provenance (the
+# activity, $this) and type: the indicator and the site. The step completes
+# when the impact exists on the run's branch (workflows/applicability-
+# tests.ttl, the completion tests).
+# ---------------------------------------------------------------------------
+
+ccts-act:createLivingTreesImpact a iiplat:ProvideResource , iiplat:Action , skos:Concept ;
+    skos:inScheme ccts: ;
+    skos:prefLabel "Create the living-trees impact node"@en ;
+    iiplat:performWithInstrument ccts-inst:livingTreesImpact-creation ;
+    iiplat:expectedOutputType ccts:LivingTreesImpact ;
+    iiplat:outputValidityTest cctsshp:LivingTreesImpactAtCreation .
+
+ccts-act:createAreaCleanedImpact a iiplat:ProvideResource , iiplat:Action , skos:Concept ;
+    skos:inScheme ccts: ;
+    skos:prefLabel "Create the area-cleaned impact node"@en ;
+    iiplat:performWithInstrument ccts-inst:areaCleanedImpact-creation ;
+    iiplat:expectedOutputType ccts:AreaCleanedImpact ;
+    iiplat:outputValidityTest cctsshp:AreaCleanedImpactAtCreation .

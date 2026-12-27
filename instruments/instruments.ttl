@@ -530,3 +530,47 @@ ccts-inst:cleanedArea-photo-location-longitude a aiao:Instrument , schema:Questi
 # impact's claims are the ones of the tree planting monitoring verification
 # above, shared — what is reviewed is impactont's property either way.
 # ---------------------------------------------------------------------------
+
+# ---------------------------------------------------------------------------
+# Creating the monitoring plan's impacts — the resource questions the
+# impact-creation actions are performed with (actions/actions.ttl; the last
+# step of each type's registration workflow; 2026-12-27). Each asks for the
+# impact itself and has no measurand (ii-namespace iiplat:ProvideResource);
+# its parts are what the platform's Impacts group asks for beyond the fixed
+# provenance (the activity) and type: the indicator and the site the impact
+# is a change in the state of.
+# ---------------------------------------------------------------------------
+
+ccts-inst:livingTreesImpact-creation a aiao:Instrument , schema:Question ;
+    schema:name "Living-trees impact"@en ;
+    schema:text "Create the impact that CCTS-M001's survival check will measure: the change in the number of living trees on the planting site, over the monitoring period you will report on."@en ;
+    impact:comprises ccts-inst:livingTreesImpact-creation-indicator , ccts-inst:livingTreesImpact-creation-site ;
+    skos:note "Created through the platform's Impacts group on the run's branch (ii-backend TS-0013 §19.1), typed ccts:LivingTreesImpact beside impact:Impact and impact:Event, with the activity as its provenance; one per monitoring period — CCTS-M001 requires one. The question has no measurand; its parts are the creation's own members."@en .
+
+ccts-inst:livingTreesImpact-creation-indicator a aiao:Instrument , schema:Question ;
+    schema:name "Indicator"@en ;
+    schema:text "The indicator the impact is expressed in: the living-trees indicator."@en ;
+    iiplat:measurand impact:isDefinedByIndicator ;
+    skos:note "Fixed by CCTS-M001: ccts-ind:livingTrees, by its official IRI (tests/ledger.py)."@en .
+
+ccts-inst:livingTreesImpact-creation-site a aiao:Instrument , schema:Question ;
+    schema:name "Site"@en ;
+    schema:text "The planting site whose state the impact is a change in: one the activity names under iiplat:impacts."@en ;
+    iiplat:measurand impact:isStateDeltaOf .
+
+ccts-inst:areaCleanedImpact-creation a aiao:Instrument , schema:Question ;
+    schema:name "Area-cleaned impact"@en ;
+    schema:text "Create the impact that CCTS-M002's inspection will measure: the area cleaned on the site, over the monitoring period you will report on."@en ;
+    impact:comprises ccts-inst:areaCleanedImpact-creation-indicator , ccts-inst:areaCleanedImpact-creation-site ;
+    skos:note "Created through the platform's Impacts group on the run's branch (ii-backend TS-0013 §19.1), typed ccts:AreaCleanedImpact beside impact:Impact and impact:Event, with the activity as its provenance; one per monitoring period — CCTS-M002 requires one. The question has no measurand; its parts are the creation's own members."@en .
+
+ccts-inst:areaCleanedImpact-creation-indicator a aiao:Instrument , schema:Question ;
+    schema:name "Indicator"@en ;
+    schema:text "The indicator the impact is expressed in: the area-cleaned indicator."@en ;
+    iiplat:measurand impact:isDefinedByIndicator ;
+    skos:note "Fixed by CCTS-M002: ccts-ind:area-cleaned-sqm, by its official IRI (tests/ledger.py)."@en .
+
+ccts-inst:areaCleanedImpact-creation-site a aiao:Instrument , schema:Question ;
+    schema:name "Site"@en ;
+    schema:text "The clean-up site whose state the impact is a change in: one the activity names under iiplat:impacts."@en ;
+    iiplat:measurand impact:isStateDeltaOf .

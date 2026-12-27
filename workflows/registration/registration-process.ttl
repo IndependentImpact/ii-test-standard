@@ -1,4 +1,5 @@
 @prefix ccts:    <https://independentimpact.org/standards/ccts/> .
+@prefix ccts-act: <https://independentimpact.org/standards/ccts/actions/> .
 @prefix ccts-cs: <https://independentimpact.org/standards/ccts/concepts/> .
 @prefix ccts-ic: <https://independentimpact.org/standards/ccts/informationCorpora/> .
 @prefix ccts-kd: <https://independentimpact.org/standards/ccts/knowledgeDomains/> .
@@ -17,7 +18,7 @@ ccts-wf:RegistrationProcess a owl:Ontology ;
     dcterms:title "Community Contribution Test Standard — Registration Workflow"@en ;
     dcterms:description "The registration workflow of CCTS as an iiplat:Workflow (ii-backend TS-0003 \"Workflow Definition\"): an ordered list of iiplat:WorkflowStep nodes, each producing one information corpus, gated by readiness tests and decided by completion tests. One step per activity type to compile the stage's corpus — applicable by the activity's class — and one review step per methodology to review it — applicable by the methodology the activity applies, because which knowledge domains the reviewer must hold reputation in is derived from that methodology and a bounty template is fixed per step. A step that does not apply is neither offered nor required, so each activity sees exactly one compile step and one review step. Sequence is a property of the tests, not of a counter: each step's completion test is the next step's readiness test."@en ;
     dcterms:issued "2026-08-07"^^xsd:date ;
-    dcterms:modified "2026-12-23"^^xsd:date ;
+    dcterms:modified "2026-12-27"^^xsd:date ;
     owl:imports <https://independentimpact.org/standards/ccts/> ;
     owl:imports <https://independentimpact.org/standards/ccts/informationCorpora/> .
 
@@ -47,14 +48,21 @@ ccts-wf:RegistrationProcess a owl:Ontology ;
 # and corpus constraints they reach), written by the Workflow Handler into
 # the cctsshp: graph and resolved by IRI when a run evaluates them.
 #
-# Each step produces one information corpus (iiplat:producesCorpus,
-# informationCorpora/information-corpora.ttl), from which the actions it
-# requires are derived (TS-0003 "Information actions"; actions/actions.ttl):
-# for an owner's corpus the provide-value actions of its members, for a
-# review corpus the review-value actions whose review predicate it carries
-# and the finding actions that motivate them. A step that compiles a corpus
-# names the corpus's completeness shape as its completion test; a review
-# step names the corpus's -approved query. The review steps are
+# Each step but the last produces one information corpus
+# (iiplat:producesCorpus, informationCorpora/information-corpora.ttl), from
+# which the actions it requires are derived (TS-0003 "Information actions";
+# actions/actions.ttl): for an owner's corpus the provide-value actions of
+# its members, for a review corpus the review-value actions whose review
+# predicate it carries and the finding actions that motivate them. A step
+# that compiles a corpus names the corpus's completeness shape as its
+# completion test; a review step names the corpus's -approved query. The
+# last step of each type produces no corpus: it requires
+# (iiplat:requiresAction) the provide-resource action of creating the
+# impact that the type's monitoring workflow is run for — the monitoring
+# plan's impact, created through the platform's Impacts group on the run's
+# branch (TS-0003 "Creating impacts in a design run"; TS-0013 §19.1) — and
+# names as its completion test the ASK that the impact exists
+# (workflows/applicability-tests.ttl). The review steps are
 # bounty-anchored (TS-0003 "Bounty-anchored steps"): each carries, under
 # iiplat:bountyTemplate, the template whose tasks are the review-value
 # actions of the corpus, one task per reviewed property (iibount:taskAction;
@@ -66,7 +74,7 @@ ccts-wf:RegistrationProcess a owl:Ontology ;
 # ksr-rules.ttl); the further domain the applied methodology demands is the
 # review step's own rule, nested under the step as <step>/rules/1
 # (iiplat:hasReputationRule — a step's rule may add to its actions'
-# requirements, never relax them; decided 2026-12-04). The templates are
+# requirements, never relax them;). The templates are
 # authored in JSON-LD beside this file, *-bounty-templates.jsonld, under the
 # steps' own IRIs; the payload generator nests each in its step and rebases
 # its IRIs, and the step's rule, onto the step's platform IRI.
@@ -100,11 +108,11 @@ ccts-wf:RegistrationProcess a owl:Ontology ;
 
 ccts-wf:registration a iiplat:Workflow ;
     dcterms:title "CCTS Registration Workflow"@en ;
-    dcterms:description "From contribution design to registered activity: the owner answers the design questions of the activity's type — the common contribution design (title, activity type, cascaded indicator and methodology choices, the site the activity acts on, a thing of its own the owner has created and names under iiplat:impacts) and the type's planting or clean-up plan — as plain statements, which the projector unwraps onto the activity; then describes the site — its geotagged photograph, its area and prior land cover, or the waste area identified on it — in the site step, as statements about the site, unwrapped onto the site's node; a KSR-qualified validator, qualified in field verification and in the knowledge domain the applied methodology demands, reviews each design statement and then each site statement — one iiplat:Review under ccts:hasValidationReviewOutcome, motivated by a finding. The site validation step completes when the latest review of every site statement is valid; that completes the run, the design and the site description are merged to main as the activity's registered design, and the registration certificate is issued. An invalid outcome sends the owner back to the design or the site and to a fresh review bounty, for the statements that changed."@en ;
+    dcterms:description "From contribution design to registered activity: the owner answers the design questions of the activity's type — the common contribution design (title, activity type, cascaded indicator and methodology choices, the site the activity acts on, a thing of its own the owner has created and names under iiplat:impacts) and the type's planting or clean-up plan — as plain statements, which the projector unwraps onto the activity; then describes the site — its geotagged photograph, its area and prior land cover, or the waste area identified on it — in the site step, as statements about the site, unwrapped onto the site's node; a KSR-qualified validator, qualified in field verification and in the knowledge domain the applied methodology demands, reviews each design statement and then each site statement — one iiplat:Review under ccts:hasValidationReviewOutcome, motivated by a finding. The site validation step completes when the latest review of every site statement is valid; the owner then creates, in the last step, the impact that the type's monitoring workflow will be run for — the monitoring plan's impact, through the platform's Impacts group on the run's branch — which completes the run: the design, the site description and the impact are merged to main as the activity's registered design, and the registration certificate is issued. An invalid outcome sends the owner back to the design or the site and to a fresh review bounty, for the statements that changed."@en ;
     iiplat:workflowTarget <https://independentimpact.org/standards/ccts/> ;
     iiplat:forSubjectClass aiao:Activity ;
     iiplat:applicabilityTest cctsshp:check-governed-by-ccts ;
-    iiplat:hasWorkflowStep ( ccts-wf:reg-s1-tree ccts-wf:reg-s2-tree ccts-wf:reg-s3-m001 ccts-wf:reg-s4-m001 ccts-wf:reg-s1-cleanup ccts-wf:reg-s2-cleanup ccts-wf:reg-s3-m002 ccts-wf:reg-s4-m002 ) ;
+    iiplat:hasWorkflowStep ( ccts-wf:reg-s1-tree ccts-wf:reg-s2-tree ccts-wf:reg-s3-m001 ccts-wf:reg-s4-m001 ccts-wf:reg-s5-m001 ccts-wf:reg-s1-cleanup ccts-wf:reg-s2-cleanup ccts-wf:reg-s3-m002 ccts-wf:reg-s4-m002 ccts-wf:reg-s5-m002 ) ;
     iiplat:issuesCredentialType ccts-cs:registration-certificate .
 
 ccts-wf:reg-s1-tree a iiplat:WorkflowStep ;
@@ -154,6 +162,14 @@ ccts-wf:reg-s4-m001 a iiplat:WorkflowStep ;
     iiplat:reputationDomain ccts-kd:tree-planting-practice ;
     iiplat:minimumReputationScore 10 .
 
+ccts-wf:reg-s5-m001 a iiplat:WorkflowStep ;
+    dcterms:title "Create the living-trees impact (CCTS-M001)"@en ;
+    dcterms:description "Applies only to an activity applying CCTS-M001; ready once the site validation has accepted every site statement. The owner creates the impact that CCTS-M001's survival check will measure — a ccts:LivingTreesImpact in the living-trees indicator, with the activity as its provenance and the planting site as the thing it is a change in — through the platform's Impacts group on the run's branch (ccts-act:createLivingTreesImpact, an iiplat:ProvideResource; ii-backend TS-0013 §19.1); complete when the impact exists on the branch (cctsshp:check-living-trees-impact-created). The impact reaches main with the run's merge, and the monitoring and verification workflow is then run for it."@en ;
+    iiplat:applicabilityTest cctsshp:check-applies-m001 ;
+    iiplat:readinessTest cctsshp:TreePlantingSiteValidation-approved ;
+    iiplat:requiresAction ccts-act:createLivingTreesImpact ;
+    iiplat:completionTest cctsshp:check-living-trees-impact-created .
+
 ccts-wf:reg-s1-cleanup a iiplat:WorkflowStep ;
     dcterms:title "Compile community clean-up design"@en ;
     dcterms:description "Applies to a community clean-up activity; the first step of a workflow that applies only to an activity governed by CCTS, it has no readiness test of its own. The owner answers the questions of ccts-ic:CleanUpDesign (instruments/instruments.ttl) — among them the clean-up site the activity acts on, a ccts:CleanUpSite the owner creates as a thing through the platform's Things group (or names where it exists) and names under iiplat:impacts; complete when the corpus is complete — every member present, well-formed and consistent (cctsshp:CleanUpDesign-complete)."@en ;
@@ -200,3 +216,11 @@ ccts-wf:reg-s4-m002 a iiplat:WorkflowStep ;
     rdfs:label "CCTS-M002's reviewers hold KSR in local area knowledge"@en ;
     iiplat:reputationDomain ccts-kd:local-area-knowledge ;
     iiplat:minimumReputationScore 10 .
+
+ccts-wf:reg-s5-m002 a iiplat:WorkflowStep ;
+    dcterms:title "Create the area-cleaned impact (CCTS-M002)"@en ;
+    dcterms:description "Applies only to an activity applying CCTS-M002; ready once the site validation has accepted every site statement. The owner creates the impact that CCTS-M002's inspection will measure — a ccts:AreaCleanedImpact in the area-cleaned indicator, with the activity as its provenance and the clean-up site as the thing it is a change in — through the platform's Impacts group on the run's branch (ccts-act:createAreaCleanedImpact, an iiplat:ProvideResource; ii-backend TS-0013 §19.1); complete when the impact exists on the branch (cctsshp:check-area-cleaned-impact-created). The impact reaches main with the run's merge, and the monitoring and verification workflow is then run for it."@en ;
+    iiplat:applicabilityTest cctsshp:check-applies-m002 ;
+    iiplat:readinessTest cctsshp:CleanUpSiteValidation-approved ;
+    iiplat:requiresAction ccts-act:createAreaCleanedImpact ;
+    iiplat:completionTest cctsshp:check-area-cleaned-impact-created .

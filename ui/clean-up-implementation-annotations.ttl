@@ -45,7 +45,7 @@
 
 <https://independentimpact.org/standards/ccts/shape2form/CleanUpImplementation-cleanUpDate-implemented-claim-support>
   ui:label "Evidence" ;
-  ui:help "What this claim cites in its support: at least one disposal receipt, as many as support the claim — a resource may be cited by several claims. Provide the receipt for the disposal of the collected waste. Asks for the receipt itself — a resource the claim cites (claimont:isSupportedBy): the disposal route's and the clean-up date's alike, the same receipt cited by both. The receipt of the recycling facility or the registered landfill, which names the route and is dated; a node of its own (schema:DigitalDocument) whose IRI is its IPFS URI, the part its content URL. The question has no measurand (ii-namespace iiplat:ProvideResource). Until 2026-12-27 ccts-inst:disposal-receiptCid, the receipt's content ID stated about the claim." ;
+  ui:help "What this claim cites in its support: at least one disposal receipt, as many as support the claim — a resource may be cited by several claims. Provide the receipt for the disposal of the collected waste. Asks for the receipt itself — a resource the claim cites (claimont:isSupportedBy): the disposal route's and the clean-up date's alike, the same receipt cited by both. The receipt of the recycling facility or the registered landfill, which names the route and is dated; a node of its own (schema:DigitalDocument) whose IRI is its IPFS URI, the part its content URL. The question has no measurand (ii-namespace iiplat:ProvideResource)." ;
   ui:order 2 ;
   ui:widget <https://shape2form.dev/vocab/ui#subform> .
 
@@ -63,7 +63,7 @@
 
 <https://independentimpact.org/standards/ccts/shape2form/CleanUpImplementation-disposalRoute-implemented-claim-support>
   ui:label "Evidence" ;
-  ui:help "What this claim cites in its support: at least one disposal receipt, as many as support the claim — a resource may be cited by several claims. Provide the receipt for the disposal of the collected waste. Asks for the receipt itself — a resource the claim cites (claimont:isSupportedBy): the disposal route's and the clean-up date's alike, the same receipt cited by both. The receipt of the recycling facility or the registered landfill, which names the route and is dated; a node of its own (schema:DigitalDocument) whose IRI is its IPFS URI, the part its content URL. The question has no measurand (ii-namespace iiplat:ProvideResource). Until 2026-12-27 ccts-inst:disposal-receiptCid, the receipt's content ID stated about the claim." ;
+  ui:help "What this claim cites in its support: at least one disposal receipt, as many as support the claim — a resource may be cited by several claims. Provide the receipt for the disposal of the collected waste. Asks for the receipt itself — a resource the claim cites (claimont:isSupportedBy): the disposal route's and the clean-up date's alike, the same receipt cited by both. The receipt of the recycling facility or the registered landfill, which names the route and is dated; a node of its own (schema:DigitalDocument) whose IRI is its IPFS URI, the part its content URL. The question has no measurand (ii-namespace iiplat:ProvideResource)." ;
   ui:order 2 ;
   ui:widget <https://shape2form.dev/vocab/ui#subform> .
 

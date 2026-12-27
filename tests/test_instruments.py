@@ -7,13 +7,14 @@ must not carry (an answer shape, a corpus link, a dcterms:description) — the
 measurand's property shape and the corpus's dcterms:hasPart say those. The
 other questions are the parts of a composite question (impact:comprises;
 their measurands are properties of the answer's object) and the resource
-questions — those the provide-resource actions are performed with, which a
-claim's supporting action comprises (iiplat:supportWith →
-iiplat:comprisesAction; 2026-12-27): each asks for the resource itself (a
-photograph, a receipt) and has no measurand, since the action gathers an
-artefact, not information; its parts are the resource's metadata. Each is
-named by exactly one action or one composite question, none a member's
-question."""
+questions — those the provide-resource actions are performed with, which
+either a claim's supporting action comprises (iiplat:supportWith →
+iiplat:comprisesAction) or a workflow step requires outright
+(iiplat:requiresAction: the impact-creation steps; 2026-12-27): each asks
+for the resource itself (a photograph, a receipt, an impact) and has no
+measurand, since the action gathers an artefact, not information; its parts
+are the resource's metadata, or the creation's members. Each is named by
+exactly one action or one composite question, none a member's question."""
 
 import unittest
 from pathlib import Path
@@ -51,6 +52,7 @@ class QuestionRegisterTest(unittest.TestCase):
             q for a in cls.resource_actions for q in cls.actions.objects(a, IIPLAT.performWithInstrument)
         }
         cls.part_questions = set(cls.register.objects(None, IMPACT.comprises))
+        cls.process_graphs = [Graph().parse(p, format="turtle") for p in sorted((REPO_ROOT / "workflows").glob("*/*-process.ttl"))]
         cls.member_questions = cls.questions - cls.resource_questions - cls.part_questions
         # The members a question answers: every corpus member but the
         # review predicates, which are carried by the reviews themselves
@@ -91,13 +93,14 @@ class QuestionRegisterTest(unittest.TestCase):
     def test_every_other_question_is_a_resource_question_or_a_part(self):
         """A resource question is performed with by exactly one
         provide-resource action, has no measurand and has parts; every
-        provide-resource action is comprised by exactly one supporting
-        action — a provide-value action for claimont:isSupportedBy that a
-        claim's action names — and every supporting action comprises some;
-        a part is a part of exactly one composite question and measures a
-        property of the answer's object — never the question's own
-        measurand (a part may itself be composite: where a photograph was
-        taken)."""
+        provide-resource action is either comprised by exactly one
+        supporting action — a provide-value action for
+        claimont:isSupportedBy that a claim's action names — or required
+        outright by a workflow step (iiplat:requiresAction), never both,
+        and every supporting action comprises some; a part is a part of
+        exactly one composite question and measures a property of the
+        answer's object — never the question's own measurand (a part may
+        itself be composite: where a photograph was taken)."""
         for q in self.resource_questions:
             with self.subTest(question=str(q)):
                 actions = list(self.actions.subjects(IIPLAT.performWithInstrument, q))
@@ -105,12 +108,15 @@ class QuestionRegisterTest(unittest.TestCase):
                 self.assertIsNone(self.register.value(q, IIPLAT.measurand), "a resource question has no measurand")
                 self.assertTrue(list(self.register.objects(q, IMPACT.comprises)), "a resource question has parts")
         supporting = set(self.actions.objects(None, IIPLAT.supportWith))
+        required = {a for g in self.process_graphs for a in g.objects(None, IIPLAT.requiresAction)}
         for a in self.resource_actions:
             with self.subTest(action=str(a)):
                 comprising = list(self.actions.subjects(IIPLAT.comprisesAction, a))
-                self.assertEqual(len(comprising), 1)
-                self.assertIn(comprising[0], supporting)
-                self.assertEqual(self.actions.value(comprising[0], IIPLAT.forProperty), CLAIMONT.isSupportedBy)
+                self.assertNotEqual(len(comprising) == 1, a in required,
+                                    "a provide-resource action is comprised by one supporting action or required by a step")
+                if comprising:
+                    self.assertIn(comprising[0], supporting)
+                    self.assertEqual(self.actions.value(comprising[0], IIPLAT.forProperty), CLAIMONT.isSupportedBy)
                 self.assertIsNone(self.actions.value(a, IIPLAT.forProperty), "a provide-resource action names no property")
         for a in supporting:
             with self.subTest(action=str(a)):
