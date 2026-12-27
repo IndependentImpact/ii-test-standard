@@ -12,11 +12,18 @@ data requirements — from the authored sources:
                                         predicate, motivated by which finding
                                         (iiplat:ReviewValue, iiplat:forProperty,
                                         iiplat:reviewPredicate,
-                                        iiplat:motivateWith);
+                                        iiplat:motivateWith); which supporting
+                                        action a claim's action names
+                                        (iiplat:supportWith) and which
+                                        provide-resource actions it comprises
+                                        (iiplat:comprisesAction), each naming
+                                        the resource's shape
+                                        (iiplat:outputValidityTest);
 - informationCorpora/property-value-shapes.ttl
                                         one value shape per member
-                                        (<local>-value) and per support
-                                        property,
+                                        (<local>-value), the resource shapes
+                                        (cctsshp:Photograph,
+                                        cctsshp:DisposalReceipt),
                                         cctsshp:review-finding-value for every
                                         -reviewFinding property and the
                                         outcome value shape of each review
@@ -46,25 +53,22 @@ own; 2026-12-21):
                        rdf:subject is the statement reviewed).
   <local>-claim        the reified wrapper of a claimont:Claim answer: as above
                        (a Claim is an rdf:Statement, reified with rdf:subject /
-                       rdf:predicate / rdf:object), plus claimont:isSupportedBy
-                       holding one statement per supporting action the
-                       property's provide-value action names
-                       (iiplat:supportWith; every claim's action names at
-                       least one):
-                       a statement about the claim under the supporting
-                       action's property — at least one per supporting
-                       action; a claim may carry several photographs —
-                       conforming to that property's -statement wrapper:
-                       named outright (sh:node) where the claim has one
-                       supporting action, which reaches the support's value
-                       shape — a photograph's node shape — and, where it has
-                       several, as the predicate set (sh:in) with one SPARQL
-                       constraint per support, <local>-claim-supported-by-
-                       <support>, the value then held only by the supporting
-                       action's own output test, since SHACL Core cannot say
-                       "one of each" without qualified shapes.
-                       A support property that is a member of no corpus gets
-                       its -statement wrapper here too.
+                       rdf:predicate / rdf:object), building on the platform's
+                       iishape:ClaimSupported (a claimant, at least one
+                       support), plus claimont:isSupportedBy holding the
+                       resources the claim cites as its evidence (2026-12-27;
+                       until then statements about the claim): one per
+                       provide-resource action the claim's supporting action
+                       comprises at least (iiplat:supportWith →
+                       iiplat:comprisesAction; a claim may cite several
+                       photographs), each conforming to its action's
+                       resource shape (iiplat:outputValidityTest — a
+                       photograph's node shape, a receipt's): named outright
+                       (sh:node) where the claim cites one kind, and, where
+                       it cites several, as the alternatives (sh:or) with
+                       one SPARQL constraint per kind, <local>-claim-cites-
+                       <action>, since SHACL Core cannot say "one of each"
+                       without qualified shapes.
 
 and for every reviewed property (every iiplat:ReviewValue action):
 
@@ -136,6 +140,7 @@ never be hand-edited; rerunning the generator on a clean tree is a no-op
 (asserted by tests/test_corpus_shapes.py, --check)."""
 
 import sys
+import re
 from pathlib import Path
 
 from rdflib import Graph, Namespace, RDF, RDFS
@@ -291,28 +296,40 @@ class Sources:
         return found[0] if found else None
 
     def supports(self, prop, corpus=None):
-        """The support properties of the property's claims: the
-        iiplat:forProperty of every action the property's provide-value
-        action (for the corpus) names under iiplat:supportWith, sorted.
-        Every claim property's action names at least one."""
+        """The provide-resource actions producing what the property's
+        claims cite: those the one supporting action that the property's
+        provide-value action (for the corpus) names under iiplat:supportWith
+        comprises (iiplat:comprisesAction), sorted. Every claim property's
+        action names exactly one supporting action — a provide-value action
+        for claimont:isSupportedBy — comprising at least one."""
         action = self.provide_action(prop, corpus)
         if action is None:
             raise SystemExit(
                 f"no provide-value action for claim property {qname(prop)} (actions/actions.ttl)")
-        out = [self.act.value(a, IIPLAT.forProperty)
-               for a in self.act.objects(action, IIPLAT.supportWith)]
+        supporting = list(self.act.objects(action, IIPLAT.supportWith))
+        if len(supporting) != 1:
+            raise SystemExit(
+                f"{qname(action)} names {len(supporting)} supporting actions (iiplat:supportWith): a claim's action names exactly one")
+        if self.act.value(supporting[0], IIPLAT.forProperty) != CLAIMONT.isSupportedBy:
+            raise SystemExit(
+                f"{qname(supporting[0])} is not for claimont:isSupportedBy: a supporting action states the claim's exhibit list")
+        out = list(self.act.objects(supporting[0], IIPLAT.comprisesAction))
         if not out:
             raise SystemExit(
-                f"{qname(action)} names no supporting action (iiplat:supportWith): a claim must be supported")
+                f"{qname(supporting[0])} comprises no provide-resource action (iiplat:comprisesAction): what a claim may cite is said by the actions that produce it")
+        for a in out:
+            if (a, RDF.type, IIPLAT.ProvideResource) not in self.act:
+                raise SystemExit(f"{qname(a)} is not an iiplat:ProvideResource")
         return sorted(out, key=local)
 
-    def support_members(self):
-        """Every support property, sorted: the properties the supporting
-        actions are for."""
-        out = set()
-        for action in self.act.objects(None, IIPLAT.supportWith):
-            out.add(self.act.value(action, IIPLAT.forProperty))
-        return sorted(out, key=local)
+    def resource_shape(self, action):
+        """The shape of what a provide-resource action produces: its
+        iiplat:outputValidityTest, which CCTS always names."""
+        shape = self.act.value(action, IIPLAT.outputValidityTest)
+        if shape is None:
+            raise SystemExit(
+                f"{qname(action)} names no iiplat:outputValidityTest: the resource's shape")
+        return shape
 
     def is_review_predicate(self, prop):
         return prop in ACCEPTED
@@ -415,6 +432,12 @@ class Sources:
         candidate = CCTSSHP[f"{local(corpus)}-constraints"]
         return candidate if (candidate, RDF.type, SH.NodeShape) in self.con else None
 
+    def shape_label(self, shape):
+        """What a resource shape describes, as a noun phrase: its local name
+        split at the capitals — cctsshp:DisposalReceipt → "disposal
+        receipt"."""
+        return re.sub(r"(?<!^)(?=[A-Z])", " ", local(shape)).lower()
+
     def label(self, iri):
         value = self.ont.value(
             iri, RDFS.label) or self.cor.value(iri, RDFS.label)
@@ -488,14 +511,15 @@ def claim_wrapper(src, prop, corpus=None):
     return supported_claim_wrapper(src, prop, src.supports(prop, corpus), corpus)
 
 
-def single_support_claim_wrapper(src, prop, support, corpus=None):
-    l, n = src.shape_local(prop, corpus), local(support)
+def single_support_claim_wrapper(src, prop, action, corpus=None):
+    l, n = src.shape_local(prop, corpus), local(action)
+    shape = src.resource_shape(action)
     return f'''
 cctsshp:{l}-claim a sh:NodeShape ;
-    rdfs:comment "A claimont:Claim answering the {src.label(prop)} question, supported by at least one statement about the claim under {qname(support)} (iiplat:supportWith), each conforming to that property's -statement wrapper."@en ;
+    rdfs:comment "A claimont:Claim answering {question_phrase(src, prop)}, citing as its evidence (claimont:isSupportedBy) at least one {src.shape_label(shape)} — the output of the provide-resource action that the claim's supporting action comprises (iiplat:supportWith, iiplat:comprisesAction) — each a node conforming to {qname(shape)}."@en ;
     sh:class claimont:Claim ;
-    sh:property cctsshp:{l}-claim-subject , cctsshp:{l}-claim-predicate , cctsshp:{l}-claim-object , cctsshp:{l}-claim-support ;
-    sh:sparql cctsshp:{l}-claim-supported-by-{n} .
+    sh:node iishape:ClaimSupported ;
+    sh:property cctsshp:{l}-claim-subject , cctsshp:{l}-claim-predicate , cctsshp:{l}-claim-object , cctsshp:{l}-claim-support .
 
 cctsshp:{l}-claim-subject a sh:PropertyShape ;
     sh:path rdf:subject ;
@@ -514,70 +538,56 @@ cctsshp:{l}-claim-object a sh:PropertyShape ;
 
 cctsshp:{l}-claim-support a sh:PropertyShape ;
     sh:path claimont:isSupportedBy ;
-    sh:node cctsshp:{n}-statement ;
+    sh:nodeKind sh:IRI ;
+    sh:node {qname(shape)} ;
     sh:minCount 1 ;
-    sh:message "The claim must be supported by at least one {src.label(support)} statement about it."@en .
-
-cctsshp:{l}-claim-supported-by-{n} a sh:SPARQLConstraint ;
-    sh:message "The claim is not supported by a {src.label(support)} stated about it."@en ;
-    sh:select """
-{SPARQL_PREFIXES}
-        SELECT $this WHERE {{
-          FILTER NOT EXISTS {{
-            $this claimont:isSupportedBy ?support .
-            ?support rdf:subject $this ;
-                     rdf:predicate {qname(support)} ;
-                     rdf:object ?value .
-          }}
-        }}
-    """ .
+    sh:message "The claim must cite at least one {src.shape_label(shape)}, each a node conforming to {qname(shape)}."@en .
 '''
 
 
-def supported_claim_wrapper(src, prop, supports, corpus=None):
-    """The claim wrapper of a property whose provide-value action names
-    supporting actions: claimont:isSupportedBy holds at least one statement
-    per support — an rdf:Statement about the claim under the support's
-    property (several under one, where a claim is supported by several
-    photographs). SHACL Core without qualified value shapes cannot say "one
-    of each", so the property shape holds every support to the set of
-    predicates and the minimum count, and one SPARQL constraint per support
-    asks for that support (and that its subject is the claim). Where the
-    claim has one supporting action — every claim today — the property
-    shape points at that support's -statement wrapper instead, which
-    reaches the support's value shape (a photograph's node shape)."""
+def supported_claim_wrapper(src, prop, actions, corpus=None):
+    """The claim wrapper of a property whose claims cite evidence:
+    claimont:isSupportedBy holds the resources cited, at least one per
+    provide-resource action the claim's supporting action comprises, each
+    conforming to its action's resource shape. SHACL Core without qualified
+    value shapes cannot say "one of each", so where a claim cites several
+    kinds the property shape holds every citation to the alternatives
+    (sh:or) and the minimum count, and one SPARQL constraint per kind asks
+    for a citation conforming to that kind's class (the action's
+    iiplat:expectedOutputType). Where the claim cites one kind — every
+    claim today — the property shape names that kind's shape outright."""
     l = src.shape_local(prop, corpus)
-    names = [local(p) for p in supports]
-    if len(supports) == 1:
-        return single_support_claim_wrapper(src, prop, supports[0], corpus)
+    if len(actions) == 1:
+        return single_support_claim_wrapper(src, prop, actions[0], corpus)
+    shapes = [src.resource_shape(a) for a in actions]
+    names = [local(sh) for sh in shapes]
     cells = []
-    for i, p in enumerate(supports):
-        cell = f"cctsshp:{l}-claim-support-in" + ("" if i == 0 else f"-{i}")
+    for i, shape in enumerate(shapes):
+        cell = f"cctsshp:{l}-claim-support-or" + ("" if i == 0 else f"-{i}")
         rest = "rdf:nil" if i == len(
-            supports) - 1 else f"cctsshp:{l}-claim-support-in-{i + 1}"
-        cells.append(f"{cell} rdf:first {qname(p)} ; rdf:rest {rest} .")
-    in_cells = "\n".join(cells)
+            shapes) - 1 else f"cctsshp:{l}-claim-support-or-{i + 1}"
+        cells.append(f"{cell} rdf:first {qname(shape)} ; rdf:rest {rest} .")
+    or_cells = "\n".join(cells)
     sparql = "".join(f'''
-cctsshp:{l}-claim-supported-by-{n} a sh:SPARQLConstraint ;
-    sh:message "The claim is not supported by a {src.label(p)} stated about it."@en ;
+cctsshp:{l}-claim-cites-{n} a sh:SPARQLConstraint ;
+    sh:message "The claim cites no {src.shape_label(src.resource_shape(a))} ({qname(src.act.value(a, IIPLAT.expectedOutputType))})."@en ;
     sh:select """
 {SPARQL_PREFIXES}
         SELECT $this WHERE {{
           FILTER NOT EXISTS {{
-            $this claimont:isSupportedBy ?support .
-            ?support rdf:subject $this ;
-                     rdf:predicate {qname(p)} ;
-                     rdf:object ?value .
+            $this claimont:isSupportedBy ?resource .
+            ?resource a {qname(src.act.value(a, IIPLAT.expectedOutputType))} .
           }}
         }}
     """ .
-''' for n, p in zip(names, supports))
+''' for n, a in zip(names, actions))
     return f'''
 cctsshp:{l}-claim a sh:NodeShape ;
-    rdfs:comment "A claimont:Claim answering the {src.label(prop)} question, supported by at least one statement about the claim per supporting action ({", ".join(qname(p) for p in supports)}; iiplat:supportWith)."@en ;
+    rdfs:comment "A claimont:Claim answering {question_phrase(src, prop)}, citing as its evidence (claimont:isSupportedBy) at least one of each: {", ".join(f"a {src.shape_label(sh)} ({qname(sh)})" for sh in shapes)} — the outputs of the provide-resource actions the claim's supporting action comprises (iiplat:supportWith, iiplat:comprisesAction), each a node conforming to its kind's shape."@en ;
     sh:class claimont:Claim ;
+    sh:node iishape:ClaimSupported ;
     sh:property cctsshp:{l}-claim-subject , cctsshp:{l}-claim-predicate , cctsshp:{l}-claim-object , cctsshp:{l}-claim-support ;
-    sh:sparql {" , ".join(f"cctsshp:{l}-claim-supported-by-{n}" for n in names)} .
+    sh:sparql {" , ".join(f"cctsshp:{l}-claim-cites-{n}" for n in names)} .
 
 cctsshp:{l}-claim-subject a sh:PropertyShape ;
     sh:path rdf:subject ;
@@ -596,29 +606,11 @@ cctsshp:{l}-claim-object a sh:PropertyShape ;
 
 cctsshp:{l}-claim-support a sh:PropertyShape ;
     sh:path claimont:isSupportedBy ;
-    sh:node cctsshp:{l}-claim-support-statement ;
-    sh:minCount {len(supports)} ;
-    sh:message "The claim must be supported by at least one statement about it for each of its {len(supports)} supporting actions."@en .
-
-cctsshp:{l}-claim-support-statement a sh:NodeShape ;
-    rdfs:comment "A support of the {src.label(prop)} claim: an rdf:Statement about the claim under one of its support properties, conforming to that property's -statement wrapper."@en ;
-    sh:class rdf:Statement ;
-    sh:property cctsshp:{l}-claim-support-subject , cctsshp:{l}-claim-support-predicate , cctsshp:{l}-claim-support-object .
-
-cctsshp:{l}-claim-support-subject a sh:PropertyShape ;
-    sh:path rdf:subject ;
     sh:nodeKind sh:IRI ;
-    sh:minCount 1 ; sh:maxCount 1 .
-
-cctsshp:{l}-claim-support-predicate a sh:PropertyShape ;
-    sh:path rdf:predicate ;
-    sh:in cctsshp:{l}-claim-support-in ;
-    sh:minCount 1 ; sh:maxCount 1 .
-{in_cells}
-
-cctsshp:{l}-claim-support-object a sh:PropertyShape ;
-    sh:path rdf:object ;
-    sh:minCount 1 ; sh:maxCount 1 .
+    sh:or cctsshp:{l}-claim-support-or ;
+    sh:minCount {len(actions)} ;
+    sh:message "The claim must cite at least one resource of each of its {len(actions)} kinds, each conforming to its kind's shape."@en .
+{or_cells}
 {sparql}'''
 
 
@@ -911,12 +903,6 @@ def generate():
         out.append(derived[key][1])
     for p in finding_members:
         out.append(statement_wrapper(src, p, finding=True))
-    support_only = [p for p in src.support_members() if p not in seen]
-    if support_only:
-        out.append(section(
-            "Support wrappers — the statements about a claim that support it (iiplat:supportWith), for support properties that are members of no corpus"))
-        for p in support_only:
-            out.append(statement_wrapper(src, p, finding=False))
     out.append(section(
         "Review shapes — one per reviewed property: the review-value action's iiplat:outputValidityTest"))
     for r in reviews:

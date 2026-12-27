@@ -223,21 +223,29 @@ def delta(g, value, with_lineage=True):
     return d
 
 
+CLAIMANT = URIRef(f"{EX}agent/owner")
+
+
+def cite(g, c, supports):
+    """The claim's exhibit list as the ledger holds it once the supporting
+    action's statement — (claim, claimont:isSupportedBy, resources) — is
+    unwrapped onto the claim: one claimont:isSupportedBy per resource cited
+    (2026-12-27; until then one statement about the claim per support).
+    The claimant, which the platform's iishape:Claim requires, is an agent."""
+    g.add((c, CLAIMONT.isMadeBy, CLAIMANT))
+    g.add((CLAIMANT, RDF.type, AIAO.Agent))
+    for resource in supports:
+        g.add((c, CLAIMONT.isSupportedBy, resource))
+
+
 def impact_claim(g, prop, value, supports):
-    """The owner's claim about the impact, supported by one statement about
-    the claim per support property given: (property, value) pairs."""
+    """The owner's claim about the impact, citing the resources given."""
     c = URIRef(f"{EX}claim/{prop.rsplit('#', 1)[-1]}")
     g.add((c, RDF.type, CLAIMONT.Claim))
     g.add((c, RDF.subject, IMPACT_NODE))
     g.add((c, RDF.predicate, prop))
     g.add((c, RDF.object, value))
-    for i, (support_prop, support_value) in enumerate(supports):
-        st = URIRef(f"{c}/supports/{i}")
-        g.add((c, CLAIMONT.isSupportedBy, st))
-        g.add((st, RDF.type, RDF.Statement))
-        g.add((st, RDF.subject, c))
-        g.add((st, RDF.predicate, support_prop))
-        g.add((st, RDF.object, support_value))
+    cite(g, c, supports)
     return c
 
 
@@ -261,17 +269,27 @@ def photograph(g, cid, geotag=True, both_types=True):
 
 
 def photo_supports(g, *cids, geotag=True):
-    """(property, value) pairs: one ccts:supportingPhoto per photograph."""
-    return [(CCTS.supportingPhoto, photograph(g, cid, geotag)) for cid in (cids or ("bafy-count",))]
+    """The photographs a claim cites, one node each."""
+    return [photograph(g, cid, geotag) for cid in (cids or ("bafy-count",))]
 
 
-RECEIPT_SUPPORTS = [(CCTS.supportingReceiptCid, Literal("bafy-receipt"))]
+def receipt(g, cid="bafy-receipt", typed=True):
+    """A disposal receipt's node: a schema:DigitalDocument named by its
+    IPFS URI, carrying that URI as its content URL."""
+    node = URIRef(f"ipfs://{cid}")
+    if typed:
+        g.add((node, RDF.type, SCHEMA.DigitalDocument))
+    g.add((node, SCHEMA.contentUrl, Literal(str(node), datatype=XSD.anyURI)))
+    return node
+
+
+def receipt_supports(g):
+    return [receipt(g)]
 
 
 def claim(g, prop, value, supports=None):
-    """The owner's claim about the activity, supported by one statement
-    about the claim per (property, value) pair given — by default one
-    planting photograph."""
+    """The owner's claim about the activity, citing the resources given —
+    by default one planting photograph."""
     if supports is None:
         supports = photo_supports(g)
     c = URIRef(f"{EX}claim/{prop}")
@@ -279,13 +297,7 @@ def claim(g, prop, value, supports=None):
     g.add((c, RDF.subject, ACTIVITY))
     g.add((c, RDF.predicate, CCTS[prop]))
     g.add((c, RDF.object, value))
-    for i, (support_prop, support_value) in enumerate(supports):
-        st = URIRef(f"{c}/supports/{i}")
-        g.add((c, CLAIMONT.isSupportedBy, st))
-        g.add((st, RDF.type, RDF.Statement))
-        g.add((st, RDF.subject, c))
-        g.add((st, RDF.predicate, support_prop))
-        g.add((st, RDF.object, support_value))
+    cite(g, c, supports)
     return c
 
 
@@ -365,7 +377,7 @@ class CorpusShapesTest(unittest.TestCase):
             data, CCTSSHP["TreePlantingDesignValidation-complete"], ACTIVITY)
         self.assertFalse(ok)
 
-    def test_claim_wrapper_requires_one_support_per_supporting_action(self):
+    def test_claim_wrapper_requires_a_citation_of_each_kind(self):
         shape = CCTSSHP["treesNumber-implemented-claim"]
         data = registers()
         good = claim(data, "treesNumber-implemented", Literal(118))
@@ -384,20 +396,37 @@ class CorpusShapesTest(unittest.TestCase):
                          "a photograph without the place it was taken does not conform")
         half = registers()
         self.assertFalse(conforms(half, shape, claim(half, "treesNumber-implemented", Literal(118),
-                                                     [(CCTS.supportingPhoto, photograph(half, "bafy-x", both_types=False))]))[0],
+                                                     [photograph(half, "bafy-x", both_types=False)]))[0],
                          "a photograph typed schema:ImageObject alone does not conform")
         wrong = registers()
-        self.assertFalse(conforms(wrong, shape, claim(wrong, "treesNumber-implemented", Literal(118), RECEIPT_SUPPORTS))[0],
+        self.assertFalse(conforms(wrong, shape, claim(wrong, "treesNumber-implemented", Literal(118), receipt_supports(wrong)))[0],
                          "a receipt does not support a planting claim")
-        # The disposal route is supported by the receipt alone.
+        unmade = registers()
+        c = claim(unmade, "treesNumber-implemented", Literal(118))
+        unmade.remove((c, CLAIMONT.isMadeBy, None))
+        self.assertFalse(conforms(unmade, shape, c)[0], "a claim with no claimant does not conform (iishape:ClaimSupported)")
+        # The same photograph cited by two claims: evidence is a resource in
+        # its own right, which any number of claims may cite (2026-12-27).
+        shared = registers()
+        photo = photo_supports(shared, "bafy-shared")
+        first = claim(shared, "treesNumber-implemented", Literal(118), photo)
+        second = claim(shared, "plantingDate-implemented", Literal("2027-03-05", datatype=XSD.date), photo)
+        self.assertTrue(conforms(shared, shape, first)[0])
+        self.assertTrue(conforms(shared, CCTSSHP["plantingDate-implemented-claim"], second)[0],
+                        "a photograph cited by an earlier claim supports a later one")
+        # The disposal route cites the receipt alone.
         shape = CCTSSHP["disposalRoute-implemented-claim"]
         data = registers()
-        good = claim(data, "disposalRoute-implemented", CCTS_CS.recycled, RECEIPT_SUPPORTS)
+        good = claim(data, "disposalRoute-implemented", CCTS_CS.recycled, receipt_supports(data))
         ok, report = conforms(data, shape, good)
         self.assertTrue(ok, report)
         wrong = registers()
         self.assertFalse(conforms(wrong, shape, claim(wrong, "disposalRoute-implemented", CCTS_CS.recycled))[0],
                          "a photograph does not support the disposal route")
+        untyped = registers()
+        self.assertFalse(conforms(untyped, shape, claim(untyped, "disposalRoute-implemented", CCTS_CS.recycled,
+                                                         [receipt(untyped, typed=False)]))[0],
+                         "a receipt not typed schema:DigitalDocument does not conform")
 
     def test_review_shape_checks_predicate_outcome_and_finding(self):
         shape = CCTSSHP["treeSpecies-proposed-review"]
@@ -512,7 +541,7 @@ class CorpusShapesTest(unittest.TestCase):
         self.assertFalse(conforms(self.monitored_impact(count=200), shape, IMPACT_NODE)[0],
                          "a delta above the trees planted does not conform")
 
-    def test_impact_claim_wrapper_requires_one_support_per_supporting_action(self):
+    def test_impact_claim_wrapper_requires_a_citation_of_each_kind(self):
         shape = CCTSSHP["TreePlantingMonitoring-hasIndicatorValueDelta-claim"]
         data = registers()
         good = impact_claim(data, IMPACT.hasIndicatorValueDelta, delta(data, 100), photo_supports(data))
@@ -521,14 +550,22 @@ class CorpusShapesTest(unittest.TestCase):
         bare = registers()
         c = impact_claim(bare, IMPACT.hasIndicatorValueDelta, delta(bare, 100), [])
         self.assertFalse(conforms(bare, shape, c)[0], "a claim missing its support does not conform")
-        stranger = registers()
-        c = impact_claim(stranger, IMPACT.hasIndicatorValueDelta, delta(stranger, 100),
-                         [(CCTS.sitePhoto, photograph(stranger, "bafy-site"))])
-        self.assertFalse(conforms(stranger, shape, c)[0], "a support under another property does not conform")
+        # The site's design-time photograph cited as evidence of the count:
+        # a photograph is a photograph, whatever it was first taken for —
+        # the rule that refused it (a support had to be a statement about
+        # the claim) was withdrawn 2026-12-27; the geotag must still fall
+        # where the shape asks.
+        site_photo = registers()
+        c = impact_claim(site_photo, IMPACT.hasIndicatorValueDelta, delta(site_photo, 100),
+                         [photograph(site_photo, "bafy-site")])
+        self.assertTrue(conforms(site_photo, shape, c)[0], "a photograph taken before the claim conforms")
         literal = registers()
-        c = impact_claim(literal, IMPACT.hasIndicatorValueDelta, delta(literal, 100),
-                         [(CCTS.supportingPhoto, Literal("bafy-count"))])
+        c = impact_claim(literal, IMPACT.hasIndicatorValueDelta, delta(literal, 100), [])
+        literal.add((c, CLAIMONT.isSupportedBy, Literal("bafy-count")))
         self.assertFalse(conforms(literal, shape, c)[0], "a photograph given as a bare content ID does not conform")
+        stranger = registers()
+        c = impact_claim(stranger, IMPACT.hasIndicatorValueDelta, delta(stranger, 100), receipt_supports(stranger))
+        self.assertFalse(conforms(stranger, shape, c)[0], "a receipt does not support a tree count")
         period_shape = CCTSSHP["hasTemporalLocation-claim"]
         data = registers()
         good = impact_claim(data, IMPACT.hasTemporalLocation, period(data, "2028-03-06T00:00:00Z", "2028-03-20T00:00:00Z"),

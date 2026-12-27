@@ -37,7 +37,7 @@ ccts: a owl:Ontology , iiplat:Standard , iiplat:ImpactAccountingStandard , iipla
     dcterms:description "The OWL extension of the Community Contribution Test Standard (CCTS). CCTS subscribes to the worldview of the AIA Ontology Suite — agents, activities, environments, methodologies, indicators, claims, statements — and this ontology defines only what that suite and the Independent Impact platform vocabulary do not: the subclasses CCTS governs (its two activity types and their sites) and one property for every piece of information CCTS wants about them at each point of their lifecycle. An activity under CCTS goes through design, implementation and impact monitoring; the information of each stage is grouped into an information corpus (informationCorpora/information-corpora.ttl), one per workflow step, and each corpus has a review counterpart: for every reviewed property the standard mints a review question — the reviewer's finding on the stated value — and declares the information actions (actions/actions.ttl) that say who provides a value, who reviews it under which review predicate, and which finding motivates the review. CCTS covers two activity types — tree planting and community clean-up — so that the platform's choice mechanisms (register cascades, per-type corpora, methodology-dependent reviewer eligibility) are exercised. CCTS is a development and demonstration fixture, not a real standard."@en ;
     dcterms:publisher <https://independentimpact.org/> ;
     dcterms:issued "2026-08-07"^^xsd:date ;
-    dcterms:modified "2026-12-23"^^xsd:date ;
+    dcterms:modified "2026-12-27"^^xsd:date ;
     vann:preferredNamespacePrefix "ccts" ;
     vann:preferredNamespaceUri "https://independentimpact.org/standards/ccts/" ;
     owl:versionInfo "0.4.0" .
@@ -47,89 +47,10 @@ ccts: a owl:Ontology , iiplat:Standard , iiplat:ImpactAccountingStandard , iipla
 #
 # A property that describes the activity's plan carries the suffix
 # "-proposed"; the property that describes what was in fact done carries
-# "-implemented". The two are distinct properties: a proposed value is a
-# plain rdf:Statement by the owner, an implemented value a claimont:Claim
-# that must be supported: by statements about the claim — a geotagged
-# photograph, a receipt's content ID — each the output of a supporting
-# action the claim's action names under iiplat:supportWith
-# (actions/actions.ttl). A photograph — a supporting one, or the site's at
-# design time — is a node of its own (schema:ImageObject and
-# dcmitype:Image), its IRI its IPFS URI, carrying its metadata: its
-# content URL and where it was taken (schema:locationCreated, a
-# schema:Place with schema:latitude and schema:longitude). What impact monitoring measures is not
-# a property of the activity at all but of an impact — an impact:Impact,
-# an entity of its own on the platform, one per indicator and monitoring
-# period, whose provenance is the activity (ii-backend TS-0003 "Impacts";
-# decided 2026-12-16): its period (impact:hasTemporalLocation) and the change
-# in its indicator's value (impact:hasIndicatorValueDelta), both impactont's
-# properties, claimed by the owner for the impact and verified for it. CCTS
-# defines no monitoring property of the activity for tree planting any more
-# (the clean-up type's area cleaned is still one, pending the same
-# treatment). A property that describes the site rather than the activity's
-# plan (site area, prior land cover, waste area) carries no suffix either: it
+# "-implemented". A property that describes the site rather than the activity's
+# plan (site area, prior land cover, waste area) carries no suffix: it
 # is a design-time fact about the site, not re-measured later.
 #
-# A review is an iiplat:Review (ii-namespace; ii-backend TS-0003
-# "Information corpora"): a reified triple whose rdf:subject is the owner's
-# statement or claim reviewed, whose rdf:predicate is one of CCTS's two
-# review predicates — ccts:hasValidationReviewOutcome for a design,
-# ccts:hasVerificationReviewOutcome for an implementation or a monitoring
-# value — and whose rdf:object is an outcome concept of that predicate's
-# scheme (glossary/ccts-glossary.ttl). The review's iiplat:motivation names
-# the reviewer's finding: a statement about the reviewed statement under the
-# review question's property, "<core>-reviewFinding", a free-text property
-# whose subject is the reviewed statement or claim, never the activity.
-# Which finding motivates which review, and who may make it, is said by the
-# information actions of actions/actions.ttl (decided 2026-12-02/04).
-#
-# Retired in 0.4.0 (do not reuse): the boolean review properties
-# "<core>-acceptable" and "<core>-verified", whose subject was the activity
-# and whose motivation was a string on the statement (replaced by the
-# "<core>-reviewFinding" properties and the iiplat:Review model); and, with
-# the impact model (2026-12-18), ccts:survivalCheckDate, ccts:treesSurviving
-# and ccts:survivalRate with their -reviewFinding properties — the survival
-# check is now an impact in the living-trees indicator, its period and its
-# delta impactont's properties, reviewed through
-# ccts:hasTemporalLocation-reviewFinding and
-# ccts:hasIndicatorValueDelta-reviewFinding; and, with the switch of every
-# claim to supporting actions (2026-12-21), ccts:Evidence,
-# ccts:evidenceContentCid and ccts:evidenceKind with the evidence kind scheme
-# ccts-cs:EvidenceKinds (glossary) — a claim's support is no longer a node of
-# its own but statements about the claim, under ccts:supportingPhoto and
-# ccts:supportingReceiptCid; ccts:supportingPhotoCid (2026-12-21, the same
-# day it was minted) — a supporting photograph is a node of its own,
-# ccts:supportingPhoto, carrying its metadata, not a content ID stated
-# about the claim with the coordinates stated beside it; and, the same
-# day, ccts:sitePhotoCid, ccts:photoLatitude and ccts:photoLongitude — the
-# site photograph is such a node too (ccts:sitePhoto), and a photograph's
-# coordinates are those of the schema:Place where it was taken
-# (schema:locationCreated, schema:latitude, schema:longitude), not
-# properties of CCTS's own; and, with the clean-up type's impact remodel
-# (2026-12-21), ccts:areaCleanedSqm and ccts:areaCleanedSqm-reviewFinding —
-# the area cleaned is an impact in the area-cleaned indicator
-# (ccts:AreaCleanedImpact), its period and delta impactont's properties,
-# reviewed through ccts:hasTemporalLocation-reviewFinding and
-# ccts:hasIndicatorValueDelta-reviewFinding as the living-trees impact is;
-# and, with the things remodel (2026-12-23; ii-backend TS-0003 "Things"),
-# ccts:site — a site is an impact:Thing, the thing an activity acts on and
-# whose state its impacts are changes in: an entity of the ledger with a
-# topic of its own, named on the activity under the platform's
-# iiplat:impacts (a stand-in for impact:impacts until its range is
-# impact:Thing) and on each impact under impact:isStateDeltaOf, and
-# described through the site's own information corpora
-# (ccts-ic:TreePlantingSite, ccts-ic:CleanUpSite), whose actions name the
-# site's class; a standard's property for the link would have said nothing
-# the platform's does not.
-#
-# Retired in 0.3.0 (do not reuse): ccts:treeSpecies, ccts:treesNumber,
-# ccts:plantingDate (split into their -proposed / -implemented pairs);
-# ccts:collectionPhotoCid, ccts:disposalReceiptCid (the support is carried
-# by the claim, claimont:isSupportedBy); ccts:elicitsProperty,
-# ccts:hasAnswerShape (replaced by iiplat:measurand and the property shapes);
-# ccts:QuestionRegister, ccts:QuestionRegisterSection (replaced by
-# iiplat:InformationCorpus); the review-deliverable model of vvr/
-# (ccts:Review and its subclasses, ccts:reviewOutcome, ccts:ReviewRequirement
-# and the mandate, outcome and seat-policy schemes).
 # ---------------------------------------------------------------------------
 
 # ---------------------------------------------------------------------------
@@ -232,20 +153,6 @@ ccts:sitePhoto a owl:ObjectProperty ;
     rdfs:range schema:ImageObject ;
     rdfs:isDefinedBy ccts: .
 
-ccts:supportingPhoto a owl:ObjectProperty ;
-    rdfs:label "supporting photograph"@en ;
-    rdfs:comment "A geotagged photograph stated in support of a claim: the subject is the claimont:Claim it supports, the object the photograph's own node — a schema:ImageObject and dcmitype:Image whose IRI is the photograph's IPFS URI (ipfs://<CID>, ii-backend TS-0028) and which carries the photograph's metadata: that URI again as its schema:contentUrl and where it was taken (schema:locationCreated, a schema:Place with schema:latitude and schema:longitude, decimal degrees WGS84). The statement is the output of a supporting action the claim's action names under iiplat:supportWith (actions/actions.ttl); a claim may be supported by several photographs, one statement each. The node travels with the statement that cites it (its type and metadata inline), since the platform resolves a node a publication carries as the publication's own but a bare ipfs: reference under no catalogued namespace (TS-0030). Decided 2026-12-21, replacing ccts:supportingPhotoCid: the coordinates are the photograph's, not the claim's, and stated beside a content ID they could not be paired to a second photograph."@en ;
-    rdfs:domain claimont:Claim ;
-    rdfs:range schema:ImageObject ;
-    rdfs:isDefinedBy ccts: .
-
-ccts:supportingReceiptCid a owl:DatatypeProperty ;
-    rdfs:label "supporting receipt content ID"@en ;
-    rdfs:comment "Content address (CID) of a disposal receipt — from a recycling facility or a registered landfill — stated in support of a claim: the subject is the claimont:Claim it supports, the statement being the output of a supporting action the claim's action names under iiplat:supportWith (actions/actions.ttl; added 2026-12-21, when the clean-up date and disposal route claims switched from the retired ccts:Evidence node to supporting actions). The anchor syntax is fixed by the platform binding profile in force."@en ;
-    rdfs:domain claimont:Claim ;
-    rdfs:range xsd:string ;
-    rdfs:isDefinedBy ccts: .
-
 # ---------------------------------------------------------------------------
 # Choice-wiring properties
 #
@@ -318,29 +225,29 @@ ccts:priorLandCover a owl:ObjectProperty ;
 # ---------------------------------------------------------------------------
 # Tree planting — implementation stage (corpus ccts-ic:TreePlantingImplementation)
 #
-# Each value is claimed (claimont:Claim) and must be supported by one or
-# more planting photographs stated about the claim (ccts:supportingPhoto),
-# the output of the supporting action the claim's action names under
-# iiplat:supportWith (actions/actions.ttl).
+# Each value is claimed (claimont:Claim) and must cite one or more planting
+# photographs (claimont:isSupportedBy), each the output of the
+# provide-resource action that the claim's supporting action comprises
+# (actions/actions.ttl).
 # ---------------------------------------------------------------------------
 
 ccts:treeSpecies-implemented a owl:DatatypeProperty ;
     rdfs:label "tree species (implemented)"@en ;
-    rdfs:comment "The botanical or common name of the tree species the activity in fact planted. Claimed with one or more geotagged photographs in which the species can be recognised, stated about the claim."@en ;
+    rdfs:comment "The botanical or common name of the tree species the activity in fact planted. Claimed with one or more geotagged photographs in which the species can be recognised, cited by the claim."@en ;
     rdfs:domain ccts:TreePlantingActivity ;
     rdfs:range xsd:string ;
     rdfs:isDefinedBy ccts: .
 
 ccts:treesNumber-implemented a owl:DatatypeProperty ;
     rdfs:label "trees planted (implemented)"@en ;
-    rdfs:comment "The number of trees the activity in fact planted. Claimed with one or more geotagged photographs from which the planted trees can be counted, stated about the claim."@en ;
+    rdfs:comment "The number of trees the activity in fact planted. Claimed with one or more geotagged photographs from which the planted trees can be counted, cited by the claim."@en ;
     rdfs:domain ccts:TreePlantingActivity ;
     rdfs:range xsd:integer ;
     rdfs:isDefinedBy ccts: .
 
 ccts:plantingDate-implemented a owl:DatatypeProperty ;
     rdfs:label "planting date (implemented)"@en ;
-    rdfs:comment "The date on which planting was in fact completed. Claimed with one or more geotagged photographs taken on that day, stated about the claim."@en ;
+    rdfs:comment "The date on which planting was in fact completed. Claimed with one or more geotagged photographs taken on that day, cited by the claim."@en ;
     rdfs:domain ccts:TreePlantingActivity ;
     rdfs:range xsd:date ;
     rdfs:isDefinedBy ccts: .
@@ -360,8 +267,8 @@ ccts:plantingDate-implemented a owl:DatatypeProperty ;
 # produced it (a stub node typed data:DataAction until the Jellyfish
 # integration) — so CCTS defines no property here. Each value is claimed
 # and must be supported; the support of the delta is the geotagged
-# photograph from which the trees were counted, stated about the claim
-# (iiplat:supportWith; actions/actions.ttl).
+# photograph from which the trees were counted, cited by the claim
+# (claimont:isSupportedBy; actions/actions.ttl).
 # ---------------------------------------------------------------------------
 
 # ---------------------------------------------------------------------------
@@ -393,28 +300,28 @@ ccts:disposalRoute-proposed a owl:ObjectProperty ;
 # Community clean-up — implementation stage (corpus ccts-ic:CleanUpImplementation)
 #
 # CCTS-M002's collection and disposal stages. Each value is claimed and must
-# be supported by statements about the claim (iiplat:supportWith): one or
-# more geotagged photographs of the collected bags for the collection, the
-# recycling or landfill receipt for the disposal and its date.
+# cite its evidence (claimont:isSupportedBy): one or more geotagged
+# photographs of the collected bags for the collection, the recycling or
+# landfill receipt for the disposal and its date.
 # ---------------------------------------------------------------------------
 
 ccts:cleanUpDate-implemented a owl:DatatypeProperty ;
     rdfs:label "clean-up date (implemented)"@en ;
-    rdfs:comment "The date on which the collection and disposal of the waste were in fact completed. Claimed with the disposal receipt, which is dated, stated about the claim."@en ;
+    rdfs:comment "The date on which the collection and disposal of the waste were in fact completed. Claimed with the disposal receipt, which is dated, cited by the claim."@en ;
     rdfs:domain ccts:CommunityCleanUpActivity ;
     rdfs:range xsd:date ;
     rdfs:isDefinedBy ccts: .
 
 ccts:bagsCollected a owl:DatatypeProperty ;
     rdfs:label "bags collected"@en ;
-    rdfs:comment "The number of waste bags collected. Claimed with one or more geotagged photographs of the collected bags, stated about the claim. Has no proposed counterpart: CCTS does not ask for a bag estimate at design time."@en ;
+    rdfs:comment "The number of waste bags collected. Claimed with one or more geotagged photographs of the collected bags, cited by the claim."@en ;
     rdfs:domain ccts:CommunityCleanUpActivity ;
     rdfs:range xsd:integer ;
     rdfs:isDefinedBy ccts: .
 
 ccts:disposalRoute-implemented a owl:ObjectProperty ;
     rdfs:label "disposal route (implemented)"@en ;
-    rdfs:comment "How the collected waste was in fact disposed of, from the CCTS disposal route scheme. Claimed with the recycling or landfill receipt, stated about the claim."@en ;
+    rdfs:comment "How the collected waste was in fact disposed of, from the CCTS disposal route scheme. Claimed with the recycling or landfill receipt, cited by the claim."@en ;
     rdfs:domain ccts:CommunityCleanUpActivity ;
     rdfs:range skos:Concept ;
     rdfs:isDefinedBy ccts: .
@@ -431,10 +338,8 @@ ccts:disposalRoute-implemented a owl:ObjectProperty ;
 # impact:IndicatorValueDelta whose rdf:value is the area cleaned in square
 # metres, at most the waste area identified on the site (the counterfactual
 # being that without the clean-up the waste stays — CCTS-M002) — so CCTS
-# defines no property here either (ccts:areaCleanedSqm retired
-# 2026-12-21). Each value is claimed and supported by the geotagged
-# photographs of the cleaned area, stated about the claim
-# (iiplat:supportWith; actions/actions.ttl).
+# defines no property here either. Each value is claimed and cites the geotagged photographs
+# of the cleaned area (claimont:isSupportedBy; actions/actions.ttl).
 # ---------------------------------------------------------------------------
 
 # ---------------------------------------------------------------------------

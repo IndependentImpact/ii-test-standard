@@ -47,21 +47,26 @@ The projection rule: A FORM IS THE SHAPE OF WHAT THE AGENT SUBMITS.
 - A corpus answered by claims (claimont:Claim — implementation and
   monitoring) is one form PER PROVIDE-VALUE ACTION, the projection of the
   reified wrapper <local>-claim (informationCorpora/corpus-shapes.ttl): the
-  value under rdf:object and, under claimont:isSupportedBy, the supports —
-  the supporting actions the claim's action names (iiplat:supportWith;
-  every claim's action names some — until 2026-12-21 the implementation
-  claims carried a ccts:Evidence node, projected as an evidence subform):
-  one subform, entered at least once per supporting action — the support
-  statement, its rdf:predicate chosen among the supports' properties and
-  its rdf:object the value: a literal (a receipt's content ID), or, for a
-  photograph, a subform of the photograph's node (schema:ImageObject and
-  dcmitype:Image, its IRI the IPFS URI the client assigns from the
-  captured image; the fields are its metadata — the content URL, the same
-  URI, and where it was taken, a schema:Place subform with the geotag's
-  coordinates — the parts of the photograph question) — since a
-  form has one field per path and every support travels under
-  claimont:isSupportedBy. A plain field cannot carry
-  supports, so a claim is submitted as a node of its own and gets a form
+  value under rdf:object and, under claimont:isSupportedBy, the evidence
+  the claim cites — the resources that the provide-resource actions
+  produce which the claim's supporting action comprises
+  (iiplat:supportWith → iiplat:comprisesAction; 2026-12-27 — until
+  2026-12-21 the implementation claims carried a ccts:Evidence node,
+  projected as an evidence subform, and until 2026-12-27 statements about
+  the claim, a support statement subform with a predicate choice): one
+  subform of the resource's node, entered at least once, as often as
+  resources are cited — a photograph (schema:ImageObject and
+  dcmitype:Image) or a receipt (schema:DigitalDocument), its IRI the IPFS
+  URI the client assigns from the captured image or document; the fields
+  are its metadata, the parts of the resource question — the content URL,
+  the same URI, and for a photograph where it was taken, a schema:Place
+  subform with the geotag's coordinates. The supporting action's own
+  statement — the exhibit list, (claim, isSupportedBy, resources) — is
+  what the client publishes beside the claim, the resources' nodes inline;
+  a resource may be cited by any number of claims. Since a form has one
+  field per path, a claim citing several kinds of resource cannot be
+  projected (no claim does today). A plain field cannot carry
+  citations, so a claim is submitted as a node of its own and gets a form
   of its own; rdf:subject (the activity, or the impact) and
   rdf:predicate (the property) are not fields — the step and the action
   fix them. A claimed value that is a node rather than a literal — the
@@ -185,16 +190,19 @@ OBJECT_CLASSES = {
     CCTSSHP["hasTemporalLocation-value"]: TIME.ProperInterval,
     CCTSSHP["TreePlantingMonitoring-hasIndicatorValueDelta-value"]: IMPACT.IndicatorValueDelta,
     CCTSSHP["CleanUpMonitoring-hasIndicatorValueDelta-value"]: IMPACT.IndicatorValueDelta,
-    # A photograph's node (cctsshp:Photograph — the site's, a supporting
-    # one; its classes are authored there, but stated here too, with the
-    # others, for one rule) and the place it was taken.
-    CCTSSHP["supportingPhoto-value"]: (SCHEMA.ImageObject, DCMITYPE.Image),
+    # A photograph's node (cctsshp:Photograph — the site's, under its value
+    # shape, and a claim's, under the resource shape its provide-resource
+    # action names; the classes are authored there, but stated here too,
+    # with the others, for one rule), a receipt's, and the place a
+    # photograph was taken.
     CCTSSHP["sitePhoto-value"]: (SCHEMA.ImageObject, DCMITYPE.Image),
+    CCTSSHP["Photograph"]: (SCHEMA.ImageObject, DCMITYPE.Image),
+    CCTSSHP["DisposalReceipt"]: SCHEMA.DigitalDocument,
     CCTSSHP["locationCreated-value"]: SCHEMA.Place,
 }
 # The value shapes whose literal is a content-addressed artefact, entered
-# by capturing an image: a content ID, or a photograph's IPFS URI.
-IMAGE_SHAPES = {CCTSSHP["content-id-value"], CCTSSHP["contentUrl-value"]}
+# by capturing an image or a document: a photograph's or a receipt's IPFS URI.
+IMAGE_SHAPES = {CCTSSHP["contentUrl-value"]}
 # The parts of a composite question whose answer is an instant: a
 # time:Instant with one time:inXSDDateTimeStamp.
 INSTANT_PARTS = {TIME.hasBeginning, TIME.hasEnd}
@@ -336,9 +344,36 @@ class Sources:
         return found[0]
 
     def supports(self, action):
-        """The supporting actions a claim's action names, in the order of
-        their names."""
-        return sorted(self.act.objects(action, IIPLAT.supportWith), key=local)
+        """The provide-resource actions producing what a claim's action's
+        claims cite: those comprised by the one supporting action the
+        claim's action names (iiplat:supportWith → iiplat:comprisesAction),
+        in the order of their names; the generated shapes hold the claim to
+        at least one of each (generate_shapes.py)."""
+        supporting = list(self.act.objects(action, IIPLAT.supportWith))
+        if len(supporting) != 1:
+            raise SystemExit(f"{qname(action)} names {len(supporting)} supporting actions (iiplat:supportWith): "
+                             "a claim's action names exactly one")
+        out = sorted(self.act.objects(supporting[0], IIPLAT.comprisesAction), key=local)
+        if not out:
+            raise SystemExit(f"{qname(supporting[0])} comprises no provide-resource action (iiplat:comprisesAction)")
+        return out
+
+    def resource_question(self, action):
+        """The question a provide-resource action is performed with: one
+        asking for the resource itself, with no measurand, whose parts are
+        the resource's metadata."""
+        q = self.act.value(action, IIPLAT.performWithInstrument)
+        if q is None:
+            raise SystemExit(f"{qname(action)} names no instrument (iiplat:performWithInstrument)")
+        return q
+
+    def resource_shape(self, action):
+        """The shape of what a provide-resource action produces: its
+        iiplat:outputValidityTest, which CCTS always names."""
+        shape = self.act.value(action, IIPLAT.outputValidityTest)
+        if shape is None:
+            raise SystemExit(f"{qname(action)} names no iiplat:outputValidityTest: the resource's shape")
+        return shape
 
     def action_label(self, action):
         return text(self.act, action, SKOS.prefLabel)
@@ -599,38 +634,25 @@ def part_fields(src, form, prefix, parts):
                                      widget=widget_for(constraints, image, None, None)))
 
 
-def support_form(src, name, prop, supports):
-    """The subform of a claim's supports: one support statement per
-    supporting action, each an rdf:Statement about the claim whose
-    rdf:predicate is the support's property — a choice among the supports,
-    since a form has one field per path and the supports share
-    claimont:isSupportedBy — and whose rdf:object is its value. The
-    statement's subject (the claim) is fixed by the supporting action, not
-    entered. The object's constraints are per predicate and so cannot be
-    stated here; they remain the corpus shapes' (the supports' -statement
-    wrappers)."""
-    props = [src.act.value(a, IIPLAT.forProperty) for a in supports]
-    form = Form(CCTS_UI[f"{name}-{local(prop)}-support-form"], "Support", RDF.Statement)
-    help_ = " ".join(f"{qname(p)} — {src.question_help(p, a)}" for p, a in zip(props, supports))
-    form.fields.append(Field(CCTS_UI[f"{name}-{local(prop)}-support-predicate"], RDF.predicate, "Support",
-                             "Which support this statement is: " + "; ".join(
-                                 f"{src.action_label(a)} ({qname(p)})" for p, a in zip(props, supports)) + ".",
-                             {SH["in"]: props}, widget=widget_for({SH["in"]: props}, False, None, None)))
-    # A support whose value is a node — a photograph, the parts of its
-    # question being the node's metadata — is a subform under rdf:object;
-    # this is only possible where the claim has one supporting action,
-    # since a form has one field per path.
-    nodes = [(p, a) for p, a in zip(props, supports) if src.parts(src.instrument(p, a))]
-    if nodes and len(supports) > 1:
-        raise SystemExit(f"{qname(prop)}: a node-valued support ({qname(nodes[0][0])}) beside other supports "
-                         "cannot be projected (one rdf:object field per form)")
-    if nodes:
-        p, a = nodes[0]
-        node = object_form(src, name, p, a)
-        form.fields.append(Field(CCTS_UI[f"{name}-{local(prop)}-support-object"], RDF.object,
-                                 src.question_label(p, a), src.question_help(p, a), node=node, widget=WIDGET_SUBFORM))
-    else:
-        form.fields.append(Field(CCTS_UI[f"{name}-{local(prop)}-support-object"], RDF.object, "Value", help_))
+def resource_form(src, name, prop, action):
+    """The subform of a resource a claim cites — the node the
+    provide-resource action produces: its class the resource shape's
+    (OBJECT_CLASSES, keyed by the action's iiplat:outputValidityTest), its
+    fields the parts of the resource question (the node's metadata: a
+    photograph's content URL and where it was taken, a receipt's content
+    URL). The node's IRI, the IPFS URI of the captured image or document,
+    the client assigns; the supporting action's statement citing it is the
+    client's to publish beside the claim, the node inline."""
+    q = src.resource_question(action)
+    shape = src.resource_shape(action)
+    cls = OBJECT_CLASSES.get(shape)
+    if cls is None:
+        raise SystemExit(f"{qname(action)}: the resource's class is not known (OBJECT_CLASSES, {qname(shape)})")
+    parts = src.parts(q)
+    if not parts:
+        raise SystemExit(f"{qname(q)}: a resource question has parts, the resource's metadata")
+    form = Form(CCTS_UI[f"{name}-{local(prop)}-support-form"], text(src.ins, q, SCHEMA.name), cls)
+    part_fields(src, form, f"{name}-{local(prop)}-support", parts)
     return form
 
 
@@ -654,13 +676,16 @@ def claim_bundle(src, corpus):
                                      src.question_help(prop, action), constraints,
                                      widget=widget_for(constraints, image, None, None)))
         supports = src.supports(action)
-        if not supports:
-            raise SystemExit(f"{qname(action)} names no supporting action (iiplat:supportWith): a claim must be supported")
-        form.fields.append(Field(CCTS_UI[f"{name}-{l}-claim-support"], CLAIMONT.isSupportedBy, "Supports",
-                                 f"The statements about this claim that support it: at least one per supporting "
-                                 f"action, {len(supports)} in all — " + ", ".join(src.action_label(a) for a in supports)
-                                 + " — and as many photographs as support the claim.",
-                                 node=support_form(src, name, prop, supports), min_count=len(supports),
+        if len(supports) > 1:
+            raise SystemExit(f"{qname(action)}: its claims cite {len(supports)} kinds of resource, which one field per "
+                             "path cannot project (one subform under claimont:isSupportedBy)")
+        resource = supports[0]
+        q = src.resource_question(resource)
+        help_ = " ".join(t for t in (text(src.ins, q, SCHEMA.text), text(src.ins, q, SKOS.note)) if t)
+        form.fields.append(Field(CCTS_UI[f"{name}-{l}-claim-support"], CLAIMONT.isSupportedBy, "Evidence",
+                                 f"What this claim cites in its support: at least one {text(src.ins, q, SCHEMA.name).lower()}, "
+                                 f"as many as support the claim — a resource may be cited by several claims. {help_}",
+                                 node=resource_form(src, name, prop, resource), min_count=1,
                                  max_count=None, widget=WIDGET_SUBFORM))
         b.forms.append(form)
         b.performs[form.iri] = [action]
@@ -717,27 +742,26 @@ def bundle_description(src, b):
         kind = ("One form per provide-value action of the corpus — the projection of the generated <local>-claim "
                 "shape — for a claim about the impact the workflow is run for: the claimed value (rdf:object, a "
                 "subform where the value is a node — the period's beginning and end, each an instant; the "
-                "delta's count) and the supports (claimont:isSupportedBy, a subform entered at least once per "
-                "supporting action: a statement about the claim whose rdf:predicate is the support's property, "
-                "chosen among the supports, and whose rdf:object is its value — here the count photograph: a "
-                "subform of the photograph's node, a schema:ImageObject whose IRI is its IPFS URI, with its content "
-                "URL and where it was taken — a place with its coordinates — as fields). The claim's subject (the impact) and predicate "
-                "(the property) are fixed by the step and the action, not entered, and so is each support's "
-                "subject (the claim); a photograph node's IRI is the IPFS URI of the captured image, assigned by "
-                "the client, and the node travels inline with the statement. The delta's data:lineage stub — a node typed "
+                "delta's count) and the evidence the claim cites (claimont:isSupportedBy, a subform entered at least "
+                "once, as often as resources are cited — here the count photograph: the photograph's node, a "
+                "schema:ImageObject whose IRI is its IPFS URI, with its content URL and where it was taken — a "
+                "place with its coordinates — as fields, the parts of the resource question). The claim's subject (the impact) and predicate "
+                "(the property) are fixed by the step and the action, not entered; a photograph node's IRI is the IPFS URI of the captured image, assigned by "
+                "the client, and the node travels inline with the claim's supporting statement — the exhibit list, (claim, claimont:isSupportedBy, resources), which the client publishes beside the claim; a resource may be cited by several claims. The delta's data:lineage stub — a node typed "
                 "data:DataAction and nothing else, until the Jellyfish integration — is added by the client, not "
                 "entered.")
     elif src.is_claimed(corpus):
         kind = ("One form per provide-value action of the corpus — the projection of the generated <local>-claim "
-                "shape: the claimed value (rdf:object) and the supports (claimont:isSupportedBy, a subform entered "
-                "at least once per supporting action: a statement about the claim whose rdf:predicate is the "
-                "support's property, chosen among the supports, and whose rdf:object is its value — a receipt's "
-                "content ID, or a photograph: a subform of the photograph's node, a schema:ImageObject whose IRI "
-                "is its IPFS URI, with its content URL and where it was taken — a place with its coordinates — as fields; one statement per "
-                "photograph, a claim admitting several). The claim's subject (the activity) and predicate (the "
-                "property) are fixed by the step and the action, not entered, and so is each support's subject "
-                "(the claim); a photograph node's IRI is the IPFS URI of the captured image, assigned by the "
-                "client, and the node travels inline with the statement.")
+                "shape: the claimed value (rdf:object) and the evidence the claim cites (claimont:isSupportedBy, a "
+                "subform entered at least once, as often as resources are cited: the resource's node — a "
+                "photograph, a schema:ImageObject whose IRI is its IPFS URI, with its content URL and where it "
+                "was taken — a place with its coordinates — as fields; or a disposal receipt, a "
+                "schema:DigitalDocument named the same way, with its content URL — the parts of the resource "
+                "question). The claim's subject (the activity) and predicate (the property) are fixed by the "
+                "step and the action, not entered; a node's IRI is the IPFS URI of the captured image or "
+                "document, assigned by the client, and the node travels inline with the claim's supporting "
+                "statement — the exhibit list, (claim, claimont:isSupportedBy, resources), which the client "
+                "publishes beside the claim; a resource may be cited by several claims.")
     else:
         kind = ("One form on the subject — the activity, or the site it acts on for a site corpus — the "
                 "projection of the corpus's completeness shape: one field per member. Each value is submitted "

@@ -2462,7 +2462,9 @@ iishape:SparqlAskQuery a sh:NodeShape ;
 # (iiplat:sparqlQueryText), and the SHACL node shape the entity conforms to
 # when the corpus is complete (iiplat:corpusShape). A question is an
 # aiao:Instrument that is also a schema:Question, with schema:name,
-# schema:text and iiplat:measurand -> the property its answer supplies. Both
+# schema:text and iiplat:measurand -> the property its answer supplies — or,
+# for the question a provide-resource action is performed with (2026-12-26),
+# no measurand of its own, its parts measuring the resource's properties. Both
 # are content of the standard's namespace, published with the standard, and
 # are held to these shapes where that content is validated; a workflow
 # step's iiplat:producesCorpus must name a corpus that conforms.
@@ -2667,9 +2669,22 @@ iishape:Question a sh:NodeShape ;
         sh:path iiplat:measurand ;
         skos:editorialNote "The property the answer supplies. The shape an answer must satisfy is not carried by the question: it is the standard's property shape whose sh:path is the measurand (ii-namespace iiplat:measurand)." ;
         sh:nodeKind sh:IRI ;
-        sh:minCount 1 ;
         sh:maxCount 1 ;
-        sh:message "A question has exactly one measurand, by IRI (iiplat:measurand)." ;
+        sh:message "A question has at most one measurand, by IRI (iiplat:measurand)." ;
+    ] ;
+
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        skos:editorialNote "A question has a measurand unless it is the question a provide-resource action is performed with (2026-12-26): that question asks for the resource itself, and its parts (impact:comprises) carry the measurands, the resource's own properties." ;
+        sh:message "The question has no measurand and no iiplat:ProvideResource action names it: a question measures a property unless it asks for a resource." ;
+        sh:prefixes iishape: ;
+        sh:select """
+            SELECT DISTINCT $this
+            WHERE {
+                FILTER NOT EXISTS { $this iiplat:measurand ?m . }
+                FILTER NOT EXISTS { ?action a iiplat:ProvideResource ; iiplat:performWithInstrument $this . }
+            }
+            """ ;
     ] ;
 
     sh:sparql [
@@ -2813,15 +2828,35 @@ iishape:ReifiedStatement a sh:NodeShape ;
         sh:message "claimont:hasClaimant is not a term of the Claim Ontology: the claimant is claimont:isMadeBy." ;
     ] .
 
-# A claim (claimont:Claim; decided 2026-12-15/16): beyond the reified triple,
-# it names the agent that makes it (claimont:isMadeBy) and what supports it
-# (claimont:isSupportedBy) — on II the outputs of the provide-value actions
-# the claim's own action names under iiplat:supportWith (ii-namespace),
-# each a statement ABOUT the claim (its rdf:subject is the claim), so that a
-# fresh claim has no supports until supported afresh. That the DID signing
-# the claim's publication is one of the claimant's is the publication path's
-# check, not this shape's (TS-0005 "The claimant"). A claim comprises no
-# claims in the Prototype (ROADMAP "Impacts").
+# A claim (claimont:Claim; decided 2026-12-15/16, revised 2026-12-26): beyond
+# the reified triple, it names the agent that makes it (claimont:isMadeBy)
+# and what supports it (claimont:isSupportedBy): the resources it cites as
+# its evidence, by IRI — artefacts (a photograph's node, a receipt's), other
+# agents' statements, earlier claims — which exist before the claim and are
+# about whatever they are about, not about the claim, and which any number
+# of claims may cite (a claim made anew after a discounting review cites
+# the evidence of the first and whatever was gathered since). On II the
+# citations are the output of the one provide-value action the claim's own
+# action names under iiplat:supportWith (ii-namespace), performed on the
+# claim for claimont:isSupportedBy — one statement (claim, isSupportedBy,
+# resources), the exhibit list in full, the owner's answer, author-gated like
+# any — which the projector unwraps onto the claim (TS-0005 step 4); the
+# resources themselves are the outputs of the iiplat:ProvideResource actions
+# that action comprises (iiplat:comprisesAction), and travel inline. So the
+# claim's own isSupportedBy triples are its exhibit list, what this claimant
+# put forward for this claim; what may be cited is the standard's value
+# shapes' business; and that there is at least one is a completeness
+# condition judged on the ledger, through the standard's claim wrapper
+# (iishape:ClaimSupported, below), not a condition of publication, since the
+# claim node arrives without the triples the statement will put on it — as an
+# impact arrives without its period (iishape:ImpactComplete). Until
+# 2026-12-26 a support had to be a statement ABOUT the claim (its
+# rdf:subject the claim) and the claim had to carry one at publication, which
+# conflated the evidence with the citing of it and refused the eye-witness's
+# account and the photograph taken before the claim was thought of. That the
+# DID signing the claim's publication is one of the claimant's is the
+# publication path's check, not this shape's (TS-0005 "The claimant"). A
+# claim comprises no claims in the Prototype (ROADMAP "Impacts").
 iishape:Claim a sh:NodeShape ;
     sh:targetClass claimont:Claim ;
 
@@ -2837,28 +2872,30 @@ iishape:Claim a sh:NodeShape ;
     sh:property [
         sh:path claimont:isSupportedBy ;
         sh:nodeKind sh:IRI ;
-        sh:minCount 1 ;
-        sh:message "A claim names at least one resource that supports it, by IRI (claimont:isSupportedBy)." ;
-    ] ;
-
-    sh:sparql [
-        a sh:SPARQLConstraint ;
-        sh:message "The support {?value} is a statement or claim whose rdf:subject is not this claim: a support is a statement about the claim it supports." ;
-        sh:prefixes iishape: ;
-        sh:select """
-            SELECT DISTINCT $this ?value
-            WHERE {
-                $this claimont:isSupportedBy ?value .
-                ?value rdf:subject ?subject .
-                FILTER ( ?subject != $this )
-            }
-            """ ;
+        sh:message "What supports a claim is cited by IRI (claimont:isSupportedBy): an artefact, a statement or a claim that exists as evidence in its own right. Which resources may support which claim is the standard's shapes' to say." ;
     ] ;
 
     sh:property [
         sh:path claimont:comprises ;
         sh:maxCount 0 ;
         sh:message "A claim comprises no claims in the Prototype (ROADMAP \"Impacts\": nesting is later-phase design)." ;
+    ] .
+
+# A supported claim (2026-12-26): what a standard's claim wrapper builds on by
+# sh:node, as its impact corpus shape builds on iishape:ImpactComplete. No
+# target: a claim arrives at publication without the isSupportedBy triples
+# its supporting action's statement puts on it, so this is a condition of
+# completeness, evaluated on the ledger, not of publication. The platform asks
+# only that there be one; the standard's wrapper says of what kinds, and how
+# many of each (one per action the supporting action comprises).
+iishape:ClaimSupported a sh:NodeShape ;
+    sh:node iishape:Claim ;
+
+    sh:property [
+        sh:path claimont:isSupportedBy ;
+        sh:nodeKind sh:IRI ;
+        sh:minCount 1 ;
+        sh:message "A claim cites at least one resource that supports it (claimont:isSupportedBy)." ;
     ] .
 
 # ---------------------------------------------------------------------------
@@ -3079,6 +3116,197 @@ iishape:ProvideValue a sh:NodeShape ;
         sh:path iiplat:motivateWith ;
         sh:maxCount 0 ;
         sh:message "A provide-value action names no motivating actions; only a review-value action does." ;
+    ] ;
+
+    sh:property [
+        sh:path iiplat:supportWith ;
+        skos:editorialNote "Decided 2026-12-16, revised 2026-12-26: exactly one, because the projector's third commit refuses two assertions of one (subject, predicate) in one message (TS-0005 \"Step 4 — assertion\"); several kinds of support are several actions the one comprises." ;
+        sh:nodeKind sh:IRI ;
+        sh:class iiplat:ProvideValue ;
+        sh:maxCount 1 ;
+        sh:message "A provide-value action names at most one supporting action the ledger holds under iiplat:supportWith, a provide-value action." ;
+    ] ;
+
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "The action produces a claimont:Claim but names no supporting action (iiplat:supportWith): a claim is supported." ;
+        sh:prefixes iishape: ;
+        sh:select """
+            SELECT DISTINCT $this
+            WHERE {
+                $this iiplat:expectedOutputType claimont:Claim .
+                FILTER NOT EXISTS { $this iiplat:supportWith ?s . }
+            }
+            """ ;
+    ] ;
+
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "The supporting action {?value} is not for claimont:isSupportedBy on a claimont:Claim: a claim's supports are the exhibit list its supporting action states." ;
+        sh:prefixes iishape: ;
+        sh:select """
+            SELECT DISTINCT $this ?value
+            WHERE {
+                $this iiplat:supportWith ?value .
+                FILTER NOT EXISTS {
+                    ?value iiplat:forProperty claimont:isSupportedBy ;
+                           iiplat:forSubjectClass claimont:Claim ;
+                           iiplat:expectedOutputType rdf:Statement .
+                }
+            }
+            """ ;
+    ] ;
+
+    sh:property [
+        sh:path iiplat:comprisesAction ;
+        skos:editorialNote "The provide-resource actions whose outputs the action's one statement cites, one per kind of resource (2026-12-26)." ;
+        sh:nodeKind sh:IRI ;
+        sh:class iiplat:ProvideResource ;
+        sh:message "An action a provide-value action comprises is an iiplat:ProvideResource the ledger holds (iiplat:comprisesAction)." ;
+    ] ;
+
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "The action comprises provide-resource actions but is not for claimont:isSupportedBy: only the action that cites what supports a claim comprises actions." ;
+        sh:prefixes iishape: ;
+        sh:select """
+            SELECT DISTINCT $this
+            WHERE {
+                $this iiplat:comprisesAction ?a .
+                FILTER NOT EXISTS { $this iiplat:forProperty claimont:isSupportedBy . }
+            }
+            """ ;
+    ] ;
+
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "The action is for claimont:isSupportedBy but comprises no provide-resource action (iiplat:comprisesAction): what a claim may cite is said by the actions that produce it." ;
+        sh:prefixes iishape: ;
+        sh:select """
+            SELECT DISTINCT $this
+            WHERE {
+                $this iiplat:forProperty claimont:isSupportedBy .
+                FILTER NOT EXISTS { $this iiplat:comprisesAction ?a . }
+            }
+            """ ;
+    ] .
+
+# A provide-resource action (iiplat:ProvideResource, 2026-12-26): an action,
+# but not an information action — an information action supplies or reviews
+# information, a provide-resource action creates or imports an artefact, a
+# resource of one class (a photograph, a receipt) that a claim cites. So it is
+# not an iishape:InformationAction: it names no property, no subject or
+# object class, and its question has no measurand of its own, since it gathers
+# an artefact, not information (its parts, the artefact's metadata, have). It
+# is reached from the provide-value action for claimont:isSupportedBy that
+# comprises it, and is never a bounty task's action (the owner performs it).
+iishape:ProvideResource a sh:NodeShape ;
+    sh:targetClass iiplat:ProvideResource ;
+    sh:nodeKind sh:IRI ;
+    sh:message "A provide-resource action is an IRI node." ;
+
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue iiplat:Action ;
+        sh:message "A provide-resource action is typed iiplat:Action as well as its kind." ;
+    ] ;
+
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue skos:Concept ;
+        sh:message "A provide-resource action is typed skos:Concept, as every action is." ;
+    ] ;
+
+    sh:property [
+        sh:path iiplat:expectedOutputType ;
+        sh:nodeKind sh:IRI ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "A provide-resource action names exactly one expected output type, the class of the resource it produces." ;
+    ] ;
+
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "The expected output type {?value} is a statement, claim, attestation or review: a provide-resource action produces a resource, not a statement about a subject." ;
+        sh:prefixes iishape: ;
+        sh:select """
+            SELECT DISTINCT $this ?value
+            WHERE {
+                $this iiplat:expectedOutputType ?value .
+                FILTER ( ?value IN ( rdf:Statement, claimont:Claim, claimont:Attestation, iiplat:Review ) )
+            }
+            """ ;
+    ] ;
+
+    sh:property [
+        sh:path iiplat:performWithInstrument ;
+        sh:nodeKind sh:IRI ;
+        sh:class aiao:Instrument ;
+        sh:minCount 1 ;
+        sh:message "A provide-resource action is performed with at least one instrument the ledger holds, a question asking for the resource." ;
+    ] ;
+
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "The instrument {?value} has a measurand: the question a provide-resource action is performed with asks for the resource itself, and only its parts measure its properties." ;
+        sh:prefixes iishape: ;
+        sh:select """
+            SELECT DISTINCT $this ?value
+            WHERE {
+                $this iiplat:performWithInstrument ?value .
+                ?value iiplat:measurand ?m .
+            }
+            """ ;
+    ] ;
+
+    sh:property [
+        sh:path iiplat:outputValidityTest ;
+        sh:nodeKind sh:IRI ;
+        sh:class sh:NodeShape ;
+        sh:maxCount 1 ;
+        sh:message "A provide-resource action names at most one output validity test, a sh:NodeShape the ledger holds — the resource's shape; where it names none, the output is held to its expected output type alone." ;
+    ] ;
+
+    sh:property [
+        sh:path iiplat:forProperty ;
+        sh:maxCount 0 ;
+        sh:message "A provide-resource action names no property (iiplat:forProperty): it produces a resource, not a statement about a subject." ;
+    ] ;
+
+    sh:property [
+        sh:path iiplat:forSubjectClass ;
+        sh:maxCount 0 ;
+        sh:message "A provide-resource action names no subject class (iiplat:forSubjectClass): it produces a resource, not a statement about a subject." ;
+    ] ;
+
+    sh:property [
+        sh:path iiplat:forObjectClass ;
+        sh:maxCount 0 ;
+        sh:message "A provide-resource action names no object class (iiplat:forObjectClass): it produces a resource, not a statement about a subject." ;
+    ] ;
+
+    sh:property [
+        sh:path iiplat:reviewPredicate ;
+        sh:maxCount 0 ;
+        sh:message "A provide-resource action names no review predicate; only a review-value action does: it produces a resource, not a statement about a subject." ;
+    ] ;
+
+    sh:property [
+        sh:path iiplat:motivateWith ;
+        sh:maxCount 0 ;
+        sh:message "A provide-resource action names no motivating action; only a review-value action does: it produces a resource, not a statement about a subject." ;
+    ] ;
+
+    sh:property [
+        sh:path iiplat:supportWith ;
+        sh:maxCount 0 ;
+        sh:message "A provide-resource action names no supporting action; only the provide-value action producing a claim does: it produces a resource, not a statement about a subject." ;
+    ] ;
+
+    sh:property [
+        sh:path iiplat:comprisesAction ;
+        sh:maxCount 0 ;
+        sh:message "A provide-resource action names no comprised action; only the provide-value action for claimont:isSupportedBy does: it produces a resource, not a statement about a subject." ;
     ] .
 
 iishape:ReviewValue a sh:NodeShape ;

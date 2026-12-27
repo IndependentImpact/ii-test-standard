@@ -12,22 +12,32 @@
   ui:widget <https://shape2form.dev/vocab/ui#subform> .
 
 <https://independentimpact.org/standards/ccts/shape2form/TreePlantingMonitoring-hasIndicatorValueDelta-claim-support>
-  ui:label "Supports" ;
-  ui:help "The statements about this claim that support it: at least one per supporting action, 1 in all — Provide the count photograph — and as many photographs as support the claim." ;
+  ui:label "Evidence" ;
+  ui:help "What this claim cites in its support: at least one count photograph, as many as support the claim — a resource may be cited by several claims. Provide the geotagged photograph from which the surviving trees were counted. Asks for the photograph itself — a resource the claim cites (claimont:isSupportedBy), one node per photograph, a claim citing as many as support it, and any number of claims citing one; the question has no measurand, its parts measuring the node's properties (ii-namespace iiplat:ProvideResource). The period's and the delta's alike, the same photograph supporting both. Taken on the site on the day of the count, the period's end, from which the surviving planted trees can be counted. The photograph is a node of its own (schema:ImageObject, dcmitype:Image) whose IRI is its IPFS URI; the parts are its metadata — the content URL and where it was taken." ;
   ui:order 2 ;
   ui:widget <https://shape2form.dev/vocab/ui#subform> .
 
-<https://independentimpact.org/standards/ccts/shape2form/TreePlantingMonitoring-hasIndicatorValueDelta-support-object>
-  ui:label "Count photograph" ;
-  ui:help "Provide the geotagged photograph from which the surviving trees were counted. Answered about the claim it supports, once per photograph — a claim may be supported by several. The period's and the delta's alike, the same photograph supporting both. Taken on the site on the day of the count, the period's end, from which the surviving planted trees can be counted. The photograph is a node of its own (schema:ImageObject, dcmitype:Image) whose IRI is its IPFS URI; the parts are its metadata — the content URL and where it was taken." ;
-  ui:order 2 ;
-  ui:widget <https://shape2form.dev/vocab/ui#subform> .
-
-<https://independentimpact.org/standards/ccts/shape2form/TreePlantingMonitoring-hasIndicatorValueDelta-support-predicate>
-  ui:label "Support" ;
-  ui:help "Which support this statement is: Provide the count photograph (ccts:supportingPhoto)." ;
+<https://independentimpact.org/standards/ccts/shape2form/TreePlantingMonitoring-hasIndicatorValueDelta-support-contentUrl>
+  ui:label "Photograph" ;
+  ui:help "The photograph itself: its IPFS URI (ipfs://<CID>), which is also the node's IRI." ;
   ui:order 1 ;
-  ui:widget <https://shape2form.dev/vocab/ui#radio> .
+  ui:widget <https://shape2form.dev/vocab/ui#imageCapture> .
+
+<https://independentimpact.org/standards/ccts/shape2form/TreePlantingMonitoring-hasIndicatorValueDelta-support-locationCreated>
+  ui:label "Where taken" ;
+  ui:help "Where was the count photograph taken? From its geotag. A place (schema:Place) with the geotag's coordinates; must fall on the site." ;
+  ui:order 2 ;
+  ui:widget <https://shape2form.dev/vocab/ui#subform> .
+
+<https://independentimpact.org/standards/ccts/shape2form/TreePlantingMonitoring-hasIndicatorValueDelta-support-locationCreated-latitude>
+  ui:label "Latitude" ;
+  ui:help "What is the latitude at which the count photograph was taken? Decimal degrees, WGS84." ;
+  ui:order 1 .
+
+<https://independentimpact.org/standards/ccts/shape2form/TreePlantingMonitoring-hasIndicatorValueDelta-support-locationCreated-longitude>
+  ui:label "Longitude" ;
+  ui:help "What is the longitude at which the count photograph was taken? Decimal degrees, WGS84." ;
+  ui:order 2 .
 
 <https://independentimpact.org/standards/ccts/shape2form/TreePlantingMonitoring-hasIndicatorValueDelta-value>
   ui:label "Change in living trees" ;
@@ -41,8 +51,8 @@
   ui:widget <https://shape2form.dev/vocab/ui#subform> .
 
 <https://independentimpact.org/standards/ccts/shape2form/TreePlantingMonitoring-hasTemporalLocation-claim-support>
-  ui:label "Supports" ;
-  ui:help "The statements about this claim that support it: at least one per supporting action, 1 in all — Provide the count photograph — and as many photographs as support the claim." ;
+  ui:label "Evidence" ;
+  ui:help "What this claim cites in its support: at least one count photograph, as many as support the claim — a resource may be cited by several claims. Provide the geotagged photograph from which the surviving trees were counted. Asks for the photograph itself — a resource the claim cites (claimont:isSupportedBy), one node per photograph, a claim citing as many as support it, and any number of claims citing one; the question has no measurand, its parts measuring the node's properties (ii-namespace iiplat:ProvideResource). The period's and the delta's alike, the same photograph supporting both. Taken on the site on the day of the count, the period's end, from which the surviving planted trees can be counted. The photograph is a node of its own (schema:ImageObject, dcmitype:Image) whose IRI is its IPFS URI; the parts are its metadata — the content URL and where it was taken." ;
   ui:order 2 ;
   ui:widget <https://shape2form.dev/vocab/ui#subform> .
 
@@ -68,36 +78,24 @@
   ui:help "On what date does the monitoring period end — the date the surviving trees were counted? After the period's start; the day of the count. A UTC timestamp." ;
   ui:order 1 .
 
-<https://independentimpact.org/standards/ccts/shape2form/TreePlantingMonitoring-hasTemporalLocation-support-object>
-  ui:label "Count photograph" ;
-  ui:help "Provide the geotagged photograph from which the surviving trees were counted. Answered about the claim it supports, once per photograph — a claim may be supported by several. The period's and the delta's alike, the same photograph supporting both. Taken on the site on the day of the count, the period's end, from which the surviving planted trees can be counted. The photograph is a node of its own (schema:ImageObject, dcmitype:Image) whose IRI is its IPFS URI; the parts are its metadata — the content URL and where it was taken." ;
-  ui:order 2 ;
-  ui:widget <https://shape2form.dev/vocab/ui#subform> .
-
-<https://independentimpact.org/standards/ccts/shape2form/TreePlantingMonitoring-hasTemporalLocation-support-predicate>
-  ui:label "Support" ;
-  ui:help "Which support this statement is: Provide the count photograph (ccts:supportingPhoto)." ;
-  ui:order 1 ;
-  ui:widget <https://shape2form.dev/vocab/ui#radio> .
-
-<https://independentimpact.org/standards/ccts/shape2form/TreePlantingMonitoring-supportingPhoto-contentUrl>
+<https://independentimpact.org/standards/ccts/shape2form/TreePlantingMonitoring-hasTemporalLocation-support-contentUrl>
   ui:label "Photograph" ;
   ui:help "The photograph itself: its IPFS URI (ipfs://<CID>), which is also the node's IRI." ;
   ui:order 1 ;
   ui:widget <https://shape2form.dev/vocab/ui#imageCapture> .
 
-<https://independentimpact.org/standards/ccts/shape2form/TreePlantingMonitoring-supportingPhoto-locationCreated>
+<https://independentimpact.org/standards/ccts/shape2form/TreePlantingMonitoring-hasTemporalLocation-support-locationCreated>
   ui:label "Where taken" ;
   ui:help "Where was the count photograph taken? From its geotag. A place (schema:Place) with the geotag's coordinates; must fall on the site." ;
   ui:order 2 ;
   ui:widget <https://shape2form.dev/vocab/ui#subform> .
 
-<https://independentimpact.org/standards/ccts/shape2form/TreePlantingMonitoring-supportingPhoto-locationCreated-latitude>
+<https://independentimpact.org/standards/ccts/shape2form/TreePlantingMonitoring-hasTemporalLocation-support-locationCreated-latitude>
   ui:label "Latitude" ;
   ui:help "What is the latitude at which the count photograph was taken? Decimal degrees, WGS84." ;
   ui:order 1 .
 
-<https://independentimpact.org/standards/ccts/shape2form/TreePlantingMonitoring-supportingPhoto-locationCreated-longitude>
+<https://independentimpact.org/standards/ccts/shape2form/TreePlantingMonitoring-hasTemporalLocation-support-locationCreated-longitude>
   ui:label "Longitude" ;
   ui:help "What is the longitude at which the count photograph was taken? Decimal degrees, WGS84." ;
   ui:order 2 .

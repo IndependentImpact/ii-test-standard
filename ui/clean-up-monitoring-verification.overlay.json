@@ -7,7 +7,7 @@
   },
   "https://independentimpact.org/standards/ccts/shape2form/CleanUpMonitoringVerification-hasTemporalLocation-review-form|http://www.w3.org/1999/02/22-rdf-syntax-ns#object": {
     "label": "Outcome",
-    "help": "Verified — The reviewed claim was verified from its supports; the accepted outcome of a verification review. Not verified — The reviewed claim could not be verified from its supports; the owner revises the claim or its supports and a fresh review follows.",
+    "help": "Verified — The reviewed claim was verified from the evidence it cites; the accepted outcome of a verification review. Not verified — The reviewed claim could not be verified from the evidence it cites; the owner makes the claim anew — citing the evidence of the first beside what was gathered since — and a fresh review follows.",
     "order": 2,
     "widget": "https://shape2form.dev/vocab/ui#radio"
   },
@@ -19,7 +19,7 @@
   },
   "https://independentimpact.org/standards/ccts/shape2form/CleanUpMonitoringVerification-hasIndicatorValueDelta-review-form|http://www.w3.org/1999/02/22-rdf-syntax-ns#object": {
     "label": "Outcome",
-    "help": "Verified — The reviewed claim was verified from its supports; the accepted outcome of a verification review. Not verified — The reviewed claim could not be verified from its supports; the owner revises the claim or its supports and a fresh review follows.",
+    "help": "Verified — The reviewed claim was verified from the evidence it cites; the accepted outcome of a verification review. Not verified — The reviewed claim could not be verified from the evidence it cites; the owner makes the claim anew — citing the evidence of the first beside what was gathered since — and a fresh review follows.",
     "order": 2,
     "widget": "https://shape2form.dev/vocab/ui#radio"
   },

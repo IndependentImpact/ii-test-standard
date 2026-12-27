@@ -3,14 +3,16 @@
 ## `platform-shapes.ttl` — the platform's SHACL shapes, a snapshot
 
 A copy of ii-backend's `assets/storage-service/shacl-shapes/platform-shapes.ttl`
-(the `iishape:` namespace) as of that repository's commit `9f62e78`
-(2026-12-21, the lifting of the one-kind-per-standard constraint on
-`iishape:Standard` as committed), taken 2026-12-21. It is a fixture, not an
+(the `iishape:` namespace) as of that repository's commit `c664464`
+(2026-12-27, the revision of what supports a claim — `iishape:Claim` no
+longer requiring a support at publication, `iishape:ClaimSupported`,
+`iishape:ProvideResource` — as committed), taken 2026-12-27; before it,
+commit `9f62e78` of 2026-12-21. It is a fixture, not an
 artefact of the standard: `tests/test_corpus_shapes.py` loads it so that the
 shapes CCTS reaches through `sh:node` — `iishape:ImpactComplete`, on which the
-tree planting monitoring corpus's completeness shape builds, and
-`iishape:Period` and `iishape:IndicatorValueDelta`, on which its members'
-value shapes build — resolve under pySHACL as they do on the platform, where
+tree planting monitoring corpus's completeness shape builds, `iishape:Period`
+and `iishape:IndicatorValueDelta`, on which its members' value shapes build,
+and `iishape:ClaimSupported`, on which its claim wrappers build — resolve under pySHACL as they do on the platform, where
 the ledger holds them. Refresh it when the platform's shapes change in a way
 that bears on CCTS; nothing here is edited by hand.
 

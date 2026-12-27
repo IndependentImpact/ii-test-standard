@@ -21,7 +21,7 @@ cctsshp:PropertyValueShapes a owl:Ontology ;
     dcterms:title "Community Contribution Test Standard — Property Value Shapes"@en ;
     dcterms:description "The standards-body-authored half of CCTS's data requirements: for every property that is a member of an information corpus (informationCorpora/information-corpora.ttl), one value shape — a target-less sh:NodeShape, named <property local name>-value in the cctsshp: namespace, that the property's value must conform to (datatype, bounds, pattern, allowed concepts, class). The value shape is written once and reused twice by the generated half (informationCorpora/corpus-shapes.ttl, from tooling/generate_shapes.py): in the dereified wrapper, the sh:PropertyShape whose sh:path is the property, which the corpus completeness shape applies to the activity once the Fluree projector has unwrapped the owner's statements; and in the reified wrapper, the shape of the rdf:Statement or claimont:Claim node as the agent submits it, whose rdf:object must conform to the same value shape. A review question's value is the reviewer's finding, free text: every -reviewFinding property shares cctsshp:review-finding-value, which the generator applies to any such member that has no value shape of its own; a review predicate's value is an outcome concept of its scheme (cctsshp:hasValidationReviewOutcome-value, cctsshp:hasVerificationReviewOutcome-value), which the generator applies to the rdf:object of an iiplat:Review under it. A claim property has no shape of its own for its supports: its action names the supporting actions (iiplat:supportWith; actions/actions.ttl), and the generator holds claimont:isSupportedBy to one statement per supporting action, conforming to the support property's statement wrapper, whose value shape is here (decided 2026-12-16 for the monitoring claims about an impact; every claim since 2026-12-21, when the <property local name>-evidence shapes and the ccts:Evidence node they described were retired). A member of an impact corpus is one of impactont's properties, and its value shape builds on the platform's shape for it (iishape:). Every node here carries an explicit IRI — property shapes, list cells included — because Fluree accepts no anonymous node inside a named graph (ii-backend TS-0024 Addendum A, finding 6a); the cctsshp: namespace is catalogued as ledger-authored under CCTS's authority and these shapes are written into its graph at the standard's publication."@en ;
     dcterms:issued "2026-11-30"^^xsd:date ;
-    dcterms:modified "2026-12-23"^^xsd:date ;
+    dcterms:modified "2026-12-27"^^xsd:date ;
     owl:imports <https://independentimpact.org/standards/ccts/> ;
     owl:imports <https://independentimpact.org/standards/ccts/concepts/> .
 
@@ -48,11 +48,6 @@ cctsshp:hasVerificationReviewOutcome-value a sh:NodeShape ;
     sh:message "A verification review's outcome is verified or not verified."@en .
 cctsshp:hasVerificationReviewOutcome-value-in rdf:first ccts-cs:verified ; rdf:rest cctsshp:hasVerificationReviewOutcome-value-in-1 .
 cctsshp:hasVerificationReviewOutcome-value-in-1 rdf:first ccts-cs:not-verified ; rdf:rest rdf:nil .
-
-cctsshp:content-id-value a sh:NodeShape ;
-    rdfs:comment "A content address (CID): a non-empty string without whitespace. The anchor syntax is fixed by the platform binding profile in force."@en ;
-    sh:datatype xsd:string ;
-    sh:pattern "^\\S+$" .
 
 cctsshp:latitude-value a sh:NodeShape ;
     sh:datatype xsd:decimal ;
@@ -154,9 +149,9 @@ cctsshp:priorLandCover-value-in-2 rdf:first ccts-cs:cropland ; rdf:rest cctsshp:
 cctsshp:priorLandCover-value-in-3 rdf:first ccts-cs:degraded-land ; rdf:rest rdf:nil .
 
 # ---------------------------------------------------------------------------
-# Tree planting — implementation (claims, each supported by statements
-# about the claim — actions/actions.ttl, iiplat:supportWith — whose value
-# shapes are the support properties' below and under "Supports")
+# Tree planting — implementation (claims, each citing its evidence —
+# actions/actions.ttl, iiplat:supportWith — whose shapes are under
+# "Resources" below)
 # ---------------------------------------------------------------------------
 
 cctsshp:treeSpecies-implemented-value a sh:NodeShape ;
@@ -183,9 +178,9 @@ cctsshp:plantingDate-implemented-value a sh:NodeShape ;
 # by (2026-12-21). The cross-property rules — the period begins twelve
 # months after planting, or no earlier than the clean-up date; the delta
 # is at most the number planted, or the site's waste area — are the corpus
-# constraints (corpus-constraints.ttl). The claims are supported by
-# statements about the claim (actions/actions.ttl, iiplat:supportWith),
-# whose value shapes are under "Supports".
+# constraints (corpus-constraints.ttl). The claims cite their evidence
+# (actions/actions.ttl, iiplat:supportWith), whose shapes are under
+# "Resources".
 # ---------------------------------------------------------------------------
 
 cctsshp:hasTemporalLocation-value a sh:NodeShape ;
@@ -249,34 +244,29 @@ cctsshp:disposalRoute-implemented-value a sh:NodeShape ;
     sh:message "The disposal route must be recycled or landfilled."@en .
 
 # ---------------------------------------------------------------------------
-# Supports — the value shapes of the properties under which a statement
-# about a claim supports it (ccts:supportingPhoto, ccts:supportingReceiptCid).
-# What a claim's supports must be is said by its action
-# (iiplat:supportWith), from which the generator derives the claim wrapper;
-# until 2026-12-21 the implementation claims pointed at a ccts:Evidence
-# node conforming to the PhotographicEvidence and ReceiptEvidence shapes
-# that stood here.
-# ---------------------------------------------------------------------------
-
-cctsshp:supportingPhoto-value a sh:NodeShape ;
-    sh:node cctsshp:Photograph .
-
-cctsshp:supportingReceiptCid-value a sh:NodeShape ;
-    sh:node cctsshp:content-id-value .
-
-# ---------------------------------------------------------------------------
-# Photographs — the site's at design time (ccts:sitePhoto) and a claim's
-# supporting ones (ccts:supportingPhoto) are nodes of their own: a
+# Resources — the shapes of what a claim cites as its evidence
+# (claimont:isSupportedBy): a photograph, a disposal receipt. Each is the
+# iiplat:outputValidityTest of the provide-resource action that produces
+# it (actions/actions.ttl), which the generators read to build the claim
+# wrapper — which kinds a claim cites, at least one of each, is said by
+# the actions the claim's supporting action comprises (iiplat:supportWith,
+# iiplat:comprisesAction). A photograph — the site's at design time
+# (ccts:sitePhoto) and a claim's — is a node of its own: a
 # schema:ImageObject and dcmitype:Image whose IRI is its IPFS URI, carrying
 # that URI as its content URL and where it was taken, a schema:Place with
 # the geotag's coordinates — the metadata the photograph questions' parts
-# ask for (instruments/instruments.ttl). The parts' value shapes are the
-# part properties' (<local>-value: contentUrl, locationCreated, latitude,
-# longitude), which the generators look up by the part's local name.
+# ask for (instruments/instruments.ttl); a receipt is a
+# schema:DigitalDocument named the same way, carrying its content URL. The
+# parts' value shapes are the part properties' (<local>-value: contentUrl,
+# locationCreated, latitude, longitude), which the generators look up by
+# the part's local name. Until 2026-12-27 a claim's supports were
+# statements about the claim under ccts:supportingPhoto and
+# ccts:supportingReceiptCid (a content ID), whose value shapes stood here;
+# until 2026-12-21 a ccts:Evidence node.
 # ---------------------------------------------------------------------------
 
 cctsshp:Photograph a sh:NodeShape ;
-    rdfs:comment "A photograph: a schema:ImageObject and dcmitype:Image named by its IPFS URI (ipfs://<CID>; ii-backend TS-0028), carrying that URI as its schema:contentUrl and, under schema:locationCreated, the place it was taken. The node travels inline with the statement that cites it."@en ;
+    rdfs:comment "A photograph: a schema:ImageObject and dcmitype:Image named by its IPFS URI (ipfs://<CID>; ii-backend TS-0028), carrying that URI as its schema:contentUrl and, under schema:locationCreated, the place it was taken. The node travels inline with the claim that cites it."@en ;
     sh:class schema:ImageObject , dcmitype:Image ;
     sh:nodeKind sh:IRI ;
     sh:pattern "^ipfs://\\S+$" ;
@@ -312,8 +302,22 @@ cctsshp:PhotoLocation-longitude a sh:PropertyShape ;
     sh:minCount 1 ; sh:maxCount 1 ;
     sh:message "The place a photograph was taken carries its longitude."@en .
 
+cctsshp:DisposalReceipt a sh:NodeShape ;
+    rdfs:comment "A disposal receipt — of the recycling facility or the registered landfill that took the collected waste, naming the route and dated: a schema:DigitalDocument named by its IPFS URI (ipfs://<CID>; ii-backend TS-0028), carrying that URI as its schema:contentUrl. The node travels inline with the claim that cites it."@en ;
+    sh:class schema:DigitalDocument ;
+    sh:nodeKind sh:IRI ;
+    sh:pattern "^ipfs://\\S+$" ;
+    sh:message "A disposal receipt is a node typed schema:DigitalDocument whose IRI is its IPFS URI (ipfs://<CID>)."@en ;
+    sh:property cctsshp:DisposalReceipt-contentUrl .
+
+cctsshp:DisposalReceipt-contentUrl a sh:PropertyShape ;
+    sh:path schema:contentUrl ;
+    sh:node cctsshp:contentUrl-value ;
+    sh:minCount 1 ; sh:maxCount 1 ;
+    sh:message "A disposal receipt carries exactly one content URL: its IPFS URI, the same as its IRI."@en .
+
 cctsshp:contentUrl-value a sh:NodeShape ;
-    rdfs:comment "A photograph's content URL: its IPFS URI as an xsd:anyURI literal (a literal, not an IRI, so that the platform's resolution check does not look it up under a namespace; TS-0030). The anchor syntax is fixed by the platform binding profile in force (TS-0028)."@en ;
+    rdfs:comment "A photograph's or a receipt's content URL: its IPFS URI as an xsd:anyURI literal (a literal, not an IRI, so that the platform's resolution check does not look it up under a namespace; TS-0030). The anchor syntax is fixed by the platform binding profile in force (TS-0028)."@en ;
     sh:datatype xsd:anyURI ;
     sh:pattern "^ipfs://\\S+$" ;
     sh:message "A content URL is an IPFS URI (ipfs://<CID>)."@en .

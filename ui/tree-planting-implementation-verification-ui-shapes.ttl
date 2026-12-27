@@ -38,7 +38,7 @@ ccts-ui:TreePlantingImplementationVerification-treeSpecies-implemented-review-ob
     sh:in ( ccts-cs:verified ccts-cs:not-verified ) ;
     sh:minCount 1 ;
     sh:maxCount 1 ;
-    sh:description "Verified — The reviewed claim was verified from its supports; the accepted outcome of a verification review. Not verified — The reviewed claim could not be verified from its supports; the owner revises the claim or its supports and a fresh review follows."@en .
+    sh:description "Verified — The reviewed claim was verified from the evidence it cites; the accepted outcome of a verification review. Not verified — The reviewed claim could not be verified from the evidence it cites; the owner makes the claim anew — citing the evidence of the first beside what was gathered since — and a fresh review follows."@en .
 
 ccts-ui:TreePlantingImplementationVerification-treesNumber-implemented-review-form a sh:NodeShape ;
     rdfs:label "Verify the number of trees planted"@en ;
@@ -58,7 +58,7 @@ ccts-ui:TreePlantingImplementationVerification-treesNumber-implemented-review-ob
     sh:in ( ccts-cs:verified ccts-cs:not-verified ) ;
     sh:minCount 1 ;
     sh:maxCount 1 ;
-    sh:description "Verified — The reviewed claim was verified from its supports; the accepted outcome of a verification review. Not verified — The reviewed claim could not be verified from its supports; the owner revises the claim or its supports and a fresh review follows."@en .
+    sh:description "Verified — The reviewed claim was verified from the evidence it cites; the accepted outcome of a verification review. Not verified — The reviewed claim could not be verified from the evidence it cites; the owner makes the claim anew — citing the evidence of the first beside what was gathered since — and a fresh review follows."@en .
 
 ccts-ui:TreePlantingImplementationVerification-plantingDate-implemented-review-form a sh:NodeShape ;
     rdfs:label "Verify the planting date"@en ;
@@ -78,7 +78,7 @@ ccts-ui:TreePlantingImplementationVerification-plantingDate-implemented-review-o
     sh:in ( ccts-cs:verified ccts-cs:not-verified ) ;
     sh:minCount 1 ;
     sh:maxCount 1 ;
-    sh:description "Verified — The reviewed claim was verified from its supports; the accepted outcome of a verification review. Not verified — The reviewed claim could not be verified from its supports; the owner revises the claim or its supports and a fresh review follows."@en .
+    sh:description "Verified — The reviewed claim was verified from the evidence it cites; the accepted outcome of a verification review. Not verified — The reviewed claim could not be verified from the evidence it cites; the owner makes the claim anew — citing the evidence of the first beside what was gathered since — and a fresh review follows."@en .
 
 ccts-ui:TreePlantingImplementationVerification-treeSpecies-implemented-reviewFinding-statement-form a sh:NodeShape ;
     rdfs:label "State a finding on the tree species planted"@en ;

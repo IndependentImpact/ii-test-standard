@@ -38,7 +38,7 @@ ccts-ui:CleanUpMonitoringVerification-hasTemporalLocation-review-object a sh:Pro
     sh:in ( ccts-cs:verified ccts-cs:not-verified ) ;
     sh:minCount 1 ;
     sh:maxCount 1 ;
-    sh:description "Verified — The reviewed claim was verified from its supports; the accepted outcome of a verification review. Not verified — The reviewed claim could not be verified from its supports; the owner revises the claim or its supports and a fresh review follows."@en .
+    sh:description "Verified — The reviewed claim was verified from the evidence it cites; the accepted outcome of a verification review. Not verified — The reviewed claim could not be verified from the evidence it cites; the owner makes the claim anew — citing the evidence of the first beside what was gathered since — and a fresh review follows."@en .
 
 ccts-ui:CleanUpMonitoringVerification-hasIndicatorValueDelta-review-form a sh:NodeShape ;
     rdfs:label "Verify the area cleaned"@en ;
@@ -58,7 +58,7 @@ ccts-ui:CleanUpMonitoringVerification-hasIndicatorValueDelta-review-object a sh:
     sh:in ( ccts-cs:verified ccts-cs:not-verified ) ;
     sh:minCount 1 ;
     sh:maxCount 1 ;
-    sh:description "Verified — The reviewed claim was verified from its supports; the accepted outcome of a verification review. Not verified — The reviewed claim could not be verified from its supports; the owner revises the claim or its supports and a fresh review follows."@en .
+    sh:description "Verified — The reviewed claim was verified from the evidence it cites; the accepted outcome of a verification review. Not verified — The reviewed claim could not be verified from the evidence it cites; the owner makes the claim anew — citing the evidence of the first beside what was gathered since — and a fresh review follows."@en .
 
 ccts-ui:CleanUpMonitoringVerification-hasTemporalLocation-reviewFinding-statement-form a sh:NodeShape ;
     rdfs:label "State a finding on the monitoring period"@en ;
