@@ -27,10 +27,12 @@ from rdflib.collection import Collection
 REPO_ROOT = Path(__file__).resolve().parent.parent
 PROCESS_DIR = REPO_ROOT / "workflows"
 # The bundle a workflow's publication carries as its definitions: the authored
-# applicability tests and the generated corpus shapes, with the property value
-# shapes and corpus constraints they reach (tooling/emit_workflow_payload.py).
+# applicability and completion tests and the generated corpus shapes, with the
+# property value shapes and corpus constraints they reach
+# (tooling/emit_workflow_payload.py).
 TESTS_BUNDLE = [
     REPO_ROOT / "workflows" / "applicability-tests.ttl",
+    REPO_ROOT / "workflows" / "completion-tests.ttl",
     REPO_ROOT / "informationCorpora" / "corpus-shapes.ttl",
     REPO_ROOT / "informationCorpora" / "property-value-shapes.ttl",
     REPO_ROOT / "informationCorpora" / "corpus-constraints.ttl",

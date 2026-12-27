@@ -151,6 +151,7 @@ CANONICAL_SOURCES = [
     "instruments/instruments.ttl",
     "actions/actions.ttl",
     "workflows/applicability-tests.ttl",
+    "workflows/completion-tests.ttl",
 ]
 
 CCTS = Namespace("https://independentimpact.org/standards/ccts/")

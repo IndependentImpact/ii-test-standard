@@ -247,6 +247,15 @@
       "ccts:dependencyOrder": 94
     },
     {
+      "@id": "ccts:release-0.4.0-completion-tests",
+      "@type": "ccts:ReleaseArtifact",
+      "ccts:relativePath": "workflows/completion-tests.ttl",
+      "ccts:artifactRole": "workflow-tests",
+      "ccts:parseFormat": "text/turtle",
+      "ccts:sourceStatus": "authored",
+      "ccts:dependencyOrder": 95
+    },
+    {
       "@id": "ccts:release-0.4.0-registration-process",
       "@type": "ccts:ReleaseArtifact",
       "ccts:relativePath": "workflows/registration/registration-process.ttl",

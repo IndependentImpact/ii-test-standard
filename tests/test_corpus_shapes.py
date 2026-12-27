@@ -36,6 +36,7 @@ SHAPE_FILES = [
     REPO_ROOT / "informationCorpora" / "corpus-constraints.ttl",
     REPO_ROOT / "methodologies" / "applicability-shapes.ttl",
     REPO_ROOT / "workflows" / "applicability-tests.ttl",
+    REPO_ROOT / "workflows" / "completion-tests.ttl",
     # The platform's shapes (iishape:), which the ledger holds: a snapshot.
     REPO_ROOT / "tests" / "fixtures" / "platform-shapes.ttl",
 ]

@@ -46,7 +46,7 @@ member of a `POST /workflows/create` request:
   `cctsshp:` namespace, which the platform catalogues as ledger-authored
   under CCTS's authority (TS-0030 "Namespace Authority");
 - with `--definitions PATH`, the tests themselves — every node of
-  workflows/applicability-tests.ttl, corpus-shapes.ttl,
+  workflows/applicability-tests.ttl, workflows/completion-tests.ttl, corpus-shapes.ttl,
   property-value-shapes.ttl and corpus-constraints.ttl but the ontology
   headers — are written to PATH as the envelope's `definitions` member
   (TS-0013 §4.8.8): a JSON-LD document of `data`'s form whose root nodes the
@@ -90,10 +90,12 @@ PROCESS_DIR = Path(__file__).resolve().parent / ".." / "workflows"
 IIBOUNT = Namespace("https://independentimpact.org/ns/vocab/bounties/")
 _ROOT = Path(__file__).resolve().parent.parent
 # The definitions a workflow's publication carries: the authored applicability
-# tests and the generated corpus shapes, with the authored value shapes and
-# corpus constraints they reach through sh:node — all content of cctsshp:.
+# and completion tests and the generated corpus shapes, with the authored value
+# shapes and corpus constraints they reach through sh:node — all content of
+# cctsshp:.
 TESTS_BUNDLE = (
     _ROOT / "workflows" / "applicability-tests.ttl",
+    _ROOT / "workflows" / "completion-tests.ttl",
     _ROOT / "informationCorpora" / "corpus-shapes.ttl",
     _ROOT / "informationCorpora" / "property-value-shapes.ttl",
     _ROOT / "informationCorpora" / "corpus-constraints.ttl",

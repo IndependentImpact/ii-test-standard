@@ -26,6 +26,7 @@ canonical_shape_sources:
 - instruments/instruments.ttl
 - actions/actions.ttl
 - workflows/applicability-tests.ttl
+- workflows/completion-tests.ttl
 prefixes:
   ccts: https://independentimpact.org/standards/ccts/
   ccts-act: https://independentimpact.org/standards/ccts/actions/

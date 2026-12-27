@@ -799,8 +799,7 @@ ccts-act:reviewValueFor-livingTreesImpact-hasIndicatorValueDelta a iiplat:Review
 # the run. The question asks for the impact itself and has no measurand;
 # its parts are what the route asks for beyond the fixed provenance (the
 # activity, $this) and type: the indicator and the site. The step completes
-# when the impact exists on the run's branch (workflows/applicability-
-# tests.ttl, the completion tests).
+# when the impact exists on the run's branch (workflows/completion-tests.ttl).
 # ---------------------------------------------------------------------------
 
 ccts-act:createLivingTreesImpact a iiplat:ProvideResource , iiplat:Action , skos:Concept ;

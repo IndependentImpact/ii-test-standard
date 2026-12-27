@@ -28,6 +28,7 @@ USES = (
     REPO_ROOT / "informationCorpora" / "corpus-constraints.ttl",
     REPO_ROOT / "informationCorpora" / "corpus-shapes.ttl",
     REPO_ROOT / "workflows" / "applicability-tests.ttl",
+    REPO_ROOT / "workflows" / "completion-tests.ttl",
 )
 
 

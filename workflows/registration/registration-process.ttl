@@ -43,7 +43,8 @@ ccts-wf:RegistrationProcess a owl:Ontology ;
 # catalogued on the platform as ledger-authored under CCTS's authority, and
 # travels with the workflow's publication as a member of the request's
 # definitions (TS-0013 §4.8.8, §18.1; decided 2026-11-23): the applicability
-# tests of workflows/applicability-tests.ttl and the generated corpus
+# tests of workflows/applicability-tests.ttl, the authored completion tests
+# of workflows/completion-tests.ttl and the generated corpus
 # shapes of informationCorpora/corpus-shapes.ttl (with the property value shapes
 # and corpus constraints they reach), written by the Workflow Handler into
 # the cctsshp: graph and resolved by IRI when a run evaluates them.
@@ -62,7 +63,7 @@ ccts-wf:RegistrationProcess a owl:Ontology ;
 # plan's impact, created through the platform's Impacts group on the run's
 # branch (TS-0003 "Creating impacts in a design run"; TS-0013 §19.1) — and
 # names as its completion test the ASK that the impact exists
-# (workflows/applicability-tests.ttl). The review steps are
+# (workflows/completion-tests.ttl). The review steps are
 # bounty-anchored (TS-0003 "Bounty-anchored steps"): each carries, under
 # iiplat:bountyTemplate, the template whose tasks are the review-value
 # actions of the corpus, one task per reviewed property (iibount:taskAction;
