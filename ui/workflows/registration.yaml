@@ -79,11 +79,27 @@ steps:
     - ccts-act:provideValueFor-siteAreaHectares
     - ccts-act:provideValueFor-priorLandCover
 - id: ccts-wf:reg-s3-m001
+  title: Create the living-trees impact (CCTS-M001)
+  applicability_test: cctsshp:check-applies-m001
+  readiness_test: cctsshp:TreePlantingSite-complete
+  completion_test: cctsshp:check-living-trees-impact-created
+  performed_by: owner
+  corpus: null
+  answer_type: null
+  bundle: null
+  overlay: null
+  forms: []
+  actions:
+  - ccts-act:createLivingTreesImpact
+  resource_questions:
+  - ccts-inst:livingTreesImpact-creation
+- id: ccts-wf:reg-s4-m001
   title: Design validation review (CCTS-M001)
   applicability_test: cctsshp:check-applies-m001
   readiness_test:
   - cctsshp:TreePlantingDesign-complete
   - cctsshp:TreePlantingSite-complete
+  - cctsshp:check-living-trees-impact-created
   completion_test: cctsshp:TreePlantingDesignValidation-approved
   performed_by: bounty-seat
   corpus: ccts-ic:TreePlantingDesignValidation
@@ -105,10 +121,10 @@ steps:
     action: ccts-act:reviewValueFor-treesNumber-proposed
   - form: TreePlantingDesignValidation-plantingDate-proposed-review-form
     action: ccts-act:reviewValueFor-plantingDate-proposed
-  bounty_template: ccts-wf:reg-s3-m001/bounty-template
+  bounty_template: ccts-wf:reg-s4-m001/bounty-template
   reputation_rules:
-  - ccts-wf:reg-s3-m001/rules/1
-- id: ccts-wf:reg-s4-m001
+  - ccts-wf:reg-s4-m001/rules/1
+- id: ccts-wf:reg-s5-m001
   title: Site validation review (CCTS-M001)
   applicability_test: cctsshp:check-applies-m001
   readiness_test: cctsshp:TreePlantingDesignValidation-approved
@@ -123,24 +139,9 @@ steps:
     action: ccts-act:reviewValueFor-siteAreaHectares
   - form: TreePlantingSiteValidation-priorLandCover-review-form
     action: ccts-act:reviewValueFor-priorLandCover
-  bounty_template: ccts-wf:reg-s4-m001/bounty-template
+  bounty_template: ccts-wf:reg-s5-m001/bounty-template
   reputation_rules:
-  - ccts-wf:reg-s4-m001/rules/1
-- id: ccts-wf:reg-s5-m001
-  title: Create the living-trees impact (CCTS-M001)
-  applicability_test: cctsshp:check-applies-m001
-  readiness_test: cctsshp:TreePlantingSiteValidation-approved
-  completion_test: cctsshp:check-living-trees-impact-created
-  performed_by: owner
-  corpus: null
-  answer_type: null
-  bundle: null
-  overlay: null
-  forms: []
-  actions:
-  - ccts-act:createLivingTreesImpact
-  resource_questions:
-  - ccts-inst:livingTreesImpact-creation
+  - ccts-wf:reg-s5-m001/rules/1
 - id: ccts-wf:reg-s1-cleanup
   title: Compile community clean-up design
   applicability_test: cctsshp:check-is-clean-up
@@ -177,11 +178,27 @@ steps:
     - ccts-act:provideValueFor-sitePhoto
     - ccts-act:provideValueFor-wasteAreaSqm
 - id: ccts-wf:reg-s3-m002
+  title: Create the area-cleaned impact (CCTS-M002)
+  applicability_test: cctsshp:check-applies-m002
+  readiness_test: cctsshp:CleanUpSite-complete
+  completion_test: cctsshp:check-area-cleaned-impact-created
+  performed_by: owner
+  corpus: null
+  answer_type: null
+  bundle: null
+  overlay: null
+  forms: []
+  actions:
+  - ccts-act:createAreaCleanedImpact
+  resource_questions:
+  - ccts-inst:areaCleanedImpact-creation
+- id: ccts-wf:reg-s4-m002
   title: Design validation review (CCTS-M002)
   applicability_test: cctsshp:check-applies-m002
   readiness_test:
   - cctsshp:CleanUpDesign-complete
   - cctsshp:CleanUpSite-complete
+  - cctsshp:check-area-cleaned-impact-created
   completion_test: cctsshp:CleanUpDesignValidation-approved
   performed_by: bounty-seat
   corpus: ccts-ic:CleanUpDesignValidation
@@ -201,10 +218,10 @@ steps:
     action: ccts-act:reviewValueFor-cleanUpDate-proposed
   - form: CleanUpDesignValidation-disposalRoute-proposed-review-form
     action: ccts-act:reviewValueFor-disposalRoute-proposed
-  bounty_template: ccts-wf:reg-s3-m002/bounty-template
+  bounty_template: ccts-wf:reg-s4-m002/bounty-template
   reputation_rules:
-  - ccts-wf:reg-s3-m002/rules/1
-- id: ccts-wf:reg-s4-m002
+  - ccts-wf:reg-s4-m002/rules/1
+- id: ccts-wf:reg-s5-m002
   title: Site validation review (CCTS-M002)
   applicability_test: cctsshp:check-applies-m002
   readiness_test: cctsshp:CleanUpDesignValidation-approved
@@ -217,21 +234,6 @@ steps:
   forms:
   - form: CleanUpSiteValidation-wasteAreaSqm-review-form
     action: ccts-act:reviewValueFor-wasteAreaSqm
-  bounty_template: ccts-wf:reg-s4-m002/bounty-template
+  bounty_template: ccts-wf:reg-s5-m002/bounty-template
   reputation_rules:
-  - ccts-wf:reg-s4-m002/rules/1
-- id: ccts-wf:reg-s5-m002
-  title: Create the area-cleaned impact (CCTS-M002)
-  applicability_test: cctsshp:check-applies-m002
-  readiness_test: cctsshp:CleanUpSiteValidation-approved
-  completion_test: cctsshp:check-area-cleaned-impact-created
-  performed_by: owner
-  corpus: null
-  answer_type: null
-  bundle: null
-  overlay: null
-  forms: []
-  actions:
-  - ccts-act:createAreaCleanedImpact
-  resource_questions:
-  - ccts-inst:areaCleanedImpact-creation
+  - ccts-wf:reg-s5-m002/rules/1
