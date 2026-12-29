@@ -12,8 +12,8 @@ from pathlib import Path
 from rdflib import Graph, Namespace
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-SHAPE2FORM_DIR = REPO_ROOT / "dataRequirements" / "shape2form"
-OPTION_SOURCES = REPO_ROOT / "dataRequirements" / "fluree" / "option-sources.ttl"
+SHAPE2FORM_DIR = REPO_ROOT / "ui"
+OPTION_SOURCES = REPO_ROOT / "ui" / "option-sources.ttl"
 SH = Namespace("http://www.w3.org/ns/shacl#")
 UI = Namespace("https://shape2form.dev/vocab/ui#")
 
@@ -73,7 +73,7 @@ class CascadeWiringTest(unittest.TestCase):
                     path_iri,
                     registry,
                     f"{path_iri} is register-backed in {overlay_path.name} but "
-                    "has no source in dataRequirements/fluree/option-sources.ttl",
+                    "has no source in ui/option-sources.ttl",
                 )
                 query = registry[path_iri]
                 self.assertIn("$FLUREE_LEDGER", query)

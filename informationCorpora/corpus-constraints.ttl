@@ -1,0 +1,214 @@
+@prefix ccts:     <https://independentimpact.org/standards/ccts/> .
+@prefix ccts-cs:  <https://independentimpact.org/standards/ccts/concepts/> .
+@prefix ccts-m:   <https://independentimpact.org/standards/ccts/methodologies/> .
+@prefix cctsshp:  <https://independentimpact.org/ns/shapes/standards/ccts/> .
+@prefix dcterms:  <http://purl.org/dc/terms/> .
+@prefix iiplat:   <https://independentimpact.org/ns/vocab/> .
+@prefix owl:      <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:     <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh:       <http://www.w3.org/ns/shacl#> .
+@prefix xsd:      <http://www.w3.org/2001/XMLSchema#> .
+
+cctsshp:CorpusConstraints a owl:Ontology ;
+    dcterms:license <https://www.apache.org/licenses/LICENSE-2.0> ;
+    owl:versionInfo "0.4.0" ;
+    dcterms:title "Community Contribution Test Standard — Corpus Constraints"@en ;
+    dcterms:description "The standards-body-authored constraints that hold between the members of an information corpus, or between a corpus and the registers, which no single property's value shape can express: the design consistency conditionals (the applied methodology serves the declared indicator and activity type; the activity's class agrees with its declared type), the applied methodology's applicability conditions on the design, and the cross-property rules of the monitoring corpora (a living-trees impact's period beginning no earlier than twelve months after the planting date of the activity it is the impact of, reached through impact:hasProvenance, and its change in living trees at most the trees that activity planted; the area cleaned at most the waste area identified on the site the impact is a change in, reached through impact:isStateDeltaOf), and the applied methodology's applicability conditions on the site, which the site corpora (2026-12-23: the site a thing of its own, reached from the activity through iiplat:impacts) hold. One target-less sh:NodeShape per corpus that has such constraints, named <corpus local name>-constraints in the cctsshp: namespace; the generated corpus completeness shape (informationCorpora/corpus-shapes.ttl) reaches it through sh:node, so a corpus is complete only when its members are all present, well-formed and consistent. Evaluated against the dereified data on the run's branch; validation of the SPARQL conditionals requires the CCTS registers (methodologies, indicators) and ontology in the data graph, which the ledger holds. Every node carries an explicit IRI (no anonymous nodes in a named graph)."@en ;
+    dcterms:issued "2026-08-07"^^xsd:date ;
+    dcterms:modified "2026-12-23"^^xsd:date ;
+    owl:imports <https://independentimpact.org/standards/ccts/> ;
+    owl:imports <https://independentimpact.org/standards/ccts/concepts/> ;
+    owl:imports <https://independentimpact.org/standards/ccts/methodologies/> .
+
+# ---------------------------------------------------------------------------
+# Design consistency — shared by both design corpora
+# ---------------------------------------------------------------------------
+
+cctsshp:DesignConsistency a sh:NodeShape ;
+    rdfs:comment "The choice-wiring conditionals of a contribution design: methodology ↔ indicator ↔ activity type ↔ class."@en ;
+    sh:sparql cctsshp:DesignConsistency-methodology-serves-indicator ,
+        cctsshp:DesignConsistency-methodology-serves-activity-type ,
+        cctsshp:DesignConsistency-class-agrees-with-activity-type .
+
+cctsshp:DesignConsistency-methodology-serves-indicator a sh:SPARQLConstraint ;
+    sh:message "The applied methodology does not serve the declared indicator (meth:forIndicator mismatch)."@en ;
+    sh:select """
+        PREFIX ccts:   <https://independentimpact.org/standards/ccts/>
+        PREFIX iiplat: <https://independentimpact.org/ns/vocab/>
+        PREFIX meth:   <http://independentimpact.org/methodology/>
+        SELECT $this WHERE {
+            $this iiplat:appliesMethodology ?m ;
+                  ccts:targetsIndicator ?ind .
+            ?m meth:forIndicator ?mInd .
+            FILTER (?mInd != ?ind)
+        }
+    """ .
+
+cctsshp:DesignConsistency-methodology-serves-activity-type a sh:SPARQLConstraint ;
+    sh:message "The applied methodology does not serve the declared activity type (ccts:forActivityType mismatch)."@en ;
+    sh:select """
+        PREFIX ccts:   <https://independentimpact.org/standards/ccts/>
+        PREFIX iiplat: <https://independentimpact.org/ns/vocab/>
+        SELECT $this WHERE {
+            $this iiplat:appliesMethodology ?m ;
+                  ccts:activityType ?at .
+            ?m ccts:forActivityType ?mAt .
+            FILTER (?mAt != ?at)
+        }
+    """ .
+
+cctsshp:DesignConsistency-class-agrees-with-activity-type a sh:SPARQLConstraint ;
+    sh:message "The activity's class does not agree with its declared activity type."@en ;
+    sh:select """
+        PREFIX ccts: <https://independentimpact.org/standards/ccts/>
+        SELECT $this WHERE {
+            $this ccts:activityType ?at .
+            $this a ?cls .
+            ?cls ccts:correspondsToActivityType ?expected .
+            FILTER (?at != ?expected)
+        }
+    """ .
+
+# ---------------------------------------------------------------------------
+# Tree planting design — consistency. CCTS-M001's applicability conditions
+# on the planting site are the site corpus's (below).
+# ---------------------------------------------------------------------------
+
+cctsshp:TreePlantingDesign-constraints a sh:NodeShape ;
+    rdfs:comment "A tree planting design is consistent."@en ;
+    sh:node cctsshp:DesignConsistency .
+
+# ---------------------------------------------------------------------------
+# Planting site — CCTS-M001's applicability conditions on the site
+# (methodologies/applicability-shapes.ttl): non-forest prior land cover, at
+# most 100 hectares. The site corpus is compiled in the activity's
+# registration workflow, so the focus node is the activity and the site is
+# reached through iiplat:impacts (2026-12-23; until then the design
+# corpus reached it through ccts:site).
+# ---------------------------------------------------------------------------
+
+cctsshp:TreePlantingSite-constraints a sh:NodeShape ;
+    rdfs:comment "The planting site the activity acts on satisfies CCTS-M001's applicability conditions: non-forest prior land cover, at most 100 hectares."@en ;
+    sh:property cctsshp:TreePlantingSite-constraints-site .
+
+cctsshp:TreePlantingSite-constraints-site a sh:PropertyShape ;
+    sh:path iiplat:impacts ;
+    sh:node ccts-m:M001SemanticApplicabilityShape , ccts-m:M001QuantitativeApplicabilityShape .
+
+# ---------------------------------------------------------------------------
+# Community clean-up design — consistency plus CCTS-M002's applicability
+# condition on the activity (a receipted disposal route). The condition on
+# the site (a positive waste area) is the site corpus's (below).
+# ---------------------------------------------------------------------------
+
+cctsshp:CleanUpDesign-constraints a sh:NodeShape ;
+    rdfs:comment "A community clean-up design is consistent and satisfies CCTS-M002's applicability condition on the activity: a receipted disposal route."@en ;
+    sh:node cctsshp:DesignConsistency , ccts-m:M002SemanticApplicabilityShape .
+
+# ---------------------------------------------------------------------------
+# Clean-up site — CCTS-M002's applicability condition on the site: a
+# positive identified waste area. Focus node the activity, the site reached
+# through iiplat:impacts.
+# ---------------------------------------------------------------------------
+
+cctsshp:CleanUpSite-constraints a sh:NodeShape ;
+    rdfs:comment "The clean-up site the activity acts on satisfies CCTS-M002's applicability condition: a positive identified waste area."@en ;
+    sh:property cctsshp:CleanUpSite-constraints-site .
+
+cctsshp:CleanUpSite-constraints-site a sh:PropertyShape ;
+    sh:path iiplat:impacts ;
+    sh:node ccts-m:M002QuantitativeApplicabilityShape .
+
+# ---------------------------------------------------------------------------
+# Tree planting monitoring — the rules between the impact and its activity.
+# The focus node is the impact ($this); the activity is reached through
+# impact:hasProvenance, and the implemented planting facts are read off it
+# (unwrapped onto the activity by the projector, as every core value is).
+# ---------------------------------------------------------------------------
+
+cctsshp:TreePlantingMonitoring-constraints a sh:NodeShape ;
+    rdfs:comment "A living-trees impact's monitoring period begins no earlier than twelve months after the implemented planting date of the activity it is the impact of, and its change in living trees is at most the number of trees that activity planted."@en ;
+    sh:sparql cctsshp:TreePlantingMonitoring-constraints-twelve-months ,
+        cctsshp:TreePlantingMonitoring-constraints-delta-at-most-planted .
+
+# SHACL core has no date arithmetic and the planting date is on another
+# node, so both rules are SPARQL constraints. The period's beginning is a
+# time:Instant with an xsd:dateTimeStamp; the planting date an xsd:date,
+# lifted to the dateTime of its midnight (UTC) for the comparison.
+cctsshp:TreePlantingMonitoring-constraints-twelve-months a sh:SPARQLConstraint ;
+    sh:message "The monitoring period must begin no earlier than twelve months after the planting date."@en ;
+    sh:select """
+        PREFIX ccts:   <https://independentimpact.org/standards/ccts/>
+        PREFIX impact: <http://w3id.org/impactont#>
+        PREFIX time:   <http://www.w3.org/2006/time#>
+        PREFIX xsd:    <http://www.w3.org/2001/XMLSchema#>
+        SELECT $this WHERE {
+            $this impact:hasProvenance ?activity ;
+                  impact:hasTemporalLocation/time:hasBeginning/time:inXSDDateTimeStamp ?from .
+            ?activity ccts:plantingDate-implemented ?planted .
+            FILTER (xsd:dateTime(STR(?from)) < (xsd:dateTime(CONCAT(STR(?planted), "T00:00:00Z")) + "P12M"^^xsd:yearMonthDuration))
+        }
+    """ .
+
+cctsshp:TreePlantingMonitoring-constraints-delta-at-most-planted a sh:SPARQLConstraint ;
+    sh:message "The change in living trees cannot exceed the number of trees planted."@en ;
+    sh:select """
+        PREFIX rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+        PREFIX ccts:   <https://independentimpact.org/standards/ccts/>
+        PREFIX impact: <http://w3id.org/impactont#>
+        SELECT $this WHERE {
+            $this impact:hasProvenance ?activity ;
+                  impact:hasIndicatorValueDelta/rdf:value ?delta .
+            ?activity ccts:treesNumber-implemented ?planted .
+            FILTER (?delta > ?planted)
+        }
+    """ .
+
+# ---------------------------------------------------------------------------
+# Community clean-up monitoring — the period after the clean-up, the area
+# cleaned within the identified waste area (the impact's rules, reaching
+# the activity through impact:hasProvenance and the site through
+# impact:isStateDeltaOf; remodelled 2026-12-21 — until then one rule on the
+# activity's ccts:areaCleanedSqm — and 2026-12-23, the site a thing)
+# ---------------------------------------------------------------------------
+
+cctsshp:CleanUpMonitoring-constraints a sh:NodeShape ;
+    rdfs:comment "An area-cleaned impact's monitoring period begins no earlier than the implemented clean-up date of the activity it is the impact of, and its area cleaned is at most the waste area identified at design time on the site it is a change in."@en ;
+    sh:sparql cctsshp:CleanUpMonitoring-constraints-after-clean-up ,
+        cctsshp:CleanUpMonitoring-constraints-within-waste-area .
+
+# As for the tree planting rules: the clean-up date is on the activity and
+# an xsd:date, lifted to the dateTime of its midnight (UTC) for the
+# comparison with the period's beginning, an xsd:dateTimeStamp.
+cctsshp:CleanUpMonitoring-constraints-after-clean-up a sh:SPARQLConstraint ;
+    sh:message "The monitoring period must begin no earlier than the implemented clean-up date."@en ;
+    sh:select """
+        PREFIX ccts:   <https://independentimpact.org/standards/ccts/>
+        PREFIX impact: <http://w3id.org/impactont#>
+        PREFIX time:   <http://www.w3.org/2006/time#>
+        PREFIX xsd:    <http://www.w3.org/2001/XMLSchema#>
+        SELECT $this WHERE {
+            $this impact:hasProvenance ?activity ;
+                  impact:hasTemporalLocation/time:hasBeginning/time:inXSDDateTimeStamp ?from .
+            ?activity ccts:cleanUpDate-implemented ?cleaned .
+            FILTER (xsd:dateTime(STR(?from)) < xsd:dateTime(CONCAT(STR(?cleaned), "T00:00:00Z")))
+        }
+    """ .
+
+# sh:lessThanOrEquals only compares values on the same focus node, and the
+# waste area is on the site the impact is a change in (impact:isStateDeltaOf,
+# 2026-12-23 — the thing itself, not reached through the activity), so this
+# is a SPARQL constraint.
+cctsshp:CleanUpMonitoring-constraints-within-waste-area a sh:SPARQLConstraint ;
+    sh:message "The area cleaned cannot exceed the identified waste area of the site the impact is a change in."@en ;
+    sh:select """
+        PREFIX rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+        PREFIX ccts:   <https://independentimpact.org/standards/ccts/>
+        PREFIX impact: <http://w3id.org/impactont#>
+        SELECT $this WHERE {
+            $this impact:isStateDeltaOf ?s ;
+                  impact:hasIndicatorValueDelta/rdf:value ?cleaned .
+            ?s ccts:wasteAreaSqm ?waste .
+            FILTER (?cleaned > ?waste)
+        }
+    """ .

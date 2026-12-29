@@ -1,0 +1,264 @@
+{
+  "@context": {
+    "@version": 1.1,
+    "ccts": "https://independentimpact.org/standards/ccts/",
+    "ccts-act": "https://independentimpact.org/standards/ccts/actions/",
+    "ccts-cs": "https://independentimpact.org/standards/ccts/concepts/",
+    "ccts-ic": "https://independentimpact.org/standards/ccts/informationCorpora/",
+    "ccts-kd": "https://independentimpact.org/standards/ccts/knowledgeDomains/",
+    "ccts-wf": "https://independentimpact.org/standards/ccts/workflows/",
+    "dcterms": "http://purl.org/dc/terms/",
+    "hgo": "https://hashgraphontology.xyz/core/",
+    "iibount": "https://independentimpact.org/ns/vocab/bounties/",
+    "iiplat": "https://independentimpact.org/ns/vocab/",
+    "xsd": "http://www.w3.org/2001/XMLSchema#"
+  },
+  "@graph": [
+    {
+      "@id": "ccts-wf:impl-s2-m001/bounty-template",
+      "@type": "iibount:BountyTemplate",
+      "dcterms:title": {
+        "@value": "Implementation verification review (CCTS-M001) of {{subjectTitle}}",
+        "@language": "en"
+      },
+      "dcterms:description": {
+        "@value": "The implementation verification review that CCTS's implementation workflow requires of {{subjectTitle}} ({{subject}}), a tree planting activity applying CCTS-M001. One expert seat, closed to the activity's own author, holding one task per reviewed property of ccts-ic:TreePlantingImplementation — each the review-value action for that property (iibount:taskAction), its subject the owner's latest statement of it and its reputation requirements derived at instantiation from the action's rule (KSR in field verification) and the step's (tree planting practice, which CCTS-M001 demands); the reviewer delivers one iiplat:Review per task, under ccts:hasVerificationReviewOutcome, motivated by a finding, and the step completes when the latest review of every reviewed statement is verified (cctsshp:TreePlantingImplementationVerification-approved).",
+        "@language": "en"
+      },
+      "iibount:bountyType": {
+        "@id": "https://independentimpact.org/ns/config/bounty-types#REVIEW"
+      },
+      "iibount:teamAssemblyPhaseOffset": {
+        "@value": "P1D",
+        "@type": "xsd:duration"
+      },
+      "iibount:missionPhaseOffset": {
+        "@value": "P8D",
+        "@type": "xsd:duration"
+      },
+      "iibount:disputeLodgingPhaseOffset": {
+        "@value": "P22D",
+        "@type": "xsd:duration"
+      },
+      "iibount:disputeResolutionPhaseOffset": {
+        "@value": "P29D",
+        "@type": "xsd:duration"
+      },
+      "iibount:hasTask": [
+        {
+          "@id": "ccts-wf:impl-s2-m001/bounty-template/tasks/1",
+          "@type": "iibount:BountyTask",
+          "dcterms:description": {
+            "@value": "Verify the tree species planted of {{subjectTitle}} ({{subject}}): the owner's latest claim of ccts:treeSpecies-implemented, filled in as this task's subject at instantiation. Deliver one iiplat:Review of that claim under ccts:hasVerificationReviewOutcome — verified, or not — naming this task (iibount:isDeliverableFor) and motivated by your finding (ccts:treeSpecies-implemented-reviewFinding), a statement about the reviewed claim carried in the same document; the review must conform to its action's output validity test.",
+            "@language": "en"
+          },
+          "iibount:isAssignedToSeat": {
+            "@id": "ccts-wf:impl-s2-m001/bounty-template/seats/1"
+          },
+          "iibount:taskAction": {
+            "@id": "ccts-act:reviewValueFor-treeSpecies-implemented"
+          },
+          "iibount:hasReward": [
+            {
+              "@type": "iibount:BountyReward",
+              "iibount:rewardAsset": {
+                "@id": "hgo:HBAR"
+              },
+              "iibount:rewardAmount": {
+                "@value": "100000000",
+                "@type": "xsd:integer"
+              }
+            }
+          ]
+        },
+        {
+          "@id": "ccts-wf:impl-s2-m001/bounty-template/tasks/2",
+          "@type": "iibount:BountyTask",
+          "dcterms:description": {
+            "@value": "Verify the number of trees planted of {{subjectTitle}} ({{subject}}): the owner's latest claim of ccts:treesNumber-implemented, filled in as this task's subject at instantiation. Deliver one iiplat:Review of that claim under ccts:hasVerificationReviewOutcome — verified, or not — naming this task (iibount:isDeliverableFor) and motivated by your finding (ccts:treesNumber-implemented-reviewFinding), a statement about the reviewed claim carried in the same document; the review must conform to its action's output validity test.",
+            "@language": "en"
+          },
+          "iibount:isAssignedToSeat": {
+            "@id": "ccts-wf:impl-s2-m001/bounty-template/seats/1"
+          },
+          "iibount:taskAction": {
+            "@id": "ccts-act:reviewValueFor-treesNumber-implemented"
+          },
+          "iibount:hasReward": [
+            {
+              "@type": "iibount:BountyReward",
+              "iibount:rewardAsset": {
+                "@id": "hgo:HBAR"
+              },
+              "iibount:rewardAmount": {
+                "@value": "100000000",
+                "@type": "xsd:integer"
+              }
+            }
+          ]
+        },
+        {
+          "@id": "ccts-wf:impl-s2-m001/bounty-template/tasks/3",
+          "@type": "iibount:BountyTask",
+          "dcterms:description": {
+            "@value": "Verify the planting date of {{subjectTitle}} ({{subject}}): the owner's latest claim of ccts:plantingDate-implemented, filled in as this task's subject at instantiation. Deliver one iiplat:Review of that claim under ccts:hasVerificationReviewOutcome — verified, or not — naming this task (iibount:isDeliverableFor) and motivated by your finding (ccts:plantingDate-implemented-reviewFinding), a statement about the reviewed claim carried in the same document; the review must conform to its action's output validity test.",
+            "@language": "en"
+          },
+          "iibount:isAssignedToSeat": {
+            "@id": "ccts-wf:impl-s2-m001/bounty-template/seats/1"
+          },
+          "iibount:taskAction": {
+            "@id": "ccts-act:reviewValueFor-plantingDate-implemented"
+          },
+          "iibount:hasReward": [
+            {
+              "@type": "iibount:BountyReward",
+              "iibount:rewardAsset": {
+                "@id": "hgo:HBAR"
+              },
+              "iibount:rewardAmount": {
+                "@value": "100000000",
+                "@type": "xsd:integer"
+              }
+            }
+          ]
+        }
+      ],
+      "iibount:hasSeat": [
+        {
+          "@id": "ccts-wf:impl-s2-m001/bounty-template/seats/1",
+          "@type": "iibount:BountySeat",
+          "iibount:seatType": {
+            "@id": "https://independentimpact.org/ns/config/bounty-seat-types#EXPERT"
+          },
+          "iibount:seatExclusion": {
+            "@id": "https://independentimpact.org/ns/config/bounty-seat-exclusions#WORKFLOW_SUBJECT_AUTHOR"
+          }
+        }
+      ]
+    },
+    {
+      "@id": "ccts-wf:impl-s2-m002/bounty-template",
+      "@type": "iibount:BountyTemplate",
+      "dcterms:title": {
+        "@value": "Implementation verification review (CCTS-M002) of {{subjectTitle}}",
+        "@language": "en"
+      },
+      "dcterms:description": {
+        "@value": "The implementation verification review that CCTS's implementation workflow requires of {{subjectTitle}} ({{subject}}), a community clean-up activity applying CCTS-M002. One expert seat, closed to the activity's own author, holding one task per reviewed property of ccts-ic:CleanUpImplementation — each the review-value action for that property (iibount:taskAction), its subject the owner's latest statement of it and its reputation requirements derived at instantiation from the action's rule (KSR in field verification) and the step's (local area knowledge, which CCTS-M002 demands); the reviewer delivers one iiplat:Review per task, under ccts:hasVerificationReviewOutcome, motivated by a finding, and the step completes when the latest review of every reviewed statement is verified (cctsshp:CleanUpImplementationVerification-approved).",
+        "@language": "en"
+      },
+      "iibount:bountyType": {
+        "@id": "https://independentimpact.org/ns/config/bounty-types#REVIEW"
+      },
+      "iibount:teamAssemblyPhaseOffset": {
+        "@value": "P1D",
+        "@type": "xsd:duration"
+      },
+      "iibount:missionPhaseOffset": {
+        "@value": "P8D",
+        "@type": "xsd:duration"
+      },
+      "iibount:disputeLodgingPhaseOffset": {
+        "@value": "P22D",
+        "@type": "xsd:duration"
+      },
+      "iibount:disputeResolutionPhaseOffset": {
+        "@value": "P29D",
+        "@type": "xsd:duration"
+      },
+      "iibount:hasTask": [
+        {
+          "@id": "ccts-wf:impl-s2-m002/bounty-template/tasks/1",
+          "@type": "iibount:BountyTask",
+          "dcterms:description": {
+            "@value": "Verify the clean-up date of {{subjectTitle}} ({{subject}}): the owner's latest claim of ccts:cleanUpDate-implemented, filled in as this task's subject at instantiation. Deliver one iiplat:Review of that claim under ccts:hasVerificationReviewOutcome — verified, or not — naming this task (iibount:isDeliverableFor) and motivated by your finding (ccts:cleanUpDate-implemented-reviewFinding), a statement about the reviewed claim carried in the same document; the review must conform to its action's output validity test.",
+            "@language": "en"
+          },
+          "iibount:isAssignedToSeat": {
+            "@id": "ccts-wf:impl-s2-m002/bounty-template/seats/1"
+          },
+          "iibount:taskAction": {
+            "@id": "ccts-act:reviewValueFor-cleanUpDate-implemented"
+          },
+          "iibount:hasReward": [
+            {
+              "@type": "iibount:BountyReward",
+              "iibount:rewardAsset": {
+                "@id": "hgo:HBAR"
+              },
+              "iibount:rewardAmount": {
+                "@value": "100000000",
+                "@type": "xsd:integer"
+              }
+            }
+          ]
+        },
+        {
+          "@id": "ccts-wf:impl-s2-m002/bounty-template/tasks/2",
+          "@type": "iibount:BountyTask",
+          "dcterms:description": {
+            "@value": "Verify the bags collected of {{subjectTitle}} ({{subject}}): the owner's latest claim of ccts:bagsCollected, filled in as this task's subject at instantiation. Deliver one iiplat:Review of that claim under ccts:hasVerificationReviewOutcome — verified, or not — naming this task (iibount:isDeliverableFor) and motivated by your finding (ccts:bagsCollected-reviewFinding), a statement about the reviewed claim carried in the same document; the review must conform to its action's output validity test.",
+            "@language": "en"
+          },
+          "iibount:isAssignedToSeat": {
+            "@id": "ccts-wf:impl-s2-m002/bounty-template/seats/1"
+          },
+          "iibount:taskAction": {
+            "@id": "ccts-act:reviewValueFor-bagsCollected"
+          },
+          "iibount:hasReward": [
+            {
+              "@type": "iibount:BountyReward",
+              "iibount:rewardAsset": {
+                "@id": "hgo:HBAR"
+              },
+              "iibount:rewardAmount": {
+                "@value": "100000000",
+                "@type": "xsd:integer"
+              }
+            }
+          ]
+        },
+        {
+          "@id": "ccts-wf:impl-s2-m002/bounty-template/tasks/3",
+          "@type": "iibount:BountyTask",
+          "dcterms:description": {
+            "@value": "Verify the disposal route taken of {{subjectTitle}} ({{subject}}): the owner's latest claim of ccts:disposalRoute-implemented, filled in as this task's subject at instantiation. Deliver one iiplat:Review of that claim under ccts:hasVerificationReviewOutcome — verified, or not — naming this task (iibount:isDeliverableFor) and motivated by your finding (ccts:disposalRoute-implemented-reviewFinding), a statement about the reviewed claim carried in the same document; the review must conform to its action's output validity test.",
+            "@language": "en"
+          },
+          "iibount:isAssignedToSeat": {
+            "@id": "ccts-wf:impl-s2-m002/bounty-template/seats/1"
+          },
+          "iibount:taskAction": {
+            "@id": "ccts-act:reviewValueFor-disposalRoute-implemented"
+          },
+          "iibount:hasReward": [
+            {
+              "@type": "iibount:BountyReward",
+              "iibount:rewardAsset": {
+                "@id": "hgo:HBAR"
+              },
+              "iibount:rewardAmount": {
+                "@value": "100000000",
+                "@type": "xsd:integer"
+              }
+            }
+          ]
+        }
+      ],
+      "iibount:hasSeat": [
+        {
+          "@id": "ccts-wf:impl-s2-m002/bounty-template/seats/1",
+          "@type": "iibount:BountySeat",
+          "iibount:seatType": {
+            "@id": "https://independentimpact.org/ns/config/bounty-seat-types#EXPERT"
+          },
+          "iibount:seatExclusion": {
+            "@id": "https://independentimpact.org/ns/config/bounty-seat-exclusions#WORKFLOW_SUBJECT_AUTHOR"
+          }
+        }
+      ]
+    }
+  ]
+}
